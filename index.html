@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini Notebook 提示詞點餐手冊（教學講義版）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF8F2;
+      --card: #FFFFFF;
+      --ink: #1E293B;
+      --muted: #475569;
+      --border: #1E293B;
+      --accent-blue: #2563EB;
+      --accent-amber: #D97706;
+      --accent-green: #16A34A;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(30, 41, 59, 0.08) 1.5px, transparent 1.5px);
+      background-size: 32px 32px;
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 48px 24px 80px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .badge {
+      display: inline-block;
+      background: #EEF2FF;
+      color: #4338CA;
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 14px;
+      font-weight: 900;
+      margin-bottom: 14px;
+      box-shadow: 3px 3px 0 var(--border);
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .hl {
+      background: linear-gradient(transparent 58%, #FDE047 58%);
+      padding: 0 6px;
+    }
+    .subtitle {
+      font-size: 1.12rem;
+      color: var(--muted);
+      font-weight: 500;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    /* Quick Nav */
+    .quick-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 3px 3px 0 var(--border);
+      transition: transform 0.12s ease;
+    }
+    .nav-pill:hover { transform: translateY(-2px); }
+
+    /* Section */
+    section {
+      margin-top: 52px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--border);
+    }
+    .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      font-size: 14px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 3px 3px 0 var(--border);
+      flex-shrink: 0;
+    }
+    .sec-num.blue { background: var(--accent-blue); }
+    .sec-num.amber { background: var(--accent-amber); }
+    .sec-num.green { background: var(--accent-green); }
+    .sec-num.dark { background: #1E293B; }
+    .sec-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+    }
+    .sec-note {
+      margin-left: auto;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #F1F5F9;
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1.5px solid #CBD5E1;
+    }
+
+    /* Grid & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 2.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 5px 5px 0 var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.12s ease, background-color 0.12s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .card.selected-blue { background: #EFF6FF; border-color: var(--accent-blue); box-shadow: 5px 5px 0 var(--accent-blue); }
+    .card.selected-blue .card-check { background: var(--accent-blue); border-color: var(--accent-blue); color: #fff; }
+    .card.selected-amber { background: #FFFBEB; border-color: var(--accent-amber); box-shadow: 5px 5px 0 var(--accent-amber); }
+    .card.selected-amber .card-check { background: var(--accent-amber); border-color: var(--accent-amber); color: #fff; }
+    .card.selected-green { background: #F0FDF4; border-color: var(--accent-green); box-shadow: 5px 5px 0 var(--accent-green); }
+    .card.selected-green .card-check { background: var(--accent-green); border-color: var(--accent-green); color: #fff; }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .card-fit {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: #F1F5F9;
+      color: #334155;
+    }
+    .card-desc {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .card-kw {
+      margin-top: auto;
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.55;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #FEF9C3;
+      border: 1.5px solid #CA8A04;
+      color: #713F12;
+    }
+
+    /* Anti-slop Box */
+    .callout {
+      margin-top: 22px;
+      background: #FEF2F2;
+      border: 2.5px solid #DC2626;
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 5px 5px 0 #DC2626;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .callout-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #991B1B;
+    }
+    .callout-code {
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #7F1D1D;
+      background: #FFFFFF;
+      border: 1.5px solid #FCA5A5;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    /* Output Box at Bottom */
+    .output-box {
+      background: #FFFFFF;
+      border: 3px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 28px;
+      box-shadow: 7px 7px 0 var(--border);
+    }
+    .output-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .selected-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sel-tag {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+    }
+    .sel-tag.blue { background: #DBEAFE; color: #1E40AF; }
+    .sel-tag.amber { background: #FEF3C7; color: #92400E; }
+    .sel-tag.green { background: #DCFCE7; color: #166534; }
+    .btn-copy {
+      background: #1E293B;
+      color: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 22px;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 #475569;
+      transition: transform 0.1s ease;
+    }
+    .btn-copy:hover { transform: translateY(-1px); }
+    .btn-copy.copied { background: var(--accent-green); box-shadow: 3px 3px 0 #14532D; }
+    .prompt-pre {
+      background: #0F172A;
+      color: #F8FAFC;
+      border-radius: 14px;
+      padding: 20px 22px;
+      font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+      font-size: 15px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    @media print {
+      body { background: #fff; padding: 16px; }
+      .quick-nav, .btn-copy { display: none; }
+      .card, .callout, .output-box { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Gemini Notebook 互動式網站實戰教材</div>
+      <h1>四要素提示詞<span class="hl">點餐手冊</span></h1>
+      <p class="subtitle">直接點選下方三大部分的卡片，最下方就會自動幫你組裝出對應的完整提示詞，一鍵複製貼上即可使用</p>
+      <nav class="quick-nav">
+        <a class="nav-pill" href="#part1">1. 版面骨架菜單</a>
+        <a class="nav-pill" href="#part2">2. 互動元件清單</a>
+        <a class="nav-pill" href="#part3">3. 視覺風格配方</a>
+        <a class="nav-pill" href="#output">↓ 查看輸出提示詞</a>
+      </nav>
+    </header>
+
+    <!-- Part 1 -->
+    <section id="part1">
+      <div class="sec-head">
+        <span class="sec-num blue">PART 01</span>
+        <h2 class="sec-title">版面骨架菜單（決定網頁怎麼排）</h2>
+        <span class="sec-note">單選 1 種</span>
+      </div>
+      <div class="grid-3" id="grid-layout"></div>
+    </section>
+
+    <!-- Part 2 -->
+    <section id="part2">
+      <div class="sec-head">
+        <span class="sec-num amber">PART 02</span>
+        <h2 class="sec-title">互動元件點餐清單（決定網頁能幹嘛）</h2>
+        <span class="sec-note">可複選</span>
+      </div>
+      <div class="grid-3" id="grid-widgets"></div>
+    </section>
+
+    <!-- Part 3 -->
+    <section id="part3">
+      <div class="sec-head">
+        <span class="sec-num green">PART 03</span>
+        <h2 class="sec-title">視覺風格不翻車配方（決定長什麼樣子）</h2>
+        <span class="sec-note">單選 1 種</span>
+      </div>
+      <div class="grid-2" id="grid-style"></div>
+
+      <div class="callout">
+        <div class="callout-title">共通去油避雷句（輸出時會自動附加在最後）</div>
+        <div class="callout-code">使用純 SVG 程式碼繪製圖示與圖表，嚴禁使用任何 Emoji 與廉價霓虹發光特效。</div>
+      </div>
+    </section>
+
+    <!-- Output -->
+    <section id="output">
+      <div class="sec-head">
+        <span class="sec-num dark">OUTPUT</span>
+        <h2 class="sec-title">已勾選提示詞輸出（可直接複製貼上）</h2>
+      </div>
+      <div class="output-box">
+        <div class="output-top">
+          <div class="selected-tags" id="selected-tags"></div>
+          <button class="btn-copy" id="copy-btn" onclick="copyPrompt()">一鍵複製完整提示詞</button>
+        </div>
+        <div class="prompt-pre" id="prompt-out"></div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const LAYOUTS = [
+      { id: 'split_app', name: '1. 左右雙欄 App 型', desc: '固定高度不上下捲動，左邊點項目、右邊看詳情。', fit: '適合：銀行條款、公司 SOP、產品手冊', kw: '鎖定 100vh 全螢幕 App 介面，不上下捲動，左側分類選單＋右側詳情面板' },
+      { id: 'onepage', name: '2. 一頁式長網頁型', desc: '由上而下單頁流暢捲動，分段清楚不雜亂。', fit: '適合：產品介紹、活動懶人包、單主題導覽', kw: '採用結構化一頁式長網頁（Landing Page）排版，依序分段呈現核心重點，頂部附快速錨點導覽列' },
+      { id: 'bento', name: '3. Bento Grid 儀表板型', desc: '像 Apple 發表會的模組化大小方塊網格。', fit: '適合：財務試算、健康追蹤、業績數據', kw: '採用 Apple Bento Grid 網格卡片排版，核心數據與圖表置頂' },
+      { id: 'tabs', name: '4. 頂部分頁標籤型（Tabs）', desc: '上方橫向分頁切換，每頁只專注一個主題。', fit: '適合：課程講義、語言學習、旅遊攻略', kw: '採用頂部水平分頁標籤（Tabs）切換不同章節，不將全部內容堆在同一頁' },
+      { id: 'wizard', name: '5. 步驟引導精靈型（Wizard）', desc: '畫面一次只顯示一個步驟或問題，點完才進下一頁。', fit: '適合：外語測驗、客服排障、流程申請', kw: '採單頁引導式問答（Step-by-step Wizard），完成後生成專屬行動結果卡' },
+      { id: 'timeline', name: '6. 互動時間軸型（Timeline）', desc: '橫向或縱向節點，點擊／拖動切換不同時期。', fit: '適合：歷史複習、專案排程、繳款週期', kw: '做成可點擊切換的互動式時間軸，點選節點後於下方展開對應細節' },
+      { id: 'split_view', name: '7. 左右對比透視型（Split View）', desc: '畫面左右切半，方便同步比對兩組方案或紅綠條款。', fit: '適合：方案比較、版本差異、紅綠燈條款', kw: '採左右雙欄對比排版（Split View），支援一鍵切換只看差異項目' }
+    ];
+
+    const WIDGETS = [
+      { id: 'search', name: '關鍵字即時搜尋欄', desc: '輸入關鍵字立即過濾條目或段落。', fit: '查詢過濾類', kw: '頂部加入關鍵字即時搜尋欄' },
+      { id: 'accordion', name: '手風琴展開卡片', desc: '預設摺疊細節，點擊標題才展開內文。', fit: '查詢過濾類', kw: '細節條文採用可折疊的手風琴卡片' },
+      { id: 'slider', name: '數值拖動滑桿', desc: '即時調整金額、期數或成長率並連動圖表。', fit: '計算試算類', kw: '提供數值拖動滑桿，即時計算並用純 SVG 圖表呈現對比' },
+      { id: 'quiz', name: '單選測驗＋錯題本', desc: '答題即時給解析，錯題自動收進重練區。', fit: '學習複習類', kw: '內建單選測驗與詳細解析，答錯自動收錄至錯題重練區' },
+      { id: 'copy', name: '一鍵複製按鈕', desc: '方便快速複製提示詞、指令或標準話術。', fit: '實戰工具類', kw: '每個常用指令或範本旁附上一鍵複製按鈕' },
+      { id: 'storage', name: '本機 Local Storage 存檔', desc: '下載為獨立 HTML 離線開啟也能保留紀錄。', fit: '進度保存類', kw: '支援下載為獨立 HTML 檔時的瀏覽器 Local Storage 本地儲存' }
+    ];
+
+    const STYLES = [
+      { id: 'apple', name: '1. Apple 官網極簡白底風', desc: '純白高留白、細邊框、低飽和狀態標籤。', fit: '適合：金融條款、商務手冊、健康管理', kw: '採用 Apple 官網級極簡白底高留白設計，搭配細邊框與低飽和狀態標籤' },
+      { id: 'material', name: '2. Google Material 現代卡片風', desc: '清晰圓角白卡、柔和陰影與標準圖示。', fit: '適合：學習測驗、SOP 檢核系統', kw: '遵循 Google Material Design 規範，使用簡潔現代卡片排版' },
+      { id: 'linear', name: '3. Linear 深色專業科技風', desc: '深灰藍底色搭配高對比數據卡片。', fit: '適合：技術文件、開發者工具、模型指南', kw: '採用 Linear 深色科技風（#0F172A 底色），搭配高對比數據卡片' },
+      { id: 'muji', name: '4. 無印日系溫潤紙質感', desc: '暖米白紙底配墨綠或大地色重點。', fit: '適合：旅遊攻略、語言學習、生活手帳', kw: '採用無印極簡日系風（#FAF8F2 暖米白底色配低飽和墨綠重點色）' }
+    ];
+
+    let state = {
+      layout: 'split_app',
+      widgets: ['search'],
+      style: 'apple'
+    };
+
+    const checkSvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+
+    function renderCards() {
+      document.getElementById('grid-layout').innerHTML = LAYOUTS.map(it => {
+        const on = state.layout === it.id;
+        return `
+          <div class="card ${on ? 'selected-blue' : ''}" onclick="selectLayout('${it.id}')">
+            <div class="card-top">
+              <div class="card-title">${it.name}</div>
+              <div class="card-check">${on ? checkSvg : ''}</div>
+            </div>
+            <div class="card-fit">${it.fit}</div>
+            <div class="card-desc">${it.desc}</div>
+            <div class="card-kw">${it.kw}</div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('grid-widgets').innerHTML = WIDGETS.map(it => {
+        const on = state.widgets.includes(it.id);
+        return `
+          <div class="card ${on ? 'selected-amber' : ''}" onclick="toggleWidget('${it.id}')">
+            <div class="card-top">
+              <div class="card-title">${it.name}</div>
+              <div class="card-check">${on ? checkSvg : ''}</div>
+            </div>
+            <div class="card-fit">${it.fit}</div>
+            <div class="card-desc">${it.desc}</div>
+            <div class="card-kw">${it.kw}</div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('grid-style').innerHTML = STYLES.map(it => {
+        const on = state.style === it.id;
+        return `
+          <div class="card ${on ? 'selected-green' : ''}" onclick="selectStyle('${it.id}')">
+            <div class="card-top">
+              <div class="card-title">${it.name}</div>
+              <div class="card-check">${on ? checkSvg : ''}</div>
+            </div>
+            <div class="card-fit">${it.fit}</div>
+            <div class="card-desc">${it.desc}</div>
+            <div class="card-kw">${it.kw}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function selectLayout(id) {
+      state.layout = id;
+      renderCards();
+      renderOutput();
+    }
+
+    function toggleWidget(id) {
+      if (state.widgets.includes(id)) state.widgets = state.widgets.filter(x => x !== id);
+      else state.widgets.push(id);
+      renderCards();
+      renderOutput();
+    }
+
+    function selectStyle(id) {
+      state.style = id;
+      renderCards();
+      renderOutput();
+    }
+
+    function renderOutput() {
+      const lay = LAYOUTS.find(x => x.id === state.layout);
+      const wids = WIDGETS.filter(x => state.widgets.includes(x.id));
+      const sty = STYLES.find(x => x.id === state.style);
+
+      const tagsHtml = [
+        `<span class="sel-tag blue">版面骨架：${lay.name.replace(/^\d+\.\s*/, '')}</span>`,
+        `<span class="sel-tag amber">互動元件：${wids.length ? wids.map(w => w.name).join('、') : '未選擇'}</span>`,
+        `<span class="sel-tag green">視覺風格：${sty.name.replace(/^\d+\.\s*/, '')}</span>`
+      ].join('');
+      document.getElementById('selected-tags').innerHTML = tagsHtml;
+
+      const lines = [
+        '根據來源資料，幫我製作一個互動式網頁，嚴禁加入資料以外的數字或內容。',
+        `【版面骨架】${lay.kw}。`
+      ];
+      if (wids.length) {
+        lines.push(`【互動元件】${wids.map(w => w.kw).join('；')}。`);
+      }
+      lines.push(`【視覺風格】${sty.kw}。使用純 SVG 程式碼繪製圖示與圖表，嚴禁使用任何 Emoji 與廉價霓虹發光特效。`);
+
+      document.getElementById('prompt-out').textContent = lines.join('\n');
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById('prompt-out').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = '已複製到剪貼簿！';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = '一鍵複製完整提示詞';
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    }
+
+    renderCards();
+    renderOutput();
+  </script>
+</body>
+</html>
