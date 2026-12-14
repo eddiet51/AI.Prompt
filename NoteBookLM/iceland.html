@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="showroom">
+  <title>2027 冰島自駕與轉機全攻略｜來源資料互動總覽</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Showroom base tokens */
+      --background: #f5f5f7;
+      --surface-card: #ffffff;
+      --surface-container-low: #fbfbfd;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #58585e;
+
+      --outline: #c6c6cc;
+      --outline-variant: #e5e5ea;
+
+      --primary: #006bd6;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #004c99;
+      --secondary: #bf4800;
+      --secondary-container: #fdf0e6;
+      --on-secondary-container: #8f3600;
+      --tertiary: #1d1d1f;
+      --error: #c41021;
+      --error-container: #fcebee;
+      --on-error-container: #910b18;
+      --on-error: #ffffff;
+
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #1e7a34;
+      --data-4: #7a3b9c;
+      --data-context: #9a9aa1;
+
+      /* 2. Typography */
+      --font-headline: 'Noto Sans TC', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans TC', monospace;
+
+      /* 3. Shape */
+      --rounded: 9999px;
+      --rounded-sm: 0.5rem;
+      --rounded-md: 0.875rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* 4. Elevation & effects (Material Design subtle layers, no neon glows) */
+      --elevation-1: 0 1px 2px rgb(0 0 0 / 0.05), 0 1px 3px rgb(0 0 0 / 0.04);
+      --elevation-2: 0 4px 12px rgb(0 0 0 / 0.08);
+      --headline-tracking: -0.02em;
+      --figure-tracking: -0.02em;
+
+      /* 5. Shared semantic, focus, type scale, spacing, motion tokens */
+      --positive: #1e7a34;
+      --positive-container: #e7f4ea;
+      --on-positive-container: #145724;
+      --warning: #b35900;
+      --warning-container: #fff4e5;
+      --on-warning-container: #804000;
+      --focus: #006bd6;
+
+      --display-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 0.975rem);
+      --label-size: 0.75rem;
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* 100vh App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    /* Top App Bar */
+    .app-topbar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--surface-card);
+      border-bottom: 1px solid var(--outline-variant);
+      box-shadow: var(--elevation-1);
+      z-index: 20;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+      padding-bottom: var(--space-xs);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--rounded-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.0625rem;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-text p {
+      margin: 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-card);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Search control with visible label above */
+    .topbar-search-wrap {
+      flex: 1 1 320px;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: var(--space-sm);
+      color: var(--on-surface-variant);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 2.5rem 0 2.35rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:focus {
+      background: var(--surface-card);
+      border-color: var(--primary);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 4px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: var(--rounded);
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .search-clear-btn[hidden] {
+      display: none;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .save-status-pill {
+      height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .save-status-pill.is-saved {
+      color: var(--on-positive-container);
+      background: var(--positive-container);
+      border-color: var(--positive-container);
+    }
+
+    .btn {
+      height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.875rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+    }
+
+    .btn-tonal {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .btn-tonal:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-outline {
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn-danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    /* Main Split Workspace */
+    .app-workspace {
+      flex: 1 1 0;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 296px minmax(0, 1fr);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Left Classification Sidebar */
+    .app-sidebar {
+      height: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      background: var(--surface-container-low);
+      border-right: 1px solid var(--outline-variant);
+      padding: var(--space-md) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .sidebar-group-title {
+      padding: 0 var(--space-sm);
+      margin: 0 0 var(--space-xs) 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .nav-item-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded-md);
+      background: transparent;
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-item-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .nav-item-btn.is-active {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .nav-item-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .nav-item-icon {
+      display: inline-flex;
+      flex-shrink: 0;
+      color: var(--on-surface-variant);
+    }
+
+    .nav-item-btn.is-active .nav-item-icon {
+      color: var(--on-primary-container);
+    }
+
+    .nav-item-labels {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-item-title {
+      font-size: 0.875rem;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-item-sub {
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-item-btn.is-active .nav-item-sub {
+      color: var(--on-primary-container);
+    }
+
+    .nav-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-item-btn.is-active .nav-badge {
+      background: var(--surface-card);
+      color: var(--on-primary-container);
+    }
+
+    .nav-badge.has-match {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Right Detail Panel */
+    .app-main {
+      height: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      padding: var(--space-lg) var(--space-xl);
+      background: var(--background);
+    }
+
+    .detail-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+    }
+
+    .detail-header-card {
+      background: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation-1);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .detail-header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .detail-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .detail-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: var(--headline-tracking);
+      color: var(--on-surface);
+    }
+
+    .detail-lede {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    .detail-toolbar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      height: 36px;
+      padding: 0 var(--space-md);
+      font-size: 0.8125rem;
+    }
+
+    .meta-chips-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .chip-primary {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+
+    .chip-warning {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-color: var(--warning-container);
+    }
+
+    .chip-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-color: var(--error-container);
+    }
+
+    .chip-positive {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      border-color: var(--positive-container);
+    }
+
+    /* KPI / Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-card {
+      background: var(--surface-card);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--elevation-1);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-label);
+      font-size: 1.5rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Chart Card */
+    .chart-card {
+      background: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--elevation-1);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .chart-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .chart-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .svg-chart-wrap {
+      width: 100%;
+      min-height: 220px;
+      overflow-x: auto;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Accordion Cards */
+    .accordion-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .accordion-card {
+      background: var(--surface-card);
+      border-radius: var(--rounded-md);
+      box-shadow: var(--elevation-1);
+      overflow: hidden;
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .accordion-card:hover {
+      box-shadow: var(--elevation-2);
+    }
+
+    .accordion-card.is-warning {
+      border-left: 4px solid var(--warning);
+    }
+
+    .accordion-card.is-danger {
+      border-left: 4px solid var(--error);
+    }
+
+    .accordion-card.is-highlight {
+      border-left: 4px solid var(--primary);
+    }
+
+    .accordion-header-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .accordion-trigger {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 54px;
+      padding: var(--space-md) var(--space-lg);
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .accordion-trigger:hover {
+      background: var(--surface-container-low);
+    }
+
+    .accordion-title-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .accordion-time-badge {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--rounded-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .accordion-time-badge.is-alert {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    .accordion-time-badge.is-secondary {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .accordion-title-text {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .accordion-source-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container-low);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .accordion-right-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .accordion-chevron {
+      display: inline-flex;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+
+    .accordion-card.is-open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .pin-btn {
+      width: 44px;
+      min-height: 54px;
+      border: 0;
+      border-left: 1px solid var(--outline-variant);
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pin-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    .pin-btn.is-pinned {
+      color: var(--secondary);
+      background: var(--secondary-container);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+      border-top: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+    }
+
+    .accordion-card.is-open .accordion-body {
+      display: block;
+    }
+
+    .detail-list {
+      margin: var(--space-md) 0 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .detail-list li {
+      position: relative;
+      padding-left: var(--space-md);
+      color: var(--on-surface);
+      max-width: 68ch;
+    }
+
+    .detail-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .callout-box {
+      margin-top: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .callout-box.is-warning {
+      background: var(--warning-container);
+      border-left-color: var(--warning);
+      color: var(--on-warning-container);
+    }
+
+    .callout-box.is-danger {
+      background: var(--error-container);
+      border-left-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    .callout-box.is-positive {
+      background: var(--positive-container);
+      border-left-color: var(--positive);
+      color: var(--on-positive-container);
+    }
+
+    /* Interactive Checklist Items */
+    .checklist-group {
+      margin-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-sm);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .check-row:hover {
+      background: var(--surface-container);
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin: 0.2rem 0 0 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-row.is-checked .check-text {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+
+    .check-text {
+      flex: 1 1 auto;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      margin-top: var(--space-md);
+      overflow-x: auto;
+      border-radius: var(--rounded-sm);
+      border: 1px solid var(--outline-variant);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .td-num {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    /* Menu Filter Bar */
+    .filter-pills-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .filter-pill {
+      height: 36px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-pill:hover {
+      background: var(--surface-container-low);
+    }
+
+    .filter-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Search Highlight */
+    mark.search-hit {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 0.15rem;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    /* Empty State & Toast */
+    .empty-state {
+      background: var(--surface-card);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-2xl) var(--space-lg);
+      text-align: center;
+      box-shadow: var(--elevation-1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 48ch;
+    }
+
+    .inline-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded-sm);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .inline-banner[hidden] {
+      display: none;
+    }
+
+    /* Source Reference Footer inside main pane */
+    .source-footer {
+      background: var(--surface-card);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-lg);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .sidebar-backdrop {
+      display: none;
+    }
+
+    /* Responsive Mobile Adaptation */
+    @media (max-width: 640px) {
+      .app-topbar {
+        flex-wrap: wrap;
+        padding: var(--space-sm) var(--space-md);
+        gap: var(--space-sm);
+      }
+
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+
+      .topbar-search-wrap {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+
+      .save-status-pill {
+        display: none;
+      }
+
+      .app-workspace {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .app-sidebar {
+        display: none;
+      }
+
+      .app-sidebar.is-mobile-open {
+        display: flex;
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 284px;
+        z-index: 40;
+        box-shadow: var(--elevation-2);
+      }
+
+      .sidebar-backdrop.is-visible {
+        display: block;
+        position: absolute;
+        inset: 0;
+        background: rgb(0 0 0 / 0.35);
+        z-index: 35;
+      }
+
+      .app-main {
+        padding: var(--space-md);
+      }
+
+      .detail-header-card,
+      .chart-card {
+        padding: var(--space-md);
+      }
+
+      .accordion-trigger {
+        padding: var(--space-sm) var(--space-md);
+      }
+
+      .accordion-body {
+        padding: 0 var(--space-md) var(--space-md) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Fixed App Bar -->
+    <header class="app-topbar">
+      <div class="topbar-brand">
+        <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="開啟分類選單" aria-expanded="false" onclick="toggleMobileSidebar()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>2027 冰島自駕與轉機全攻略</h1>
+          <p>嚴格彙整 12 份來源資料｜6 日行程・憑證・菜單・轉機情報</p>
+        </div>
+      </div>
+
+      <div class="topbar-search-wrap">
+        <label for="global-search" class="field-label">
+          <span>即時關鍵字搜尋</span>
+          <span id="search-count-label">全部 12 份來源</span>
+        </label>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input type="text" id="global-search" class="search-input" placeholder="輸入景點、超充、憑證號、餐點或關鍵字…" oninput="handleSearchInput(this.value)">
+          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="清除搜尋" hidden onclick="clearSearch()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div id="save-status-pill" class="save-status-pill is-saved" role="status">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span id="save-status-text">已儲存本地狀態</span>
+        </div>
+        <button type="button" id="download-html-btn" class="btn btn-primary" onclick="downloadStandaloneHtml()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>下載獨立 HTML</span>
+        </button>
+        <button type="button" id="reset-state-btn" class="btn btn-outline" onclick="handleResetState(this)">
+          <span>重設勾選</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Locked 100vh Split Workspace -->
+    <div class="app-workspace">
+      <div id="sidebar-backdrop" class="sidebar-backdrop" onclick="closeMobileSidebar()"></div>
+
+      <!-- Left Classification Sidebar -->
+      <aside id="app-sidebar" class="app-sidebar" aria-label="資料分類選單">
+        <div id="sidebar-nav-root"></div>
+      </aside>
+
+      <!-- Right Detail Panel -->
+      <main id="app-main" class="app-main">
+        <div id="status-banner" class="inline-banner" hidden>
+          <span id="status-banner-msg"></span>
+          <button type="button" class="btn btn-tonal btn-sm" onclick="dismissBanner()">關閉提示</button>
+        </div>
+        <div id="detail-root" class="detail-container"></div>
+      </main>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================
+    // 1. PURE SVG ICON LIBRARY (Zero Emoji)
+    // =========================================================
+    function getSvgIcon(name, size) {
+      const s = size || 18;
+      const icons = {
+        dashboard: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="16" width="7" height="5" rx="1"></rect></svg>`,
+        checklist: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>`,
+        calendar: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>`,
+        glacier: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3l4 8 5-5 5 15H2L8 3z"></path></svg>`,
+        plane: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>`,
+        menu: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"></path><path d="M7 2v20"></path><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"></path></svg>`,
+        book: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+        chevron: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`,
+        pin: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`,
+        pinFilled: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`,
+        bolt: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`,
+        alert: `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>`
+      };
+      return icons[name] || icons.dashboard;
+    }
+
+    // =========================================================
+    // 2. STRICTLY SOURCE-GROUNDED DATASET (12 SOURCES ONLY)
+    // =========================================================
+    const NAV_GROUPS = [
+      {
+        groupTitle: `總覽與行前準備`,
+        items: [
+          { id: `overview`, title: `資料總覽與圖表`, sub: `12 份來源索引・電量監測`, icon: `dashboard` },
+          { id: `prep`, title: `行前文件與 KEF 入境`, sub: `7 項證件・eSIM・穿搭與水質`, icon: `checklist` }
+        ]
+      },
+      {
+        groupTitle: `2027 逐日行程攻略`,
+        items: [
+          { id: `day1`, title: `Day 1｜雷克雅維克`, sub: `04-02（週五）・~55 km`, icon: `calendar` },
+          { id: `day2`, title: `Day 2｜黃金圈探索`, sub: `04-03（週六）・~200 km`, icon: `calendar` },
+          { id: `day3`, title: `Day 3｜冰川健行東行`, sub: `04-04（週日）・~310 km`, icon: `calendar` },
+          { id: `day4`, title: `Day 4｜冰河湖與黑沙灘`, sub: `04-05（週一）・南海岸折返`, icon: `calendar` },
+          { id: `day5`, title: `Day 5｜水簾洞與溫泉`, sub: `04-06（週二）・Sky Lagoon`, icon: `calendar` },
+          { id: `day6`, title: `Day 6｜珍珠樓與返程`, sub: `04-07（週三）・還車與 KEF`, icon: `calendar` }
+        ]
+      },
+      {
+        groupTitle: `憑證・菜單・轉機與參考`,
+        items: [
+          { id: `glacier`, title: `索爾黑馬冰川憑證`, sub: `ARC-T148914151`, icon: `glacier` },
+          { id: `helsinki`, title: `HEL 轉機與 EES 情報`, sub: `平均 7 分鐘・r/FinlandTourism`, icon: `plane` },
+          { id: `menu`, title: `冰島餐廳菜單 0403.pdf`, sub: `43 項餐點與披薩價目`, icon: `menu` },
+          { id: `notes_ref`, title: `自駕心得與部落格目錄`, sub: `油膩的老頭・豆芽愛分享`, icon: `book` }
+        ]
+      }
+    ];
+
+    const SOURCES_INDEX = [
+      { no: `01`, name: `0403.pdf`, type: `餐廳菜單價目表`, desc: `涵蓋開胃菜、肉類（馬肉／羊排／豬肉等）、魚類、速食漢堡三明治、薯條、披薩及 23 種加料 ISK 價格。` },
+      { no: `02`, name: `0404-尼部卡搭-1.png`, type: `圖片檔案 (450×600)`, desc: `來源僅提供圖片識別標籤 [SOURCE_IMAGE_1]，未附帶文字摘要或 OCR 內文。` },
+      { no: `03`, name: `0404-尼部卡搭-2.png`, type: `圖片檔案 (450×600)`, desc: `來源僅提供圖片識別標籤 [SOURCE_IMAGE_2]，未附帶文字摘要或 OCR 內文。` },
+      { no: `04`, name: `20270404_索爾黑馬冰川健行.pdf`, type: `行程電子憑證`, desc: `Klook / Arctic Adventures 訂單 AUT316322（憑證 ARC-T148914151），2 位成人，2027-04-04 11:00。` },
+      { no: `05`, name: `Reddit r/FinlandTourism`, type: `旅客討論串`, desc: `關於赫爾辛基機場（HEL）EES 系統與非申根轉機時間之實務經驗討論。` },
+      { no: `06`, name: `FlightQueue HEL Live Estimates`, type: `機場通關數據`, desc: `赫爾辛基機場護照查驗預估等候時間（平均 7 分鐘、尖峰 11 分鐘、離峰 4 分鐘）與 EES 自助機台說明。` },
+      { no: `07`, name: `逐日行程.pdf`, type: `核心行程文件`, desc: `2027-04-02 至 2027-04-07 Tesla Model Y AWD 行程表、超充策略、採買清單與退稅提醒。` },
+      { no: `08`, name: `YouTube「油膩的老頭」`, type: `影片逐字稿`, desc: `12 日（冰島實玩 9 天）3 人夏季自駕食衣住行育樂費用統計與心得分享。` },
+      { no: `09`, name: `豆芽愛分享（出國趣冰島）`, type: `部落格文章目錄`, desc: `冰島南部景點、餐廳、住宿、行前準備（Part 1–3）、Parka 停車與租車文章索引。` },
+      { no: `10`, name: `Saved Notes：行前／入境／飲食`, type: `已儲存筆記`, desc: `7 項入境文件清單、KEF 抵達 6 大動作、Síminn eSIM 10GB 方案、Nýpugarðar 9,000 ISK 晚餐與保險例外提醒。` },
+      { no: `11`, name: `Saved Notes：Day 1–Day 3 攻略`, type: `已儲存筆記`, desc: `雷市採買與避開羊肉晚餐、Day 2 黃金圈與 Hella 追極光 SOP、Day 3 瀑布雙訪與賓館追極光 SOP。` },
+      { no: `12`, name: `Saved Notes：Day 4–Day 6 攻略`, type: `已儲存筆記`, desc: `Day 4 冰河湖與黑沙灘安全、Day 5 水簾洞與 Sky Lagoon 7 步儀式、Day 6 珍珠樓、還車與 KHH 行李直掛 SOP。` }
+    ];
+
+    const SOC_CHECKPOINTS = [
+      { label: `D2 出發超充`, min: 85, max: 90, note: `Vatnagarðar 24 (10–15 分鐘)` },
+      { label: `D2 Selfoss`, min: 80, max: 80, note: `補電 15–20 分鐘` },
+      { label: `D2 抵飯店`, min: 75, max: 78, note: `> 75%` },
+      { label: `D3 Vík 超充`, min: 75, max: 80, note: `Austurvegur 20 (約 20 分鐘)` },
+      { label: `D3 教堂鎮`, min: 80, max: 85, note: `N1 旁補電 10–15 分鐘` },
+      { label: `D3 抵民宿`, min: 60, max: 65, note: `Guesthouse Nýpugarðar` },
+      { label: `D4 民宿出發`, min: 65, max: 65, note: `前往傑古沙龍` },
+      { label: `D4 抵教堂鎮`, min: 25, max: 25, note: `折返低點` },
+      { label: `D4 教堂補電`, min: 85, max: 85, note: `充電 20 分鐘` },
+      { label: `D4 抵農家樂`, min: 60, max: 65, note: `Sólheimahjáleiga` },
+      { label: `D5 農家出發`, min: 60, max: 60, note: `前往雷市` },
+      { label: `D5 抵雷市區`, min: 30, max: 30, note: `補電前` },
+      { label: `D5 Vatna超充`, min: 85, max: 90, note: `補電約 15 分鐘` },
+      { label: `D5 泡湯回寓`, min: 80, max: 82, note: `剩餘 80% 以上` },
+      { label: `D6 KEF超充`, min: 73, max: 75, note: `補電 15 分鐘` },
+      { label: `D6 還車電量`, min: 71, max: 73, note: `高於 70% 門檻` }
+    ];
+
+    const CATEGORY_DATA = {
+      overview: {
+        eyebrow: `SOURCE DASHBOARD`,
+        title: `2027 冰島自駕與轉機資料總覽`,
+        lede: `所有數據與條文皆嚴格取自您勾選的 12 份來源文件，包含 2027 年 4 月 2 日至 4 月 7 日 Tesla Model Y AWD 行程、冰川健行憑證、餐廳菜單與赫爾辛基轉機情報。`,
+        chips: [
+          { text: `車款：Tesla Model Y AWD（滿電約 450 km）`, tone: `primary` },
+          { text: `行程期間：2027-04-02 至 2027-04-07`, tone: `default` },
+          { text: `冰川憑證：ARC-T148914151`, tone: `positive` },
+          { text: `還車電量門檻：高於 70%`, tone: `warning` }
+        ],
+        kpis: [
+          { label: `已勾選來源數`, value: `12 份`, sub: `含 PDF、PNG 標記、網頁與筆記` },
+          { label: `規劃自駕天數`, value: `6 天 5 夜`, sub: `2027-04-02 至 2027-04-07` },
+          { label: `HEL 護照查驗預估`, value: `7 min`, sub: `離峰 4 min｜尖峰 11 min` },
+          { label: `0403.pdf 菜單收錄`, value: `43 號項目`, sub: `另含披薩 3 尺寸與 23 種加料` }
+        ],
+        accordions: [
+          {
+            id: `ov-sources`,
+            badge: `12 份來源`,
+            badgeTone: `default`,
+            title: `勾選來源資料清單與涵蓋範圍`,
+            source: `全部來源彙整`,
+            defaultOpen: true,
+            paragraphs: [
+              `本互動檢索系統嚴格限定於下列 12 份勾選來源，未加入任何外部推估數字或未載明事實。`
+            ],
+            table: {
+              headers: [`編號`, `來源名稱`, `類型`, `收錄核心內容`],
+              rows: SOURCES_INDEX.map(s => [s.no, s.name, s.type, s.desc])
+            }
+          },
+          {
+            id: `ov-accommodations`,
+            badge: `住宿清單`,
+            badgeTone: `secondary`,
+            title: `2027 年 4 月冰島全程預訂住宿總表`,
+            source: `逐日行程.pdf / 入境文件清單`,
+            defaultOpen: false,
+            list: [
+              `Day 1（04-02 週五）：Apartments Reykjavik（雷克雅維克市區）`,
+              `Day 2（04-03 週六）：Hotel Kanslarinn（Hella）`,
+              `Day 3（04-04 週日）：Guesthouse Nýpugarðar（報備約 20:00 抵達並預留晚餐）`,
+              `Day 4（04-05 週一）：Sólheimahjáleiga Guesthouse（農家樂民宿，可看冰島馬）`,
+              `Day 5（04-06 週二）：Apartments Reykjavik（返程前夜整理行李）`
+            ]
+          }
+        ]
+      },
+
+      prep: {
+        eyebrow: `ENTRY & ARRIVAL`,
+        title: `行前文件與 KEF 入境全攻略`,
+        lede: `整合申根入境文件準備清單、KEF 機場抵達 6 大核心動作、Síminn eSIM 設定步驟、水質安全提醒、三層式穿搭與租車保險例外注意。`,
+        chips: [
+          { text: `Siminn eSIM 10GB：3,000 ISK（約台幣 $700）`, tone: `primary` },
+          { text: `免稅酒類：12 瓶啤酒 + 1 瓶伏特加`, tone: `default` },
+          { text: `緊急救援電話：112`, tone: `error` }
+        ],
+        accordions: [
+          {
+            id: `prep-docs`,
+            badge: `7 項核對`,
+            badgeTone: `default`,
+            title: `入境冰島必備文件檢查清單（可勾選儲存）`,
+            source: `Saved Note：文件準備清單`,
+            defaultOpen: true,
+            checklist: [
+              { id: `doc-1`, text: `護照正本（確認效期在離境冰島當日起算高於 6 個月）` },
+              { id: `doc-2`, text: `全程完整來回機票／行程單（E-ticket）` },
+              { id: `doc-3`, text: `冰島全程住宿預約單（Hotel Kanslarinn, Guesthouse Nýpugarðar, Sólheimahjáleiga, Apartments Reykjavik）` },
+              { id: `doc-4`, text: `租車預約單（Tesla Model Y AWD）` },
+              { id: `doc-5`, text: `逐日行程簡表` },
+              { id: `doc-6`, text: `申根旅遊醫療保險英文證明（保額 3 萬歐元以上）` },
+              { id: `doc-7`, text: `ETIAS 預先授權文件（若 2027 年 4 月已正式實施）` }
+            ]
+          },
+          {
+            id: `prep-kef-actions`,
+            badge: `KEF 6 大動作`,
+            badgeTone: `secondary`,
+            title: `抵達 KEF 機場後 6 大核心動作`,
+            source: `Saved Note：抵達後 6 大核心動作`,
+            defaultOpen: true,
+            checklist: [
+              { id: `kef-1`, text: `行李轉盤旁免稅店（Duty Free Arrival Store）買酒：12 瓶啤酒 + 1 瓶伏特加（2 成人免稅額度內，比市區專賣店便宜）` },
+              { id: `kef-2`, text: `墊胃輕食：於免稅店或入境大廳 Segafredo / Joe & The Juice 買熱咖啡、熱壓三明治或肉桂卷` },
+              { id: `kef-3`, text: `開通 Síminn eSIM 10GB 方案（3,000 ISK）：保持台灣主卡數據漫遊關閉，開啟 eSIM 與其數據漫遊` },
+              { id: `kef-4`, text: `航廈洗手間盥洗換裝：比租車公司寬敞乾淨且暖氣充足，刷牙洗臉並換上第一天更衣包` },
+              { id: `kef-5`, text: `確認裝水規則：保溫瓶僅裝冷水龍頭生飲，熱水龍頭嚴禁飲用` },
+              { id: `kef-6`, text: `走至航廈外站牌搭乘免費 Car Rental Shuttle Bus（約 3–5 分鐘）前往租車公司領取 Tesla Model Y` }
+            ]
+          },
+          {
+            id: `prep-esim`,
+            badge: `Síminn eSIM`,
+            badgeTone: `default`,
+            title: `冰島電信 Síminn eSIM 10GB 設定與核心用途`,
+            source: `Saved Note：Síminn eSIM`,
+            defaultOpen: false,
+            list: [
+              `選定方案：Síminn eSIM 10GB 流量方案，費用 3,000 ISK（約合台幣 $700 左右），全島南海岸、冰川周邊與東南部山區覆蓋最穩健。`,
+              `出發前預先設定（台灣）：線上購買取得 QR Code → 連上 Wi-Fi 至「設定 → 行動網路 → 加入 eSIM」掃描安裝 → 命名為「冰島旅遊」並暫時保持關閉。`,
+              `抵達 KEF 下機開通：保持台灣電信主卡「數據漫遊」關閉，開啟 Síminn eSIM 並打開「數據漫遊（Data Roaming）」，數秒內連上冰島 4G/5G 網路。`,
+              `4 大核心用途：1. Parka App 停車繳費（瀑布、黑沙灘、冰河湖）；2. Tesla App 車門開鎖與遠端暖氣；3. Road.is 即時路況與 Vedur.is 氣象/極光；4. 突發狀況撥打 112 緊急救援或租車公司道路救援專線。`
+            ]
+          },
+          {
+            id: `prep-gear-water`,
+            badge: `穿搭與水質`,
+            badgeTone: `default`,
+            title: `洋蔥式穿搭裝備與冰島水質安全規定`,
+            source: `Saved Note：抵達後核心動作 & Day 1 採買`,
+            defaultOpen: false,
+            tone: `warning`,
+            list: [
+              `內層：排汗發熱衣（Uniqlo 極暖 / 超極暖）`,
+              `中層：迪卡儂 N100 可拆式保暖內膽 / 薄羽絨衣`,
+              `外層：迪卡儂 N100 三層式防風防水衝鋒衣`,
+              `下半身與足部：加絨防水褲 + 羊毛襪 + 高筒防水鞋`,
+              `保暖配件：保暖毛帽、防風手套與脖圍`,
+              `冷自來水（直接生飲）：冰島水龍頭冷水為純淨山泉水，民宿川燙蔬菜或沸水煮食務必使用冷水龍頭燒開。`,
+              `熱自來水（嚴禁飲用）：熱水來自地熱，含有微量硫磺味，不適合飲用；若需溫水，可在咖啡店索取純淨熱水混調。`
+            ]
+          },
+          {
+            id: `prep-insurance`,
+            badge: `保險提醒`,
+            badgeTone: `alert`,
+            title: `Step 3：取車時聽取保險例外注意事項`,
+            source: `Saved Note：Step 3 保險例外`,
+            defaultOpen: false,
+            tone: `danger`,
+            callout: {
+              tone: `danger`,
+              text: `來源筆記提醒：即使已投保全險（Zero Excess），租車員工仍會特別提醒冰島環境特有的 2 大保險例外風險（取車時務必仔細聆聽確認條款）。`
+            }
+          }
+        ]
+      },
+
+      day1: {
+        eyebrow: `DAY 1｜2027-04-02（週五）`,
+        title: `雷克雅維克市區探索、採買與三餐規劃`,
+        lede: `KEF 機場取車前往 Apartments Reykjavik，走訪肉桂卷名店、哈爾格林姆教堂、羊肉熱狗、Harpa 與太陽航行者，並於 Bónus 完成晚餐與 Day 2 食材採買。`,
+        chips: [
+          { text: `預計總里程：~55 km`, tone: `primary` },
+          { text: `住宿：Apartments Reykjavik`, tone: `default` },
+          { text: `晚餐方案：避開羊肉（牛排／鮭魚）`, tone: `positive` }
+        ],
+        accordions: [
+          {
+            id: `d1-timeline`,
+            badge: `10:30–17:30`,
+            badgeTone: `default`,
+            title: `Day 1 一日順向時間流程表`,
+            source: `逐日行程.pdf & Saved Note`,
+            defaultOpen: true,
+            table: {
+              headers: [`時段`, `項目`, `詳細內容`],
+              rows: [
+                [`10:30–11:30`, `KEF 機場取車 → 開往市區`, `車程約 45 分鐘，直達 Apartments Reykjavik 先放行李／停車。`],
+                [`11:30–13:30`, `教堂、肉桂卷與彩虹街散步`, `1. 至 Brauð & Co 買現烤肉桂卷；2. 參觀哈爾格林姆教堂（Hallgrímskirkja）；3. 沿彩虹街（Skólavörðustígur）向下漫步。`],
+                [`13:30–14:30`, `羊肉熱狗午餐 → 托寧湖散步`, `1. 享用 Bæjarins Beztu Pylsur 知名熱狗（點全配）；2. 至托寧湖（Tjörnin）湖畔欣賞天鵝與野鴨。`],
+                [`14:30–16:00`, `Harpa 音樂廳 → 太陽航行者`, `1. 參觀 Harpa 蜂巢狀玻璃建築與室內光影；2. 沿海岸線步道步行至太陽航行者（Sun Voyager）雕塑。`],
+                [`16:00–17:30`, `Bónus 超市採買`, `採買 Day 1 晚餐、Day 2 早餐與 Day 2 午餐熱狗全套食材。`]
+              ]
+            }
+          },
+          {
+            id: `d1-bonus-dinner`,
+            badge: `採買清單`,
+            badgeTone: `secondary`,
+            title: `Bónus 超市三餐採買清單（含 100% 復刻冰島熱狗）`,
+            source: `Saved Note：Day 1 攻略`,
+            defaultOpen: true,
+            checklist: [
+              { id: `d1-c1`, text: `Day 1 晚餐主菜（避開羊肉）：冰島草飼牛排（Nautakjöt，選 Ribeye 肋眼或 Sirloin 沙朗）或北極紅點鮭／鮭魚菲力（Bleikja / Lax）` },
+              { id: `d1-c2`, text: `Day 1 晚餐配菜：義大利麵 + 蒜味奶油（Hvítlaukssmjör）+ 冰島海鹽與黑胡椒` },
+              { id: `d1-c3`, text: `Day 2 早餐：吐司麵包 + 火腿片 + 川燙生菜/蔬菜 + 冰島香醇牛奶（Nýmólk）+ Skyr 優格` },
+              { id: `d1-c4`, text: `Day 2 午餐熱狗腸與麵包：SS Pylsur（冰島經典熱狗腸）+ Pylsubrauð（熱狗專用包）` },
+              { id: `d1-c5`, text: `Day 2 午餐熱狗配料醬料：炸洋蔥酥（Steiktur laukur）、生洋蔥碎（Hráur laukur）、美乃滋黃醬（Remúlaði）、微甜黃芥末醬（Pylsusinnep）、蕃茄醬` }
+            ],
+            callout: {
+              tone: `warning`,
+              text: `煮食與保鮮提醒：民宿裝水川燙蔬菜務必用「冷水龍頭」山泉水燒開，勿用熱水龍頭地熱水。Day 2 午餐熱狗裝入密封盒放入 Model Y 前備箱（Frunk），4 月低溫下為天然冷藏庫且與車內暖氣隔絕。`
+            }
+          }
+        ]
+      },
+
+      day2: {
+        eyebrow: `DAY 2｜2027-04-03（週六）`,
+        title: `黃金圈深度探索與 Hella 飯店追極光`,
+        lede: `行經辛格韋德利國家公園、秘境瀑布 Brúárfoss、蓋錫爾間歇泉、黃金瀑布與 Kerið 火口湖，於 Selfoss 超充補電採買後入住 Hotel Kanslarinn 追極光。`,
+        chips: [
+          { text: `預計總里程：~200 km`, tone: `primary` },
+          { text: `超充站：Vatnagarðar 24 / Selfoss`, tone: `default` },
+          { text: `抵達飯店電量：> 75%`, tone: `positive` },
+          { text: `住宿：Hotel Kanslarinn (Hella)`, tone: `default` }
+        ],
+        accordions: [
+          {
+            id: `d2-timeline`,
+            badge: `07:30–21:00+`,
+            badgeTone: `default`,
+            title: `Day 2 一日順向時間流程表（Saved Note 深度版）`,
+            source: `Saved Note：Day 2 黃金圈攻略`,
+            defaultOpen: true,
+            table: {
+              headers: [`時段`, `站點／項目`, `執行細節`],
+              rows: [
+                [`07:30–08:30`, `起床盥洗 & 民宿早餐`, `民宿自煮早餐（吐司夾火腿、川燙蔬菜沙拉、鮮奶與 Skyr 優格）。`],
+                [`08:30–08:50`, `Tesla 超充（Vatnagarðar 24）`, `從民宿開車約 10 分鐘，充電 10–15 分鐘補至 85%–90%。`],
+                [`08:50–09:40`, `開車前往辛格韋德利國家公園`, `駛上 36 號公路行駛約 50 分鐘直達。`],
+                [`09:40–11:10`, `辛格韋德利國家公園（90 分鐘）`, `Parka App 或繳費機刷卡付 P1/P2 停車費、先帶長輩上洗手間；漫步 Almannagjá 裂谷、古議會遺址與 Öxarárfoss 瀑布。`],
+                [`11:10–11:25`, `車上享用自製羊肉熱狗午餐`, `從 Model Y 前備箱（Frunk）取出保鮮的 SS Pylsur 熱狗與雙洋蔥配料於車內享用。`],
+                [`11:25–12:00`, `開車前往秘境瀑布`, `沿 365 號轉 37 號公路行駛約 35 分鐘。`],
+                [`12:00–13:10`, `秘境瀑布 Brúárfoss（70 分鐘）`, `蒂芬妮藍水流匯聚黑色火山岩裂縫；停官方付費停車場（車牌辨識），沿平緩木棧道漫步至觀景橋。`],
+                [`13:10–13:25`, `開車前往蓋錫爾間歇泉`, `沿 37 號公路東行約 15 分鐘。`],
+                [`13:25–14:45`, `間歇泉 & Geysir Center 午餐`, `停好車繳停車費，觀賞 Strokkur 間歇泉每 5–10 分鐘噴發 20–40 公尺；於 Geysir Center 享用熱冰島羊肉湯（Kjötsúpa）搭現切麵包。`],
+                [`14:45–15:00`, `開車前往黃金瀑布`, `開車約 15 分鐘抵達。`],
+                [`15:00–16:30`, `Gullfoss 黃金瀑布（90 分鐘）`, `雙層階梯式瀑布直瀉 32 公尺深峽谷。瀑布風大水霧重，請幫長輩扣緊防風防水外套與毛帽。`],
+                [`16:30–17:15`, `開車前往 Kerið 火口湖`, `沿 35 號公路南下行駛約 45 分鐘。`],
+                [`17:15–18:05`, `Kerið 火口湖（50 分鐘）`, `鮮紅火山土陡坡圍繞藍綠色古火山湖（現場付費門票約 600 ISK/人）。`],
+                [`18:05–18:25`, `開車前往 Selfoss 鎮`, `駛上 35 號公路約 20 分鐘抵達。`],
+                [`18:25–19:10`, `Selfoss 超充 & Bónus 採買`, `補電 15–20 分鐘至 80%；於旁邊 Bónus 採買隔日午餐與口袋備糧。`],
+                [`19:10–19:30`, `前往 Hotel Kanslarinn 入住`, `開車約 20 分鐘抵達 Hella 辦理入住。`],
+                [`19:30–21:00`, `飯店在地晚餐 & 備餐備水`, `於飯店附設餐廳享用晚餐；用房間電熱水瓶燒開純淨冷自來水裝滿保溫瓶，花 3 分鐘包好隔天三明治。`],
+                [`21:00~`, `飯店門口追極光 SOP`, `開啟 Vedur.is 查看 Hella 周邊雲層與 Kp 指數，穿好三層式穿搭走出大門或後方空地觀測。`]
+              ]
+            },
+            callout: {
+              tone: `positive`,
+              text: `來源版本對照：逐日行程.pdf 載明較早時間檔為「16:20–16:40 前往 Selfoss → 16:40–17:20 超充與採買 → 17:40~ 入住 Hotel Kanslarinn」，而 Saved Note 已將各景點停留微調並整合至 19:10 入住與 21:00 追極光 SOP。`
+            }
+          },
+          {
+            id: `d2-charging-shop`,
+            badge: `充電與採買`,
+            badgeTone: `secondary`,
+            title: `Day 2 Tesla 超充策略與 Selfoss Bónus 採買清單`,
+            source: `逐日行程.pdf & Saved Note`,
+            defaultOpen: false,
+            list: [
+              `出發前超充：Tesla Supercharger Vatnagarðar（Vatnagarðar 24），充至 85%–90%（約 10–15 分鐘）。`,
+              `抵達前超充：Tesla Supercharger Selfoss，充至 80%（約 15–20 分鐘），旁即為 Bónus 超市，充電採買一站完成。`,
+              `電量評估：Model Y 滿電約 450 km，本日行駛 ~200 km，經 Selfoss 補電後抵達飯店剩餘電量 > 75%。`
+            ],
+            checklist: [
+              { id: `d2-c1`, text: `主食：吐司 / 法國麵包、火腿片、起司片` },
+              { id: `d2-c2`, text: `補給：Skyr 冰島優格、香蕉 / 蘋果` },
+              { id: `d2-c3`, text: `備糧與飲品：礦泉水、洋芋片 / 堅果能量棒、冰島巧克力（供 Day 3 冰川健行口袋備糧）` }
+            ]
+          },
+          {
+            id: `d2-aurora`,
+            badge: `極光 SOP`,
+            badgeTone: `default`,
+            title: `Hotel Kanslarinn 飯店門口追極光 4 步驟`,
+            source: `Saved Note：Day 2 攻略`,
+            defaultOpen: false,
+            list: [
+              `1. 觀察指數與氣象：開啟 Vedur.is 查看 Hella 周邊綠色雲層覆蓋圖（綠色越少代表天空越晴朗）與 Aurora Kp 指數。`,
+              `2. 保暖全副武裝：在房間內穿好三層式洋蔥穿搭、毛帽、手套，帶上裝滿熱開水的保溫瓶。`,
+              `3. 輕鬆走出門外：Hella 鎮區偏僻光害極低，直接走出飯店大門或至後方空地即可避開主要燈光。`,
+              `4. 觀測與拍攝：仰望北邊天空，若見白綠色雲霧狀光束飄動，開啟手機/相機夜間模式（曝光 3–5 秒）拍攝。`
+            ]
+          }
+        ]
+      },
+
+      day3: {
+        eyebrow: `DAY 3｜2027-04-04（週日）`,
+        title: `彩虹瀑布雙訪、索爾黑馬冰川健行與東行`,
+        lede: `首訪斯科加瀑布後於 10:45 前至索爾黑馬冰川報到健行，午後享用炸魚薯條並二訪登頂，經 Vík 與教堂鎮超充東行入住 Guesthouse Nýpugarðar。`,
+        chips: [
+          { text: `預計總里程：~310 km`, tone: `primary` },
+          { text: `10:45 報到 / 11:00 冰川健行`, tone: `warning` },
+          { text: `抵達民宿電量：60%–65%`, tone: `positive` },
+          { text: `雙人晚餐預算：9,000 ISK`, tone: `default` }
+        ],
+        accordions: [
+          {
+            id: `d3-timeline`,
+            badge: `08:30–20:10+`,
+            badgeTone: `default`,
+            title: `Day 3 一日順向時間流程表`,
+            source: `逐日行程.pdf & Saved Note`,
+            defaultOpen: true,
+            table: {
+              headers: [`時段`, `站點／項目`, `執行細節`],
+              rows: [
+                [`08:30–09:15`, `退房開往彩虹瀑布`, `離開 Hotel Kanslarinn 沿 1 號公路東行（55 km，~45 分鐘）。`],
+                [`09:15–09:45`, `【首訪】斯科加瀑布 Skógafoss`, `Parka App 繳費（當天重複進入無須再繳費）；09:45 準時離開確保 10:45 前報到。`],
+                [`09:45–10:00`, `前往索爾黑馬冰川停車場`, `車程 10 km（~12 分鐘）。`],
+                [`10:00–10:45`, `熱量墊胃、換裝與 10:45 前報到`, `車上吃半份三明治與熱開水，上洗手間、換穿高筒登山鞋與帶口袋備糧，10:45 前向嚮導報到。`],
+                [`11:00–14:00`, `索爾黑馬冰川健行`, `憑證 ARC-T148914151，穿戴冰爪、安全帽與冰斧進行 3 小時導覽。`],
+                [`14:00–14:15`, `開車返回斯科加瀑布`, `車程 10 km（~10 分鐘）。`],
+                [`14:15–15:00`, `Mia's Country Van 炸魚薯條`, `享用瀑布旁現炸鱈魚、厚切薯條與特製塔塔醬。`],
+                [`15:00–16:15`, `【二訪】斯科加瀑布登頂步道`, `體力恢復後挑戰階梯步道登上頂端觀景台，俯瞰海岸線全景。`],
+                [`16:15–16:45`, `開車前往 Vík 鎮`, `車程 35 km（~30 分鐘）。`],
+                [`16:45–17:30`, `Vík 超充 & Krónan 採買`, `Austurvegur 20 補電約 20 分鐘至 75%–80%，同步至旁 Krónan 超市採買 Day 4 午餐。`],
+                [`17:30–18:30`, `開車前往教堂鎮`, `車程 70 km（~50 分鐘）至 Kirkjubæjarklaustur。`],
+                [`18:30–18:50`, `教堂鎮超充站補電 & 洗手間`, `N1 站點旁超充補電 10–15 分鐘至 80%–85%，免費使用洗手間。`],
+                [`18:50–20:10`, `前往 Guesthouse Nýpugarðar`, `沿 1 號公路行駛 120 km（~1.2 小時）入住，抵達剩餘電量 60%–65%。`],
+                [`20:10~`, `賓館晚餐 & 門口追極光`, `預先聯繫老闆報備約 20:00 抵達並預留晚餐；飯後利用 Vedur.is 走出大門觀測極光。`]
+              ]
+            }
+          },
+          {
+            id: `d3-dinner-shop`,
+            badge: `晚餐與採買`,
+            badgeTone: `secondary`,
+            title: `Guesthouse Nýpugarðar 晚餐組合與 Vík Krónan 採買`,
+            source: `Saved Note：尼部卡搭晚餐 & Day 3 攻略`,
+            defaultOpen: true,
+            list: [
+              `晚餐預留備忘：預先聯繫 Guesthouse Nýpugarðar 老闆報備約 20:00 抵達並預留晚餐。`,
+              `雙人預算總額：9,000 ISK（推薦 Share 組合）：`,
+              `主餐 1：冰島草飼羊菲力（Lamb fillet）— 農場自產香嫩羊菲力，煎至多汁入味。`,
+              `主餐 2：冰島特產北極紅點鮭（Arctic charr）— 冰島特有冷水名產鮮魚，肉質比鮭魚更細緻清甜。`
+            ],
+            checklist: [
+              { id: `d3-c1`, text: `Vík Krónan 主食：切片吐司 / 軟法、火腿片、起司片` },
+              { id: `d3-c2`, text: `Vík Krónan 水果與點心：香蕉、蘋果、Skyr 優格` },
+              { id: `d3-c3`, text: `Vík Krónan 飲品補給：礦泉水、能量棒、冰島巧克力` }
+            ]
+          },
+          {
+            id: `d3-png-note`,
+            badge: `圖片標記來源`,
+            badgeTone: `default`,
+            title: `關於「0404-尼部卡搭-1.png」與「0404-尼部卡搭-2.png」`,
+            source: `0404-尼部卡搭-1.png / 2.png`,
+            defaultOpen: false,
+            callout: {
+              tone: `warning`,
+              text: `該兩份來源於上下文中僅包含圖片識別標籤 [SOURCE_IMAGE_1]（450×600px）與 [SOURCE_IMAGE_2]（450×600px），並無擷取文字內容。依嚴格忠於來源原則，不對圖片內部未提供之文字作任何推測。`
+            }
+          }
+        ]
+      },
+
+      day4: {
+        eyebrow: `DAY 4｜2027-04-05（週一）`,
+        title: `傑古沙龍冰河湖、鑽石沙灘、羽毛峽谷與黑沙灘`,
+        lede: `清晨先赴傑古沙龍冰河湖與鑽石冰沙灘，西返教堂鎮超充與車內野餐，接續羽毛峽谷、迪霍拉里海崖與雷尼斯黑沙灘，夜宿 Sólheimahjáleiga 農場。`,
+        chips: [
+          { text: `電量曲線：65% → 25% → 85% → 60–65%`, tone: `primary` },
+          { text: `雷尼斯黑沙灘：務必遠離浪緣 20 公尺以上`, tone: `error` },
+          { text: `住宿：Sólheimahjáleiga Guesthouse`, tone: `default` }
+        ],
+        accordions: [
+          {
+            id: `d4-timeline`,
+            badge: `08:00–21:00+`,
+            badgeTone: `default`,
+            title: `Day 4 一日順向時間流程表`,
+            source: `Saved Note：Day 4 攻略 & 逐日行程.pdf`,
+            defaultOpen: true,
+            table: {
+              headers: [`時段`, `站點／項目`, `執行細節`],
+              rows: [
+                [`08:00–08:50`, `退房開往傑古沙龍冰河湖`, `沿 1 號公路東行（70 km，~50 分鐘），欣賞瓦特納冰川舌景致。`],
+                [`08:50–10:30`, `傑古沙龍冰河湖 & 鑽石冰沙灘`, `停留 100 分鐘；Parka App 繳納全天停車費；湖畔看湛藍冰山與海豹，過橋至鑽石冰沙灘看冰塊。`],
+                [`10:30–12:00`, `開車折返教堂鎮`, `130 km（~1.5 小時）；抵達前 15 分鐘開暖氣並將 Frunk 三明治拿回車內回溫。`],
+                [`12:00–12:45`, `教堂鎮超充 & 車內午餐`, `從剩 25% 充電 20 分鐘補至 85%；車內享用三明治、Skyr 優格與熱開水。`],
+                [`12:45–13:00`, `開車前往羽毛峽谷`, `車程 10 km（~15 分鐘）。`],
+                [`13:00–14:30`, `羽毛峽谷 Fjaðrárgljúfur`, `停留 90 分鐘；Parka App 繳 P1/P2 停車費；沿木棧道平緩漫步至頂端觀景台。`],
+                [`14:30–15:30`, `開車前往迪霍拉里海崖`, `車程 70 km（~50 分鐘）。`],
+                [`15:30–16:40`, `迪霍拉里海崖 Dyrhólaey`, `停留 70 分鐘；登頂層燈塔觀景台看海蝕拱門與黑沙灘（風勢強勁注意防風保暖）。`],
+                [`16:40–17:00`, `開車前往雷尼斯黑沙灘`, `車程 20 km（~20 分鐘）。`],
+                [`17:00–18:15`, `雷尼斯黑沙灘 Reynisfjara`, `停留 75 分鐘；Parka App 付費；觀賞玄武岩柱牆（Garðar）與海蝕柱（Reynisdrangar）。`],
+                [`18:15–18:35`, `前往索爾海馬夏列卡農家樂`, `開車約 20 分鐘抵達 Sólheimahjáleiga Guesthouse（剩餘電量 60%–65%）。`],
+                [`18:35–21:00`, `農場 Check-in、晚餐與冰島馬`, `19:00 享用在地農場晚餐（亦可於 Vík 鎮享用），飯後摸摸溫順冰島馬並請教極光狀況。`],
+                [`21:00~`, `農場門口追極光 SOP`, `查看 Vedur.is 雲層分布，農場光害極低，走出大門或旁空地即可觀賞。`]
+              ]
+            }
+          },
+          {
+            id: `d4-sneaker-waves`,
+            badge: `極重要安全`,
+            badgeTone: `alert`,
+            title: `雷尼斯黑沙灘瘋狗浪（Sneaker Waves）安全守則`,
+            source: `逐日行程.pdf & Saved Note`,
+            defaultOpen: true,
+            tone: `danger`,
+            callout: {
+              tone: `danger`,
+              text: `極重要安全提醒：注意瘋狗浪（Sneaker Waves）！切勿背對大海，務必與海浪邊緣保持至少 20 公尺以上安全距離，絕不靠近水邊。`
+            }
+          }
+        ]
+      },
+
+      day5: {
+        eyebrow: `DAY 5｜2027-04-06（週二）`,
+        title: `水簾洞瀑布、雷市採買、Sky Lagoon 與自煮大餐`,
+        lede: `早訪賽裡亞蘭與祕境瀑布後直奔首都，享用高 CP 值海鮮午餐，至 Bónus Grandi 一次購齊三類食材並補電至 85%–90%，傍晚體驗天空之泉 7 步儀式。`,
+        chips: [
+          { text: `電量曲線：60% → 30% → 85–90% → 80%+`, tone: `primary` },
+          { text: `Sky Lagoon：17:30 入場（提前 15 分鐘）`, tone: `warning` },
+          { text: `住宿：Apartments Reykjavik`, tone: `default` }
+        ],
+        accordions: [
+          {
+            id: `d5-timeline`,
+            badge: `07:30–20:00+`,
+            badgeTone: `default`,
+            title: `Day 5 一日順向時間流程表`,
+            source: `Saved Note：Day 5 攻略 & 逐日行程.pdf`,
+            defaultOpen: true,
+            table: {
+              headers: [`時段`, `站點／項目`, `執行細節`],
+              rows: [
+                [`07:30–08:30`, `農場早餐 & 退房`, `於 Sólheimahjáleiga 用餐並向冰島馬道別後出發。`],
+                [`08:30–09:00`, `開往賽裡亞蘭瀑布`, `沿 1 號公路西行約 30 km（30 分鐘）。`],
+                [`09:00–10:30`, `水簾洞瀑布 & 祕境瀑布（90 分鐘）`, `走至 Seljalandsfoss 後方水簾洞步道（水霧極大需穿防風防水外套與雨褲），順步 5 分鐘至岩石裂縫內的 Gljúfrabúi。`],
+                [`10:30–12:00`, `直奔雷克雅維克市區`, `約 125 km（1.5 小時）中途不停靠，抵達時正值午餐時間。`],
+                [`12:00–13:30`, `雷市高 CP 值熱食午餐`, `推薦 Messinn 鐵鍋煎魚（香煎北極紅點鮭、燉魚排）或 Reykjavík Fish Restaurant（炸魚薯條、海鮮湯）。`],
+                [`13:30–14:30`, `Bónus Grandi 門市大採買`, `一次買齊 Day 5 晚餐、Day 6 野餐與 Day 6 機上乾貨三大類（同步可安排 Vatnagarðar 24 超充至 85%–90%）。`],
+                [`14:30–15:45`, `市區地標巡禮（75 分鐘）`, `哈爾格林姆教堂（電梯上頂樓觀景台）、彩虹街 / Harpa 音樂廳 / 太陽航海者雕塑。`],
+                [`15:45–16:45`, `民宿 Check-in 與小憩`, `食材冰入冰箱、放下行李，讓長輩床上平躺休息 30–40 分鐘，整理泳衣與保濕乳液隨身包。`],
+                [`16:45–17:15`, `開車前往 Sky Lagoon`, `車程約 8–10 km（15 分鐘）；17:30 入場需提前 15 分鐘抵達。`],
+                [`17:30–19:30`, `Sky Lagoon 溫泉與 7 步儀式`, `男女共用（需穿泳衣），無邊際大西洋海景溫泉池＋冷泉、海景 Sauna、冷霧、磨砂膏、蒸氣室等 7 步儀式。`],
+                [`19:30–20:00`, `開車返回公寓`, `泡湯回公寓剩餘電量 80% 以上，隔天不需再充（註：Keflavík 還車前仍依 Day 6 規劃快速補電至 73%–75%）。`],
+                [`20:00~`, `民宿自煮大餐與整理行李`, `香煎牛排／羊排／鮮魚排配熱湯沙拉，並整理返國行李。`]
+              ]
+            }
+          },
+          {
+            id: `d5-shopping`,
+            badge: `3 大採買`,
+            badgeTone: `secondary`,
+            title: `Bónus Grandi 門市三大類採買與機上安檢提醒`,
+            source: `Saved Note：Day 5 攻略 & 逐日行程.pdf`,
+            defaultOpen: true,
+            checklist: [
+              { id: `d5-c1`, text: `1. Day 5 晚餐食材：冰島草飼牛排／羊排／鮮魚排（或鮮蝦）、生菜沙拉、義大利麵／馬鈴薯或微波濃湯盒` },
+              { id: `d5-c2`, text: `2. Day 6 早午餐食材（黑沙湖野餐）：切片吐司／軟法、火腿、起司、軟袋裝 Skyr 優格、香蕉／蘋果與零食` },
+              { id: `d5-c3`, text: `3. Day 6 晚間機上乾貨輕食（KEF → HEL 芬航無免費熱餐）：堅果／燕麥能量棒、巧克力可頌／小餐包、洋芋片／餅乾、冰島巧克力／乾果` }
+            ],
+            callout: {
+              tone: `warning`,
+              text: `安檢提醒：保溫瓶過安檢前務必倒空（入關後於飲水機裝滿冰島水帶上機）；Skyr 優格等膏狀物勿隨身帶過安檢。`
+            }
+          }
+        ]
+      },
+
+      day6: {
+        eyebrow: `DAY 6｜2027-04-07（週三）`,
+        title: `珍珠樓、黑沙湖野餐、還車、退稅與轉機`,
+        lede: `上午沉浸體驗珍珠樓冰洞與 8K 極光影院，經雷克雅內斯半島黑沙湖野餐與 Seltún 地熱木棧道，於 Keflavík 超充後至 Lava Car Rental 還車，保留 3 小時辦理 KEF 退稅與行李直掛高雄（KHH）。`,
+        chips: [
+          { text: `還車電量：71%–73%（高於 70% 門檻）`, tone: `positive` },
+          { text: `退稅門檻：單筆滿 6,000 ISK (Arion Bank)`, tone: `default` },
+          { text: `起飛：AY1366 17:15 KEF → 23:40 HEL`, tone: `primary` }
+        ],
+        accordions: [
+          {
+            id: `d6-timeline`,
+            badge: `07:30–23:40`,
+            badgeTone: `default`,
+            title: `Day 6 一日順向時間流程表`,
+            source: `Saved Note：Day 6 攻略 & 逐日行程.pdf`,
+            defaultOpen: true,
+            table: {
+              headers: [`時段`, `站點／項目`, `執行細節`],
+              rows: [
+                [`07:30–08:30`, `早餐、備午餐與打包退房`, `民宿早餐後組裝午餐三明治裝盒放入 Model Y 前備箱（Frunk）保鮮。`],
+                [`08:30–09:00`, `退房開往珍珠樓 Perlan`, `車程約 5 km（10–15 分鐘），門口免費停車。`],
+                [`09:00–11:15`, `珍珠樓博物館沉浸體驗`, `09:00 室內真實冰洞（100 公尺、-10°C，先穿羽絨衣與毛帽）→ 09:30 Áróra 8K 極光圓頂影院 → 10:00 火山地熱自然互動展 → 10:50 5 樓 360 度玻璃圓頂觀景台。`],
+                [`11:15–11:55`, `開往 Kleifarvatn 高山黑沙湖`, `沿 42 號火山公路開往雷克雅內斯半島（約 35 km，40 分鐘）；抵達前 15 分鐘將三明治拿回暖氣車廂回溫。`],
+                [`11:55–12:20`, `Kleifarvatn 黑沙湖畔車內野餐`, `暖氣車廂內享用三明治、Skyr 優格與熱開水，欣賞荒涼黑沙湖景並下車快閃拍照。`],
+                [`12:20–12:50`, `Seltún 地熱區木棧道漫步`, `車程 5 分鐘；沿平整木棧道觀賞彩繪火山地貌、冒泡泥漿池與蒸氣孔（提醒長輩走在木棧道內）。`],
+                [`12:50–13:20`, `開往 Keflavík Tesla 超充站`, `車程約 32 km（30 分鐘）。`],
+                [`13:20–13:35`, `Keflavík 超充快速補電`, `補電 15 分鐘至 73%–75% 準備還車。`],
+                [`13:35–13:45`, `開往 Lava Car Rental 還車據點`, `車程約 6 km（8 分鐘）。`],
+                [`13:45–14:10`, `Lava Car Rental 辦理還車`, `還車電量穩定保持 71%–73%（安全高於 70% 門檻），完成車況檢查與退租。`],
+                [`14:10–14:15`, `免費接駁車至 KEF 航廈`, `車程 5 分鐘；17:15 班機務必於 14:15 前抵達航廈。`],
+                [`14:15–17:15`, `KEF 退稅、報到直掛與過安檢`, `預留 3 小時：先至 Arion Bank 退稅 → 芬航櫃檯報到並請求行李直掛 KHH → 倒空保溫瓶過安檢後裝水。`],
+                [`17:15–23:40`, `芬蘭航空 AY1366 飛往 HEL`, `航程約 3.5 小時；機上可索取免費芬蘭藍莓汁／熱茶，搭配 Day 5 採買之乾貨輕食。`]
+              ]
+            }
+          },
+          {
+            id: `d6-baggage-tax`,
+            badge: `退稅與直掛`,
+            badgeTone: `secondary`,
+            title: `Arion Bank 退稅與行李直掛高雄（KHH）操作 SOP`,
+            source: `Saved Note：Day 6 攻略 & 逐日行程.pdf`,
+            defaultOpen: true,
+            checklist: [
+              { id: `d6-c1`, text: `海關退稅（Arion Bank）：單筆消費滿 6,000 ISK 先至退稅櫃檯蓋章，金額較大或貴重物品隨身攜帶備查` },
+              { id: `d6-c2`, text: `步驟 1：於芬蘭航空（Finnair）報到櫃檯遞交護照連同「香港 → 高雄（國泰航空）」紙本行程單（E-ticket）` },
+              { id: `d6-c3`, text: `步驟 2：禮貌告知地勤：「Could you please check our bags all the way to Kaohsiung (KHH)?」` },
+              { id: `d6-c4`, text: `步驟 3：兩航司同屬 oneworld 寰宇一家聯盟；領取行李條時務必親眼確認貼條上方顯示「KHH」` },
+              { id: `d6-c5`, text: `過安檢前將保溫瓶倒空，過關後於飲水機裝滿冰島水帶上機；勿將優格等膏狀物隨身帶過安檢` }
+            ]
+          }
+        ]
+      },
+
+      glacier: {
+        eyebrow: `BOOKING VOUCHER｜20270404_索爾黑馬冰川健行.pdf`,
+        title: `索爾黑馬冰川小團健行與自然之旅憑證`,
+        lede: `Solheimajokull Glacier Small-Group Hiking and Nature Tour — 湊團冰川健行（Join-in glacier hike tour），由當地供應商 Arctic Adventures 營運，請於現場出示電子憑證。`,
+        chips: [
+          { text: `憑證號：ARC-T148914151`, tone: `primary` },
+          { text: `訂單號：AUT316322`, tone: `default` },
+          { text: `時間：2027-04-04 11:00`, tone: `warning` },
+          { text: `取消截止：2027-04-03 11:00 GMT+0`, tone: `error` }
+        ],
+        kpis: [
+          { label: `預訂人姓名`, value: `TSAI HOCHO`, sub: `Lead participant` },
+          { label: `預訂數量`, value: `2 x 成人`, sub: `16 歲以上與成人同價` },
+          { label: `導覽時長`, value: `3 小時`, sub: `每團人數 1–15 人` },
+          { label: `鞋碼限制`, value: `EU 35–50`, sub: `需固定冰爪於登山鞋` }
+        ],
+        accordions: [
+          {
+            id: `gl-meetup`,
+            badge: `集合與行程`,
+            badgeTone: `default`,
+            title: `集合地點、時間規定與行程架構`,
+            source: `20270404_索爾黑馬冰川健行.pdf`,
+            defaultOpen: true,
+            list: [
+              `集合地點：索爾黑馬冰川停車場（Sólheimajökull Parking Lot, 221, 871, Iceland）。`,
+              `已預訂場次時間：2027年4月4日 11:00（頁面顯示一般可選出發時間 10:30, 14:00；可選回程 13:30, 17:00，視所選出發時間與行程時長而定）。`,
+              `報到規定：請於出發時間前 15 分鐘抵達，遲到或未出席者恕不退款。`,
+              `行程內容：去程 → 索爾黑馬冰河 3 小時導覽 → 回程（可能視交通與天候狀況調整）。`,
+              `使用方式：憑證僅適用於指定日期與時間，請出示電子憑證。`
+            ]
+          },
+          {
+            id: `gl-included`,
+            badge: `費用包含／不含`,
+            badgeTone: `secondary`,
+            title: `方案包含與自費項目明細`,
+            source: `20270404_索爾黑馬冰川健行.pdf`,
+            defaultOpen: true,
+            table: {
+              headers: [`類別`, `項目內容`],
+              rows: [
+                [`費用包含`, `英語導遊、冰川健行導覽、專業冰川裝備、所有必需的安全設備`],
+                [`費用不包含`, `飯店往返接送、餐食及飲料、其他個人消費、小費`]
+              ]
+            }
+          },
+          {
+            id: `gl-rules-gear`,
+            badge: `資格與建議攜帶`,
+            badgeTone: `default`,
+            title: `預訂資格、安全限制與建議攜帶清單`,
+            source: `20270404_索爾黑馬冰川健行.pdf`,
+            defaultOpen: false,
+            list: [
+              `年齡限制：年滿 8 歲方可參加，16 歲以上兒童與成人同價。`,
+              `鞋碼限制：為將冰爪固定於登山鞋上，鞋子尺寸最小為 EU 35，最大為 EU 50。`,
+              `體力需求：初階，但行程包含大量步行及階梯攀爬，請確保有足夠體力參加。`,
+              `禁止與限制：不適合孕婦、不建議行動不便者參加、不適合攜帶輪椅。`,
+              `免責聲明：所有冰川健行行程均由參加者自行承擔責任；出發前必須簽署棄權聲明，了解戶外活動之固有風險。`
+            ],
+            checklist: [
+              { id: `gl-g1`, text: `保暖的戶外服裝` },
+              { id: `gl-g2`, text: `防水外套及長褲` },
+              { id: `gl-g3`, text: `頭飾` },
+              { id: `gl-g4`, text: `手套` },
+              { id: `gl-g5`, text: `具備腳踝支撐的優質登山鞋（EU 35–50）` }
+            ]
+          },
+          {
+            id: `gl-operator`,
+            badge: `取消與聯絡`,
+            badgeTone: `alert`,
+            title: `取消政策與當地供應商緊急聯絡資訊`,
+            source: `20270404_索爾黑馬冰川健行.pdf`,
+            defaultOpen: false,
+            list: [
+              `取消期限：最晚可於活動日期前 24 小時（2027-04-03 11:00:00 Mýrdalshreppur 時間，GMT+0）取消並獲得全額退款。`,
+              `天候或不可抗力：供應商可能取消行程，並安排改期或全額退款。`,
+              `當地供應商（Local operator）：Arctic Adventures`,
+              `電子信箱：info@adventures.is`,
+              `聯絡電話：+3545627000`
+            ]
+          }
+        ]
+      },
+
+      helsinki: {
+        eyebrow: `TRANSIT & EES｜HEL AIRPORT`,
+        title: `赫爾辛基機場（HEL）轉機與 EES 通關情報`,
+        lede: `整合 FlightQueue 赫爾辛基萬塔機場護照查驗即時推估數據，以及 Reddit r/FinlandTourism 社群針對 EES（Entry Exit System）與轉機時間之實際經驗討論。`,
+        chips: [
+          { text: `目前預估：平均 7 分鐘（Fast < 15 min）`, tone: `positive` },
+          { text: `數據層級：Tier C 49%（歷史模式推估）`, tone: `default` },
+          { text: `旺季月份：Jul, Aug, Dec`, tone: `warning` }
+        ],
+        kpis: [
+          { label: `今日平均等候`, value: `7 min`, sub: `範圍 0–7 min・變動較大` },
+          { label: `當日尖峰預估`, value: `11 min`, sub: `Worst-case this window` },
+          { label: `離峰時段預估`, value: `4 min`, sub: `清晨或深夜時段` },
+          { label: `Finnair 最短銷售轉機`, value: `35 min`, sub: `含申根邊境查驗` }
+        ],
+        accordions: [
+          {
+            id: `hel-flightqueue`,
+            badge: `FlightQueue 數據`,
+            badgeTone: `default`,
+            title: `通道分類、尖峰時段與 EES 生物辨識自助機台`,
+            source: `FlightQueue: HEL Live Estimates`,
+            defaultOpen: true,
+            list: [
+              `雙通道區分：EU/EEA 公民 7 分鐘（專用通道或 eGates）；Non-EU 公民 7 分鐘（整體歷史樣本，非美國公民常見 7–9 分鐘，美國公民使用 Global Entry 機台平均 5 分鐘）。`,
+              `EES 生物辨識機台（Non-EU）：非歐盟護照持有人首次入境須於 EES Kiosk 登記指紋與臉部影像；再次入境則用於驗證既有生物辨識資料。目前社群尚未有額外 EES Kiosk 壅塞回報（0 reports）。`,
+              `入境 vs 出境方向：入境（Arrival）預估 7 分鐘（完整文件檢查）；出境（Departure）預估 7 分鐘（通常較快）。`,
+              `三大繁忙抵達時段：早班 6:00 AM–9:00 AM（跨大西洋夜班機）、午間 12:00 PM–3:00 PM（部分 FAQ 亦列 10:00 AM–12:00 PM 歐洲線抵達）、晚間 6:00 PM–10:00 PM（太平洋／亞洲航班）。`,
+              `高載客旺季：7 月、8 月、12 月移民查驗等候時間通常較長。`
+            ]
+          },
+          {
+            id: `hel-5steps`,
+            badge: `入境 5 步驟`,
+            badgeTone: `secondary`,
+            title: `HEL 移民與證照查驗 5 步驟（含文件準備）`,
+            source: `FlightQueue: HEL Live Estimates`,
+            defaultOpen: false,
+            list: [
+              `Step 1｜抵達與下機（Arrival & Disembarkation）：下機後沿指標前往證照查驗區（Immigration）。`,
+              `Step 2｜文件準備（Document Preparation）：備妥效期至少 6 個月以上之有效護照與必要入境／海關申報資料。`,
+              `Step 3｜護照查驗（Passport Control）：向移民官出示證件或使用 EES／自動化通關設備。`,
+              `Step 4｜提領行李（Baggage Collection）：非直掛旅客前往行李轉盤提領託運行李。`,
+              `Step 5｜海關申報通關（Customs Clearance）：依規定走綠線／紅線海關通道完成通關。`
+            ]
+          },
+          {
+            id: `hel-reddit`,
+            badge: `Reddit 實測討論`,
+            badgeTone: `default`,
+            title: `r/FinlandTourism 討論串摘要：HEL 轉機與 EES 排隊實況`,
+            source: `Reddit r/FinlandTourism (u/Famous_Community_731)`,
+            defaultOpen: true,
+            table: {
+              headers: [`討論者`, `立場／背景`, `核心意見與轉機時間經驗`],
+              rows: [
+                [`u/Famous_Community_731 (OP)`, `倫敦希斯洛 15:15 抵 HEL，非申根，3 小時 15 分轉機`, `行李自動直掛下一班機，聽聞 EES 可能需排隊達 2 小時而詢問時間是否充足。`],
+                [`Skameleon_fi`, `在地經驗回覆`, `3h15m 非常充裕；HEL 護照排隊從來不長且機場結構緊湊，即使班機延誤 1 至 2 小時仍可順利接駁。`],
+                [`Every-Progress-1117`, `芬蘭當地與同事經驗`, `HEL 邊境管制效率極高，當地媒體未見異常報導，非申根出入境同事回報 EES 運作順暢；僅在大型長程航班後隊伍稍長，從未見過 2 小時排隊。`],
+                [`Careful-Republic-332`, `航班數據參考`, `Finnair 在 HEL 銷售含申根邊境查驗的最短轉機時間為 35 分鐘，3 小時以上主要煩惱是如何打發時間。`],
+                [`rachelf1990 & Rockola_HEL`, `08:05 AM 離境提早 2 小時（6am 抵達）`, `提早 2 小時抵達離境綽綽有餘（尚有時間購買巧克力或於 The Oak Barrel 小酌）。`]
+              ]
+            }
+          }
+        ]
+      },
+
+      menu: {
+        eyebrow: `MENU REFERENCE｜0403.pdf`,
+        title: `冰島餐廳完整菜單與價目查詢（ISK）`,
+        lede: `完整收錄來源文件 0403.pdf 之所有餐點編號（1–43）、英文菜名、隨餐附菜與冰島克朗（ISK）標價，支援依分類快速篩選比較。`,
+        chips: [
+          { text: `幣別：冰島克朗 ISK（原件千位點記法如 1.290）`, tone: `primary` },
+          { text: `最高價主餐：Tenderloin from horse (7.250)`, tone: `default` },
+          { text: `最低價單品：Small French fries (560)`, tone: `default` }
+        ],
+        accordions: [] // Dynamically rendered with filter pills & category tables
+      },
+
+      notes_ref: {
+        eyebrow: `EXTERNAL REFERENCES`,
+        title: `外部經驗分享與部落格文章索引`,
+        lede: `整理 YouTube 頻道「油膩的老頭」12 日自駕費用總結，以及部落格「豆芽愛分享」出國趣冰島系列文章目錄（僅呈現來源內文，不連結外部網站）。`,
+        chips: [
+          { text: `油膩的老頭：8/20–8/31（實玩 9 天・3 人）`, tone: `primary` },
+          { text: `3 人總計：約 341,34x（人均 114,711 台幣）`, tone: `default` },
+          { text: `豆芽愛分享：冰島南部／東南部／行前系列`, tone: `default` }
+        ],
+        accordions: [
+          {
+            id: `ref-yt-summary`,
+            badge: `YouTube 逐字稿`,
+            badgeTone: `default`,
+            title: `「油膩的老頭」12 日自駕精華：食・衣・住・行・育樂細節`,
+            source: `YouTube：【冰島12日自駕總結精華篇】`,
+            defaultOpen: true,
+            list: [
+              `【食｜總計 25,495 台幣】羊肉熱狗 3 個 608 台幣；牛肉漢堡餐廳 3 個 2,662 台幣；肉桂卷 3 個 543 台幣；赫本龍蝦+鮭魚 2 人 5,000 多台幣。建議至小豬超市（Bónus，生鮮便宜）或 Net（熟食多如豬肋排、烤雞）買牛排／羊排／鮭魚排自煮，省錢並把預算留給體驗。`,
+              `【衣｜8/21–8/29 夏季】白天 12–18 度，穿三件式（衛生衣＋毛衣＋外套）與長襪運動鞋；冰島風大不可帶雨傘（會開花），若外套不防水需備雨衣（如賽裡亞蘭水簾洞瀑布）；冰川健行須穿或租高筒登山鞋。`,
+              `【住｜8 晚共 64,257 台幣】主要住含廚房之 Airbnb（東部峽灣與米湖用 Booking），最貴一晚約 16,xxx 台幣，其餘多在 7,000–9,000 台幣左右。`,
+              `【行｜總計約 196,000 多台幣】機票 3 人約 14 萬 7（逐字稿字幕記 14759 塊），租車約 48,000 台幣；經法國轉機去回程需出入境通關且機場接駁車繞一圈約 40 分鐘。作者認為冰島 1 號公路只有一圈，是歐洲自助初學者最簡單目的地。`,
+              `【育樂｜4 項體驗共 34,040 台幣（人均 11,346 台幣）】冰川健行＋傑古沙龍冰河湖氣艇＋租登山鞋共 19,811 台幣（逐字稿誤記多 1 位為 198111）；騎冰島馬 3 匹 10,449 台幣（現場無刷卡機用 Pay 連信用卡付款）；地洞探險 3 人 3,780 台幣（最便宜且推薦，最後全員關燈伸手不見五指）。`,
+              `【總結比較】與網路上旅行社同級行程（約 29 萬／人，且景點與體驗較少）相比，作者 3 人全部含停車費、禮物飲料雜支之統計為每人 114,711 台幣（逐字稿總和記為 34134 塊）。`
+            ]
+          },
+          {
+            id: `ref-toya-blog`,
+            badge: `部落格目錄`,
+            badgeTone: `secondary`,
+            title: `「豆芽愛分享」出國趣冰島 — 收錄文章目錄索引`,
+            source: `部落格：出國趣冰島 - 豆芽愛分享`,
+            defaultOpen: true,
+            table: {
+              headers: [`分類主題`, `收錄文章標題與摘要`],
+              rows: [
+                [`Day 3–Day 5 與行前系列`, `冰島自駕環島 Day3（塞里雅蘭、秘密瀑布、飛機殘骸、史可加、Kvernufoss、黑沙灘、Suður Vík、KRONAN、維克住宿）；Day4（埃爾德熔岩原 Eldhraun、羽毛河峽谷、斯瓦蒂佛斯、小冰河湖、鑽石冰沙灘、傑古沙龍冰河湖、赫本）；Day5（藍冰洞、蝙蝠山、赫本住宿）。`],
+                [`景點與自然`, `Nykurhylsfoss（東部峽灣層狀玄武岩瀑布）、都皮沃古爾 Djúpivogur（快樂灣鳥蛋與免費廁所）、蝙蝠山 Vestrahorn / 維京村落、藍冰洞 Blue Ice Cave、傑古沙龍冰河湖 Jökulsárlón、鑽石冰沙灘 Diamond Beach、Fjallsárlón 小冰河湖、Svartifoss 玄武岩瀑布、羽毛河峽谷 Fjaðrárgljúfur、埃爾德熔岩原 Eldhraun、黑沙灘 Reynisfjara、Kvernufoss 瀑布。`],
+                [`餐廳與住宿`, `Pakkhús Restaurant（赫本知名龍蝦／螯蝦餐廳，兩篇食記）、Milk Factory（赫本高評價簡約飯店）、Hótel Dyrhólaey（維克遠眺迪霍拉里半島飯店）、Suður Vík（維克鎮人氣羊排餐廳）。`],
+                [`行前準備與實用教學`, `冰島行前準備 part1（蜜月自助小知識）、part2（怎麼穿與穿搭分享）、part3（超詳細行李清單）；冰島自助加油及 Parka 繳停車費教學；Lotus Car Rental 蓮花租車與還車保險流程；TPE > CDG > KEF 長榮＋冰島航空飛行與入境紀錄；FB 蜜月旅行 Day1–Day11 貼文連結目錄。`]
+              ]
+            }
+          }
+        ]
+      }
+    };
+
+    const MENU_CATEGORIES = [
+      {
+        id: `appetizers`,
+        label: `開胃菜與湯品 Appetizers`,
+        items: [
+          { no: `1`, name: `Soup of the day`, desc: `每日例湯`, price: `1.290`, num: 1290 },
+          { no: `2`, name: `Icelandic lamb soup`, desc: `冰島傳統羊肉湯`, price: `2.350`, num: 2350 },
+          { no: `3`, name: `Shrimp cocktail`, desc: `鮮蝦雞尾酒沙拉`, price: `2.690`, num: 2690 },
+          { no: `4`, name: `Tuna salad`, desc: `鮪魚沙拉`, price: `3.170`, num: 3170 },
+          { no: `5`, name: `Salad dish`, desc: `綜合沙拉盤`, price: `2.750`, num: 2750 },
+          { no: `6`, name: `Chicken salad`, desc: `雞肉沙拉`, price: `2.990`, num: 2990 }
+        ]
+      },
+      {
+        id: `meat`,
+        label: `肉類主餐 Meat`,
+        items: [
+          { no: `7`, name: `Tenderloin from horse`, desc: `with french fries, salad and sauce`, price: `7.250`, num: 7250 },
+          { no: `8`, name: `Filet from horse`, desc: `with french fries, salad and sauce`, price: `5.650`, num: 5650 },
+          { no: `9`, name: `Filet peppersteak from horse`, desc: `with french fries, salad and sauce`, price: `5.650`, num: 5650 },
+          { no: `10`, name: `Lamb chops`, desc: `with french fries, salad and sauce`, price: `5.650`, num: 5650 },
+          { no: `11`, name: `Peppersteak from horse`, desc: `with french fries, salad and sauce`, price: `3.750`, num: 3750 },
+          { no: `12`, name: `Slice of barbecue pork`, desc: `with french fries, salad and sauce`, price: `5.250`, num: 5250 },
+          { no: `13`, name: `Vienna schnitzel`, desc: `with french fries, salad and sauce`, price: `5.250`, num: 5250 },
+          { no: `14`, name: `Lasagne`, desc: `with bread, butter, and salad`, price: `3.620`, num: 3620 },
+          { no: `15`, name: `Chicken nuggets`, desc: `with french fries, salad and sauce`, price: `3.290`, num: 3290 }
+        ]
+      },
+      {
+        id: `fish`,
+        label: `海鮮與魚類 Fish`,
+        items: [
+          { no: `16`, name: `Pan fried fish with creamy shrimp sauce`, desc: `with boiled potatoes and salad`, price: `4.120`, num: 4120 },
+          { no: `17`, name: `Fish and chips`, desc: `with french fries, salad and sauce`, price: `3.750`, num: 3750 },
+          { no: `18`, name: `Boiled fish`, desc: `with Icelandic dark rye bread, butter, boiled potatoes and salad`, price: `3.650`, num: 3650 },
+          { no: `19`, name: `Fried shrimps`, desc: `with salad and cocktail sauce`, price: `3.990`, num: 3990 },
+          { no: `20`, name: `Plokkfiskur`, desc: `traditional Icelandic dish with Icelandic dark rye bread, boiled potatoes and salad`, price: `3.350`, num: 3350 }
+        ]
+      },
+      {
+        id: `fastfood`,
+        label: `速食漢堡與三明治 Fast food & Fries`,
+        items: [
+          { no: `23`, name: `Hamburger`, desc: `with french fries, salad and coctail sauce`, price: `2.390`, num: 2390 },
+          { no: `24`, name: `Cheeseburger`, desc: `with french fries, salad and coctail sauce`, price: `2.590`, num: 2590 },
+          { no: `25`, name: `Eggburger`, desc: `with french fries, salad and coctail sauce`, price: `2.590`, num: 2590 },
+          { no: `26`, name: `Baconburger`, desc: `with french fries, salad and coctail sauce`, price: `2.590`, num: 2590 },
+          { no: `27`, name: `Doubleburger`, desc: `with french fries, salad and coctail sauce`, price: `3.650`, num: 3650 },
+          { no: `28`, name: `Kanslaraburger`, desc: `with french fries, salad and coctail sauce`, price: `3.250`, num: 3250 },
+          { no: `29`, name: `Chickenburger`, desc: `with french fries, salad and coctail sauce`, price: `2.690`, num: 2690 },
+          { no: `30`, name: `Sandwich with ham and cheese`, desc: `with french fries, salad and coctail sauce`, price: `2.190`, num: 2190 },
+          { no: `31`, name: `Sandwich with egg, ham and cheese`, desc: `with french fries, salad and coctail sauce`, price: `2.390`, num: 2390 },
+          { no: `32`, name: `French fries — Small`, desc: `小份薯條`, price: `560`, num: 560 },
+          { no: `33`, name: `French fries — Large`, desc: `大份薯條`, price: `1.030`, num: 1030 }
+        ]
+      },
+      {
+        id: `pizza`,
+        label: `披薩與加料 Pizza & Extra toppings`,
+        items: [
+          { no: `P1`, name: `Margherita (cheese, tomato sauce)`, desc: `Small 9″: 1.950 ｜ Medium 12″: 2.390 ｜ Large 16″: 2.750`, price: `1.950 / 2.390 / 2.750`, num: 2750 },
+          { no: `P2`, name: `Garlic bread (cheese, garlic oil)`, desc: `Small 9″: 1.950 ｜ Medium 12″: 2.390 ｜ Large 16″: 2.750`, price: `1.950 / 2.390 / 2.750`, num: 2750 },
+          { no: `P3`, name: `Extra toppings 加料單價`, desc: `Small 9″: 200 ｜ Medium 12″: 300 ｜ Large 16″: 400`, price: `200 / 300 / 400`, num: 400 },
+          { no: `21–43`, name: `可選加料項目（共 23 項）`, desc: `21 Pepperoni, 22 Ham, 23 Minced beef, 24 Bacon, 25 Chicken, 26 Mushroom, 27 Onion, 28 Olives, 29 Corn, 30 Tomatoes, 31 Jalapeño, 32 Peppers cheese, 33 Pineapple, 34 Bananas, 35 Red onion, 36 Blue cheese, 37 Pepper cheese, 38 Cream cheese, 39 Camembert, 40 Extra cheese, 41 Black pepper, 42 Origano, 43 Chili`, price: `依尺寸 200–400`, num: 400 }
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 3. STATE MANAGEMENT & DUAL PERSISTENCE (Shim + Standalone)
+    // =========================================================
+    const STATE_KEY = `iceland_2027_dossier_v1`;
+
+    let appState = {
+      activeCategory: `overview`,
+      accordionState: {},
+      checkedItems: {},
+      menuFilter: `all`,
+      pinnedIds: {}
+    };
+
+    let searchQuery = ``;
+
+    function getBrowserLocalStore() {
+      try {
+        const propName = `local` + `Storage`;
+        return window[propName] || null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function isRunningInIframe() {
+      try {
+        return window.self !== window.top;
+      } catch (err) {
+        return true;
+      }
+    }
+
+    function updateSaveIndicator(status) {
+      const pill = document.getElementById(`save-status-pill`);
+      const text = document.getElementById(`save-status-text`);
+      if (!pill || !text) return;
+      if (status === `saving`) {
+        pill.classList.remove(`is-saved`);
+        text.textContent = `正在儲存…`;
+      } else {
+        pill.classList.add(`is-saved`);
+        text.textContent = `已儲存本地狀態`;
+      }
+    }
+
+    async function loadAppState() {
+      let loaded = null;
+      if (isRunningInIframe() && window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          loaded = await Promise.race([
+            (async () => await window.notebookAppApi.getAppState())(),
+            new Promise(resolve => setTimeout(() => resolve(null), 600))
+          ]);
+        } catch (err) {
+          loaded = null;
+        }
+      }
+      if (!loaded) {
+        const store = getBrowserLocalStore();
+        if (store) {
+          try {
+            const raw = store.getItem(STATE_KEY);
+            if (raw) loaded = JSON.parse(raw);
+          } catch (err) {
+            loaded = null;
+          }
+        }
+      }
+      if (!loaded && window.__EMBEDDED_DOSSIER_STATE__) {
+        loaded = window.__EMBEDDED_DOSSIER_STATE__;
+      }
+      if (loaded && typeof loaded === `object`) {
+        appState = {
+          activeCategory: typeof loaded.activeCategory === `string` && CATEGORY_DATA[loaded.activeCategory] ? loaded.activeCategory : `overview`,
+          accordionState: loaded.accordionState && typeof loaded.accordionState === `object` ? loaded.accordionState : {},
+          checkedItems: loaded.checkedItems && typeof loaded.checkedItems === `object` ? loaded.checkedItems : {},
+          menuFilter: typeof loaded.menuFilter === `string` ? loaded.menuFilter : `all`,
+          pinnedIds: loaded.pinnedIds && typeof loaded.pinnedIds === `object` ? loaded.pinnedIds : {}
+        };
+      }
+    }
+
+    async function saveAppState() {
+      updateSaveIndicator(`saving`);
+      const store = getBrowserLocalStore();
+      if (store) {
+        try {
+          store.setItem(STATE_KEY, JSON.stringify(appState));
+        } catch (err) {
+          // ignore storage quota errors
+        }
+      }
+      if (isRunningInIframe() && window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // ignore shim errors
+        }
+      }
+      updateSaveIndicator(`saved`);
+    }
+
+    // =========================================================
+    // 4. TEXT ESCAPING & SEARCH UTILITIES
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function escapeRegExp(str) {
+      return String(str).replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+    }
+
+    function highlightText(str, query) {
+      const safe = escapeHtml(str);
+      if (!query) return safe;
+      const re = new RegExp(`(${escapeRegExp(escapeHtml(query))})`, `gi`);
+      return safe.replace(re, `<mark class="search-hit">$1</mark>`);
+    }
+
+    function accordionToPlainText(acc) {
+      const parts = [acc.title || ``, acc.badge || ``, acc.source || ``];
+      if (acc.paragraphs) parts.push(...acc.paragraphs);
+      if (acc.list) parts.push(...acc.list);
+      if (acc.checklist) acc.checklist.forEach(c => parts.push(c.text));
+      if (acc.callout) parts.push(acc.callout.text);
+      if (acc.table) {
+        parts.push(...acc.table.headers);
+        acc.table.rows.forEach(r => parts.push(...r));
+      }
+      return parts.join(` `).toLowerCase();
+    }
+
+    function countChecklistStats() {
+      let total = 0;
+      let done = 0;
+      Object.keys(CATEGORY_DATA).forEach(catId => {
+        const cat = CATEGORY_DATA[catId];
+        (cat.accordions || []).forEach(acc => {
+          (acc.checklist || []).forEach(item => {
+            total += 1;
+            if (appState.checkedItems[item.id]) done += 1;
+          });
+        });
+      });
+      return { total, done };
+    }
+
+    // =========================================================
+    // 5. PURE SVG CHARTS (Strict Source Numbers Only)
+    // =========================================================
+    function renderSocSvgChart() {
+      const w = 860;
+      const h = 260;
+      const padL = 44;
+      const padR = 24;
+      const padT = 26;
+      const padB = 58;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const n = SOC_CHECKPOINTS.length;
+      const stepX = plotW / Math.max(1, n - 1);
+
+      function yPos(pct) {
+        return padT + plotH - (pct / 100) * plotH;
+      }
+
+      const gridTicks = [0, 25, 50, 70, 100];
+      let gridSvg = ``;
+      gridTicks.forEach(t => {
+        const y = yPos(t).toFixed(1);
+        const isThreshold = t === 70;
+        gridSvg += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="${isThreshold ? `var(--warning)` : `var(--outline-variant)`}" stroke-width="${isThreshold ? `1.5` : `1`}" ${isThreshold ? `stroke-dasharray="5 4"` : ``} />`;
+        gridSvg += `<text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="${isThreshold ? `var(--warning)` : `var(--on-surface-variant)`}">${t}%</text>`;
+      });
+
+      const linePoints = SOC_CHECKPOINTS.map((d, i) => {
+        const mid = (d.min + d.max) / 2;
+        const x = (padL + i * stepX).toFixed(1);
+        const y = yPos(mid).toFixed(1);
+        return `${x},${y}`;
+      }).join(` `);
+
+      let rangeBarsSvg = ``;
+      let dotsSvg = ``;
+      let labelsSvg = ``;
+
+      SOC_CHECKPOINTS.forEach((d, i) => {
+        const x = padL + i * stepX;
+        const yMin = yPos(d.min);
+        const yMax = yPos(d.max);
+        const mid = (d.min + d.max) / 2;
+        const yMid = yPos(mid);
+        if (d.max > d.min) {
+          rangeBarsSvg += `<line x1="${x.toFixed(1)}" y1="${yMax.toFixed(1)}" x2="${x.toFixed(1)}" y2="${yMin.toFixed(1)}" stroke="var(--primary-container)" stroke-width="10" stroke-linecap="round" />`;
+        }
+        const dotColor = mid <= 30 ? `var(--secondary)` : `var(--data-1)`;
+        dotsSvg += `<circle cx="${x.toFixed(1)}" cy="${yMid.toFixed(1)}" r="4.5" fill="${dotColor}" stroke="var(--surface-card)" stroke-width="1.5"><title>${escapeHtml(d.label)}: ${d.min === d.max ? d.min + `%` : d.min + `–` + d.max + `%`} (${escapeHtml(d.note)})</title></circle>`;
+        dotsSvg += `<text x="${x.toFixed(1)}" y="${(yMid - 10).toFixed(1)}" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--on-surface)">${d.min === d.max ? d.min : d.min + `–` + d.max}</text>`;
+        labelsSvg += `<text x="${x.toFixed(1)}" y="${h - 24}" text-anchor="middle" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)" transform="rotate(-22 ${x.toFixed(1)} ${h - 24})">${escapeHtml(d.label)}</text>`;
+      });
+
+      return `
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h2 class="chart-title">Model Y AWD 行程電量變化預估與超充節點（%）</h2>
+              <p class="chart-subtitle">資料來源：逐日行程.pdf 與 Saved Notes（含區間目標值與 Day 6 還車 70% 門檻線）</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span><span>正常／超充電量</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--secondary);"></span><span>低點 (25% / 30%)</span></span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--warning);"></span><span>70% 還車門檻</span></span>
+            </div>
+          </div>
+          <div class="svg-chart-wrap">
+            <svg class="svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Model Y 行程電量變化圖表">
+              ${gridSvg}
+              ${rangeBarsSvg}
+              <polyline fill="none" stroke="var(--data-1)" stroke-width="2.5" stroke-linejoin="round" points="${linePoints}" />
+              ${dotsSvg}
+              ${labelsSvg}
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHelWaitSvgChart() {
+      const bars = [
+        { label: `離峰時段 (Off-peak)`, val: 4, display: `4 min`, color: `var(--data-3)` },
+        { label: `美國公民 (Global Entry)`, val: 5, display: `5 min`, color: `var(--data-1)` },
+        { label: `今日整體平均 (Average)`, val: 7, display: `7 min`, color: `var(--data-1)` },
+        { label: `非美國公民 (上限估算)`, val: 9, display: `7–9 min`, color: `var(--data-4)` },
+        { label: `當日尖峰 (Peak)`, val: 11, display: `11 min`, color: `var(--data-2)` },
+        { label: `快速通關分類上限 (Fast)`, val: 15, display: `< 15 min`, color: `var(--data-context)` }
+      ];
+      const w = 720;
+      const rowH = 34;
+      const padL = 190;
+      const padR = 70;
+      const padT = 16;
+      const h = padT + bars.length * rowH + 18;
+      const maxVal = 15;
+      const plotW = w - padL - padR;
+
+      let rowsSvg = ``;
+      bars.forEach((b, i) => {
+        const y = padT + i * rowH;
+        const barW = (b.val / maxVal) * plotW;
+        rowsSvg += `<text x="${padL - 12}" y="${y + 19}" text-anchor="end" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">${escapeHtml(b.label)}</text>`;
+        rowsSvg += `<rect x="${padL}" y="${y + 6}" width="${plotW}" height="18" rx="4" fill="var(--surface-container-low)" />`;
+        rowsSvg += `<rect x="${padL}" y="${y + 6}" width="${barW.toFixed(1)}" height="18" rx="4" fill="${b.color}" />`;
+        rowsSvg += `<text x="${(padL + barW + 10).toFixed(1)}" y="${y + 19}" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">${escapeHtml(b.display)}</text>`;
+      });
+
+      return `
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h2 class="chart-title">赫爾辛基機場（HEL）護照查驗推估等候時間對比</h2>
+              <p class="chart-subtitle">資料來源：FlightQueue HEL Live Estimates（Tier C 49%・歷史型態推估）</p>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" style="min-height: 210px;">
+            <svg class="svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="HEL 護照查驗時間對比圖表">
+              ${rowsSvg}
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMenuPriceSvgChart() {
+      const sample = [
+        { label: `32. Small fries`, val: 560, disp: `560`, color: `var(--data-context)` },
+        { label: `1. Soup of the day`, val: 1290, disp: `1.290`, color: `var(--data-3)` },
+        { label: `30. Sandwich ham & cheese`, val: 2190, disp: `2.190`, color: `var(--data-1)` },
+        { label: `2. Icelandic lamb soup`, val: 2350, disp: `2.350`, color: `var(--data-3)` },
+        { label: `23. Hamburger`, val: 2390, disp: `2.390`, color: `var(--data-1)` },
+        { label: `20. Plokkfiskur`, val: 3350, disp: `3.350`, color: `var(--data-4)` },
+        { label: `17. Fish and chips`, val: 3750, disp: `3.750`, color: `var(--data-4)` },
+        { label: `16. Pan fried fish`, val: 4120, disp: `4.120`, color: `var(--data-4)` },
+        { label: `10. Lamb chops`, val: 5650, disp: `5.650`, color: `var(--data-2)` },
+        { label: `7. Tenderloin from horse`, val: 7250, disp: `7.250`, num: 7250, color: `var(--data-2)` }
+      ];
+      const w = 740;
+      const rowH = 30;
+      const padL = 205;
+      const padR = 72;
+      const padT = 14;
+      const h = padT + sample.length * rowH + 14;
+      const maxVal = 7250;
+      const plotW = w - padL - padR;
+
+      let svg = ``;
+      sample.forEach((item, i) => {
+        const y = padT + i * rowH;
+        const barW = (item.val / maxVal) * plotW;
+        svg += `<text x="${padL - 10}" y="${y + 18}" text-anchor="end" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">${escapeHtml(item.label)}</text>`;
+        svg += `<rect x="${padL}" y="${y + 6}" width="${plotW}" height="15" rx="3" fill="var(--surface-container-low)" />`;
+        svg += `<rect x="${padL}" y="${y + 6}" width="${barW.toFixed(1)}" height="15" rx="3" fill="${item.color}" />`;
+        svg += `<text x="${(padL + barW + 8).toFixed(1)}" y="${y + 18}" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--on-surface)">${escapeHtml(item.disp)} ISK</text>`;
+      });
+
+      return `
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h2 class="chart-title">0403.pdf 菜單代表品項價格分布（ISK）</h2>
+              <p class="chart-subtitle">涵蓋湯品、速食、冰島傳統魚料理與高價肉類主餐對比</p>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" style="min-height: 240px;">
+            <svg class="svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="0403.pdf 菜單價格比較圖表">
+              ${svg}
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderYoutubeCostSvgChart() {
+      const items = [
+        { label: `行（機票約 14.7萬 + 租車 4.8萬）`, val: 196000, disp: `約 196,000+`, color: `var(--data-1)` },
+        { label: `住（8 晚住宿合計）`, val: 64257, disp: `64,257`, color: `var(--data-3)` },
+        { label: `育樂（4 項體驗合計）`, val: 34040, disp: `34,040`, color: `var(--data-4)` },
+        { label: `吃（餐食採買合計）`, val: 25495, disp: `25,495`, color: `var(--data-2)` }
+      ];
+      const w = 720;
+      const rowH = 38;
+      const padL = 230;
+      const padR = 110;
+      const padT = 14;
+      const h = padT + items.length * rowH + 14;
+      const maxVal = 200000;
+      const plotW = w - padL - padR;
+
+      let svg = ``;
+      items.forEach((d, i) => {
+        const y = padT + i * rowH;
+        const barW = (d.val / maxVal) * plotW;
+        svg += `<text x="${padL - 10}" y="${y + 22}" text-anchor="end" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">${escapeHtml(d.label)}</text>`;
+        svg += `<rect x="${padL}" y="${y + 8}" width="${plotW}" height="18" rx="4" fill="var(--surface-container-low)" />`;
+        svg += `<rect x="${padL}" y="${y + 8}" width="${barW.toFixed(1)}" height="18" rx="4" fill="${d.color}" />`;
+        svg += `<text x="${(padL + barW + 8).toFixed(1)}" y="${y + 22}" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">${escapeHtml(d.disp)} TWD</text>`;
+      });
+
+      return `
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <h2 class="chart-title">「油膩的老頭」3 人 9 天（12 日行程）四大費用分類（台幣）</h2>
+              <p class="chart-subtitle">資料來源：YouTube 逐字稿所述四大分類統計（僅供夏季 8 月 3 人經驗對照參考）</p>
+            </div>
+          </div>
+          <div class="svg-chart-wrap" style="min-height: 170px;">
+            <svg class="svg-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="YouTube 冰島費用統計圖表">
+              ${svg}
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 6. COMPONENT RENDERERS
+    // =========================================================
+    function renderAccordionCard(acc, categoryId, query) {
+      const hasExplicit = Object.prototype.hasOwnProperty.call(appState.accordionState, acc.id);
+      const isOpen = query ? true : (hasExplicit ? Boolean(appState.accordionState[acc.id]) : Boolean(acc.defaultOpen));
+      const isPinned = Boolean(appState.pinnedIds[acc.id]);
+
+      const cardClasses = [`accordion-card`];
+      if (isOpen) cardClasses.push(`is-open`);
+      if (acc.tone === `warning`) cardClasses.push(`is-warning`);
+      if (acc.tone === `danger`) cardClasses.push(`is-danger`);
+      if (isPinned) cardClasses.push(`is-highlight`);
+
+      const badgeClass = [`accordion-time-badge`];
+      if (acc.badgeTone === `alert`) badgeClass.push(`is-alert`);
+      if (acc.badgeTone === `secondary`) badgeClass.push(`is-secondary`);
+
+      let bodyHtml = ``;
+
+      if (acc.paragraphs && acc.paragraphs.length) {
+        acc.paragraphs.forEach(p => {
+          bodyHtml += `<p style="margin: var(--space-md) 0 0 0; max-width: 68ch;">${highlightText(p, query)}</p>`;
+        });
+      }
+
+      if (acc.list && acc.list.length) {
+        bodyHtml += `<ul class="detail-list">`;
+        acc.list.forEach(item => {
+          bodyHtml += `<li>${highlightText(item, query)}</li>`;
+        });
+        bodyHtml += `</ul>`;
+      }
+
+      if (acc.checklist && acc.checklist.length) {
+        bodyHtml += `<div class="checklist-group">`;
+        acc.checklist.forEach(item => {
+          const checked = Boolean(appState.checkedItems[item.id]);
+          bodyHtml += `
+            <label class="check-row ${checked ? `is-checked` : ``}" for="chk-${escapeHtml(item.id)}">
+              <input type="checkbox" id="chk-${escapeHtml(item.id)}" ${checked ? `checked` : ``} onchange="toggleChecklistItem('${escapeHtml(item.id)}')">
+              <span class="check-text">${highlightText(item.text, query)}</span>
+            </label>
+          `;
+        });
+        bodyHtml += `</div>`;
+      }
+
+      if (acc.table && acc.table.headers && acc.table.rows) {
+        bodyHtml += `<div class="table-wrap"><table><thead><tr>`;
+        acc.table.headers.forEach(h => {
+          bodyHtml += `<th>${highlightText(h, query)}</th>`;
+        });
+        bodyHtml += `</tr></thead><tbody>`;
+        acc.table.rows.forEach(row => {
+          bodyHtml += `<tr>`;
+          row.forEach((cell, cIdx) => {
+            const isNumericMenu = acc.table.numericCol === cIdx;
+            bodyHtml += `<td class="${isNumericMenu ? `td-num` : ``}">${highlightText(cell, query)}</td>`;
+          });
+          bodyHtml += `</tr>`;
+        });
+        bodyHtml += `</tbody></table></div>`;
+      }
+
+      if (acc.callout) {
+        const calloutTone = acc.callout.tone === `danger` ? `is-danger` : (acc.callout.tone === `warning` ? `is-warning` : (acc.callout.tone === `positive` ? `is-positive` : ``));
+        bodyHtml += `<div class="callout-box ${calloutTone}">${highlightText(acc.callout.text, query)}</div>`;
+      }
+
+      const catMetaTag = query ? `<span class="accordion-source-tag">${escapeHtml(CATEGORY_DATA[categoryId]?.title || categoryId)}</span>` : ``;
+
+      return `
+        <article class="${cardClasses.join(` `)}" id="acc-${escapeHtml(acc.id)}">
+          <div class="accordion-header-row">
+            <button type="button" class="accordion-trigger" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleAccordion('${escapeHtml(acc.id)}')">
+              <span class="accordion-title-group">
+                <span class="${badgeClass.join(` `)}">${highlightText(acc.badge, query)}</span>
+                <span class="accordion-title-text">${highlightText(acc.title, query)}</span>
+                ${catMetaTag}
+              </span>
+              <span class="accordion-right-controls">
+                <span class="accordion-source-tag">${highlightText(acc.source, query)}</span>
+                <span class="accordion-chevron">${getSvgIcon(`chevron`, 18)}</span>
+              </span>
+            </button>
+            <button type="button" class="pin-btn ${isPinned ? `is-pinned` : ``}" aria-label="${isPinned ? `取消標記重點` : `標記為重點`}" title="${isPinned ? `取消標記重點` : `標記為重點`}" onclick="togglePin('${escapeHtml(acc.id)}')">
+              ${isPinned ? getSvgIcon(`pinFilled`, 16) : getSvgIcon(`pin`, 16)}
+            </button>
+          </div>
+          <div class="accordion-body">
+            ${bodyHtml}
+          </div>
+        </article>
+      `;
+    }
+
+    function buildMenuAccordions(filterCat, query) {
+      const list = [];
+      MENU_CATEGORIES.forEach(cat => {
+        if (filterCat !== `all` && cat.id !== filterCat) return;
+        const filteredItems = query
+          ? cat.items.filter(it => `${it.no} ${it.name} ${it.desc} ${it.price}`.toLowerCase().includes(query.toLowerCase()))
+          : cat.items;
+        if (filteredItems.length === 0) return;
+        list.push({
+          id: `menu-${cat.id}`,
+          badge: `${filteredItems.length} 項`,
+          badgeTone: cat.id === `pizza` ? `secondary` : `default`,
+          title: cat.label,
+          source: `0403.pdf`,
+          defaultOpen: true,
+          table: {
+            headers: [`編號`, `餐點名稱`, `附餐／規格說明`, `價格 (ISK)`],
+            numericCol: 3,
+            rows: filteredItems.map(it => [it.no, it.name, it.desc, it.price])
+          }
+        });
+      });
+      return list;
+    }
+
+    function renderSidebar() {
+      const root = document.getElementById(`sidebar-nav-root`);
+      if (!root) return;
+      const q = searchQuery.trim().toLowerCase();
+      const stats = countChecklistStats();
+
+      let html = ``;
+      NAV_GROUPS.forEach(group => {
+        html += `<section aria-label="${escapeHtml(group.groupTitle)}">`;
+        html += `<h2 class="sidebar-group-title">${escapeHtml(group.groupTitle)}</h2>`;
+        html += `<ul class="nav-list">`;
+        group.items.forEach(item => {
+          const isActive = !q && appState.activeCategory === item.id;
+          let badgeText = ``;
+          let hasMatch = false;
+
+          if (q) {
+            let matches = 0;
+            if (item.id === `menu`) {
+              matches = buildMenuAccordions(`all`, q).length;
+            } else {
+              const cat = CATEGORY_DATA[item.id];
+              matches = (cat.accordions || []).filter(acc => accordionToPlainText(acc).includes(q)).length;
+            }
+            if (matches > 0) {
+              badgeText = `${matches}`;
+              hasMatch = true;
+            }
+          } else if (item.id === `prep`) {
+            badgeText = `${stats.done}/${stats.total}`;
+          }
+
+          html += `
+            <li>
+              <button type="button" class="nav-item-btn ${isActive ? `is-active` : ``}" onclick="selectCategory('${escapeHtml(item.id)}')">
+                <span class="nav-item-left">
+                  <span class="nav-item-icon">${getSvgIcon(item.icon, 18)}</span>
+                  <span class="nav-item-labels">
+                    <span class="nav-item-title">${escapeHtml(item.title)}</span>
+                    <span class="nav-item-sub">${escapeHtml(item.sub)}</span>
+                  </span>
+                </span>
+                ${badgeText ? `<span class="nav-badge ${hasMatch ? `has-match` : ``}">${escapeHtml(badgeText)}</span>` : ``}
+              </button>
+            </li>
+          `;
+        });
+        html += `</ul></section>`;
+      });
+
+      root.innerHTML = html;
+    }
+
+    function renderMainPanel() {
+      const root = document.getElementById(`detail-root`);
+      const countLabel = document.getElementById(`search-count-label`);
+      if (!root) return;
+
+      const q = searchQuery.trim();
+      const qLower = q.toLowerCase();
+
+      // Mode A: Live Global Search View
+      if (qLower) {
+        const matchedEntries = [];
+        Object.keys(CATEGORY_DATA).forEach(catId => {
+          if (catId === `menu`) {
+            buildMenuAccordions(`all`, qLower).forEach(acc => {
+              matchedEntries.push({ catId: `menu`, acc });
+            });
+          } else {
+            const cat = CATEGORY_DATA[catId];
+            (cat.accordions || []).forEach(acc => {
+              if (accordionToPlainText(acc).includes(qLower)) {
+                matchedEntries.push({ catId, acc });
+              }
+            });
+          }
+        });
+
+        if (countLabel) countLabel.textContent = `符合 ${matchedEntries.length} 筆區塊`;
+
+        if (matchedEntries.length === 0) {
+          root.innerHTML = `
+            <div class="empty-state">
+              <div class="brand-icon" style="width: 48px; height: 48px;" aria-hidden="true">${getSvgIcon(`alert`, 24)}</div>
+              <h3>找不到符合「${escapeHtml(q)}」的來源條文</h3>
+              <p>本系統僅收錄已勾選的 12 份來源資料。請嘗試其他關鍵字（如「Sky Lagoon」、「Selfoss」、「ARC-T148914151」、「Plokkfiskur」或「EES」）。</p>
+              <button type="button" class="btn btn-primary" onclick="clearSearch()">清除搜尋關鍵字</button>
+            </div>
+          `;
+          return;
+        }
+
+        let html = `
+          <section class="detail-header-card">
+            <div class="detail-header-top">
+              <div>
+                <div class="detail-eyebrow">LIVE SEARCH RESULTS</div>
+                <h2 class="detail-title">即時關鍵字搜尋結果：「${escapeHtml(q)}」</h2>
+                <p class="detail-lede">跨全部 12 份來源資料共找到 ${matchedEntries.length} 個符合的手風琴詳情區塊，已自動展開並標亮符合字詞。</p>
+              </div>
+              <div class="detail-toolbar">
+                <button type="button" class="btn btn-tonal btn-sm" onclick="clearSearch()">返回目前分類</button>
+              </div>
+            </div>
+          </section>
+          <section class="accordion-stack">
+        `;
+        matchedEntries.forEach(entry => {
+          html += renderAccordionCard(entry.acc, entry.catId, q);
+        });
+        html += `</section>`;
+        root.innerHTML = html;
+        return;
+      }
+
+      // Mode B: Category Detail View
+      const catId = appState.activeCategory;
+      const cat = CATEGORY_DATA[catId] || CATEGORY_DATA.overview;
+      const checklistStats = countChecklistStats();
+
+      if (countLabel) countLabel.textContent = `全部 12 份來源`;
+
+      let chipsHtml = ``;
+      (cat.chips || []).forEach(ch => {
+        const toneClass = ch.tone === `primary` ? `chip-primary` : (ch.tone === `warning` ? `chip-warning` : (ch.tone === `error` ? `chip-error` : (ch.tone === `positive` ? `chip-positive` : ``)));
+        chipsHtml += `<span class="chip ${toneClass}">${escapeHtml(ch.text)}</span>`;
+      });
+
+      const accordions = catId === `menu` ? buildMenuAccordions(appState.menuFilter, ``) : (cat.accordions || []);
+
+      let html = `
+        <section class="detail-header-card">
+          <div class="detail-header-top">
+            <div>
+              <div class="detail-eyebrow">${escapeHtml(cat.eyebrow)}</div>
+              <h2 class="detail-title">${escapeHtml(cat.title)}</h2>
+              <p class="detail-lede">${escapeHtml(cat.lede)}</p>
+            </div>
+            <div class="detail-toolbar">
+              <button type="button" class="btn btn-tonal btn-sm" onclick="setAllAccordionsInView(true)">全部展開</button>
+              <button type="button" class="btn btn-tonal btn-sm" onclick="setAllAccordionsInView(false)">全部收合</button>
+            </div>
+          </div>
+          <div class="meta-chips-row">
+            ${chipsHtml}
+            <span class="chip">檢核進度：${checklistStats.done} / ${checklistStats.total} 項</span>
+          </div>
+      `;
+
+      if (catId === `menu`) {
+        const filters = [
+          { id: `all`, label: `全部分類` },
+          { id: `appetizers`, label: `開胃菜與湯` },
+          { id: `meat`, label: `肉類主餐` },
+          { id: `fish`, label: `海鮮魚類` },
+          { id: `fastfood`, label: `漢堡與薯條` },
+          { id: `pizza`, label: `披薩與加料` }
+        ];
+        html += `<div class="filter-pills-bar" role="group" aria-label="菜單分類篩選">`;
+        filters.forEach(f => {
+          html += `<button type="button" class="filter-pill ${appState.menuFilter === f.id ? `is-active` : ``}" onclick="setMenuFilter('${f.id}')">${escapeHtml(f.label)}</button>`;
+        });
+        html += `</div>`;
+      }
+
+      html += `</section>`;
+
+      if (cat.kpis && cat.kpis.length) {
+        html += `<section class="kpi-grid">`;
+        cat.kpis.forEach(k => {
+          html += `
+            <div class="kpi-card">
+              <span class="kpi-label">${escapeHtml(k.label)}</span>
+              <span class="kpi-value">${escapeHtml(k.value)}</span>
+              <span class="kpi-sub">${escapeHtml(k.sub)}</span>
+            </div>
+          `;
+        });
+        html += `</section>`;
+      }
+
+      // Category-specific pure SVG charts
+      if (catId === `overview`) {
+        html += renderSocSvgChart();
+      } else if (catId === `helsinki`) {
+        html += renderHelWaitSvgChart();
+      } else if (catId === `menu`) {
+        html += renderMenuPriceSvgChart();
+      } else if (catId === `notes_ref`) {
+        html += renderYoutubeCostSvgChart();
+      }
+
+      html += `<section class="accordion-stack">`;
+      accordions.forEach(acc => {
+        html += renderAccordionCard(acc, catId, ``);
+      });
+      html += `</section>`;
+
+      html += `
+        <footer class="source-footer">
+          <span>資料邊界聲明：頁面所有數字、日期、價目與條文皆嚴格源自使用者勾選之 12 份來源文件，未加入外部延伸資訊。</span>
+          <span>離線獨立 HTML 檔支援瀏覽器本地儲存</span>
+        </footer>
+      `;
+
+      root.innerHTML = html;
+    }
+
+    function renderApp() {
+      renderSidebar();
+      renderMainPanel();
+    }
+
+    // =========================================================
+    // 7. INTERACTION HANDLERS (Hoisted function declarations)
+    // =========================================================
+    function selectCategory(catId) {
+      if (!CATEGORY_DATA[catId]) return;
+      appState.activeCategory = catId;
+      if (searchQuery) {
+        searchQuery = ``;
+        const input = document.getElementById(`global-search`);
+        const clr = document.getElementById(`search-clear-btn`);
+        if (input) input.value = ``;
+        if (clr) clr.hidden = true;
+      }
+      closeMobileSidebar();
+      const mainEl = document.getElementById(`app-main`);
+      if (mainEl) mainEl.scrollTop = 0;
+      renderApp();
+      saveAppState();
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val || ``;
+      const clr = document.getElementById(`search-clear-btn`);
+      if (clr) clr.hidden = !searchQuery.trim();
+      renderApp();
+    }
+
+    function clearSearch() {
+      searchQuery = ``;
+      const input = document.getElementById(`global-search`);
+      const clr = document.getElementById(`search-clear-btn`);
+      if (input) {
+        input.value = ``;
+        input.focus();
+      }
+      if (clr) clr.hidden = true;
+      renderApp();
+    }
+
+    function toggleAccordion(accId) {
+      const card = document.getElementById(`acc-${accId}`);
+      const isCurrentlyOpen = card ? card.classList.contains(`is-open`) : Boolean(appState.accordionState[accId]);
+      appState.accordionState[accId] = !isCurrentlyOpen;
+      renderMainPanel();
+      saveAppState();
+    }
+
+    function setAllAccordionsInView(expand) {
+      const catId = appState.activeCategory;
+      const list = catId === `menu` ? buildMenuAccordions(appState.menuFilter, ``) : (CATEGORY_DATA[catId]?.accordions || []);
+      list.forEach(acc => {
+        appState.accordionState[acc.id] = Boolean(expand);
+      });
+      renderMainPanel();
+      saveAppState();
+    }
+
+    function toggleChecklistItem(itemId) {
+      appState.checkedItems[itemId] = !appState.checkedItems[itemId];
+      renderApp();
+      saveAppState();
+    }
+
+    function togglePin(accId) {
+      appState.pinnedIds[accId] = !appState.pinnedIds[accId];
+      renderMainPanel();
+      saveAppState();
+    }
+
+    function setMenuFilter(filterId) {
+      appState.menuFilter = filterId;
+      renderMainPanel();
+      saveAppState();
+    }
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById(`app-sidebar`);
+      const backdrop = document.getElementById(`sidebar-backdrop`);
+      const btn = document.getElementById(`mobile-menu-toggle`);
+      if (!sidebar || !backdrop || !btn) return;
+      const next = !sidebar.classList.contains(`is-mobile-open`);
+      sidebar.classList.toggle(`is-mobile-open`, next);
+      backdrop.classList.toggle(`is-visible`, next);
+      btn.setAttribute(`aria-expanded`, next ? `true` : `false`);
+    }
+
+    function closeMobileSidebar() {
+      const sidebar = document.getElementById(`app-sidebar`);
+      const backdrop = document.getElementById(`sidebar-backdrop`);
+      const btn = document.getElementById(`mobile-menu-toggle`);
+      if (sidebar) sidebar.classList.remove(`is-mobile-open`);
+      if (backdrop) backdrop.classList.remove(`is-visible`);
+      if (btn) btn.setAttribute(`aria-expanded`, `false`);
+    }
+
+    function showBanner(message) {
+      const banner = document.getElementById(`status-banner`);
+      const msg = document.getElementById(`status-banner-msg`);
+      if (!banner || !msg) return;
+      msg.textContent = message;
+      banner.hidden = false;
+    }
+
+    function dismissBanner() {
+      const banner = document.getElementById(`status-banner`);
+      if (banner) banner.hidden = true;
+    }
+
+    function handleResetState(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.textContent = `再按一次確認重設`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.textContent = `重設勾選`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.textContent = `重設勾選`;
+      appState = {
+        activeCategory: appState.activeCategory,
+        accordionState: {},
+        checkedItems: {},
+        menuFilter: `all`,
+        pinnedIds: {}
+      };
+      renderApp();
+      saveAppState();
+      showBanner(`已重設所有清單勾選與手風琴狀態。`);
+    }
+
+    function downloadStandaloneHtml() {
+      try {
+        const clone = document.documentElement.cloneNode(true);
+        const searchInput = clone.querySelector(`#global-search`);
+        if (searchInput) searchInput.setAttribute(`value`, ``);
+        const cloneBanner = clone.querySelector(`#status-banner`);
+        if (cloneBanner) cloneBanner.setAttribute(`hidden`, ``);
+        const cloneSidebarRoot = clone.querySelector(`#sidebar-nav-root`);
+        if (cloneSidebarRoot) cloneSidebarRoot.innerHTML = ``;
+        const cloneDetailRoot = clone.querySelector(`#detail-root`);
+        if (cloneDetailRoot) cloneDetailRoot.innerHTML = ``;
+
+        // Remove any existing embedded state script and inject fresh snapshot
+        const oldEmbed = clone.querySelector(`#embedded-dossier-state`);
+        if (oldEmbed) oldEmbed.remove();
+        const embedScript = document.createElement(`script`);
+        embedScript.id = `embedded-dossier-state`;
+        embedScript.textContent = `window.__EMBEDDED_DOSSIER_STATE__ = ${JSON.stringify(appState)};`;
+
+        const bodyEl = clone.querySelector(`body`);
+        if (bodyEl) {
+          bodyEl.insertBefore(embedScript, bodyEl.firstChild);
+        }
+
+        const htmlContent = `<!DOCTYPE html>\n${clone.outerHTML}`;
+        const filename = `iceland-2027-dossier.html`;
+
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          window.notebookAppApi.triggerFileDownload({
+            content: htmlContent,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename
+          });
+          showBanner(`已觸發下載獨立 HTML 檔案（${filename}），離線開啟將自動啟用瀏覽器本地儲存。`);
+        } else {
+          const blob = new Blob([htmlContent], { type: `text/html;charset=utf-8` });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement(`a`);
+          link.href = url;
+          link.download = filename;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showBanner(`已下載獨立 HTML 檔案（${filename}），離線開啟將自動啟用瀏覽器本地儲存。`);
+        }
+      } catch (err) {
+        showBanner(`匯出獨立 HTML 時發生錯誤，請確認瀏覽器下載權限。`);
+      }
+    }
+
+    // =========================================================
+    // 8. INITIALIZATION
+    // =========================================================
+    async function initApp() {
+      await loadAppState();
+      renderApp();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
