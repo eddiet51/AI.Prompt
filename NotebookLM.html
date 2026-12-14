@@ -1,80 +1,79 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="dashboard">
-  <meta name="design-style" content="briefing">
-  <title>NoteBookLM 知識專案入口網｜GitHub Pages Portal</title>
+  <meta name="design-style" content="showroom">
+  <title>NoteBookLM 知識庫與專案入口</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
 
-      /* Page and surfaces: warm stone-white paper (Briefing) */
-      --background: #faf9f5;
-      --surface-container-low: #ffffff;
-      --surface-container: #f1efe8;
-      --surface-container-high: #e6e2d6;
+      /* Page and surfaces (Showroom + Material Design 3 tonal elevation) */
+      --background: #fbfbfd;
+      --surface-container-low: #f5f5f7;
+      --surface-container: #e8e8ed;
+      --surface-container-high: #dcdce1;
+      --surface-elevated: #ffffff;
 
       /* Ink */
-      --on-surface: #17181a;
-      --on-surface-variant: #56585c;
+      --on-surface: #1d1d1f;
+      --on-surface-variant: #5b5b60;
 
       /* Rules */
-      --outline: #17181a;
-      --outline-variant: #dedad0;
-      --control-border: #c8c4b8;
+      --outline: #d2d2d7;
+      --outline-variant: #e5e5ea;
 
       /* Accents */
-      --primary: #17181a;
-      --on-primary: #faf9f5;
-      --primary-container: #f2b705;
-      --on-primary-container: #17181a;
-      --secondary: #1f4e5f;
-      --secondary-soft: #e7eff2;
-      --tertiary: #785008;
-      --tag-bg: #f5e6c4;
-      --error: #b42318;
+      --primary: #006bd6;
+      --primary-hover: #0055ad;
+      --on-primary: #ffffff;
+      --primary-container: #e8f1fd;
+      --on-primary-container: #0058b0;
+      --secondary: #bf4800;
+      --secondary-container: #fdf0e8;
+      --on-secondary-container: #9a3a00;
+      --tertiary: #1d1d1f;
+      --error: #d70015;
       --on-error: #ffffff;
 
-      /* Data series */
-      --data-1: #1f4e5f;
-      --data-2: #d99000;
-      --data-3: #2b6e52;
-      --data-4: #b84a39;
-      --data-context: #c4bfb2;
+      /* Category icon & semantic accents */
+      --data-1: #006bd6;
+      --data-2: #bf4800;
+      --data-3: #1e7a34;
+      --data-3-container: #e9f5ec;
+      --data-4: #763896;
+      --data-4-container: #f4ecf8;
+      --data-context: #aeaeb2;
 
       /* Semantic */
-      --positive: #2b6e52;
-      --positive-soft: #e6f2ec;
-      --warning: #785008;
-      --focus: #1f4e5f;
+      --positive: #1e7a34;
+      --warning: #b25e09;
+      --focus: #006bd6;
 
-      /* Fonts (Traditional Chinese primary + Briefing editorial pair) */
-      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
-      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
-      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+      /* Fonts */
+      --font-headline: 'Noto Sans TC', 'Inter Tight', sans-serif;
+      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Noto Sans TC', monospace;
 
       /* Type scale (Dashboard / Explorer) */
-      --display-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.4rem);
+      --display-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.625rem);
       --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
       --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
       --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      --label-size: 0.75rem;
+      --label-size: 0.8125rem;
+      --caption-size: 0.75rem;
 
-      /* Shape & effects */
-      --rounded: 0.25rem;
-      --rounded-lg: 0.375rem;
-      --rounded-full: 0.25rem;
-      --badge-radius: 2px;
-      --section-rule: 1.5px solid var(--outline);
-      --card-border: 1px solid var(--outline-variant);
-      --card-border-dashed: 1.5px dashed var(--control-border);
-      --heading-tracking: -0.02em;
-      --label-tracking: 0.08em;
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.75rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
 
       /* Spacing scale (4pt base) */
       --space-xs: 0.25rem;
@@ -83,7 +82,13 @@
       --space-lg: 1.5rem;
       --space-xl: 2.5rem;
       --space-2xl: 4rem;
-      --space-3xl: 6rem;
+
+      /* Style effects */
+      --headline-tracking: 0;
+      --figure-tracking: 0;
+      --tile-shadow-hover: 0 10px 30px rgb(0 0 0 / 0.08);
+      --search-shadow: 0 2px 10px rgb(0 0 0 / 0.04);
+      --focus-ring: 0 0 0 3px rgb(0 107 214 / 0.25);
 
       /* Motion */
       --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -94,7 +99,10 @@
     }
 
     /* Base reset */
-    *, *::before, *::after { box-sizing: border-box; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
     html, body {
       overflow-x: clip;
       margin: 0;
@@ -106,8 +114,16 @@
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    header { position: static !important; }
-    button, input, select, textarea { font-family: inherit; }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
 
     :focus-visible {
       outline: 2px solid var(--focus);
@@ -118,731 +134,756 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: var(--space-xl);
-      padding: var(--space-lg);
-      max-width: 1200px;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1160px;
       margin: 0 auto;
-      overflow: hidden;
     }
-    .page-grid * { min-width: 0; }
 
-    /* Dossier bar */
-    .dossier-bar {
+    .page-grid * {
+      min-width: 0;
+    }
+
+    main {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    /* Hero header (Centered Showroom headline stack) */
+    .portal-header {
+      text-align: center;
+      padding-block: var(--space-lg) var(--space-sm);
+    }
+
+    .eyebrow {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      border-bottom: var(--section-rule);
-      padding-bottom: var(--space-sm);
-      margin-bottom: var(--space-md);
-    }
-    .dossier-bar-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-    .dossier-pill {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      font-family: var(--font-body);
-      font-weight: 700;
-      font-size: var(--label-size);
-      letter-spacing: var(--label-tracking);
-      text-transform: uppercase;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--badge-radius);
-      line-height: 1.2;
-    }
-    .dossier-meta {
+      gap: var(--space-xs);
+      color: var(--secondary);
       font-family: var(--font-label);
       font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      letter-spacing: 0.04em;
-    }
-    .dossier-meta-zh {
-      font-family: var(--font-body);
-      font-size: var(--label-size);
-      font-weight: 500;
-      color: var(--on-surface-variant);
+      font-weight: 600;
       letter-spacing: 0;
+      margin-bottom: var(--space-sm);
     }
 
-    /* Title & Standfirst */
+    .eyebrow svg {
+      width: 16px;
+      height: 16px;
+    }
+
     .portal-title {
+      margin: 0;
       font-family: var(--font-headline);
       font-size: var(--display-size);
       font-weight: 700;
-      line-height: 1.18;
+      letter-spacing: var(--headline-tracking);
+      line-height: 1.15;
       color: var(--on-surface);
-      margin: 0;
-      letter-spacing: 0;
     }
-    .standfirst {
-      font-family: var(--font-body);
+
+    .portal-lede {
+      margin: var(--space-md) auto 0;
+      max-width: 52ch;
+      color: var(--on-surface-variant);
       font-size: var(--subhead-size);
-      font-weight: 500;
-      color: var(--secondary);
-      margin: var(--space-sm) 0 0;
-      max-width: 65ch;
+      font-weight: 400;
       line-height: 1.55;
     }
 
-    /* Top KPI Summary Strip */
+    /* Summary KPI strip */
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: var(--space-md);
-      margin-top: var(--space-lg);
-    }
-    .figure-card {
-      background-color: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-    }
-    .kpi-label {
-      font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--on-surface-variant);
-      margin-bottom: var(--space-xs);
-      display: block;
-    }
-    .kpi-value {
-      font-family: var(--font-headline);
-      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
-      font-weight: 700;
-      font-variant-numeric: lining-nums tabular-nums;
-      color: var(--on-surface);
-      line-height: 1.2;
-    }
-    .kpi-value-mono {
-      font-family: var(--font-label);
-      font-size: clamp(1.05rem, 0.95rem + 0.35vw, 1.25rem);
-      font-weight: 600;
-      color: var(--secondary);
-      line-height: 1.35;
-      word-break: break-all;
-    }
-    .kpi-note {
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-      margin-top: var(--space-xs);
+      max-width: 680px;
+      margin: var(--space-xl) auto 0;
     }
 
-    /* Search & Category Control Panel */
-    .control-panel {
+    .kpi-tile {
       background-color: var(--surface-container-low);
-      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      text-align: center;
+    }
+
+    .kpi-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--caption-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-value {
+      display: block;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: var(--figure-tracking);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+
+    /* Search & Filter Control Panel */
+    .controls-section {
+      background-color: var(--surface-container-low);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
       display: flex;
       flex-direction: column;
-      gap: var(--space-md);
+      gap: var(--space-lg);
     }
-    .control-row {
+
+    .controls-top-row {
       display: grid;
-      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) auto auto;
       gap: var(--space-md);
       align-items: end;
     }
+
     .field-group {
       display: flex;
       flex-direction: column;
       gap: var(--space-xs);
     }
+
     .field-label {
+      font-family: var(--font-label);
       font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--on-surface);
-      letter-spacing: 0;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding-left: var(--space-xs);
     }
-    .input-wrap {
+
+    .search-box {
       position: relative;
       display: flex;
       align-items: center;
     }
-    .input-icon {
+
+    .search-icon {
       position: absolute;
-      left: 0.75rem;
+      left: var(--space-md);
+      width: 20px;
+      height: 20px;
       color: var(--on-surface-variant);
       pointer-events: none;
-      display: inline-flex;
-      align-items: center;
     }
-    .text-input,
-    .select-input,
-    .textarea-input {
+
+    .search-input {
       width: 100%;
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border: 1px solid var(--control-border);
+      height: 48px;
+      padding: 0 var(--space-2xl) 0 calc(var(--space-md) + 28px);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--outline);
       border-radius: var(--rounded);
-      background-color: var(--surface-container-low);
       color: var(--on-surface);
-      font-size: var(--body-size);
-      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-    }
-    .text-input.has-icon {
-      padding-left: 2.35rem;
-    }
-    .select-input {
-      padding-right: 2.25rem;
-    }
-    .textarea-input {
-      min-height: 84px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-    .text-input:hover,
-    .select-input:hover,
-    .textarea-input:hover {
-      border-color: var(--on-surface);
-    }
-    .text-input:focus,
-    .select-input:focus,
-    .textarea-input:focus {
-      outline: none;
-      border-color: var(--focus);
-      box-shadow: 0 0 0 2px var(--secondary-soft);
+      box-shadow: var(--search-shadow);
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
     }
 
-    /* Filter Chips & Category Nav */
-    .filter-nav-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
+    .search-input::placeholder {
+      color: var(--on-surface-variant);
+      opacity: 0.85;
     }
-    .category-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
+
+    .search-input:hover {
+      border-color: var(--on-surface-variant);
     }
-    .cat-btn {
-      min-height: 44px;
-      padding: 0 var(--space-md);
-      border-radius: var(--rounded);
-      border: 1px solid var(--control-border);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface);
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: var(--space-sm);
+      width: 36px;
+      height: 36px;
       display: inline-flex;
       align-items: center;
-      gap: var(--space-xs);
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-    }
-    .cat-btn:hover {
-      background-color: var(--surface-container);
-      border-color: var(--on-surface);
-    }
-    .cat-btn.is-active {
-      background-color: var(--primary);
-      color: var(--on-primary);
-      border-color: var(--primary);
-    }
-    .cat-count {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      opacity: 0.82;
+      justify-content: center;
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
     }
 
-    .tag-cloud-row {
+    .search-clear-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .search-clear-btn[hidden] {
+      display: none;
+    }
+
+    .search-clear-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .select-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .sort-select {
+      width: 100%;
+      height: 48px;
+      padding: 0 calc(var(--space-xl) + var(--space-xs)) 0 var(--space-md);
+      background-color: var(--surface-elevated);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      appearance: none;
+      transition: border-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: var(--space-md);
+      width: 16px;
+      height: 16px;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .sort-select:hover {
+      border-color: var(--on-surface-variant);
+    }
+
+    .sort-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: var(--focus-ring);
+    }
+
+    /* View mode segmented control */
+    .view-toggle {
+      display: inline-flex;
+      align-items: center;
+      height: 48px;
+      padding: var(--space-xs);
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      gap: var(--space-xs);
+    }
+
+    .view-btn {
+      height: 40px;
+      min-width: 44px;
+      padding: 0 var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+
+    .view-btn:hover {
+      color: var(--on-surface);
+    }
+
+    .view-btn[aria-pressed="true"] {
+      background-color: var(--surface-elevated);
+      color: var(--on-surface);
+      box-shadow: var(--search-shadow);
+    }
+
+    .view-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Category Filter Chips Row */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: var(--space-sm);
-      padding-top: var(--space-sm);
-      border-top: 1px solid var(--outline-variant);
+      gap: var(--space-md);
     }
-    .tag-cloud {
+
+    .chips-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-xs);
-    }
-    .tag-cloud-label {
-      font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--on-surface-variant);
-      margin-right: var(--space-xs);
-    }
-    .keyword-chip {
-      min-height: 34px;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      border: 1px solid transparent;
-      background-color: var(--tag-bg);
-      color: var(--tertiary);
-      font-size: var(--label-size);
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .keyword-chip:hover {
-      background-color: var(--surface-container-high);
-      color: var(--on-surface);
-    }
-    .keyword-chip.is-active {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      border-color: var(--primary);
+      gap: var(--space-sm);
     }
 
-    .result-status-bar {
-      display: flex;
+    .filter-chip {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: var(--surface-elevated);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      display: inline-flex;
       align-items: center;
       gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-chip:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .filter-chip:active {
+      transform: scale(0.98);
+    }
+
+    .filter-chip[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .chip-check {
+      width: 16px;
+      height: 16px;
+      display: none;
+    }
+
+    .filter-chip[aria-pressed="true"] .chip-check {
+      display: inline-block;
+    }
+
+    .chip-count {
+      font-family: var(--font-mono);
+      font-size: var(--caption-size);
+      font-variant-numeric: tabular-nums;
+      opacity: 0.8;
+    }
+
+    .results-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
       font-size: var(--label-size);
       color: var(--on-surface-variant);
     }
-    .btn-text-reset {
+
+    .reset-link-btn {
       min-height: 36px;
       padding: var(--space-xs) var(--space-sm);
-      border: 1px solid var(--control-border);
+      border: 0;
       border-radius: var(--rounded);
-      background-color: var(--surface-container-low);
-      color: var(--secondary);
+      background-color: transparent;
+      color: var(--primary);
       font-size: var(--label-size);
-      font-weight: 600;
+      font-weight: 500;
       cursor: pointer;
-    }
-    .btn-text-reset:hover {
-      background-color: var(--surface-container);
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
 
-    /* Section Headers */
-    .section-header {
-      margin-bottom: var(--space-md);
-    }
-    .section-title {
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 700;
-      color: var(--on-surface);
-      margin: 0;
-      line-height: 1.25;
-    }
-    .section-sub {
-      font-size: 0.9375rem;
-      color: var(--on-surface-variant);
-      margin: var(--space-xs) 0 0;
+    .reset-link-btn:hover {
+      background-color: var(--primary-container);
     }
 
-    /* Adaptive Card Grid */
+    .reset-link-btn[hidden] {
+      display: none;
+    }
+
+    /* Project Cards Grid */
+    .cards-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
       gap: var(--space-lg);
-      align-items: stretch;
     }
+
+    .card-grid.is-list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
     .card-wrapper {
       container-type: inline-size;
-      display: flex;
     }
 
     .project-card {
-      width: 100%;
+      position: relative;
+      height: 100%;
       background-color: var(--surface-container-low);
-      border: var(--card-border);
       border-radius: var(--rounded-lg);
       padding: var(--space-lg);
+      border: 0;
       display: flex;
       flex-direction: column;
       gap: var(--space-md);
-      transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
-    }
-    .project-card:hover {
-      border-color: var(--on-surface);
-    }
-    .project-card.is-expansion-slot {
-      background-color: var(--surface-container);
-      border: var(--card-border-dashed);
-    }
-    .project-card.is-expansion-slot:hover {
-      border-color: var(--secondary);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+      animation: cardEnter var(--dur-long) var(--ease-out) both;
     }
 
-    .card-top-meta {
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--tile-shadow-hover);
+      background-color: var(--surface-elevated);
+    }
+
+    .project-card:focus-within {
+      box-shadow: var(--tile-shadow-hover), var(--focus-ring);
+      background-color: var(--surface-elevated);
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-top {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
-      padding-bottom: var(--space-sm);
-      border-bottom: 1px solid var(--outline-variant);
     }
-    .card-top-left {
-      display: flex;
+
+    .card-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-md);
+      display: inline-flex;
       align-items: center;
-      gap: var(--space-sm);
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .index-num {
-      font-family: var(--font-label);
-      font-weight: 600;
-      font-size: var(--label-size);
-      color: var(--secondary);
-      background-color: var(--secondary-soft);
-      padding: 0.2rem 0.45rem;
-      border-radius: var(--badge-radius);
+
+    .card-icon-badge svg {
+      width: 22px;
+      height: 22px;
     }
+
+    .tone-blue {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .tone-orange {
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .tone-green {
+      background-color: var(--data-3-container);
+      color: var(--data-3);
+    }
+
+    .tone-purple {
+      background-color: var(--data-4-container);
+      color: var(--data-4);
+    }
+
     .category-badge {
-      font-size: var(--label-size);
-      font-weight: 600;
-      color: var(--tertiary);
-      background-color: var(--tag-bg);
-      padding: 0.2rem 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
       border-radius: var(--rounded);
-    }
-    .status-badge {
-      font-size: var(--label-size);
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-size: var(--caption-size);
       font-weight: 600;
-      color: var(--positive);
-      background-color: var(--positive-soft);
-      padding: 0.2rem 0.5rem;
-      border-radius: var(--rounded);
+      line-height: 1.4;
+      white-space: nowrap;
     }
-    .status-badge.is-pending {
-      color: var(--on-surface-variant);
-      background-color: var(--surface-container-high);
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      flex: 1;
     }
 
     .card-title {
+      margin: 0;
       font-family: var(--font-headline);
-      font-size: clamp(1.25rem, 1.12rem + 0.4vw, 1.45rem);
+      font-size: var(--headline-size);
       font-weight: 700;
-      color: var(--on-surface);
-      margin: 0;
+      letter-spacing: var(--headline-tracking);
       line-height: 1.25;
-    }
-    .card-subtitle {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--secondary);
-      margin: var(--space-xs) 0 0;
-    }
-    .card-summary {
-      font-size: var(--body-size);
       color: var(--on-surface);
+    }
+
+    .card-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: var(--rounded-lg);
+    }
+
+    .card-link:focus-visible {
+      outline: none;
+    }
+
+    .card-desc {
       margin: 0;
-      line-height: 1.65;
-    }
-
-    /* Card Stats / Metadata Strip */
-    .card-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      background-color: var(--surface-container);
-      border-radius: var(--rounded);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
       color: var(--on-surface-variant);
-    }
-    .card-metric-item {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-xs);
+      font-size: var(--body-size);
+      line-height: 1.6;
     }
 
-    /* Card Tags */
     .card-tags {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-xs);
-    }
-    .card-tag-btn {
-      min-height: 32px;
-      padding: 0.15rem 0.5rem;
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
-      background-color: var(--background);
-      color: var(--on-surface-variant);
-      font-size: var(--label-size);
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-    .card-tag-btn:hover {
-      background-color: var(--tag-bg);
-      color: var(--tertiary);
-      border-color: var(--tag-bg);
+      margin-top: var(--space-xs);
     }
 
-    /* Path display box */
-    .path-box {
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+      font-size: var(--caption-size);
+      font-weight: 500;
+    }
+
+    .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: var(--space-sm);
-      padding: var(--space-sm) var(--space-md);
-      background-color: var(--background);
-      border: 1px solid var(--outline-variant);
-      border-radius: var(--rounded);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: auto;
     }
-    .path-code {
+
+    .card-path {
+      font-family: var(--font-mono);
+      font-size: var(--caption-size);
+      color: var(--on-surface-variant);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      color: var(--primary);
       font-family: var(--font-label);
       font-size: var(--label-size);
-      color: var(--secondary);
-      word-break: break-all;
-      line-height: 1.4;
-    }
-    .btn-copy-path {
-      min-height: 34px;
-      padding: 0.25rem 0.6rem;
-      border: 1px solid var(--control-border);
-      border-radius: var(--rounded);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface);
-      font-size: var(--label-size);
       font-weight: 600;
-      cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-    }
-    .btn-copy-path:hover {
-      background-color: var(--surface-container-high);
-    }
-    .btn-copy-path.is-copied {
-      background-color: var(--positive-soft);
-      color: var(--positive);
-      border-color: var(--positive);
+      transition: transform var(--dur-micro) var(--ease-out);
     }
 
-    /* Expandable Highlight Drawer inside Card */
-    .card-detail-drawer {
-      border-top: 1px solid var(--outline-variant);
-      padding-top: var(--space-md);
-      display: none;
-      flex-direction: column;
-      gap: var(--space-sm);
-    }
-    .card-detail-drawer.is-open {
-      display: flex;
-    }
-    .detail-heading {
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--on-surface);
-      margin: 0;
-    }
-    .detail-list {
-      margin: 0;
-      padding-left: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      line-height: 1.55;
-    }
-    .detail-list strong {
-      color: var(--on-surface);
+    .project-card:hover .card-action {
+      transform: translateX(3px);
     }
 
-    /* Card Action Row */
-    .card-actions {
-      margin-top: auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
-      padding-top: var(--space-xs);
+    .card-action svg {
+      width: 16px;
+      height: 16px;
     }
-    .btn-primary-link {
-      min-height: 44px;
-      padding: 0 var(--space-lg);
-      border-radius: var(--rounded);
-      background-color: var(--primary);
-      color: var(--on-primary);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-      flex: 1 1 auto;
-      transition: background-color var(--dur-micro) var(--ease-out);
+
+    /* List View Adaptation via Container Query */
+    .card-grid.is-list .project-card {
+      padding: var(--space-md) var(--space-lg);
     }
-    .btn-primary-link:hover {
-      background-color: var(--secondary);
-    }
-    .btn-secondary {
-      min-height: 44px;
-      padding: 0 var(--space-md);
-      border-radius: var(--rounded);
-      border: 1px solid var(--control-border);
-      background-color: var(--surface-container-low);
-      color: var(--on-surface);
-      font-size: 0.875rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-    .btn-secondary:hover {
-      background-color: var(--surface-container);
-      border-color: var(--on-surface);
-    }
-    .btn-primary-action {
-      min-height: 44px;
-      padding: 0 var(--space-lg);
-      border-radius: var(--rounded);
-      border: 0;
-      background-color: var(--primary);
-      color: var(--on-primary);
-      font-size: 0.9375rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-    }
-    .btn-primary-action:hover {
-      background-color: var(--secondary);
+
+    @container (min-width: 640px) {
+      .card-grid.is-list .project-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas:
+          "top body footer";
+        align-items: center;
+        gap: var(--space-lg);
+      }
+
+      .card-grid.is-list .card-top {
+        grid-area: top;
+        flex-direction: row-reverse;
+      }
+
+      .card-grid.is-list .card-body {
+        grid-area: body;
+      }
+
+      .card-grid.is-list .card-footer {
+        grid-area: footer;
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 0;
+        flex-direction: column;
+        align-items: flex-end;
+      }
+
+      .card-grid.is-list .card-path {
+        max-width: 24ch;
+      }
     }
 
     /* Empty State */
     .empty-state {
-      display: none;
       background-color: var(--surface-container-low);
-      border: var(--card-border);
       border-radius: var(--rounded-lg);
       padding: var(--space-2xl) var(--space-lg);
       text-align: center;
-    }
-    .empty-state.is-visible {
-      display: block;
-    }
-    .empty-state h3 {
-      font-family: var(--font-headline);
-      margin: 0 0 var(--space-xs);
-      color: var(--on-surface);
-    }
-    .empty-state p {
-      color: var(--on-surface-variant);
-      margin: 0 0 var(--space-md);
-    }
-
-    /* Deployment & Extension Workbench (Briefing .aside-box) */
-    .workbench-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-      gap: var(--space-lg);
-      align-items: start;
-    }
-    .aside-box {
-      background-color: var(--surface-container);
-      border-top: var(--section-rule);
-      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
-      padding: var(--space-lg);
       display: flex;
       flex-direction: column;
+      align-items: center;
       gap: var(--space-md);
     }
-    .code-block {
-      background-color: var(--surface-container-low);
-      border: var(--card-border);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-      font-family: var(--font-label);
-      font-size: 0.8125rem;
-      line-height: 1.55;
-      color: var(--on-surface);
-      overflow-x: auto;
+
+    .empty-state[hidden] {
+      display: none;
+    }
+
+    .empty-icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-icon-wrap svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .empty-title {
       margin: 0;
-      white-space: pre;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
     }
-    .form-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-md);
-      align-items: end;
+
+    .empty-desc {
+      margin: 0;
+      max-width: 44ch;
+      color: var(--on-surface-variant);
     }
-    .form-actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-    .inline-feedback {
-      font-size: 0.875rem;
+
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: 0;
+      border-radius: var(--rounded);
+      background-color: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
       font-weight: 600;
-      color: var(--positive);
-      min-height: 1.4em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
     }
-    .inline-feedback.is-error {
-      color: var(--error);
-    }
-    .snippet-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-    .btn-flex-fill {
-      flex: 1 1 auto;
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
     }
 
     /* Footer */
     .portal-footer {
       border-top: 1px solid var(--outline-variant);
       padding-top: var(--space-lg);
-      padding-bottom: var(--space-xl);
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
       gap: var(--space-md);
-      font-size: var(--label-size);
       color: var(--on-surface-variant);
+      font-size: var(--caption-size);
     }
 
-    /* Container queries for cards */
-    @container (max-width: 360px) {
-      .card-actions {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .path-box {
-        flex-direction: column;
-        align-items: flex-start;
-      }
+    .footer-note {
+      margin: 0;
     }
 
-    /* Mobile layout adjustments */
-    @media (max-width: 768px) {
-      .kpi-strip {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .control-row {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .workbench-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .form-grid-2 {
-        grid-template-columns: minmax(0, 1fr);
-      }
+    .footer-code {
+      font-family: var(--font-mono);
+      background-color: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
     }
 
+    /* Responsive adjustments */
     @media (max-width: 640px) {
       .page-grid {
         padding: var(--space-md);
         gap: var(--space-lg);
       }
-      .project-card,
-      .control-panel,
-      .aside-box {
+
+      .kpi-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-sm);
+      }
+
+      .kpi-tile {
+        padding: var(--space-sm) var(--space-xs);
+      }
+
+      .controls-section {
         padding: var(--space-md);
+      }
+
+      .controls-top-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .view-toggle {
+        justify-self: start;
+      }
+
+      .filter-bar {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
 
@@ -857,318 +898,269 @@
 </head>
 <body>
   <div class="page-grid">
-    <!-- Header / Dossier Masthead -->
-    <header>
-      <div class="dossier-bar">
-        <div class="dossier-bar-left">
-          <span class="dossier-pill">PORTAL // GITHUB PAGES</span>
-          <span class="dossier-meta">DIR: ./NoteBookLM/</span>
-          <span class="dossier-meta-zh">｜靜態子專案導覽中心</span>
-        </div>
-        <div class="dossier-meta" id="masthead-count">INDEX: 03 ACTIVE + EXTENSIBLE</div>
+    <header class="portal-header">
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
+        </svg>
+        <span id="portal-eyebrow">NoteBookLM 數位研究筆記</span>
       </div>
-
-      <h1 class="portal-title">NoteBookLM 知識專案入口網</h1>
-      <p class="standfirst">
-        集中導覽放置於 <code>NoteBookLM/</code> 目錄下的互動式專題網頁——涵蓋聖經文本研讀、冰島旅遊規劃與金融交易筆記，並預留可擴充的模組化結構，適合直接部署於 GitHub Pages 根目錄。
+      <h1 class="portal-title" id="portal-title">個人知識庫與專題入口</h1>
+      <p class="portal-lede" id="portal-subtitle">
+        彙整研讀指南、旅遊紀錄與投資筆記的互動式靜態頁面索引，支援關鍵字即時檢索與分類篩選。
       </p>
 
-      <div class="kpi-strip">
-        <div class="figure-card">
-          <span class="kpi-label">已收錄子專案</span>
-          <div class="kpi-value" id="kpi-active-count">03</div>
-          <div class="kpi-note">涵蓋信仰研讀、旅遊與交易領域</div>
+      <div class="kpi-strip" aria-label="知識庫統計摘要">
+        <div class="kpi-tile">
+          <span class="kpi-label">收錄專案</span>
+          <span class="kpi-value" id="stat-total">0</span>
         </div>
-        <div class="figure-card">
-          <span class="kpi-label">分類導覽標籤</span>
-          <div class="kpi-value" id="kpi-category-count">03</div>
-          <div class="kpi-note">支援關鍵字即時檢索與篩選</div>
+        <div class="kpi-tile">
+          <span class="kpi-label">主題分類</span>
+          <span class="kpi-value" id="stat-categories">0</span>
         </div>
-        <div class="figure-card">
-          <span class="kpi-label">對應子目錄路徑</span>
-          <div class="kpi-value-mono" id="kpi-path-pattern">NoteBookLM/*.html</div>
-          <div class="kpi-note">相對於本入口頁之相對路徑</div>
+        <div class="kpi-tile">
+          <span class="kpi-label">目前顯示</span>
+          <span class="kpi-value" id="stat-visible">0</span>
         </div>
       </div>
     </header>
 
-    <!-- Search & Category Filter Toolbar -->
-    <section class="control-panel" aria-label="搜尋與分類篩選">
-      <div class="control-row">
-        <div class="field-group">
-          <label class="field-label" for="search-input">關鍵字即時搜尋（標題、摘要、標籤或檔案路徑）</label>
-          <div class="input-wrap">
-            <span class="input-icon" aria-hidden="true">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <main>
+      <section class="controls-section" aria-label="搜尋與篩選工具列">
+        <div class="controls-top-row">
+          <div class="field-group">
+            <label class="field-label" for="search-input">搜尋專案關鍵字</label>
+            <div class="search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-            </span>
-            <input
-              id="search-input"
-              class="text-input has-icon"
-              type="search"
-              placeholder="輸入關鍵字，例如：聖經、雙焦點、冰島、交易、NoteBookLM..."
-              oninput="handleSearchInput(this.value)"
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="輸入標題、分類、說明或路徑關鍵字…"
+                autocomplete="off"
+                oninput="handleSearchInput(this.value)"
+              >
+              <button
+                type="button"
+                id="search-clear-btn"
+                class="search-clear-btn"
+                aria-label="清除搜尋文字"
+                onclick="clearSearch()"
+                hidden
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="sort-select">排列方式</label>
+            <div class="select-wrap">
+              <select id="sort-select" class="sort-select" onchange="handleSortChange(this.value)">
+                <option value="default">預設順序</option>
+                <option value="title">標題排序（A–Z / 筆畫）</option>
+                <option value="category">依分類排列</option>
+              </select>
+              <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">版面檢視</span>
+            <div class="view-toggle" role="group" aria-label="切換檢視模式">
+              <button
+                type="button"
+                id="view-grid-btn"
+                class="view-btn"
+                aria-pressed="true"
+                aria-label="卡片網格檢視"
+                onclick="setViewMode('grid')"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                </svg>
+                <span>網格</span>
+              </button>
+              <button
+                type="button"
+                id="view-list-btn"
+                class="view-btn"
+                aria-pressed="false"
+                aria-label="條列清單檢視"
+                onclick="setViewMode('list')"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="8" y1="6" x2="21" y2="6"></line>
+                  <line x1="8" y1="12" x2="21" y2="12"></line>
+                  <line x1="8" y1="18" x2="21" y2="18"></line>
+                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                </svg>
+                <span>清單</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="chips-group" id="category-chips" role="group" aria-label="分類篩選標籤"></div>
+          <div class="results-meta">
+            <span id="results-summary" aria-live="polite">載入中…</span>
+            <button
+              type="button"
+              id="reset-filters-btn"
+              class="reset-link-btn"
+              onclick="resetAllFilters()"
+              hidden
             >
-          </div>
-        </div>
-
-        <div class="field-group">
-          <label class="field-label" for="path-mode-select">NoteBookLM/ 連結路徑格式</label>
-          <select id="path-mode-select" class="select-input" onchange="handlePathModeChange(this.value)">
-            <option value="flat">平放檔案型 (NoteBookLM/專案名稱.html)</option>
-            <option value="folder">資料夾型 (NoteBookLM/slug/index.html)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="filter-nav-group">
-        <div class="category-bar" id="category-bar" role="tablist" aria-label="分類標籤導覽"></div>
-
-        <div class="tag-cloud-row">
-          <div class="tag-cloud" id="tag-cloud">
-            <span class="tag-cloud-label">熱門標籤快篩：</span>
-          </div>
-          <div class="result-status-bar">
-            <span id="result-counter">顯示 4 / 4 項內容</span>
-            <button type="button" class="btn-text-reset" id="clear-filters-btn" onclick="resetFilters()" style="display: none;">
-              清除篩選條件
+              重設篩選
             </button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Main Project Directory Grid -->
-    <main aria-label="子專案導覽卡片列表">
-      <div class="dossier-bar">
-        <div class="dossier-bar-left">
-          <span class="dossier-pill">DIRECTORY</span>
-          <span class="dossier-meta">SUBPROJECTS UNDER ./NoteBookLM/</span>
+      <section class="cards-section" aria-label="專案卡片列表">
+        <div id="cards-container" class="card-grid"></div>
+
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </div>
+          <h2 class="empty-title">找不到符合條件的專案</h2>
+          <p class="empty-desc" id="empty-desc">
+            目前沒有符合搜尋關鍵字或分類標籤的頁面，請嘗試調整關鍵字或清除篩選條件。
+          </p>
+          <button type="button" class="btn-primary" onclick="resetAllFilters()">
+            顯示全部專案
+          </button>
         </div>
-        <span class="dossier-meta-zh">點擊卡片可展開導讀重點，或直接前往對應子頁面</span>
-      </div>
-
-      <div class="card-grid" id="project-grid"></div>
-
-      <div class="empty-state" id="empty-state">
-        <h3>找不到符合條件的子專案</h3>
-        <p>目前的搜尋關鍵字或分類標籤沒有對應的項目。您可以重設篩選條件，或於下方工作台新增擴充專案。</p>
-        <button type="button" class="btn-primary-action" onclick="resetFilters()">顯示全部專案</button>
-      </div>
+      </section>
     </main>
 
-    <!-- GitHub Pages Structure & Extensible Registry Workbench -->
-    <section id="extension-workbench" aria-label="GitHub Pages 目錄結構與擴充預留設定">
-      <div class="dossier-bar">
-        <div class="dossier-bar-left">
-          <span class="dossier-pill">EXTENSIBLE ARCHITECTURE</span>
-          <span class="dossier-meta">DEPLOYMENT &amp; REGISTRY BUILDER</span>
-        </div>
-        <span class="dossier-meta-zh">預留擴充結構：可即時預覽新增專案並產生程式碼設定</span>
-      </div>
-
-      <div class="workbench-grid">
-        <!-- Directory Tree & Deployment Guide -->
-        <aside class="aside-box">
-          <div>
-            <h2 class="section-title">GitHub Pages 目錄配置說明</h2>
-            <p class="section-sub">
-              本入口頁全部採用相對於根目錄的 <code>NoteBookLM/...</code> 路徑，無論部署於 <code>username.github.io/repo/</code> 或自訂網域皆可正常導覽。
-            </p>
-          </div>
-
-          <pre class="code-block" id="directory-tree-preview"></pre>
-
-          <div>
-            <h3 class="detail-heading">擴充新網頁的三個步驟</h3>
-            <ol class="detail-list">
-              <li>將新的子專案 HTML 檔案放入儲存庫的 <strong>NoteBookLM/</strong> 資料夾中。</li>
-              <li>使用右側表單測試新增效果，或複製產生的設定物件貼入本頁原始碼的 <code>PROJECTS</code> 陣列。</li>
-              <li>提交（commit &amp; push）至 GitHub Pages 分支，搜尋與分類標籤會自動同步更新。</li>
-            </ol>
-          </div>
-        </aside>
-
-        <!-- Interactive Project Expansion Builder -->
-        <div class="aside-box">
-          <div>
-            <h2 class="section-title">擴充項目預覽與設定碼產生器</h2>
-            <p class="section-sub">
-              填入新網頁資訊即可立即在上方卡片區預覽，並於下方產生可直接貼入 <code>index.html</code> 的設定片段。
-            </p>
-          </div>
-
-          <div class="form-grid-2">
-            <div class="field-group">
-              <label class="field-label" for="new-title">專案名稱</label>
-              <input id="new-title" class="text-input" type="text" placeholder="例如：原子習慣讀書筆記">
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="new-category">分類標籤</label>
-              <select id="new-category" class="select-input">
-                <option value="閱讀與信仰">閱讀與信仰</option>
-                <option value="旅遊規劃">旅遊規劃</option>
-                <option value="投資交易">投資交易</option>
-                <option value="知識筆記">知識筆記</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-grid-2">
-            <div class="field-group">
-              <label class="field-label" for="new-filename">NoteBookLM/ 檔名或子路徑</label>
-              <input id="new-filename" class="text-input" type="text" placeholder="例如：原子習慣.html 或 atomic-habits/index.html">
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="new-tags">關鍵字標籤（以逗號分隔）</label>
-              <input id="new-tags" class="text-input" type="text" placeholder="例如：習慣養成, 行為設計, 讀書摘要">
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="new-subtitle">副標題</label>
-            <input id="new-subtitle" class="text-input" type="text" placeholder="例如：每天進步 1% 的系統化行動指南">
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="new-summary">專案摘要說明</label>
-            <textarea id="new-summary" class="textarea-input" placeholder="簡述此子專案的內容重點與適用情境..."></textarea>
-          </div>
-
-          <div class="form-actions-row">
-            <button type="button" class="btn-primary-action" onclick="addExtensionProject()">加入卡片預覽並產生設定</button>
-            <button type="button" class="btn-secondary" id="reset-projects-btn" onclick="resetCustomProjects(this)">重設為預設 3 項專案</button>
-            <span class="inline-feedback" id="builder-feedback" role="status" aria-live="polite"></span>
-          </div>
-
-          <div class="field-group">
-            <div class="snippet-header-row">
-              <span class="field-label" id="config-snippet-label">可貼入原始碼 PROJECTS 陣列的設定片段</span>
-              <button type="button" class="btn-copy-path" id="copy-snippet-btn" onclick="copyConfigSnippet(this)">複製設定碼</button>
-            </div>
-            <pre class="code-block" id="config-snippet" aria-labelledby="config-snippet-label"></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <footer class="portal-footer">
-      <div>NoteBookLM 知識專案入口網 · 專為 GitHub Pages 靜態目錄結構設計</div>
-      <div>資料來源參考：《聖經活用手冊：新舊約文本解析、應用與教學》（利蘭・萊肯、菲力・萊肯、詹姆斯・威霍特著，校園書房出版社）</div>
+      <p class="footer-note">
+        資料來源設定：<span class="footer-code">const projects = [...]</span>（編輯原始碼中的設定陣列即可動態增減頁面）
+      </p>
+      <p class="footer-note" id="footer-updated">GitHub Pages 靜態入口頁面</p>
     </footer>
   </div>
 
   <script>
-    /**
-     * =========================================================================
-     * PROJECTS REGISTRY（擴充其他網頁項目時，只需在此陣列新增一筆物件即可）
-     * =========================================================================
-     * 欄位說明：
-     * - id: 唯一識別碼
-     * - index: 顯示編號（01, 02, ...）
-     * - title: 專案主標題
-     * - subtitle: 副標題
-     * - category: 分類標籤（用於頂部分類按鈕導覽）
-     * - flatPath: 平放檔案模式路徑（相對於根目錄 NoteBookLM/）
-     * - folderPath: 資料夾模式路徑（相對於根目錄 NoteBookLM/）
-     * - status: 狀態標籤
-     * - summary: 卡片簡介
-     * - metrics: 關鍵結構指標（陣列）
-     * - tags: 關鍵字標籤（陣列，支援搜尋與點擊快篩）
-     * - highlights: 展開導覽摘要後的條列重點（陣列，支援 <strong> 標記）
-     */
-    const DEFAULT_PROJECTS = [
+    /* ==========================================================================
+       1. 入口頁面基本設定 (Portal Configuration)
+       可依需求修改頁首標語、主標題與副標題文字。
+       ========================================================================== */
+    const portalConfig = {
+      eyebrow: `NoteBookLM 知識庫`,
+      title: `個人知識庫與專題入口`,
+      subtitle: `彙整研讀指南、旅遊紀錄與投資筆記的互動式靜態頁面索引，支援關鍵字即時檢索與分類篩選。`
+    };
+
+    /* ==========================================================================
+       2. 專案資料陣列設定區 (Projects Data Array)
+       --------------------------------------------------------------------------
+       【如何新增、修改或刪除頁面？】
+       只要編輯下方 `projects` 陣列即可，頁面卡片、分類篩選標籤與統計數字皆會自動生成。
+
+       欄位說明：
+       - title       (必填) 卡片顯示標題
+       - url         (必填) 頁面相對路徑或連結，例如 `NoteBookLM/example.html`
+       - category    (必填) 分類標籤名稱；新增不同分類時，上方篩選列會自動產生新按鈕
+       - description (必填) 卡片簡短說明
+       - icon        (選填) SVG 圖示代號，可選：
+                            `book`     (書本／研讀指南)
+                            `compass`  (羅盤／旅遊紀錄)
+                            `trending` (趨勢線／投資交易)
+                            `code`     (程式碼／技術筆記)
+                            `layers`   (圖層／系統架構)
+                            `file`     (文件／預設圖示)
+       - tags        (選填) 補充標籤陣列，例如 [`文學結構`, `導讀`]
+       - tone        (選填) 圖示底色主題：`blue` | `orange` | `green` | `purple`（省略時自動依分類配色）
+
+       【快速新增範本】（複製以下物件並貼到陣列尾端，記得在前一筆大括號後加逗號）：
+       ,
+       {
+         title: `新專題名稱`,
+         url: `NoteBookLM/new-project.html`,
+         category: `專題筆記`,
+         description: `簡短描述這個 NoteBookLM 頁面的核心內容`,
+         icon: `file`,
+         tags: [`關鍵詞一`, `關鍵詞二`]
+       }
+       ========================================================================== */
+    const projects = [
       {
-        id: `bible-handbook`,
-        index: `01`,
-        title: `聖經使用手冊（聖經活用指南）`,
-        subtitle: `《聖經活用手冊：新舊約文本解析、應用與教學》研讀專案`,
-        category: `閱讀與信仰`,
-        flatPath: `NoteBookLM/聖經使用手冊.html`,
-        folderPath: `NoteBookLM/bible-handbook/index.html`,
-        status: `已建置 · 完整導覽`,
-        summary: `利蘭・萊肯（Leland Ryken）、菲力・萊肯與詹姆斯・威霍特合著（校園書房出版社）。不同於偏重作者與年代考據的傳統導論，本書結合「歷史、文學、神學」三大動力與「雙焦點閱讀法」，以 36 篇專文及新舊約各卷導覽，幫助讀者「把上帝當主角」，從舊約到新約不漏接地讀懂整本聖經的救恩故事。`,
-        metrics: [
-          `全書架構：1,189 章 · 31,095 節`,
-          `專文與圖表：36 篇專文 · 11 圖 · 12 表`,
-          `核心方法：文學體裁 × 雙焦點閱讀`
-        ],
-        tags: [`文學分析`, `雙焦點閱讀`, `新舊約整合`, `把上帝當主角`, `查經教學`],
-        highlights: [
-          `<strong>雙焦點（Bifocal）閱讀法</strong>：先進入聖經文本的原始世界與文學體裁，再透過那扇窗回望自己的處境，讓「真（歷史）、善（神學）、美（文學）」彼此整合。`,
-          `<strong>四大核心目的</strong>：啟示性目的（認識上帝）、救恩性目的（因信基督得救的智慧，提後三15）、實踐性目的（腳前的燈與路上的光）與教養性目的。`,
-          `<strong>文學體裁導讀實例</strong>：涵蓋敘事的 U 字形救贖情節、詩篇四種平行結構法（同義／反義／綜合／高潮）、傳道書「日光之下」與「日光之上」的對比，以及利未記神聖四類別。`,
-          `<strong>華人與海外牧長肯定</strong>：王文基、曾思瀚、劉加恩、陳鳳翔及巴刻（J. I. Packer）、畢哲思（Jerry Bridges）等人推薦，譽為「授人以漁」的研經教學瑰寶。`
-        ]
+        title: `聖經使用手冊`,
+        url: `NoteBookLM/Ryken's.Bible.Handbook.html`,
+        category: `研讀指南`,
+        description: `聖經活用與結構研讀指南`,
+        icon: `book`,
+        tone: `blue`,
+        tags: [`文學體裁`, `結構解析`, `救恩脈絡`]
       },
       {
-        id: `iceland-trip`,
-        index: `02`,
         title: `冰島行`,
-        subtitle: `冰島環島行程路線、自然地貌與行前整備指南`,
-        category: `旅遊規劃`,
-        flatPath: `NoteBookLM/冰島行.html`,
-        folderPath: `NoteBookLM/iceland-trip/index.html`,
-        status: `已建置 · 行程導覽`,
-        summary: `彙整冰島旅遊規劃之路線脈絡、沿途地理與地貌景觀重點，以及行前交通、天候、自駕注意事項與裝備檢核清單的專題網頁。適合作為出發前統整與旅途中隨時查閱的隨身導覽手冊。`,
-        metrics: [
-          `主題定位：環島動線與地景指南`,
-          `實用模組：交通 · 天候 · 裝備檢核`
-        ],
-        tags: [`自駕環島`, `自然地貌`, `行前檢核`, `旅遊筆記`],
-        highlights: [
-          `<strong>行程與區域動線</strong>：依天數與地理區段整理主要景點節奏，快速掌握行車距離與停留重點。`,
-          `<strong>自然環境與天候提醒</strong>：彙整冰島多變氣候、日照變化與路況資訊，協助提前規劃應變方案。`,
-          `<strong>行前準備清單</strong>：整合自駕規範、分層保暖穿著與隨身必備物品檢核，點選下方連結即可查閱完整網頁內容。`
-        ]
+        url: `NoteBookLM/iceland.html`,
+        category: `旅遊紀錄`,
+        description: `冰島行程與旅遊筆記`,
+        icon: `compass`,
+        tone: `green`,
+        tags: [`行程規劃`, `景點筆記`]
       },
       {
-        id: `trading-for-a-living-2`,
-        index: `03`,
         title: `以交易為生 II`,
-        subtitle: `交易心理紀律、資金控管與實戰系統研讀筆記`,
+        url: `NoteBookLM/The.New.Sell.and.Sell.Short.html`,
         category: `投資交易`,
-        flatPath: `NoteBookLM/以交易為生II.html`,
-        folderPath: `NoteBookLM/trading-for-a-living-2/index.html`,
-        status: `已建置 · 策略筆記`,
-        summary: `整理《以交易為生 II》核心交易架構與實務原則的互動研讀專題，聚焦於交易者心理情緒管理、風險與資金控管紀律、市場結構判讀以及交易紀錄覆盤流程，建立可長期執行的決策檢核框架。`,
-        metrics: [
-          `核心支柱：心理紀律 · 市場分析 · 資金管理`,
-          `應用場景：盤前檢核與盤後覆盤`
-        ],
-        tags: [`交易心理`, `資金控管`, `風險管理`, `系統化筆記`],
-        highlights: [
-          `<strong>交易心理與紀律</strong>：辨識常見的認知偏誤與情緒陷阱，建立機械化執行訊號的內在紀律。`,
-          `<strong>風險控管與部位管理</strong>：整理單筆風險上限、停損設定原則與資金曲線保護機制。`,
-          `<strong>交易日誌與覆盤制度</strong>：透過進出場紀錄追蹤決策品質，完整筆記圖解與檢核表請開啟對應子頁面檢視。`
-        ]
+        description: `交易策略與做空指南`,
+        icon: `trending`,
+        tone: `orange`,
+        tags: [`交易策略`, `風險控管`]
       }
-      /*
-       * 【預留擴充範本】未來新增專案時，請取消註解並修改以下內容：
-       * ,{
-       *   id: `new-project-slug`,
-       *   index: `04`,
-       *   title: `新專案標題`,
-       *   subtitle: `副標題說明`,
-       *   category: `知識筆記`,
-       *   flatPath: `NoteBookLM/新專案檔名.html`,
-       *   folderPath: `NoteBookLM/new-project-slug/index.html`,
-       *   status: `已建置`,
-       *   summary: `專案核心內容簡介...`,
-       *   metrics: [`亮點指標一`, `亮點指標二`],
-       *   tags: [`標籤一`, `標籤二`],
-       *   highlights: [`<strong>重點一</strong>：說明文字...`]
-       * }
-       */
     ];
 
-    let projects = DEFAULT_PROJECTS.slice();
-    let activeCategory = `全部`;
-    let searchQuery = ``;
-    let pathMode = `flat`; // 'flat' or 'folder'
-    const expandedDetails = new Set();
+    /* ==========================================================================
+       3. 內建簡潔 SVG 圖示庫 (無 Emoji，符合 Material 風格線條圖示)
+       ========================================================================== */
+    const ICONS = {
+      book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path><path d="M8 7h8"></path><path d="M8 11h6"></path></svg>`,
+      compass: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>`,
+      trending: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>`,
+      code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
+      layers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>`,
+      file: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`
+    };
+
+    const ARROW_RIGHT_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
+    const CHECK_SVG = `<svg class="chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+    const TONE_PALETTE = [`blue`, `green`, `orange`, `purple`];
+
+    /* ==========================================================================
+       4. 應用程式狀態與核心渲染邏輯 (無需修改下方程式碼)
+       ========================================================================== */
+    const state = {
+      query: ``,
+      category: `全部`,
+      sortBy: `default`,
+      viewMode: `grid`
+    };
 
     function escapeHtml(str) {
       return String(str)
@@ -1179,541 +1171,308 @@
         .replace(/'/g, `&#39;`);
     }
 
-    function getProjectPath(project) {
-      if (pathMode === `folder`) {
-        return project.folderPath || project.flatPath;
-      }
-      return project.flatPath || project.folderPath;
-    }
-
-    function getAllCategories() {
+    function getUniqueCategories() {
       const counts = new Map();
-      projects.forEach(function (p) {
-        counts.set(p.category, (counts.get(p.category) || 0) + 1);
+      projects.forEach((item) => {
+        const cat = (item.category || `未分類`).trim();
+        counts.set(cat, (counts.get(cat) || 0) + 1);
       });
       return counts;
     }
 
-    function getPopularTags() {
-      const tagSet = [];
-      projects.forEach(function (p) {
-        (p.tags || []).forEach(function (tag) {
-          if (!tagSet.includes(tag)) {
-            tagSet.push(tag);
+    function getCategoryTone(category, explicitTone, index) {
+      if (explicitTone && TONE_PALETTE.includes(explicitTone)) {
+        return explicitTone;
+      }
+      const categories = Array.from(getUniqueCategories().keys());
+      const catIndex = categories.indexOf(category);
+      const safeIndex = catIndex >= 0 ? catIndex : index;
+      return TONE_PALETTE[safeIndex % TONE_PALETTE.length];
+    }
+
+    function getFilteredProjects() {
+      const normalizedQuery = state.query.trim().toLowerCase();
+
+      const filtered = projects
+        .map((item, originalIndex) => ({ ...item, originalIndex }))
+        .filter((item) => {
+          const itemCategory = (item.category || `未分類`).trim();
+          if (state.category !== `全部` && itemCategory !== state.category) {
+            return false;
           }
+          if (!normalizedQuery) {
+            return true;
+          }
+          const searchable = [
+            item.title || ``,
+            itemCategory,
+            item.description || ``,
+            item.url || ``,
+            Array.isArray(item.tags) ? item.tags.join(` `) : ``
+          ]
+            .join(` `)
+            .toLowerCase();
+          return searchable.includes(normalizedQuery);
         });
-      });
-      return tagSet.slice(0, 10);
-    }
 
-    function matchesSearch(project, query) {
-      if (!query) return true;
-      const q = query.trim().toLowerCase();
-      if (!q) return true;
-      const haystack = [
-        project.title,
-        project.subtitle,
-        project.category,
-        project.summary,
-        getProjectPath(project),
-        (project.tags || []).join(` `),
-        (project.metrics || []).join(` `)
-      ].join(` `).toLowerCase();
-      return haystack.includes(q);
-    }
-
-    function shouldShowExpansionSlot() {
-      if (activeCategory === `擴充預留`) return true;
-      if (activeCategory !== `全部`) return false;
-      if (!searchQuery.trim()) return true;
-      const q = searchQuery.trim().toLowerCase();
-      return `預留擴充新增未來 notebooklm`.includes(q) || q.includes(`擴充`) || q.includes(`預留`);
-    }
-
-    function updateKpis() {
-      const activeCountEl = document.getElementById(`kpi-active-count`);
-      const catCountEl = document.getElementById(`kpi-category-count`);
-      const pathPatternEl = document.getElementById(`kpi-path-pattern`);
-      const mastheadEl = document.getElementById(`masthead-count`);
-
-      const catCount = getAllCategories().size;
-      const paddedProjects = String(projects.length).padStart(2, `0`);
-      const paddedCats = String(catCount).padStart(2, `0`);
-
-      if (activeCountEl) activeCountEl.textContent = paddedProjects;
-      if (catCountEl) catCountEl.textContent = paddedCats;
-      if (pathPatternEl) {
-        pathPatternEl.textContent = pathMode === `folder` ? `NoteBookLM/<slug>/index.html` : `NoteBookLM/*.html`;
+      if (state.sortBy === `title`) {
+        filtered.sort((a, b) =>
+          (a.title || ``).localeCompare(b.title || ``, `zh-Hant-TW`)
+        );
+      } else if (state.sortBy === `category`) {
+        filtered.sort((a, b) => {
+          const catCmp = (a.category || ``).localeCompare(
+            b.category || ``,
+            `zh-Hant-TW`
+          );
+          if (catCmp !== 0) return catCmp;
+          return (a.title || ``).localeCompare(b.title || ``, `zh-Hant-TW`);
+        });
       }
-      if (mastheadEl) {
-        mastheadEl.textContent = `INDEX: ${paddedProjects} ACTIVE + EXTENSIBLE`;
-      }
+
+      return filtered;
     }
 
-    function renderCategoryBar() {
-      const container = document.getElementById(`category-bar`);
+    function renderCategoryChips() {
+      const container = document.getElementById(`category-chips`);
       if (!container) return;
 
-      const catCounts = getAllCategories();
-      const totalWithSlot = projects.length + 1;
-
-      const items = [{ name: `全部`, count: totalWithSlot }];
-      catCounts.forEach(function (count, name) {
-        items.push({ name: name, count: count });
-      });
-      items.push({ name: `擴充預留`, count: 1 });
-
-      container.innerHTML = items.map(function (item) {
-        const isActive = activeCategory === item.name;
-        const safeName = escapeHtml(item.name);
-        return `<button type="button" class="cat-btn${isActive ? ` is-active` : ``}" role="tab" aria-selected="${isActive ? `true` : `false`}" data-category="${safeName}" onclick="setCategory(this.dataset.category)">
-          <span>${safeName}</span>
-          <span class="cat-count">${item.count}</span>
-        </button>`;
-      }).join(``);
-    }
-
-    function renderTagCloud() {
-      const container = document.getElementById(`tag-cloud`);
-      if (!container) return;
-
-      const tags = getPopularTags();
-      const qLower = searchQuery.trim().toLowerCase();
-      const chipsHtml = tags.map(function (tag) {
-        const isActive = qLower === tag.toLowerCase();
-        const safeTag = escapeHtml(tag);
-        return `<button type="button" class="keyword-chip${isActive ? ` is-active` : ``}" data-tag="${safeTag}" onclick="toggleTagFilter(this.dataset.tag)">#${safeTag}</button>`;
-      }).join(``);
-
-      container.innerHTML = `<span class="tag-cloud-label">熱門標籤快篩：</span>${chipsHtml}`;
-    }
-
-    function renderDirectoryTree() {
-      const treeEl = document.getElementById(`directory-tree-preview`);
-      if (!treeEl) return;
-
-      const lines = [
-        `/ (GitHub Pages Root)`,
-        `├── index.html                  ← 本入口導覽網頁`,
-        `└── NoteBookLM/`
+      const categoryCounts = getUniqueCategories();
+      const chipsData = [
+        { name: `全部`, count: projects.length }
       ];
-
-      projects.forEach(function (p) {
-        const rel = getProjectPath(p).replace(/^NoteBookLM\//, ``);
-        lines.push(`    ├── ${rel.padEnd(24, ` `)} ← ${p.index} ${p.title}`);
+      categoryCounts.forEach((count, name) => {
+        chipsData.push({ name, count });
       });
 
-      const placeholder = pathMode === `folder` ? `<new-project>/index.html` : `<新專案>.html`;
-      lines.push(`    └── ${placeholder.padEnd(24, ` `)} ← 未來擴充預留位置`);
-
-      treeEl.textContent = lines.join(`\n`);
+      container.innerHTML = chipsData
+        .map((chip) => {
+          const isActive = state.category === chip.name;
+          const safeName = escapeHtml(chip.name);
+          return `
+            <button
+              type="button"
+              class="filter-chip"
+              data-category="${safeName}"
+              aria-pressed="${isActive ? `true` : `false`}"
+              onclick="selectCategory(this.dataset.category)"
+            >
+              ${CHECK_SVG}
+              <span>${safeName}</span>
+              <span class="chip-count">${chip.count}</span>
+            </button>
+          `;
+        })
+        .join(``);
     }
 
-    function renderConfigSnippet(customProject) {
-      const snippetEl = document.getElementById(`config-snippet`);
-      if (!snippetEl) return;
-
-      const sample = customProject || {
-        id: `next-notebook-project`,
-        index: String(projects.length + 1).padStart(2, `0`),
-        title: `新子專案名稱`,
-        subtitle: `子專案副標題說明`,
-        category: `知識筆記`,
-        flatPath: `NoteBookLM/新子專案.html`,
-        folderPath: `NoteBookLM/next-notebook-project/index.html`,
-        status: `已建置`,
-        summary: `請填寫此 NotebookLM 專案網頁的內容簡介。`,
-        metrics: [`主題架構：自訂模組`],
-        tags: [`新標籤`, `NotebookLM`],
-        highlights: [`<strong>閱讀重點</strong>：補充此專案的導覽摘要。`]
-      };
-
-      snippetEl.textContent = JSON.stringify(sample, null, 2);
-    }
-
-    function renderProjectGrid() {
-      const grid = document.getElementById(`project-grid`);
+    function renderCards() {
+      const container = document.getElementById(`cards-container`);
       const emptyState = document.getElementById(`empty-state`);
-      const counterEl = document.getElementById(`result-counter`);
-      const clearBtn = document.getElementById(`clear-filters-btn`);
-      if (!grid) return;
+      const emptyDesc = document.getElementById(`empty-desc`);
+      const resultsSummary = document.getElementById(`results-summary`);
+      const resetBtn = document.getElementById(`reset-filters-btn`);
+      const statTotal = document.getElementById(`stat-total`);
+      const statCategories = document.getElementById(`stat-categories`);
+      const statVisible = document.getElementById(`stat-visible`);
 
-      const filtered = projects.filter(function (p) {
-        const catOk = activeCategory === `全部` || p.category === activeCategory;
-        return catOk && matchesSearch(p, searchQuery);
-      });
+      if (!container) return;
 
-      const showSlot = shouldShowExpansionSlot();
-      const totalVisible = filtered.length + (showSlot ? 1 : 0);
-      const totalAll = projects.length + 1;
+      const filtered = getFilteredProjects();
+      const categoryCounts = getUniqueCategories();
+      const hasActiveFilter =
+        state.query.trim().length > 0 || state.category !== `全部`;
 
-      if (counterEl) {
-        counterEl.textContent = `顯示 ${totalVisible} / ${totalAll} 項內容`;
+      if (statTotal) statTotal.textContent = String(projects.length);
+      if (statCategories) statCategories.textContent = String(categoryCounts.size);
+      if (statVisible) statVisible.textContent = String(filtered.length);
+
+      if (resultsSummary) {
+        resultsSummary.textContent = `顯示 ${filtered.length} / ${projects.length} 份專案`;
+      }
+      if (resetBtn) {
+        resetBtn.hidden = !hasActiveFilter;
+      }
+
+      if (state.viewMode === `list`) {
+        container.classList.add(`is-list`);
+      } else {
+        container.classList.remove(`is-list`);
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = ``;
+        if (emptyState) emptyState.hidden = false;
+        if (emptyDesc) {
+          const queryText = state.query.trim();
+          if (queryText && state.category !== `全部`) {
+            emptyDesc.textContent = `在「${state.category}」分類中，找不到包含「${queryText}」的專案頁面。`;
+          } else if (queryText) {
+            emptyDesc.textContent = `找不到包含「${queryText}」的專案頁面，請嘗試其他關鍵字。`;
+          } else {
+            emptyDesc.textContent = `「${state.category}」分類目前尚未收錄任何頁面。`;
+          }
+        }
+        return;
+      }
+
+      if (emptyState) emptyState.hidden = true;
+
+      container.innerHTML = filtered
+        .map((item, idx) => {
+          const title = escapeHtml(item.title || `未命名專案`);
+          const category = escapeHtml((item.category || `未分類`).trim());
+          const description = escapeHtml(item.description || ``);
+          const rawUrl = item.url || `#`;
+          const safeHref = escapeHtml(encodeURI(rawUrl));
+          const displayPath = escapeHtml(rawUrl);
+          const iconSvg = ICONS[item.icon] || ICONS.file;
+          const tone = getCategoryTone(
+            (item.category || `未分類`).trim(),
+            item.tone,
+            item.originalIndex
+          );
+          const tagsHtml =
+            Array.isArray(item.tags) && item.tags.length > 0
+              ? `<div class="card-tags">${item.tags
+                  .map((t) => `<span class="tag-pill">${escapeHtml(t)}</span>`)
+                  .join(``)}</div>`
+              : ``;
+
+          return `
+            <div class="card-wrapper">
+              <article class="project-card" style="animation-delay: ${Math.min(idx * 45, 280)}ms;">
+                <div class="card-top">
+                  <div class="card-icon-badge tone-${tone}">
+                    ${iconSvg}
+                  </div>
+                  <span class="category-badge">${category}</span>
+                </div>
+                <div class="card-body">
+                  <h2 class="card-title">
+                    <a class="card-link" href="${safeHref}">${title}</a>
+                  </h2>
+                  <p class="card-desc">${description}</p>
+                  ${tagsHtml}
+                </div>
+                <div class="card-footer">
+                  <span class="card-path" title="${displayPath}">${displayPath}</span>
+                  <span class="card-action" aria-hidden="true">
+                    <span>開啟筆記</span>
+                    ${ARROW_RIGHT_SVG}
+                  </span>
+                </div>
+              </article>
+            </div>
+          `;
+        })
+        .join(``);
+    }
+
+    function handleSearchInput(value) {
+      state.query = value;
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (clearBtn) {
+        clearBtn.hidden = value.length === 0;
+      }
+      renderCards();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById(`search-input`);
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      state.query = ``;
+      if (input) {
+        input.value = ``;
+        input.focus();
       }
       if (clearBtn) {
-        const hasFilter = activeCategory !== `全部` || searchQuery.trim().length > 0;
-        clearBtn.style.display = hasFilter ? `inline-flex` : `none`;
+        clearBtn.hidden = true;
       }
+      renderCards();
+    }
 
-      if (totalVisible === 0) {
-        grid.innerHTML = ``;
-        if (emptyState) emptyState.classList.add(`is-visible`);
-        return;
+    function selectCategory(categoryName) {
+      state.category = categoryName || `全部`;
+      renderCategoryChips();
+      renderCards();
+    }
+
+    function handleSortChange(sortValue) {
+      state.sortBy = sortValue || `default`;
+      renderCards();
+    }
+
+    function setViewMode(mode) {
+      state.viewMode = mode === `list` ? `list` : `grid`;
+      const gridBtn = document.getElementById(`view-grid-btn`);
+      const listBtn = document.getElementById(`view-list-btn`);
+      if (gridBtn) {
+        gridBtn.setAttribute(
+          `aria-pressed`,
+          state.viewMode === `grid` ? `true` : `false`
+        );
       }
-      if (emptyState) emptyState.classList.remove(`is-visible`);
-
-      const cardsHtml = filtered.map(function (p) {
-        const currentPath = getProjectPath(p);
-        const isOpen = expandedDetails.has(p.id);
-
-        const metricsHtml = (p.metrics || []).map(function (m) {
-          return `<span class="card-metric-item">${escapeHtml(m)}</span>`;
-        }).join(``);
-
-        const tagsHtml = (p.tags || []).map(function (tag) {
-          const safeTag = escapeHtml(tag);
-          return `<button type="button" class="card-tag-btn" data-tag="${safeTag}" onclick="toggleTagFilter(this.dataset.tag)">#${safeTag}</button>`;
-        }).join(``);
-
-        const highlightsHtml = (p.highlights || []).map(function (h) {
-          return `<li>${h}</li>`;
-        }).join(``);
-
-        return `
-          <div class="card-wrapper">
-            <article class="project-card" data-project-id="${escapeHtml(p.id)}">
-              <div class="card-top-meta">
-                <div class="card-top-left">
-                  <span class="index-num">${escapeHtml(p.index)}</span>
-                  <span class="category-badge">${escapeHtml(p.category)}</span>
-                </div>
-                <span class="status-badge">${escapeHtml(p.status)}</span>
-              </div>
-
-              <div>
-                <h2 class="card-title">${escapeHtml(p.title)}</h2>
-                <p class="card-subtitle">${escapeHtml(p.subtitle)}</p>
-              </div>
-
-              <p class="card-summary">${escapeHtml(p.summary)}</p>
-
-              ${metricsHtml ? `<div class="card-metrics">${metricsHtml}</div>` : ``}
-
-              <div class="card-tags">${tagsHtml}</div>
-
-              <div class="path-box" aria-label="子專案檔案路徑">
-                <code class="path-code">${escapeHtml(currentPath)}</code>
-                <button type="button" class="btn-copy-path" data-path="${escapeHtml(currentPath)}" onclick="copyProjectPath(this)">複製路徑</button>
-              </div>
-
-              <div class="card-detail-drawer${isOpen ? ` is-open` : ``}" data-detail-id="${escapeHtml(p.id)}">
-                <h3 class="detail-heading">導覽摘要與內容亮點</h3>
-                <ul class="detail-list">${highlightsHtml}</ul>
-              </div>
-
-              <div class="card-actions">
-                <a class="btn-primary-link" href="${escapeHtml(currentPath)}">
-                  <span>前往專案網頁</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </a>
-                <button type="button" class="btn-secondary" data-toggle-id="${escapeHtml(p.id)}" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleCardDetail(this)">
-                  <span>${isOpen ? `收合摘要` : `導讀重點`}</span>
-                </button>
-              </div>
-            </article>
-          </div>
-        `;
-      }).join(``);
-
-      const nextSlotNum = String(projects.length + 1).padStart(2, `0`) + `+`;
-      const sampleExtPath = pathMode === `folder` ? `NoteBookLM/<new-project>/index.html` : `NoteBookLM/<新專案名稱>.html`;
-
-      const expansionSlotHtml = showSlot ? `
-        <div class="card-wrapper">
-          <article class="project-card is-expansion-slot">
-            <div class="card-top-meta">
-              <div class="card-top-left">
-                <span class="index-num">${nextSlotNum}</span>
-                <span class="category-badge">擴充預留</span>
-              </div>
-              <span class="status-badge is-pending">待新增項目</span>
-            </div>
-
-            <div>
-              <h2 class="card-title">預留擴充子專案槽位</h2>
-              <p class="card-subtitle">模組化結構，隨放隨用</p>
-            </div>
-
-            <p class="card-summary">
-              已預先保留擴充結構。未來您透過 NotebookLM 製作的任何新專題網頁，只需上傳至 GitHub 儲存庫的 <code>NoteBookLM/</code> 目錄，並於 <code>PROJECTS</code> 設定中加入一筆紀錄，即可自動套用搜尋、分類與卡片版面。
-            </p>
-
-            <div class="path-box">
-              <code class="path-code">${escapeHtml(sampleExtPath)}</code>
-              <span class="dossier-meta">SLOT READY</span>
-            </div>
-
-            <div class="card-actions">
-              <button type="button" class="btn-primary-action btn-flex-fill" onclick="scrollToWorkbench()">
-                <span>前往擴充設定工作台</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="12" y1="5" x2="12" y2="19"></line>
-                  <polyline points="19 12 12 19 5 12"></polyline>
-                </svg>
-              </button>
-            </div>
-          </article>
-        </div>
-      ` : ``;
-
-      grid.innerHTML = cardsHtml + expansionSlotHtml;
+      if (listBtn) {
+        listBtn.setAttribute(
+          `aria-pressed`,
+          state.viewMode === `list` ? `true` : `false`
+        );
+      }
+      renderCards();
     }
 
-    function renderAll() {
-      updateKpis();
-      renderCategoryBar();
-      renderTagCloud();
-      renderProjectGrid();
-      renderDirectoryTree();
-    }
+    function resetAllFilters() {
+      state.query = ``;
+      state.category = `全部`;
+      state.sortBy = `default`;
 
-    function handleSearchInput(val) {
-      searchQuery = val || ``;
-      renderTagCloud();
-      renderProjectGrid();
-    }
-
-    function handlePathModeChange(mode) {
-      pathMode = mode === `folder` ? `folder` : `flat`;
-      renderAll();
-    }
-
-    function setCategory(cat) {
-      activeCategory = cat || `全部`;
-      renderCategoryBar();
-      renderProjectGrid();
-    }
-
-    function toggleTagFilter(tag) {
       const input = document.getElementById(`search-input`);
-      if (searchQuery.trim().toLowerCase() === tag.toLowerCase()) {
-        searchQuery = ``;
-      } else {
-        searchQuery = tag;
-        activeCategory = `全部`;
-      }
-      if (input) input.value = searchQuery;
-      renderCategoryBar();
-      renderTagCloud();
-      renderProjectGrid();
-    }
-
-    function resetFilters() {
-      activeCategory = `全部`;
-      searchQuery = ``;
-      const input = document.getElementById(`search-input`);
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      const sortSelect = document.getElementById(`sort-select`);
       if (input) input.value = ``;
-      renderCategoryBar();
-      renderTagCloud();
-      renderProjectGrid();
+      if (clearBtn) clearBtn.hidden = true;
+      if (sortSelect) sortSelect.value = `default`;
+
+      renderCategoryChips();
+      renderCards();
     }
 
-    function toggleCardDetail(btn) {
-      if (!btn) return;
-      const id = btn.dataset.toggleId;
-      if (!id) return;
-      if (expandedDetails.has(id)) {
-        expandedDetails.delete(id);
-      } else {
-        expandedDetails.add(id);
+    function initPortal() {
+      const eyebrowEl = document.getElementById(`portal-eyebrow`);
+      const titleEl = document.getElementById(`portal-title`);
+      const subtitleEl = document.getElementById(`portal-subtitle`);
+
+      if (eyebrowEl && portalConfig.eyebrow) {
+        eyebrowEl.textContent = portalConfig.eyebrow;
       }
-      renderProjectGrid();
-    }
+      if (titleEl && portalConfig.title) {
+        titleEl.textContent = portalConfig.title;
+      }
+      if (subtitleEl && portalConfig.subtitle) {
+        subtitleEl.textContent = portalConfig.subtitle;
+      }
 
-    function copyTextToClipboard(text, onDone) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () {
-          onDone(true);
-        }).catch(function () {
-          onDone(false);
-        });
-      } else {
-        const ta = document.createElement(`textarea`);
-        ta.value = text;
-        ta.style.position = `fixed`;
-        ta.style.opacity = `0`;
-        document.body.appendChild(ta);
-        ta.select();
-        let ok = false;
-        try {
-          ok = document.execCommand(`copy`);
-        } catch (err) {
-          ok = false;
+      document.addEventListener(`keydown`, function (event) {
+        const searchEl = document.getElementById(`search-input`);
+        if (!searchEl) return;
+        if (
+          event.key === `/` &&
+          document.activeElement !== searchEl &&
+          !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || ``)
+        ) {
+          event.preventDefault();
+          searchEl.focus();
+        } else if (event.key === `Escape` && document.activeElement === searchEl && state.query) {
+          clearSearch();
         }
-        document.body.removeChild(ta);
-        onDone(ok);
-      }
-    }
-
-    function copyProjectPath(btn) {
-      if (!btn) return;
-      const path = btn.dataset.path || ``;
-      copyTextToClipboard(path, function (ok) {
-        if (!ok) return;
-        const original = btn.textContent;
-        btn.textContent = `已複製`;
-        btn.classList.add(`is-copied`);
-        setTimeout(function () {
-          btn.textContent = original;
-          btn.classList.remove(`is-copied`);
-        }, 1600);
       });
+
+      renderCategoryChips();
+      renderCards();
     }
 
-    function copyConfigSnippet(btn) {
-      const snippetEl = document.getElementById(`config-snippet`);
-      if (!btn || !snippetEl) return;
-      copyTextToClipboard(snippetEl.textContent, function (ok) {
-        if (!ok) return;
-        const original = btn.textContent;
-        btn.textContent = `已複製設定碼`;
-        btn.classList.add(`is-copied`);
-        setTimeout(function () {
-          btn.textContent = original;
-          btn.classList.remove(`is-copied`);
-        }, 1600);
-      });
-    }
-
-    function scrollToWorkbench() {
-      const el = document.getElementById(`extension-workbench`);
-      if (el) {
-        el.scrollIntoView({ behavior: `smooth`, block: `start` });
-      }
-      const titleInput = document.getElementById(`new-title`);
-      if (titleInput) {
-        setTimeout(function () { titleInput.focus(); }, 300);
-      }
-    }
-
-    function setBuilderFeedback(msg, isError) {
-      const fb = document.getElementById(`builder-feedback`);
-      if (!fb) return;
-      fb.textContent = msg;
-      if (isError) {
-        fb.classList.add(`is-error`);
-      } else {
-        fb.classList.remove(`is-error`);
-      }
-    }
-
-    function normalizeRelativePath(rawInput, fallbackSlug) {
-      let cleaned = (rawInput || ``).trim().replace(/^\/+/, ``);
-      if (!cleaned) {
-        cleaned = `${fallbackSlug}.html`;
-      }
-      if (!cleaned.startsWith(`NoteBookLM/`)) {
-        cleaned = `NoteBookLM/${cleaned}`;
-      }
-      return cleaned;
-    }
-
-    function addExtensionProject() {
-      const titleEl = document.getElementById(`new-title`);
-      const catEl = document.getElementById(`new-category`);
-      const fileEl = document.getElementById(`new-filename`);
-      const tagsEl = document.getElementById(`new-tags`);
-      const subEl = document.getElementById(`new-subtitle`);
-      const sumEl = document.getElementById(`new-summary`);
-
-      const title = titleEl ? titleEl.value.trim() : ``;
-      const category = catEl ? catEl.value : `知識筆記`;
-      const rawFile = fileEl ? fileEl.value.trim() : ``;
-      const rawTags = tagsEl ? tagsEl.value.trim() : ``;
-      const subtitle = subEl ? subEl.value.trim() : ``;
-      const summary = sumEl ? sumEl.value.trim() : ``;
-
-      if (!title) {
-        setBuilderFeedback(`請先填寫「專案名稱」。`, true);
-        if (titleEl) titleEl.focus();
-        return;
-      }
-
-      const nextIndexNum = projects.length + 1;
-      const slug = `project-${nextIndexNum}`;
-      const normalizedPath = normalizeRelativePath(rawFile, title.replace(/\s+/g, `-`));
-      const folderGuess = normalizedPath.endsWith(`/index.html`)
-        ? normalizedPath
-        : `NoteBookLM/${slug}/index.html`;
-
-      const tags = rawTags
-        ? rawTags.split(/[,，、]/).map(function (t) { return t.trim(); }).filter(Boolean)
-        : [`擴充專案`, category];
-
-      const newProject = {
-        id: `${slug}-${Date.now()}`,
-        index: String(nextIndexNum).padStart(2, `0`),
-        title: title,
-        subtitle: subtitle || `${category}專題導覽頁面`,
-        category: category,
-        flatPath: normalizedPath,
-        folderPath: folderGuess,
-        status: `預覽擴充`,
-        summary: summary || `放置於 ${normalizedPath} 的 NotebookLM 擴充子專案網頁。`,
-        metrics: [`路徑：${normalizedPath}`],
-        tags: tags,
-        highlights: [
-          `<strong>預覽模式提醒</strong>：此卡片為即時擴充預覽，請將下方設定碼複製貼入 <code>index.html</code> 的 <code>PROJECTS</code> 陣列以永久保存。`
-        ]
-      };
-
-      projects.push(newProject);
-      activeCategory = `全部`;
-      searchQuery = ``;
-      const searchEl = document.getElementById(`search-input`);
-      if (searchEl) searchEl.value = ``;
-
-      renderConfigSnippet(newProject);
-      renderAll();
-      setBuilderFeedback(`已加入「${title}」至預覽列表並更新設定碼！`, false);
-
-      if (titleEl) titleEl.value = ``;
-      if (fileEl) fileEl.value = ``;
-      if (tagsEl) tagsEl.value = ``;
-      if (subEl) subEl.value = ``;
-      if (sumEl) sumEl.value = ``;
-    }
-
-    function resetCustomProjects(btn) {
-      if (!btn) return;
-      if (btn.dataset.armed !== `true`) {
-        btn.dataset.armed = `true`;
-        btn.textContent = `再點一次確認重設`;
-        setTimeout(function () {
-          if (btn.dataset.armed === `true`) {
-            btn.dataset.armed = `false`;
-            btn.textContent = `重設為預設 3 項專案`;
-          }
-        }, 3500);
-        return;
-      }
-      btn.dataset.armed = `false`;
-      btn.textContent = `重設為預設 3 項專案`;
-      projects = DEFAULT_PROJECTS.slice();
-      expandedDetails.clear();
-      resetFilters();
-      renderConfigSnippet(null);
-      renderAll();
-      setBuilderFeedback(`已恢復為預設 3 項專案。`, false);
-    }
-
-    document.addEventListener(`DOMContentLoaded`, function () {
-      renderConfigSnippet(null);
-      renderAll();
-    });
+    initPortal();
   </script>
 </body>
 </html>
