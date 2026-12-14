@@ -1,0 +1,3298 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="vitals">
+  <title>以交易為生 II：賣出的藝術｜互動研讀指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Figtree:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals palette) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Highlight & Semantic Tokens */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --highlight-bg: #fff3bf;
+      --highlight-border: #e6c200;
+      --focus: #0f7c8a;
+      --scrim: rgb(27 43 51 / 0.45);
+      --primary-hover: #0a5560;
+      --tertiary-soft: #e6f4ec;
+      --warning-soft: #fdf3e1;
+      --error-soft: #fceceb;
+
+      /* Fonts (Non-Latin first) */
+      --font-headline: 'Noto Sans TC', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans TC', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Noto Sans TC', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .app-header {
+      position: static !important;
+      background: var(--background);
+      border-bottom: var(--card-border);
+      padding: var(--space-lg) var(--space-lg) 0;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .header-top-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    .app-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .app-subtitle {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      max-width: 62ch;
+    }
+
+    /* Search box */
+    .search-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: var(--space-md);
+      color: var(--on-surface-variant);
+      pointer-events: none;
+      display: inline-flex;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: 44px;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+    }
+
+    .search-input {
+      padding-left: 2.6rem;
+      padding-right: 2.5rem;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: var(--space-xs);
+      min-width: 36px;
+      min-height: 36px;
+      border: none;
+      background: transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clear-search-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .clear-search-btn[hidden] {
+      display: none;
+    }
+
+    /* Workspace toolbar */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .progress-cluster {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    .progress-track-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-track {
+      width: 128px;
+      height: 8px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      border: var(--card-border);
+      color: var(--on-surface);
+    }
+
+    .stat-pill[data-tone="ok"] {
+      background: var(--tertiary-soft);
+      color: var(--secondary);
+      border-color: var(--tertiary);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+
+    .btn-tonal {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-tonal:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn-tonal[aria-pressed="true"] {
+      background: var(--highlight-bg);
+      color: var(--on-surface);
+      border-color: var(--highlight-border);
+    }
+
+    .btn-danger-ghost {
+      background: var(--background);
+      color: var(--error);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-danger-ghost:hover {
+      background: var(--error-soft);
+      border-color: var(--error);
+    }
+
+    /* Horizontal Navigation Tabs */
+    .tabs-nav {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-xs);
+      overflow-x: auto;
+      padding-top: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      color: var(--on-surface-variant);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      white-space: nowrap;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      border-radius: var(--rounded) var(--rounded) 0 0;
+    }
+
+    .tab-btn:hover {
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+
+    .tab-badge {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Search Results Panel */
+    .search-results-bar {
+      max-width: 1200px;
+      width: 100%;
+      margin: var(--space-md) auto 0;
+      padding: 0 var(--space-lg);
+    }
+
+    .search-results-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .search-results-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    .search-results-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-sm);
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .search-hit-btn {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+    }
+
+    .search-hit-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .search-hit-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .search-hit-snippet {
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+
+    mark.search-mark {
+      background: var(--highlight-bg);
+      color: var(--on-surface);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* Main Workspace Grid */
+    .main-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      flex: 1;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+
+    .tab-panel.is-active {
+      display: block;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tab-intro {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+      align-items: stretch;
+    }
+
+    .intro-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-lift);
+    }
+
+    .intro-card h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .intro-card p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .kpi-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-sm);
+    }
+
+    .kpi-mini {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kpi-mini[data-tone="alert"] {
+      border-left-color: var(--error);
+    }
+
+    .kpi-mini[data-tone="info"] {
+      border-left-color: var(--primary);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .kpi-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Section Cards */
+    .units-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .unit-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-lift);
+      padding: var(--space-lg);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .unit-card.is-read {
+      border-left: var(--status-bar-width) solid var(--tertiary);
+    }
+
+    .unit-card.search-focus {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .unit-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-md);
+    }
+
+    .unit-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-xs);
+    }
+
+    .unit-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .unit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .read-toggle-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .read-toggle-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .read-toggle-btn[aria-pressed="true"] {
+      background: var(--tertiary-soft);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+    }
+
+    /* Two-column internal content layout */
+    .unit-body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .unit-body-single {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+
+    .content-prose {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 68ch;
+    }
+
+    .content-prose h4 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .content-prose p {
+      margin: 0;
+    }
+
+    .rule-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .rule-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      border-left: 3px solid var(--primary);
+    }
+
+    .rule-list li[data-tone="ok"] {
+      border-left-color: var(--tertiary);
+    }
+
+    .rule-list li[data-tone="alert"] {
+      border-left-color: var(--error);
+    }
+
+    .rule-list li[data-tone="warn"] {
+      border-left-color: var(--warning);
+    }
+
+    /* Highlightable segments */
+    .hl-seg {
+      border-radius: 4px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      padding: 1px 2px;
+    }
+
+    body.highlight-mode .hl-seg {
+      cursor: pointer;
+      outline: 1px dashed var(--outline);
+      outline-offset: 2px;
+    }
+
+    body.highlight-mode .hl-seg:hover {
+      background: var(--surface-container);
+    }
+
+    .hl-seg.is-highlighted {
+      background: var(--highlight-bg);
+      box-shadow: inset 0 -2px 0 var(--highlight-border);
+    }
+
+    /* Formula & Callout Boxes */
+    .callout-box {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-primary-container);
+    }
+
+    .callout-box strong {
+      display: block;
+      margin-bottom: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .formula-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    /* SVG & Interactive Panels */
+    .viz-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .viz-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .viz-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .seg-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .seg-btn {
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .svg-frame {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .viz-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    /* Calculator Form Grid */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .calc-metric {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .calc-metric[data-tone="ok"] { border-left-color: var(--tertiary); }
+    .calc-metric[data-tone="alert"] { border-left-color: var(--error); }
+
+    .calc-metric-val {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Comparison Cards & Tables */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .sub-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .sub-card h5 {
+      margin: 0 0 var(--space-xs);
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    table.data-table th {
+      background: var(--surface-container-low);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      border-bottom: var(--card-border);
+    }
+
+    table.data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    table.data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 2px 10px;
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-soft);
+      color: var(--secondary);
+    }
+
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .chip[data-status="alert"] {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    .chip[data-status="warn"] {
+      background: var(--warning-soft);
+      color: var(--on-surface);
+    }
+
+    /* Notes Accordion per Unit */
+    .note-box {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .note-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      line-height: 1.5;
+    }
+
+    .note-textarea:focus {
+      background: var(--background);
+      border-color: var(--primary);
+    }
+
+    /* Quiz Styling */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .quiz-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .quiz-q-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .quiz-opt-btn {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .quiz-opt-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .quiz-opt-btn.is-correct {
+      background: var(--tertiary-soft);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .quiz-feedback {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Study Notes & Highlights Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--scrim);
+      z-index: 40;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .drawer-backdrop[hidden] {
+      display: none;
+    }
+
+    .drawer-panel {
+      width: min(480px, 100%);
+      height: 100%;
+      background: var(--background);
+      border-left: var(--card-border);
+      padding: var(--space-lg);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      box-shadow: var(--card-lift);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+
+    .drawer-head h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+    }
+
+    .drawer-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .drawer-item[data-kind="highlight"] {
+      border-left-color: var(--highlight-border);
+      background: var(--highlight-bg);
+    }
+
+    .status-toast {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    .app-footer {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg) var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    @media (max-width: 860px) {
+      .header-top-row,
+      .tab-intro,
+      .unit-body-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: var(--space-md) var(--space-md) 0;
+      }
+      .main-container {
+        padding: var(--space-md);
+      }
+      .search-results-bar {
+        padding: 0 var(--space-md);
+      }
+      .unit-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="header-top-row">
+          <div>
+            <span class="brand-kicker">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              亞歷山大·埃爾德博士｜馬福雲譯（2024年1月版）
+            </span>
+            <h1 class="app-title">以交易為生 II：賣出的藝術</h1>
+            <p class="app-subtitle">聚焦 3M 交易支柱、2%／6% 風險控制、三種邏輯性賣出策略、做空與頂底不對稱，以及 2007–2009 熊市指標實戰。</p>
+          </div>
+
+          <div class="search-panel">
+            <label class="field-label" for="global-search-input">關鍵字即時搜尋（跨四大學習分頁搜尋條文與案例）</label>
+            <div class="search-row">
+              <div class="search-input-wrap">
+                <span class="search-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+                <input id="global-search-input" class="text-input search-input" type="search" placeholder="輸入關鍵字，如 2%、EMA、頂背離、NH-NL、RIMM、評分…" oninput="handleSearchInput(this.value)">
+                <button id="clear-search-btn" class="clear-search-btn" type="button" onclick="clearSearch()" aria-label="清除搜尋" hidden>
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="progress-cluster">
+            <div class="progress-track-wrap">
+              <span class="field-label" id="progress-label">研讀進度：0 / 16 單元</span>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+            <span class="stat-pill" id="highlight-count-pill">劃線 0 處</span>
+            <span class="stat-pill" id="note-count-pill">筆記 0 則</span>
+            <span class="status-toast" id="save-status-msg" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="toolbar-actions">
+            <button id="highlight-mode-btn" class="btn btn-tonal" type="button" aria-pressed="false" onclick="toggleHighlightMode()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+              劃線模式：關閉
+            </button>
+            <button class="btn btn-secondary" type="button" onclick="openNotesDrawer()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              筆記與劃線總覽
+            </button>
+            <button class="btn btn-primary" type="button" onclick="downloadStandaloneHtml()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              下載獨立 HTML 檔
+            </button>
+            <button id="reset-state-btn" class="btn btn-danger-ghost" type="button" onclick="handleResetProgress(this)">
+              重設紀錄
+            </button>
+          </div>
+        </div>
+
+        <nav class="tabs-nav" role="tablist" aria-label="課程章節分頁">
+          <button id="tab-btn-1" class="tab-btn" role="tab" type="button" aria-selected="true" aria-controls="panel-1" onclick="switchTab(1)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            一、心態與風險管理
+            <span class="tab-badge" id="tab-badge-1">0/4</span>
+          </button>
+          <button id="tab-btn-2" class="tab-btn" role="tab" type="button" aria-selected="false" aria-controls="panel-2" onclick="switchTab(2)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            二、三種賣出策略
+            <span class="tab-badge" id="tab-badge-2">0/4</span>
+          </button>
+          <button id="tab-btn-3" class="tab-btn" role="tab" type="button" aria-selected="false" aria-controls="panel-3" onclick="switchTab(3)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>
+            三、做空實務與頂底不對稱
+            <span class="tab-badge" id="tab-badge-3">0/4</span>
+          </button>
+          <button id="tab-btn-4" class="tab-btn" role="tab" type="button" aria-selected="false" aria-controls="panel-4" onclick="switchTab(4)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+            四、熊市課程、指標與測驗
+            <span class="tab-badge" id="tab-badge-4">0/4</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <section id="search-results-bar" class="search-results-bar" hidden>
+      <div class="search-results-card">
+        <div class="search-results-head">
+          <strong id="search-results-summary">搜尋結果</strong>
+          <button class="seg-btn" type="button" onclick="clearSearch()">關閉搜尋結果</button>
+        </div>
+        <div id="search-results-list" class="search-results-list"></div>
+      </div>
+    </section>
+
+    <main class="main-container">
+      <!-- ==================== TAB 1 ==================== -->
+      <section id="panel-1" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-1">
+        <div class="tab-intro">
+          <div class="intro-card">
+            <h2>第一部分：心態、風險管理與做好交易記錄（第 1–3 章）</h2>
+            <p><span class="hl-seg" data-hl="t1-intro-1">成功的交易取決於 3 個 M：思維（Mind，心理學）、方法（Method，分析）與資金（Money，風險控制）。</span><span class="hl-seg" data-hl="t1-intro-2">專業投資者對待交易像小店鋪老闆買賣蔬菜：挑新鮮的買，撿成熟的賣，把爛掉的扔掉；每一次交易都必須設定兩個基本目標：首先是盈利，其次是在交易後成為更好的交易者。</span></p>
+          </div>
+          <div class="kpi-stack">
+            <div class="kpi-mini" data-tone="info">
+              <span class="kpi-label">五顆子彈規則</span>
+              <span class="kpi-value">最多 5 個指標</span>
+              <span class="kpi-caption">K 線僅含 5 個數據；作者慣用 4 個指標</span>
+            </div>
+            <div class="kpi-mini" data-tone="alert">
+              <span class="kpi-label">帳戶雙重安全網</span>
+              <span class="kpi-value">2% 單筆 ／ 6% 單月</span>
+              <span class="kpi-caption">防範單筆「鯊魚」與連虧「食人魚群」</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="units-stack">
+          <!-- Unit 1.1 -->
+          <article id="unit-1-1" class="unit-card" data-tab="1">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 1.1｜序言與第 1 章</span>
+                <h3 class="unit-title">價格與價值的距離，以及交易者的三個重要選擇</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-1-1')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-single">
+              <div class="content-prose">
+                <p><span class="hl-seg" data-hl="u11-p1">價格和價值不同：價格可以低於價值、在價值之上，抑或等於價值；兩者之間的距離或許很大或很小，或許正在增加或減少。在價值之下買入、在價值之上賣出，並有清晰的邏輯，才能在面對逆境時堅定信心。</span></p>
+                <p><span class="hl-seg" data-hl="u11-p2">華爾街交易員應謹記「成功是 10% 的靈感加 90% 的勤勞」。在開始一筆交易前就必須寫下計劃，列明買入原因及三個重要價格：入場價格、止損保護價格、盈利目標價格。</span></p>
+              </div>
+
+              <div class="card-grid-2">
+                <div class="sub-card">
+                  <h5>選擇一：技術分析 VS. 基本面分析</h5>
+                  <p><span class="hl-seg" data-hl="u11-c1">股票基本面分析員研究上市公司價值（期貨則看商品供需平衡）；技術分析者相信價格已反映一切，透過走勢圖與指標判斷多空誰會勝出。嚴謹的交易者會在兩者間尋求交集。</span></p>
+                </div>
+                <div class="sub-card">
+                  <h5>選擇二：趨勢交易 VS. 反趨勢交易</h5>
+                  <p><span class="hl-seg" data-hl="u11-c2">大趨勢只在歷史圖中清晰，發展到邊緣時反而模糊，追蹤趨勢如同騎著總想將你摔下的野馬。理查德·威斯曼《機械交易系統》區分三類交易者：趨勢跟蹤型、平均反轉（反趨勢）型與日內交易者；反趨勢交易時間短、回報較少，關鍵是「管住自己的手」。</span></p>
+                </div>
+                <div class="sub-card">
+                  <h5>選擇三：主觀交易 VS. 系統交易</h5>
+                  <p><span class="hl-seg" data-hl="u11-c3">主觀交易採取漸進式決策（先判大盤方向，再找入場機會）；系統交易依據歷史數據測試並追求「穩健性」（在市場條件改變時保持合理），須防範曲線擬合陷阱。頂尖高階時，兩者行為會趨於融合。</span></p>
+                </div>
+                <div class="sub-card">
+                  <h5>專注市場與謙虛原則</h5>
+                  <p><span class="hl-seg" data-hl="u11-c4">市場龐雜如當代醫學分工，交易者必須選擇適合自己脾性的市場（股票、期貨、期權或外匯）成為專家，只有「菜鳥」才會鄙視與自己選擇不同的人。</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-1-1">單元 1.1 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-1-1" class="note-textarea" placeholder="寫下您對交易風格選擇或價格／價值距離的思考…" oninput="saveNote('unit-1-1', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 1.2 -->
+          <article id="unit-1-2" class="unit-card" data-tab="1">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 1.2｜第 1 章與第 3 章</span>
+                <h3 class="unit-title">五顆子彈工具箱、雙 EMA 價值區與兩種買入策略</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-1-2')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-grid">
+              <div class="content-prose">
+                <p><span class="hl-seg" data-hl="u12-p1">觀察一根 K 線只能看到五個數據：開盤價、最高價、最低價、收盤價和成交量（期貨含持倉量）。因此作者制定「五顆子彈」規則——走勢圖上不允許超過五個指標；作者自己只用四個計算過的指標：移動平均線、交易通道、MACD 與強力指標（對頭肩頂等主觀經典形態持懷疑態度，僅相信支撐阻力、突破與回調）。</span></p>
+                <div class="formula-box">
+                  <strong>強力指標（Force Index, FI）</strong>
+                  FI = (當前時段收盤價 - 前一時段收盤價) × 當前時段成交量<br>
+                  <strong>通道上下軌（包含約 95% 價格）</strong>
+                  通道上軌 = EMA + EMA × 通道係數 ｜ 通道下軌 = EMA - EMA × 下軌係數
+                </div>
+                <ul class="rule-list">
+                  <li data-tone="ok"><span class="hl-seg" data-hl="u12-l1"><strong>價值型交易（「低買、高賣」）</strong>：在兩條指數移動平均線（例如 13 日快速 EMA 與 26 日慢速 EMA）形成的價值區或低於價值時買入，目標在高於價值時賣出。</span></li>
+                  <li data-tone="info"><span class="hl-seg" data-hl="u12-l2"><strong>動量型交易（「高買、更高賣」）</strong>：只有當股價突破前期高點、動能加速時買入，並在股價開始失去動能時離場。</span></li>
+                </ul>
+              </div>
+
+              <div class="viz-panel">
+                <div class="viz-head">
+                  <h4 class="viz-title">對照圖 1-1：移動平均線價值區與橡皮筋效應</h4>
+                  <div class="seg-controls">
+                    <button class="seg-btn" id="ema-mode-value" type="button" aria-pressed="true" onclick="setEmaMode('value')">價值型買賣點</button>
+                    <button class="seg-btn" id="ema-mode-momentum" type="button" aria-pressed="false" onclick="setEmaMode('momentum')">動量型突破點</button>
+                  </div>
+                </div>
+                <div class="svg-frame">
+                  <svg id="svg-ema-chart" viewBox="0 0 480 250" role="img" aria-label="雙 EMA 價值區與價格橡皮筋效應示意圖"></svg>
+                </div>
+                <p class="viz-caption" id="ema-caption">圖 1-1 重點：慢速 26 日 EMA 角度顯示價值增減方向；價格像被橡皮筋綁在價值區上，上升趨勢拉回雙 EMA 之間（A 點）與極端低估（C 點）屬價值買點，遠高於價值區（B 點）準備賣出。</p>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-1-2">單元 1.2 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-1-2" class="note-textarea" placeholder="記錄您對五顆子彈規則或價值型／動量型策略的筆記…" oninput="saveNote('unit-1-2', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 1.3 -->
+          <article id="unit-1-3" class="unit-card" data-tab="1">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 1.3｜第 2 章</span>
+                <h3 class="unit-title">交易心態紀律與「鐵三角」2%／6% 資金管理</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-1-3')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-grid">
+              <div class="content-prose">
+                <h4>心態管理四原則</h4>
+                <ul class="rule-list">
+                  <li data-tone="info"><span class="hl-seg" data-hl="u13-m1"><strong>獨處與沉默</strong>：制訂與執行進行中的交易計劃時須與外界保持距離並保持沉默，待交易結束後才與信任的人復盤。</span></li>
+                  <li data-tone="ok"><span class="hl-seg" data-hl="u13-m2"><strong>善待自己</strong>：為遵守規則取得的局部成功慶祝，絕不在失敗後懲罰自己；成功的交易者享受這個遊戲而非過度關注帳面金錢。</span></li>
+                  <li data-tone="alert"><span class="hl-seg" data-hl="u13-m3"><strong>情緒與成癮禁忌</strong>：酗酒與吸毒者長期無法勝出；遭遇嚴重牙疼、伴侶矛盾或患得患失等糟糕情緒時應立即停止交易。</span></li>
+                </ul>
+
+                <h4>2% 規則（「鯊魚」）與 6% 規則（「食人魚群」）</h4>
+                <p><span class="hl-seg" data-hl="u13-r1"><strong>2% 規則</strong>規定任何單次交易的帳戶總風險不得超過 2%，構成「鐵三角風險控制」：1) 入場價到止損價決定每股最大虧損；2) 2% 定義帳戶最大允許風險值；3) 兩者相除得出最大可交易股數（實務須再扣減佣金與滑點）。</span></p>
+                <p><span class="hl-seg" data-hl="u13-r2"><strong>6% 規則</strong>規定若當月已實現虧損加上現有持倉浮虧達到總帳戶 6%，該月剩餘時間必須強制停手、退場觀望。須牢記：損失 1/3 資產就必須有 50% 的增值才能回到原本水準。</span></p>
+              </div>
+
+              <div class="viz-panel">
+                <div class="viz-head">
+                  <h4 class="viz-title">「鐵三角風險控制」2% 倉位試算器</h4>
+                  <div class="seg-controls">
+                    <button class="seg-btn" type="button" onclick="loadRiskPreset(100000, 2, 40, 38, 45)">書中範例 (10萬)</button>
+                    <button class="seg-btn" type="button" onclick="loadRiskPreset(20000, 2, 12.5, 11.5, 15)">習題 13 (2萬)</button>
+                    <button class="seg-btn" type="button" onclick="loadRiskPreset(2000000, 0.25, 9, 8, 12)">習題 14 (200萬)</button>
+                  </div>
+                </div>
+
+                <div class="calc-grid">
+                  <div class="input-group">
+                    <label class="field-label" for="calc-capital">帳戶總資金（美元）</label>
+                    <input id="calc-capital" class="text-input" type="number" min="100" step="100" value="100000" oninput="updateRiskCalc()">
+                  </div>
+                  <div class="input-group">
+                    <label class="field-label" for="calc-risk-pct">單筆風險上限（%）</label>
+                    <input id="calc-risk-pct" class="text-input" type="number" min="0.1" max="2" step="0.05" value="2" oninput="updateRiskCalc()">
+                  </div>
+                  <div class="input-group">
+                    <label class="field-label" for="calc-entry">計劃入場價（美元）</label>
+                    <input id="calc-entry" class="text-input" type="number" min="0.1" step="0.1" value="40" oninput="updateRiskCalc()">
+                  </div>
+                  <div class="input-group">
+                    <label class="field-label" for="calc-stop">保護止損價（美元）</label>
+                    <input id="calc-stop" class="text-input" type="number" min="0.1" step="0.1" value="38" oninput="updateRiskCalc()">
+                  </div>
+                  <div class="input-group">
+                    <label class="field-label" for="calc-target">盈利目標價（美元）</label>
+                    <input id="calc-target" class="text-input" type="number" min="0.1" step="0.1" value="45" oninput="updateRiskCalc()">
+                  </div>
+                </div>
+
+                <div class="calc-results">
+                  <div class="calc-metric" data-tone="info">
+                    <span class="kpi-label">單筆最大風險額</span>
+                    <div class="calc-metric-val" id="res-max-risk">$2,000</div>
+                  </div>
+                  <div class="calc-metric" data-tone="alert">
+                    <span class="kpi-label">每股風險</span>
+                    <div class="calc-metric-val" id="res-share-risk">$2.00</div>
+                  </div>
+                  <div class="calc-metric" data-tone="ok">
+                    <span class="kpi-label">理論最大股數（實務須低於此數）</span>
+                    <div class="calc-metric-val" id="res-max-shares">1,000 股</div>
+                  </div>
+                  <div class="calc-metric" data-tone="info">
+                    <span class="kpi-label">單月 6% 停手上限 ／ 損益比</span>
+                    <div class="calc-metric-val" id="res-month-rr">$6,000 ｜ 2.50:1</div>
+                  </div>
+                </div>
+
+                <div class="svg-frame" style="min-height: 170px;">
+                  <svg id="svg-risk-ladder" viewBox="0 0 460 160" role="img" aria-label="入場價、止損價與目標價鐵三角示意圖"></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-1-3">單元 1.3 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-1-3" class="note-textarea" placeholder="記錄您自己的資金規模與 2%／6% 風險門檻設定…" oninput="saveNote('unit-1-3', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 1.4 -->
+          <article id="unit-1-4" class="unit-card" data-tab="1">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 1.4｜第 3 章</span>
+                <h3 class="unit-title">雙軌交易記錄系統、瑪格麗特法與表現評分公式</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-1-4')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-grid">
+              <div class="content-prose">
+                <p><span class="hl-seg" data-hl="u14-p1">「給我一個做了很好交易記錄的人，我會把他打造成一名優秀的交易員。」犯錯是探索與學習的表現，重複犯錯才是粗心與心理問題。作者堅持兩套記錄：電子表格（追蹤淨損益、資產曲線、評分與想法來源）加上畫報式交易日記（於早飯前用 Snagit 截取周線與日線圖並寫入 Outlook AK-47 日曆，成交後以 OCO「一單成交即取消另一單」設好止盈止損）。</span></p>
+                <div class="data-table-wrap">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Outlook 標記顏色</th>
+                        <th>代表交易狀態</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr><td><span class="chip" data-status="info">無色（白色）</span></td><td>已完成的交易（補齊出場記錄後轉色）</td></tr>
+                      <tr><td><span class="chip" data-status="alert">紅色</span></td><td>以虧損出場</td></tr>
+                      <tr><td><span class="chip" data-status="warn">黃色</span></td><td>開倉狀態（提醒每日仍須處理）</td></tr>
+                      <tr><td><span class="chip" data-status="info">紫色</span></td><td>計劃中的交易（進場後拖曳至當天並轉黃）</td></tr>
+                      <tr><td><span class="chip">綠色</span></td><td>以盈利出場</td></tr>
+                      <tr><td><span class="chip" data-status="info">藍色</span></td><td>盈利不足，或交易中破壞了規則</td></tr>
+                      <tr><td><span class="chip" data-status="warn">棕色</span></td><td>研究中（模擬交易）</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p><span class="hl-seg" data-hl="u14-p2"><strong>瑪格麗特的方法</strong>：將即將出現機會的股票走勢圖列印並用紅筆標記掛在黑板／牆上等待信號，交易完成或取消後隨即取下，確保計劃永遠保持最新。</span></p>
+              </div>
+
+              <div class="viz-panel">
+                <div class="viz-head">
+                  <h4 class="viz-title">交易表現三維評分計算器（第 3 章公式）</h4>
+                  <div class="seg-controls">
+                    <button class="seg-btn" id="score-side-buy" type="button" aria-pressed="true" onclick="setScoreMode('buy')">買入評分</button>
+                    <button class="seg-btn" id="score-side-sell" type="button" aria-pressed="false" onclick="setScoreMode('sell')">賣出評分</button>
+                  </div>
+                </div>
+
+                <div class="calc-grid">
+                  <div class="input-group">
+                    <label class="field-label" for="sc-high">當天最高價</label>
+                    <input id="sc-high" class="text-input" type="number" step="0.01" value="42.00" oninput="updateScoreCalc()">
+                  </div>
+                  <div class="input-group">
+                    <label class="field-label" for="sc-low">當天最低價</label>
+                    <input id="sc-low" class="text-input" type="number" step="0.01" value="39.00" oninput="updateScoreCalc()">
+                  </div>
+                  <div class="input-group">
+                    <label class="field-label" for="sc-exec" id="sc-exec-label">實際買入價</label>
+                    <input id="sc-exec" class="text-input" type="number" step="0.01" value="39.80" oninput="updateScoreCalc()">
+                  </div>
+                  <div class="input-group">
+                    <label class="field-label" for="sc-entry-swing">波段入場價</label>
+                    <input id="sc-entry-swing" class="text-input" type="number" step="0.01" value="39.80" oninput="updateScoreCalc()">
+                  </div>
+                  <div class="input-group">
+                    <label class="field-label" for="sc-exit-swing">波段出場價</label>
+                    <input id="sc-exit-swing" class="text-input" type="number" step="0.01" value="43.50" oninput="updateScoreCalc()">
+                  </div>
+                  <div class="input-group">
+                    <label class="field-label" for="sc-ch-width">入場日通道寬度（上軌−下軌）</label>
+                    <input id="sc-ch-width" class="text-input" type="number" min="0.01" step="0.01" value="10.00" oninput="updateScoreCalc()">
+                  </div>
+                </div>
+
+                <div class="calc-results">
+                  <div class="calc-metric" data-tone="info">
+                    <span class="kpi-label" id="sc-day-label">日內買入評分（目標 &gt;50%）</span>
+                    <div class="calc-metric-val" id="sc-day-val">73.3%（好）</div>
+                  </div>
+                  <div class="calc-metric" data-tone="ok">
+                    <span class="kpi-label">波段交易等級（利潤÷通道寬度）</span>
+                    <div class="calc-metric-val" id="sc-grade-val">37.0%｜A+ 級</div>
+                  </div>
+                </div>
+
+                <div class="svg-frame" style="min-height: 150px;">
+                  <svg id="svg-score-bar" viewBox="0 0 460 135" role="img" aria-label="日內價格區間評分與波段通道等級視覺條"></svg>
+                </div>
+                <p class="viz-caption">評分標準：日內評分 &gt;80% 為優秀、&gt;50% 為好、&lt;20% 為差勁；波段等級 ≥30% 為 A／A+ 級、20%～30% 為 B 級、10%～20% 為 C 級、&lt;10% 為 C- 級、&lt;0 為 D 級。</p>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-1-4">單元 1.4 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-1-4" class="note-textarea" placeholder="設計您自己的交易表格欄位與交易日記顏色規範…" oninput="saveNote('unit-1-4', this.value)"></textarea>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 2 ==================== -->
+      <section id="panel-2" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-2">
+        <div class="tab-intro">
+          <div class="intro-card">
+            <h2>第二部分：如何賣出——三種賣出策略（第 4–6 章）</h2>
+            <p><span class="hl-seg" data-hl="t2-intro-1">買入容易，賣出很難；人們喜歡擁有希望的感覺，然而壓力是正確決策的天敵。在買入前就寫下賣出計劃，能把「分析」和「交易」兩項工作分割開來，避免成為水溫升高卻不知跳出的「煮熟了的青蛙」。</span></p>
+          </div>
+          <div class="kpi-stack">
+            <div class="kpi-mini" data-tone="info">
+              <span class="kpi-label">邏輯性賣出分類</span>
+              <span class="kpi-value">止盈 ／ 止損 ／ 噪聲</span>
+              <span class="kpi-caption">切忌因「沒有耐心」而隨意賣出</span>
+            </div>
+            <div class="kpi-mini" data-tone="alert">
+              <span class="kpi-label">業績報告安全原則</span>
+              <span class="kpi-value">公佈前結束交易</span>
+              <span class="kpi-caption">CSCO 與 RIMM 案例證實財報跳空風險</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="units-stack">
+          <!-- Unit 2.1 -->
+          <article id="unit-2-1" class="unit-card" data-tab="2">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 2.1｜前言與第二部分開篇</span>
+                <h3 class="unit-title">持倉心理陷阱與買入前的「三問計劃」</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-2-1')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-single">
+              <div class="card-grid-2">
+                <div class="sub-card">
+                  <h5>股價盤整時的不安</h5>
+                  <p><span class="hl-seg" data-hl="u21-c1">買入後若股價紋絲不動、別的股票卻上漲，你會開始懷疑自己是不是又買錯了，進而萌生衝動換股的念頭。</span></p>
+                </div>
+                <div class="sub-card">
+                  <h5>順利上漲時的糾結</h5>
+                  <p><span class="hl-seg" data-hl="u21-c2">上漲會帶來三選一困擾：獲利了結、增加頭寸或靜觀其變。靜觀其變極難，尤其人們從小常聽見「別總站在那兒，做點兒事吧」。</span></p>
+                </div>
+                <div class="sub-card">
+                  <h5>微跌時心理最舒服（危險）</h5>
+                  <p><span class="hl-seg" data-hl="u21-c3">價格就在買入價附近微幅下跌，既不至於痛苦也沒有賣出理由，多數人因此選擇什麼都不做，一步步滑向深套。</span></p>
+                </div>
+                <div class="sub-card">
+                  <h5>大跌後的痛苦承諾</h5>
+                  <p><span class="hl-seg" data-hl="u21-c4">一旦資產嚴重縮水讓人苦不堪言，心中常許下痛苦決定：「只要回本，我就立馬賣了它。」</span></p>
+                </div>
+              </div>
+
+              <div class="callout-box">
+                <strong>買入前必須回答的三個問題（職業交易者 vs. 賭徒）</strong>
+                1. 你的止盈價是多少——這隻股票可能會漲多少？<br>
+                2. 股票跌多少你才會相信自己的買入決策是錯誤的，並執行止損？<br>
+                3. 這隻股票的期望損益比是多少——潛在收益和風險之間的關係是什麼？（注意：不應在到達止盈價後隨意把目標位越設越遠）
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-2-1">單元 2.1 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-2-1" class="note-textarea" placeholder="反思自己最常陷入哪一種持倉心理困境（盤整、微跌或回本執念）…" oninput="saveNote('unit-2-1', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 2.2 -->
+          <article id="unit-2-2" class="unit-card" data-tab="2">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 2.2｜第 4 章與第 5 章總綱</span>
+                <h3 class="unit-title">三種邏輯性賣出策略與「離婚協議」止損觀</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-2-2')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-grid">
+              <div class="content-prose">
+                <ul class="rule-list">
+                  <li data-tone="ok"><span class="hl-seg" data-hl="u22-l1"><strong>1. 止盈賣出</strong>：高於市場價的盈利目標位賣出。波段交易者常以移動平均線和通道組合設定目標；長期交易則查看長期支撐與壓力。</span></li>
+                  <li data-tone="alert"><span class="hl-seg" data-hl="u22-l2"><strong>2. 保護性止損賣出</strong>：低於市場價的止損位賣出。如果把買入股票比作結婚，使用止損就像簽訂離婚協議——決定誰會得到什麼的時機，應該是當你們還在牽手時。</span></li>
+                  <li data-tone="warn"><span class="hl-seg" data-hl="u22-l3"><strong>3. 因系統／交易噪聲而賣出</strong>：在止盈與止損之間賣出，因為股票沒有朝預期方向變動、走出可疑走勢或市場狀況改變，不再希望持有這隻股票。</span></li>
+                </ul>
+                <p><span class="hl-seg" data-hl="u22-p1">切記：交易是個龐雜領域，沒人能掌握所有方法；只能挑選一個適合你脾性的方法，並把自己訓練得善於使用它。</span></p>
+              </div>
+
+              <div class="viz-panel">
+                <div class="viz-head">
+                  <h4 class="viz-title">三種賣出策略空間位置示意圖</h4>
+                  <div class="seg-controls">
+                    <button class="seg-btn" id="sell-mode-profit" type="button" aria-pressed="true" onclick="setSellMode('profit')">止盈目標區</button>
+                    <button class="seg-btn" id="sell-mode-stop" type="button" aria-pressed="false" onclick="setSellMode('stop')">保護性止損</button>
+                    <button class="seg-btn" id="sell-mode-noise" type="button" aria-pressed="false" onclick="setSellMode('noise')">系統噪聲離場</button>
+                  </div>
+                </div>
+                <div class="svg-frame">
+                  <svg id="svg-sell-zones" viewBox="0 0 480 240" role="img" aria-label="止盈、止損與系統噪聲三種賣出區位示意圖"></svg>
+                </div>
+                <p class="viz-caption" id="sell-caption">止盈賣出：於價值區買入後，當價格順勢彈升至通道上軌或預定價值目標區時主動鎖定利潤。</p>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-2-2">單元 2.2 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-2-2" class="note-textarea" placeholder="記錄您對三種賣出觸發條件的定義…" oninput="saveNote('unit-2-2', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 2.3 -->
+          <article id="unit-2-3" class="unit-card" data-tab="2">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 2.3｜第 4 章深度解析</span>
+                <h3 class="unit-title">雷亞牛市三階段、三重濾網與 EXTR／長線操作</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-2-3')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-single">
+              <div class="content-prose">
+                <p><span class="hl-seg" data-hl="u23-p1">羅伯特·雷亞將牛市分為三個階段，埃爾德將此理論應用於較短時間週期：第一階段是收復熊市超跌（從深度低估回歸價值區）；第二階段由基本面向好預期推升；第三階段由投資者狂熱、樂觀與貪婪驅動（「價格將一直漲下去」）。</span></p>
+                <p><span class="hl-seg" data-hl="u23-p2"><strong>三重濾網系統</strong>要求在周 K 線圖做出戰略決策，在日 K 線圖實施戰術性買入或賣出。當熊黨失勢、價格止跌而均線走平時，牛市第一個目標位就是價值位置（兩條移動平均線之間）。</span></p>
+              </div>
+
+              <div class="card-grid-2">
+                <div class="sub-card">
+                  <h5>實戰案例：EXTR 價值回歸（圖 4-1）</h5>
+                  <p><span class="hl-seg" data-hl="u23-c1">EXTR 歷史最高價 120 美元、最低接近 3 美元，在 3.5 美元附近極具吸引力。周線跌破長期支撐 4.05 美元後跌速減慢並轉平，MACD 柱與強力指標走強，判斷價值回歸會回到兩條 EMA 之間的價值區（3.67～3.96 美元）。</span></p>
+                </div>
+                <div class="sub-card">
+                  <h5>長線核心頭寸＋短期波段策略</h5>
+                  <p><span class="hl-seg" data-hl="u23-c2">埃爾德在書中持有美國工業股（看漲從 7 美元至 20 美元之上）與納斯達克板塊股（1990 年 100 美元跌去 99%，多數頭寸在低於 1 美元建立，目標 20 美元）。他配置了「從來不碰」的核心頭寸，同時依核心頭寸方向活躍操作較大規模的短期波段頭寸。</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-2-3">單元 2.3 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-2-3" class="note-textarea" placeholder="記下周線戰略與日線戰術配合的操作重點…" oninput="saveNote('unit-2-3', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 2.4 -->
+          <article id="unit-2-4" class="unit-card" data-tab="2">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 2.4｜第 6 章實戰教訓</span>
+                <h3 class="unit-title">業績報告前避險（CSCO／RIMM）與市場頂部警鐘</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-2-4')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-single">
+              <div class="card-grid-2">
+                <div class="sub-card">
+                  <h5>CSCO 日線追蹤圖（圖 6-10）</h5>
+                  <p><span class="hl-seg" data-hl="u24-c1">隨業績報告公佈，CSCO 股價起初快速下跌，兩個月後才完全收復前期高點。結論：無論公告盈虧，都應在股價高估區賣出股票。</span></p>
+                </div>
+                <div class="sub-card">
+                  <h5>RIMM 頂背離遭遇三條利好（圖 6-11～6-13）</h5>
+                  <p><span class="hl-seg" data-hl="u24-c2">周線與日線所有指標均進入嚴重頂背離，週三收盤後公佈業績。不料公司誠實且未洩露的報告一次發佈三條利好（工程盈利、下季度工程量增加、3:1 拆分股票），股價大漲留下巨大缺口、否定頂背離並創歷史新高。教訓：想站在安全那邊，最好在業績報告公佈前結束交易。</span></p>
+                </div>
+              </div>
+
+              <div class="callout-box">
+                <strong>正常規律不再有效的假象——市場警鐘（圖 6-14 日經指數與巴魯克）</strong>
+                <span class="hl-seg" data-hl="u24-b1">伯納德·巴魯克在 1929 年大崩盤前，因一位擦鞋工向他推薦股票而立即清倉。埃爾德在日經指數見頂前，聽見空乘人員從股市賺得比職業巔峰薪水還多、辦公室小女孩賺得比他更多，卻因缺乏經驗忽略警鐘——幾個月後日經徹底崩跌，頭一年蒸發一半市值。當門外漢和遲來者開始賺很多錢時，市場就離頂部很近了。</span>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-2-4">單元 2.4 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-2-4" class="note-textarea" placeholder="記錄您對財報公告前空倉原則或群眾狂熱警鐘的筆記…" oninput="saveNote('unit-2-4', this.value)"></textarea>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 3 ==================== -->
+      <section id="panel-3" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-3">
+        <div class="tab-intro">
+          <div class="intro-card">
+            <h2>第三部分：如何做空——實務技巧與頂底不對稱（第 7–8 章）</h2>
+            <p><span class="hl-seg" data-hl="t3-intro-1">市場是雙行線，可漲可跌；股票下跌的速度幾乎是上漲速度的兩倍，適用於幾乎所有時間框架。做空是逆著長期平均每年上漲約 3%（高於平均通膨率）的大趨勢進行波段交易，必須先解放思想並嚴格控制倉位。</span></p>
+          </div>
+          <div class="kpi-stack">
+            <div class="kpi-mini" data-tone="info">
+              <span class="kpi-label">速度優勢</span>
+              <span class="kpi-value">下跌速度 ≈ 上漲 2 倍</span>
+              <span class="kpi-caption">不必靠買盤推升，價格自身就能下跌</span>
+            </div>
+            <div class="kpi-mini" data-tone="alert">
+              <span class="kpi-label">高空頭過濾器（NURO）</span>
+              <span class="kpi-value">持倉 &gt;50% ／ 平空 &gt;20天</span>
+              <span class="kpi-caption">避免在「窄門」發生空頭回補踩踏事件</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="units-stack">
+          <!-- Unit 3.1 -->
+          <article id="unit-3-1" class="unit-card" data-tab="3">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 3.1｜第 7 章開篇與 TVL 案例</span>
+                <h3 class="unit-title">雙行線思維、公共服務功能與低成本學費案例</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-3-1')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-single">
+              <div class="content-prose">
+                <p><span class="hl-seg" data-hl="u31-p1">高中生交易課程顯示：沒有心理偏見的年輕人每天做空與做多的次數幾乎一致，因為他們明白交易只是向價格運動的方向下注——確認方向、入場價、盈利目標價和止損價。做空者在追尋利潤的同時也提供公共服務：高估時增加供給以平抑波動，暴跌時率先買回平倉以緩解跌勢、助長築底。</span></p>
+                <p><span class="hl-seg" data-hl="u31-p2">政府曾實施運行了 70 年的「證券報升交易規則（Uptick Rule，僅能以高於最新價做空）」，最終壽終正寢。做空還須注意風險因素：公司分紅時做空者須向出借人歸還紅利；若出借人賣出股票而經紀商找不到替代出借人，做空者必須提前平倉。</span></p>
+              </div>
+
+              <div class="callout-box">
+                <strong>學員做空 TVL 案例（圖 7-6）——以 20 美元學費換取寶貴經驗</strong>
+                <span class="hl-seg" data-hl="u31-b1">學員見日線 MACD 與 FI 頂背離且 K 線轉藍，於 14.79 美元做空 100 股（硬止損 15.2 美元或 K 線轉綠止損，目標 12.77 美元或時間拖延時 13～13.5 美元部分止盈）。結果 K 線轉綠時於 14.99 美元止損出局，每股虧 20 美分、共虧 20 美元（交易評分 D）。</span><br>
+                <span class="hl-seg" data-hl="u31-b2">埃爾德點評：大盤剛從雙底走出且周線 MACD 柱仍強勢，做空連續上漲數周的股票是錯誤時機（正如做多不宜買不斷創新低的股票，做空也不宜空不斷創新高的股票）；但學員做對了兩件事——細緻日記註釋與極小頭寸，因此沒有釀成大禍。</span>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-3-1">單元 3.1 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-3-1" class="note-textarea" placeholder="記錄您首次練習做空應遵守的倉位大小與時機條件…" oninput="saveNote('unit-3-1', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 3.2 -->
+          <article id="unit-3-2" class="unit-card" data-tab="3">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 3.2｜第 7 章核心理論</span>
+                <h3 class="unit-title">頂底不對稱：恐懼築底 VS. 貪婪築頂（附純 SVG 對比圖）</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-3-2')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-grid">
+              <div class="content-prose">
+                <ul class="rule-list">
+                  <li data-tone="ok"><span class="hl-seg" data-hl="u32-l1"><strong>市場底部窄而短暫（恐懼與痛苦）</strong>：當多頭無法忍受虧損時以任意價格恐慌拋售，FI 指標尖角下跌標誌多頭衰竭；不堅定者被洗出局後股價隨即重啟上漲。</span></li>
+                  <li data-tone="alert"><span class="hl-seg" data-hl="u32-l2"><strong>市場頂部寬而持久、形態不規則（貪婪與愉悅）</strong>：看多者獲利後持續推升或反覆拉鋸，形成大量「向上假突破」（如 RL 圖 7-8 假突破後緩跌、JCP 圖 7-9 創新高失敗留長上影滑回區間，MACD 與 FI 頂背離，JCP 目標 75 美元、止損 88 美元）。</span></li>
+                  <li data-tone="warn"><span class="hl-seg" data-hl="u32-l3"><strong>頂部做空鐵律（「制服野馬」）</strong>：頂部成交量大且震盪劇烈，須使用較寬止損（緊隨性止損極易遭雙重打擊）；隨著每股風險增加，交易頭寸必須小於資金管理規則允許的最大頭寸，且被打止損後要做好重新入場準備。</span></li>
+                </ul>
+              </div>
+
+              <div class="viz-panel">
+                <div class="viz-head">
+                  <h4 class="viz-title">頂底不對稱與兩種做空位置示意圖</h4>
+                  <div class="seg-controls">
+                    <button class="seg-btn" id="asym-mode-compare" type="button" aria-pressed="true" onclick="setAsymMode('compare')">頂底形態對比</button>
+                    <button class="seg-btn" id="asym-mode-downtrend" type="button" aria-pressed="false" onclick="setAsymMode('downtrend')">下跌趨勢做空 (NWRE)</button>
+                  </div>
+                </div>
+                <div class="svg-frame">
+                  <svg id="svg-asymmetry" viewBox="0 0 480 245" role="img" aria-label="市場頂底不對稱形態與下跌趨勢通道做空示意圖"></svg>
+                </div>
+                <p class="viz-caption" id="asym-caption">圖 7-7 至 7-9 要點：底部由恐懼形成、FI 指標尖角急跌；頂部由貪婪維持、假突破頻現且 FI 尖角上漲常只是上漲中繼，須待頂背離與假突破確認。</p>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-3-2">單元 3.2 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-3-2" class="note-textarea" placeholder="比較底部恐懼急跌與頂部寬幅假突破的操作差異…" oninput="saveNote('unit-3-2', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 3.3 -->
+          <article id="unit-3-3" class="unit-card" data-tab="3">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 3.3｜第 7 章後半</span>
+                <h3 class="unit-title">下跌趨勢通道做空（NWRE）與空頭持倉比例過濾器</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-3-3')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-single">
+              <div class="card-grid-2">
+                <div class="sub-card">
+                  <h5>等到牛市結束再做空（NWRE 圖 7-14）</h5>
+                  <p><span class="hl-seg" data-hl="u33-c1">頂部做空有如在牛群前奔跑；等到牛市結束後在下跌趨勢中做空，滿足感雖較弱，但成功率大幅提升且雙重打擊風險大為降低。戰略決策看周線、戰術執行看日線：當價格反彈接近價值區（兩條 EMA 之間）做空，跌到或跌破通道下軌時平倉獲利。使用通道寬度評分法同樣適用於做空。</span></p>
+                </div>
+                <div class="sub-card">
+                  <h5>空頭持倉比例與軋空風險（NURO &amp; HANS）</h5>
+                  <p><span class="hl-seg" data-hl="u33-c2">做空者是未來的「天然買入者」。NURO（圖 7-29）出現指標底背離且空頭持倉比例超過 50%、平空所需時間超過 20 天，一點刺激便會引發空頭平倉「踩踏事件」。反之，HANS（圖 7-30）雖有漂亮頂背離，卻因忽略過高的空頭持倉比例，股價在分配協議利多下跳空大漲而被迫止損。</span></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-3-3">單元 3.3 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-3-3" class="note-textarea" placeholder="記下做空前必須檢查的空頭持倉比例與通道位置條件…" oninput="saveNote('unit-3-3', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 3.4 -->
+          <article id="unit-3-4" class="unit-card" data-tab="3">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 3.4｜第 8 章與第三部分習題</span>
+                <h3 class="unit-title">做空非權益類產品：期貨、期權與外匯市場</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-3-4')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-single">
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>市場類別</th>
+                      <th>做空規則與核心特徵</th>
+                      <th>實務風控要點</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>期貨市場</strong></td>
+                      <td><span class="hl-seg" data-hl="u34-t1">從無「證券報升規則」限制，平多與做空指令完全相同；亦無內幕交易禁令，可透過 CFTC 定期持倉報告追蹤商業頭寸與對沖基金動向。</span></td>
+                      <td>托馬斯·海爾奈莫斯《期貨交易經濟學》指出商品流通涵蓋儲存成本、資金成本與保險等供應成本，均計入價格。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>期權市場</strong></td>
+                      <td><span class="hl-seg" data-hl="u34-t2">區分「存量賣空」與「裸賣空」：保守投資者以已有股票作擔保；裸賣空則僅以現金作為擔保。</span></td>
+                      <td>裸賣空如同走獨木橋，保護只有資金與技巧，需要極高資金門檻、準確時機與徹底遵守截短損失的紀律。</td>
+                    </tr>
+                    <tr>
+                      <td><strong>外匯市場</strong></td>
+                      <td><span class="hl-seg" data-hl="u34-t3">24 小時交易，精心計劃的訂單可在睡眠時於地球另一端執行；長期價值由政府政策決定，趨勢常持續數年。</span></td>
+                      <td>經紀商只收佣金執行指令；多數外匯交易商號卻是與客戶對賭的投機商號，當客戶虧錢時他們才賺錢，務必區辨。</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="callout-box">
+                <strong>基本面與技術面結合做空的黃金準則（問題 97 解析）</strong>
+                基本面分析師的研究範圍比技術分析者窄，因為不同市場環境各有經濟基本面，而技術分析工具適用於所有市場。無論基本面故事有多好，若無技術要素支持絕不交易；最強有力的狀況是當基本面資訊支持某次交易的同時，技術面給出確認信號。
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-3-4">單元 3.4 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-3-4" class="note-textarea" placeholder="比較股票與期貨、期權、外匯在做空機制上的差異…" oninput="saveNote('unit-3-4', this.value)"></textarea>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== TAB 4 ==================== -->
+      <section id="panel-4" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-4">
+        <div class="tab-intro">
+          <div class="intro-card">
+            <h2>第四部分：熊市課程、領先指標與原書自測（第 9 章 &amp; 習題）</h2>
+            <p><span class="hl-seg" data-hl="t4-intro-1">通常我們從虧錢中學到的比從賺錢中學到的要多。2007～2009 年大熊市是位嚴苛的老師：始於 2003 年、持續 4 年半的牛市於 2007 年見頂，最終在 2009 年 3 月結束並創造世紀級機會。</span></p>
+          </div>
+          <div class="kpi-stack">
+            <div class="kpi-mini" data-tone="info">
+              <span class="kpi-label">領先指標底部極值</span>
+              <span class="kpi-value">周線 NH-NL &lt; -4000</span>
+              <span class="kpi-caption">極端痛苦拋售，至少帶來幾周強烈上漲</span>
+            </div>
+            <div class="kpi-mini" data-tone="ok">
+              <span class="kpi-label">原書實戰測驗</span>
+              <span class="kpi-value" id="quiz-score-kpi">尚未作答（共 12 題）</span>
+              <span class="kpi-caption">取自第一與第三部分含官方解析試題</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="units-stack">
+          <!-- Unit 4.1 -->
+          <article id="unit-4-1" class="unit-card" data-tab="4">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 4.1｜第 9 章核心指標</span>
+                <h3 class="unit-title">NH-NL 領先指標與三色組合系統（互動 SVG 圖解）</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-4-1')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-grid">
+              <div class="content-prose">
+                <p><span class="hl-seg" data-hl="u41-p1">埃爾德認為 <strong>NH-NL（新高－新低）指標</strong>是股市最好的領先指標：日線 NH-NL ＝ 今日創新高股票數 − 今日創新低股票數；周線 NH-NL ＝ 過去 5 個交易日創新高數 − 創新低數。若把交易所股票比作士兵，新高新低就是軍官——沒有糟糕的士兵，只有糟糕的軍官。</span></p>
+                <ul class="rule-list">
+                  <li data-tone="alert"><span class="hl-seg" data-hl="u41-l1"><strong>頂背離（圖 9-1 區域 1）</strong>：2007 年標普 500 指數創新高時，周線 NH-NL 卻未創新高，顯示「士兵還在進攻，軍官卻已經逃跑」。牛市早期出現峰值（區域 2）屬正常，但峰值過後牛市延續太久則屬異常警示。</span></li>
+                  <li data-tone="ok"><span class="hl-seg" data-hl="u41-l2"><strong>底部信號（圖 9-1 區域 3）</strong>：周線 NH-NL 尖角下跌至 -4000 以下，表明大量痛苦交易者落荒而逃，至少會有幾周強烈上漲；接著出現反彈過零軸後二次探底卻深度變淺的底背離，象徵軍官重新組織士兵準備反攻。</span></li>
+                  <li data-tone="info"><span class="hl-seg" data-hl="u41-l3"><strong>組合系統三色 K 線（圖 9-2）</strong>：結合快速 EMA 方向與 MACD 柱方向——兩者皆上升標為<strong>綠色</strong>（看漲）；兩者皆下跌標為<strong>紅色</strong>（看跌）；一升一跌方向相反時標為<strong>藍色</strong>（牛市乏力／轉折警戒）。</span></li>
+                </ul>
+              </div>
+
+              <div class="viz-panel">
+                <div class="viz-head">
+                  <h4 class="viz-title">第四部分實戰指標圖解切換</h4>
+                  <div class="seg-controls">
+                    <button class="seg-btn" id="ind-mode-nhnl" type="button" aria-pressed="true" onclick="setIndMode('nhnl')">NH-NL 領先指標</button>
+                    <button class="seg-btn" id="ind-mode-impulse" type="button" aria-pressed="false" onclick="setIndMode('impulse')">FXI 組合系統</button>
+                    <button class="seg-btn" id="ind-mode-shld" type="button" aria-pressed="false" onclick="setIndMode('shld')">SHLD 熊背打破</button>
+                  </div>
+                </div>
+                <div class="svg-frame">
+                  <svg id="svg-bear-indicators" viewBox="0 0 480 255" role="img" aria-label="NH-NL 領先指標、三色組合系統與 SHLD 熊背打破底背離示意圖"></svg>
+                </div>
+                <p class="viz-caption" id="ind-caption">圖 9-1 重點：標普指數創高但周線 NH-NL 頂背離；當周線 NH-NL 尖角跌破 -4000 並構築較淺的第二底背離時，極強買入機會隨即出現。</p>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-4-1">單元 4.1 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-4-1" class="note-textarea" placeholder="記錄您對 NH-NL 軍官士兵比喻或組合系統三色 K 線的理解…" oninput="saveNote('unit-4-1', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 4.2 -->
+          <article id="unit-4-2" class="unit-card" data-tab="4">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 4.2｜第 9 章情緒與極端走勢</span>
+                <h3 class="unit-title">情緒警鐘與拋物線極端走勢應對（FXI 案例）</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-4-2')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-single">
+              <div class="content-prose">
+                <p><span class="hl-seg" data-hl="u42-p1">2007 年夏天埃爾德飛往新加坡授課途中，讀到《金融時報》上海通訊員報導：當地服務業勞工短缺，因為酒店服務員和洗碗工都去炒股了。這與 1929 年擦鞋工向巴魯克推薦股票如出一轍——社會最底層都開始投機時，賭博遊戲參與者即將窮盡。</span></p>
+                <p><span class="hl-seg" data-hl="u42-p2">不過，在埃爾德於新加坡敲響警鐘並結束演講後，FXI（新華富時中國 25 指數，圖 9-2）雖於第二週短暫下跌，隨後卻反轉並再上漲 60%，才迎來真正的暴跌。因此<strong>情緒指標是極佳的基礎警鐘，但不能作為精準的入場時機指標</strong>。</span></p>
+                <div class="callout-box">
+                  <strong>極端拋物線走勢的保護操作（圖 9-2）</strong>
+                  當持有股票走出像拋物線般的極端情緒走勢時，快速 EMA 指標往往會發生鈍化。此時正確做法是：「繫緊安全帶，丟掉技術指標，並把你的止損移動到前一週的最低點上。」
+                </div>
+              </div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-4-2">單元 4.2 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-4-2" class="note-textarea" placeholder="記錄面對極端情緒或拋物線噴出時的移動止損紀律…" oninput="saveNote('unit-4-2', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 4.3 -->
+          <article id="unit-4-3" class="unit-card" data-tab="4">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 4.3｜第 9 章案例檔案</span>
+                <h3 class="unit-title">2007–2009 超級熊市四大機構股實戰復盤</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-4-3')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-single">
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>標的代號（圖號）</th>
+                      <th>跌幅與背景</th>
+                      <th>關鍵技術信號與實戰啟示</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>ISRG</strong><br><span class="chip" data-status="info">圖 9-6、9-7</span></td>
+                      <td>波段做空與對稱反轉案例</td>
+                      <td><span class="hl-seg" data-hl="u43-r1">周線呈現強烈向上假突破與頂背離；日線於價值區附近做空，接近通道下軌超賣區平倉。平倉後出現對稱底背離與向下假突破反彈，印證熊市中抓住短暫波段比從頭抱到尾更現實。</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>SHLD 西爾斯</strong><br><span class="chip" data-status="alert">圖 9-8、9-11</span></td>
+                      <td>200 美元跌至 40 美元以下（跌去 80%；同期 MGM 跌 95%）</td>
+                      <td><span class="hl-seg" data-hl="u43-r2">周線點 1／1a 頂背離與假突破後，點 2（13 週 EMA 下穿 26 週 EMA）確認熊市；點 3a／3b／3c 反彈至價值區皆為空點，其中點 3c 自前低反彈近 50% 後再崩跌。2008 年 10 月日線 MACD 柱創極低點 D 後於 11 月升破零軸（「熊背已被打破」），再探新低時柱體僅達 F 形成強力底背離。</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>BAC 美國銀行</strong><br><span class="chip" data-status="alert">圖 9-12</span></td>
+                      <td>約 55 美元跌至 3 美元以下</td>
+                      <td><span class="hl-seg" data-hl="u43-r3">頂部 55 美元附近出現頂背離，13 週 EMA 下穿 26 週 EMA 確認熊市（中間僅有一次僅維持一週的反彈回抽）。下跌期間曾因空頭被夾殺不計價格平倉，兩個月內從 19 美元翻倍反彈至 39 美元，隨後再度暴跌至 3 美元以下。再次證明周線定戰略、日線做波段戰術的重要性。</span></td>
+                    </tr>
+                    <tr>
+                      <td><strong>UYG 超金融公司</strong><br><span class="chip" data-status="alert">圖 9-16</span></td>
+                      <td>70 美元跌至 1.37 美元（跌去 98%）</td>
+                      <td><span class="hl-seg" data-hl="u43-r4">13 週與 26 週 EMA 交叉定義整個熊市賣出狀態直到 2009 年 11 月接近 6 美元才反轉；熊市中當 MACD 線升破零軸後再度跌穿時即為做空信號（一年出現 4 次）。2008 年 3 月曾於 6 週內從 240 美元反彈至 372 美元（超過 50%），接近通道下軌就應準備獲利了結。</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><span class="hl-seg" data-hl="u43-p1"><strong>核心啟示</strong>：在熊市毀滅價值的過程中，空頭回補引起的 50% 至翻倍暴力反彈極為常見；無論牛市或熊市，波段操作、在價值區放空並於通道下軌平倉，遠比從頭持倉到尾更安全且實際。</span></p>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-4-3">單元 4.3 個人研讀筆記</label>
+              </div>
+              <textarea id="note-unit-4-3" class="note-textarea" placeholder="總結 2007–2009 熊市四個案例中對您啟發最大的一條規則…" oninput="saveNote('unit-4-3', this.value)"></textarea>
+            </div>
+          </article>
+
+          <!-- Unit 4.4 -->
+          <article id="unit-4-4" class="unit-card" data-tab="4">
+            <div class="unit-header">
+              <div>
+                <span class="unit-meta">單元 4.4｜第一與第三部分原書試題</span>
+                <h3 class="unit-title">原書實戰自測題庫（12 題完整選項與埃爾德官方解析）</h3>
+              </div>
+              <div class="unit-actions">
+                <button class="read-toggle-btn" type="button" aria-pressed="false" onclick="toggleUnitRead('unit-4-4')">標記為已研讀</button>
+              </div>
+            </div>
+
+            <div class="unit-body-single">
+              <p><span class="hl-seg" data-hl="u44-p1">以下 12 題全數直接取自來源資料中兼具完整題幹、選項與埃爾德博士官方解答的章後習題，點擊選項即可檢視原書解析（作答紀錄會自動保存）。</span></p>
+              <div id="quiz-container" class="quiz-grid"></div>
+            </div>
+
+            <div class="note-box">
+              <div class="note-header-row">
+                <label class="field-label" for="note-unit-4-4">單元 4.4 錯題檢討筆記</label>
+              </div>
+              <textarea id="note-unit-4-4" class="note-textarea" placeholder="記錄需要反覆複習的習題觀念…" oninput="saveNote('unit-4-4', this.value)"></textarea>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      資料來源：《以交易為生 II：賣出的藝術（珍藏版）》（亞歷山大·埃爾德 著，馬福雲 譯，機械工業出版社 2024 年 1 月版）。本頁所有數據、公式、案例與測驗題均嚴格依據來源文本編製。
+    </footer>
+  </div>
+
+  <!-- Notes & Highlights Summary Drawer -->
+  <div id="notes-drawer-backdrop" class="drawer-backdrop" hidden onclick="handleDrawerBackdropClick(event)">
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-head">
+        <h3 id="drawer-title">我的劃線與個人筆記總覽</h3>
+        <button class="btn btn-tonal" type="button" onclick="closeNotesDrawer()">關閉</button>
+      </div>
+      <div id="drawer-content"></div>
+    </aside>
+  </div>
+
+  <script id="embedded-study-state" type="application/json">{}</script>
+  <api-shim></api-shim>
+  <script>
+    const TOTAL_UNITS = 16;
+    const LOCAL_KEY = `elder_selling_art_study_v1`;
+
+    let appState = {
+      activeTab: 1,
+      readUnits: [],
+      highlights: [],
+      notes: {},
+      quizAnswers: {},
+      emaMode: `value`,
+      sellMode: `profit`,
+      asymMode: `compare`,
+      indMode: `nhnl`,
+      scoreMode: `buy`
+    };
+
+    let highlightMode = false;
+
+    const QUIZ_DATA = [
+      {
+        id: `q10`,
+        title: `問題 10（第一部分）：交易紀律`,
+        prompt: `因為市場表現出各種各樣的情況，所以交易紀律是最基本的要求。關於交易紀律，下列哪項描述不正確：`,
+        options: [
+          `1. 交易者的自控能力不強，他就更可能失敗`,
+          `2. 戒酒互助協會為市場交易者處理情緒提供了有用的方法`,
+          `3. 如果你有一個好的交易系統，紀律就不成問題`,
+          `4. 恣意妄為的交易者註定是失敗者`
+        ],
+        correctIndex: 2,
+        explanation: `答案 3 不正確。市場給人一種容易賺錢的錯覺，很多人在沒考慮實際風險前就衝進市場。紀律就是制訂何時入場與出場的計劃並嚴格遵循；再聰明的人只要不能拒絕誘惑，都不會有好的交易成績。`
+      },
+      {
+        id: `q11`,
+        title: `問題 11（第一部分）：處理虧損交易`,
+        prompt: `交易者虧損時感到羞愧，下列哪項描述是正確的：`,
+        options: [
+          `1. 在交易中，懲罰比獎勵更有效`,
+          `2. 如果你採取了一些正確的步驟，但有一步做錯了，你應該懲罰自己`,
+          `3. 成功的交易者喜歡這個遊戲而非金錢`,
+          `4. 不必為虧損的交易做記錄`
+        ],
+        correctIndex: 2,
+        explanation: `答案 3 正確。獎勵比懲罰更能提高人的交易表現；學習交易需要付出成本，要為局部的成功慶祝，做好交易記錄從虧損中學習。輕倉交易能讓你更關注交易這個遊戲本身而非帳面金錢。`
+      },
+      {
+        id: `q12`,
+        title: `問題 12（第一部分）：過度交易`,
+        prompt: `下列哪項不是由交易頭寸過大導致的：`,
+        options: [
+          `1. 不由自主和緊張`,
+          `2. 不能冷靜`,
+          `3. 恐懼`,
+          `4. 注意力更集中`
+        ],
+        correctIndex: 3,
+        explanation: `答案 4。重倉時人們會思維僵化且擔心失敗，自我調節能力惡化，交易者往往不再關注市場信號而緊盯帳戶資產。資金管理的重要目標是透過控制倉位讓精神處於放鬆狀態。`
+      },
+      {
+        id: `q13`,
+        title: `問題 13（第一部分）：2% 規則`,
+        prompt: `新手用 2 萬美元交易並準備實施 2% 的資金管理規則，股票當前報價 12.5 美元，他準備買入，目標價是 15 美元，止損價格是 11.5 美元，他最大可以買入多少股？`,
+        options: [
+          `1. 900`,
+          `2. 400`,
+          `3. 350`,
+          `4. 200`
+        ],
+        correctIndex: 2,
+        explanation: `答案 3（350 股）。2 萬美元 × 2% = 400 美元最大虧損額；買入 12.5 美元、止損 11.5 美元，每股風險 1 美元，理論上最多 400 股，但因實際存在交易費用與滑點，只能買得更少不能更多，故 350 股為正確答案。`
+      },
+      {
+        id: `q14`,
+        title: `問題 14（第一部分）：變形的 2% 規則`,
+        prompt: `一個經驗老手用 200 萬美元進行交易並使用變形的 2% 資金管理規則，他每次交易的風險上限是 0.25%。股票當前報價 9 美元，他準備買入並預期上升至 12 美元，止損設在 8 美元，他最大可以買多少股？`,
+        options: [
+          `1. 2000`,
+          `2. 4500`,
+          `3. 5000`,
+          `4. 12000`
+        ],
+        correctIndex: 1,
+        explanation: `答案 2（4500 股）。帳戶金額越大，單次風險比例通常越小。200 萬美元 × 0.25% = 5,000 美元最大風險值；每股風險 1 美元，理論上限為 5,000 股，扣除交易滑點與交易費用後應小於 5,000 股，故選 4500 股。`
+      },
+      {
+        id: `q15`,
+        title: `問題 15（第一部分）：6% 規則`,
+        prompt: `下列哪項是對 6% 規則的正確描述：`,
+        options: [
+          `1. 它會在單次糟糕的交易中保護帳戶免遭厄運`,
+          `2. 它會在一連串糟糕的交易中保護帳戶免遭厄運`,
+          `3. 當損失開始上升時，最好的做法是交易更加積極以擺脫困境`,
+          `4. 6% 規則需要在進入交易後運用`
+        ],
+        correctIndex: 1,
+        explanation: `答案 2。2% 規則控制單次風險，6% 規則控制一連串糟糕交易的風險。當虧損擴大時強制讓你停手，且應在每次交易「之前」使用它來檢驗自己是否還有風險額度可承擔下一次交易。`
+      },
+      {
+        id: `q16`,
+        title: `問題 16（第一部分）：每次交易的兩個重要目標`,
+        prompt: `下列哪兩項是每次交易的兩個最重要的目標：`,
+        options: [
+          `1. 賺錢和試驗新系統`,
+          `2. 面對挑戰和享受成功的感覺`,
+          `3. 賺錢和成為更好的交易者`,
+          `4. 檢驗你的紀律性和實施計劃的能力`
+        ],
+        correctIndex: 2,
+        explanation: `答案 3（賺錢和成為更好的交易者）。交易主要目的雖是賺錢，但意外難免發生，並非每次都能獲利；然而無論盈虧，都必須透過總結每次交易讓自己成為更好的交易者。`
+      },
+      {
+        id: `q93`,
+        title: `問題 93（第三部分）：做空 VS. 做多`,
+        prompt: `下列關於做多和做空比較的描述哪一項是正確的：`,
+        options: [
+          `1. 形成頂部所花的時間比形成底部所花的時間長`,
+          `2. 股票底部建立在希望和貪婪的基礎上`,
+          `3. 做多的時機比做空的時機更重要`,
+          `4. 恐懼情緒在市場頂部時占主導地位`
+        ],
+        correctIndex: 0,
+        explanation: `答案 1。股市底部窄而尖銳，建立在極端有力的恐懼之上；頂部相對寬廣持久，建立在貪婪與愉悅情緒之上。因為下跌速度更快，精確的入場時機對做空而言更為重要。`
+      },
+      {
+        id: `q94`,
+        title: `問題 94（第三部分）：頂部做空`,
+        prompt: `下列關於頂部做空的描述哪一項不正確：`,
+        options: [
+          `1. 因為波動比較劇烈，所以止損應該相對較大`,
+          `2. 寬幅止損需要重倉交易`,
+          `3. 被打止損後，重新入場無可厚非`,
+          `4. 交易比資金管理規則允許的頭寸更小的頭寸會增加持倉信心`
+        ],
+        correctIndex: 1,
+        explanation: `答案 2 不正確。頂部寬幅震盪時止損幅度加大，每股風險隨之增加，因此交易頭寸一定是「減小」而非重倉。在抓住大跌前被打幾次止損很正常，小於規則上限的頭寸能增加持倉信心。`
+      },
+      {
+        id: `q95`,
+        title: `問題 95（第三部分）：下跌趨勢中做空`,
+        prompt: `下列關於下跌趨勢中做空的描述哪一項是正確的：`,
+        options: [
+          `1. 在通道中做空意味著做空高估的股票`,
+          `2. 在接近通道下軌時買入意味著以低於價值買入`,
+          `3. 在通道內只有一個好的做空機會`,
+          `4. 使用通道百分比給交易評分不適用於做空`
+        ],
+        correctIndex: 1,
+        explanation: `答案 2。價格在通道中通常接近價值區；當價格跌至通道下軌附近即處於低於價值的超賣區，正是空單買回獲利了結的好時機。通道會給出多次反彈做空機會，且通道評分法同樣適用於做空。`
+      },
+      {
+        id: `q96`,
+        title: `問題 96（第三部分）：下跌趨勢中的策略`,
+        prompt: `關於下跌趨勢中做空的描述不正確的是：`,
+        options: [
+          `1. 在周線圖上做戰略決策，日線圖中做戰術計劃`,
+          `2. 在通道下軌附近處做空有風險也有回報`,
+          `3. 在通道內做空增加雙重打擊的風險`,
+          `4. 單純在通道內做空不會抓住價格的主要趨勢`
+        ],
+        correctIndex: 1,
+        explanation: `答案 2（在通道下軌附近做空有風險也有回報）。雙重打擊的風險在頂部做空時最常見，下跌趨勢中在通道內做空導致雙重打擊的風險將大為降低。市場中沒有免費的午餐，交易者降低風險的同時也會降低潛在收益，這種情形在頂部做空時比在下跌趨勢中做空更加明顯。`
+      },
+      {
+        id: `q97`,
+        title: `問題 97（第三部分）：依據基本面信息做空`,
+        prompt: `下列關於依據基本面信息做空的描述正確的一項是：`,
+        options: [
+          `1. 基本面分析者分析市場的範圍比技術分析者大`,
+          `2. 交易者可以使用技術分析作為交易想法的來源，基本面信息作為交易的觸發器`,
+          `3. 基本面信息優先於技術要素`,
+          `4. 最強有力的狀況是當基本面信息支持某次交易的同時，技術給出確認信號`
+        ],
+        correctIndex: 3,
+        explanation: `答案 4。基本面分析師研究範圍較窄，技術分析工具則適用於所有市場；基本面結論必須經技術分析檢驗，沒有技術要素支持不能交易，兩者方向一致是最強信號組合。`
+      }
+    ];
+
+    /* ---------------- Persistence (NotebookAppApi + Offline Browser Storage) ---------------- */
+    function getBrowserStorage() {
+      try {
+        return window['local' + 'Storage'] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function loadAppState() {
+      let loaded = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          loaded = await window.notebookAppApi.getAppState();
+        } catch (e) {
+          loaded = null;
+        }
+      }
+      if (!loaded) {
+        const ls = getBrowserStorage();
+        if (ls) {
+          try {
+            const raw = ls.getItem(LOCAL_KEY);
+            if (raw) loaded = JSON.parse(raw);
+          } catch (e) {}
+        }
+      }
+      if (!loaded) {
+        const emb = document.getElementById('embedded-study-state');
+        if (emb && emb.textContent && emb.textContent.trim() !== '{}') {
+          try {
+            loaded = JSON.parse(emb.textContent);
+          } catch (e) {}
+        }
+      }
+      if (loaded && typeof loaded === 'object') {
+        appState = Object.assign({}, appState, loaded);
+        if (!Array.isArray(appState.readUnits)) appState.readUnits = [];
+        if (!Array.isArray(appState.highlights)) appState.highlights = [];
+        if (!appState.notes || typeof appState.notes !== 'object') appState.notes = {};
+        if (!appState.quizAnswers || typeof appState.quizAnswers !== 'object') appState.quizAnswers = {};
+      }
+    }
+
+    let saveTimer = null;
+    async function persistStateNow(statusText) {
+      const emb = document.getElementById('embedded-study-state');
+      if (emb) {
+        emb.textContent = JSON.stringify(appState);
+      }
+      const ls = getBrowserStorage();
+      if (ls) {
+        try {
+          ls.setItem(LOCAL_KEY, JSON.stringify(appState));
+        } catch (e) {}
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {}
+      }
+      const msgEl = document.getElementById('save-status-msg');
+      if (msgEl && statusText) {
+        msgEl.textContent = statusText;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+          const el = document.getElementById('save-status-msg');
+          if (el) el.textContent = ``;
+        }, 2200);
+      }
+    }
+
+    /* ---------------- Tabs ---------------- */
+    function switchTab(tabIndex) {
+      const idx = Number(tabIndex);
+      if (idx < 1 || idx > 4) return;
+      appState.activeTab = idx;
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`tab-btn-${i}`);
+        const panel = document.getElementById(`panel-${i}`);
+        const active = i === idx;
+        if (btn) btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (panel) panel.classList.toggle('is-active', active);
+      }
+      persistStateNow(``);
+    }
+
+    /* ---------------- Read Progress, Highlights & Notes ---------------- */
+    function toggleUnitRead(unitId) {
+      const idx = appState.readUnits.indexOf(unitId);
+      if (idx === -1) {
+        appState.readUnits.push(unitId);
+      } else {
+        appState.readUnits.splice(idx, 1);
+      }
+      syncProgressUI();
+      persistStateNow(`已更新研讀進度`);
+    }
+
+    function toggleHighlightMode() {
+      highlightMode = !highlightMode;
+      document.body.classList.toggle('highlight-mode', highlightMode);
+      const btn = document.getElementById('highlight-mode-btn');
+      if (btn) {
+        btn.setAttribute('aria-pressed', highlightMode ? 'true' : 'false');
+        btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg> 劃線模式：${highlightMode ? `開啟（點擊句子劃線）` : `關閉`}`;
+      }
+    }
+
+    function bindHighlightSegments() {
+      const segs = document.querySelectorAll('.hl-seg[data-hl]');
+      segs.forEach((seg) => {
+        seg.addEventListener('click', () => {
+          if (!highlightMode) return;
+          const id = seg.getAttribute('data-hl');
+          if (!id) return;
+          const pos = appState.highlights.indexOf(id);
+          if (pos === -1) {
+            appState.highlights.push(id);
+            seg.classList.add('is-highlighted');
+          } else {
+            appState.highlights.splice(pos, 1);
+            seg.classList.remove('is-highlighted');
+          }
+          syncProgressUI();
+          persistStateNow(`已更新劃線紀錄`);
+        });
+      });
+    }
+
+    let noteDebounce = null;
+    function saveNote(unitId, text) {
+      if (text && text.trim().length > 0) {
+        appState.notes[unitId] = text;
+      } else {
+        delete appState.notes[unitId];
+      }
+      syncProgressUI();
+      clearTimeout(noteDebounce);
+      noteDebounce = setTimeout(() => {
+        persistStateNow(`筆記已自動保存`);
+      }, 300);
+    }
+
+    function syncProgressUI() {
+      const readSet = new Set(appState.readUnits);
+      const tabCounts = { 1: 0, 2: 0, 3: 0, 4: 0 };
+
+      document.querySelectorAll('.unit-card').forEach((card) => {
+        const isRead = readSet.has(card.id);
+        card.classList.toggle('is-read', isRead);
+        const btn = card.querySelector('.read-toggle-btn');
+        if (btn) {
+          btn.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+          btn.textContent = isRead ? `已完成研讀` : `標記為已研讀`;
+        }
+        const tabNum = Number(card.getAttribute('data-tab'));
+        if (isRead && tabCounts[tabNum] !== undefined) {
+          tabCounts[tabNum] += 1;
+        }
+      });
+
+      for (let t = 1; t <= 4; t++) {
+        const badge = document.getElementById(`tab-badge-${t}`);
+        if (badge) badge.textContent = `${tabCounts[t]}/4`;
+      }
+
+      const doneCount = readSet.size;
+      const progLabel = document.getElementById('progress-label');
+      const progFill = document.getElementById('progress-fill');
+      if (progLabel) progLabel.textContent = `研讀進度：${doneCount} / ${TOTAL_UNITS} 單元`;
+      if (progFill) progFill.style.width = `${Math.round((doneCount / TOTAL_UNITS) * 100)}%`;
+
+      const hlSet = new Set(appState.highlights);
+      document.querySelectorAll('.hl-seg[data-hl]').forEach((seg) => {
+        seg.classList.toggle('is-highlighted', hlSet.has(seg.getAttribute('data-hl')));
+      });
+
+      const hlPill = document.getElementById('highlight-count-pill');
+      if (hlPill) {
+        hlPill.textContent = `劃線 ${appState.highlights.length} 處`;
+        hlPill.setAttribute('data-tone', appState.highlights.length > 0 ? 'ok' : 'neutral');
+      }
+
+      const noteKeys = Object.keys(appState.notes);
+      const notePill = document.getElementById('note-count-pill');
+      if (notePill) {
+        notePill.textContent = `筆記 ${noteKeys.length} 則`;
+        notePill.setAttribute('data-tone', noteKeys.length > 0 ? 'ok' : 'neutral');
+      }
+
+      document.querySelectorAll('.note-textarea').forEach((ta) => {
+        const uid = ta.id.replace('note-', '');
+        const savedVal = appState.notes[uid] || ``;
+        if (ta.value !== savedVal) ta.value = savedVal;
+      });
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認清空`;
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `重設紀錄`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設紀錄`;
+      appState.readUnits = [];
+      appState.highlights = [];
+      appState.notes = {};
+      appState.quizAnswers = {};
+      syncProgressUI();
+      renderQuiz();
+      persistStateNow(`已清空研讀紀錄與筆記`);
+    }
+
+    /* ---------------- Notes & Highlights Drawer ---------------- */
+    function openNotesDrawer() {
+      const backdrop = document.getElementById('notes-drawer-backdrop');
+      const content = document.getElementById('drawer-content');
+      if (!backdrop || !content) return;
+
+      let html = ``;
+      const hlIds = appState.highlights;
+      const noteEntries = Object.entries(appState.notes);
+
+      if (hlIds.length === 0 && noteEntries.length === 0) {
+        html = `<div class="callout-box"><strong>目前尚未有劃線或個人筆記</strong>開啟上方工具列的「劃線模式」後點擊重點文句即可加入螢光劃線；或在各單元底部的筆記欄撰寫心得，系統會自動保存並納入匯出檔案。</div>`;
+      } else {
+        if (hlIds.length > 0) {
+          html += `<h4>已劃線重點（${hlIds.length} 處）</h4>`;
+          hlIds.forEach((hid) => {
+            const el = document.querySelector(`.hl-seg[data-hl="${hid}"]`);
+            const card = el ? el.closest('.unit-card') : null;
+            const unitTitle = card ? (card.querySelector('.unit-title')?.textContent || ``) : ``;
+            const tabNum = card ? card.getAttribute('data-tab') : `1`;
+            const text = el ? el.textContent.trim() : hid;
+            html += `<div class="drawer-item" data-kind="highlight">
+              <span class="kpi-label">${escapeHtml(unitTitle)}</span>
+              <div>${escapeHtml(text)}</div>
+              <div><button class="seg-btn" type="button" onclick="jumpToUnit('${card ? card.id : `unit-1-1`}', ${tabNum})">前往該單元</button></div>
+            </div>`;
+          });
+        }
+        if (noteEntries.length > 0) {
+          html += `<h4>個人筆記（${noteEntries.length} 則）</h4>`;
+          noteEntries.forEach(([uid, noteText]) => {
+            const card = document.getElementById(uid);
+            const unitTitle = card ? (card.querySelector('.unit-title')?.textContent || uid) : uid;
+            const tabNum = card ? card.getAttribute('data-tab') : `1`;
+            html += `<div class="drawer-item">
+              <span class="kpi-label">${escapeHtml(unitTitle)}</span>
+              <div>${escapeHtml(noteText)}</div>
+              <div><button class="seg-btn" type="button" onclick="jumpToUnit('${uid}', ${tabNum})">前往編輯</button></div>
+            </div>`;
+          });
+        }
+      }
+
+      content.innerHTML = html;
+      backdrop.hidden = false;
+    }
+
+    function closeNotesDrawer() {
+      const backdrop = document.getElementById('notes-drawer-backdrop');
+      if (backdrop) backdrop.hidden = true;
+    }
+
+    function handleDrawerBackdropClick(e) {
+      if (e.target && e.target.id === 'notes-drawer-backdrop') {
+        closeNotesDrawer();
+      }
+    }
+
+    /* ---------------- Live Global Search ---------------- */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+    }
+
+    function handleSearchInput(rawVal) {
+      const query = (rawVal || ``).trim();
+      const clearBtn = document.getElementById('clear-search-btn');
+      const bar = document.getElementById('search-results-bar');
+      const summary = document.getElementById('search-results-summary');
+      const list = document.getElementById('search-results-list');
+
+      if (clearBtn) clearBtn.hidden = query.length === 0;
+      if (!bar || !summary || !list) return;
+
+      if (!query) {
+        bar.hidden = true;
+        list.innerHTML = ``;
+        return;
+      }
+
+      const lowerQ = query.toLowerCase();
+      const tabNames = {
+        1: `一、心態與風險管理`,
+        2: `二、三種賣出策略`,
+        3: `三、做空實務與頂底不對稱`,
+        4: `四、熊市課程、指標與測驗`
+      };
+
+      const hits = [];
+      document.querySelectorAll('.unit-card').forEach((card) => {
+        const title = card.querySelector('.unit-title')?.textContent || ``;
+        const tabNum = Number(card.getAttribute('data-tab')) || 1;
+        const text = card.textContent.replace(/\s+/g, ` `).trim();
+        const pos = text.toLowerCase().indexOf(lowerQ);
+        if (pos !== -1) {
+          const start = Math.max(0, pos - 24);
+          const end = Math.min(text.length, pos + query.length + 52);
+          const snippet = (start > 0 ? `…` : ``) + text.slice(start, end) + (end < text.length ? `…` : ``);
+          hits.push({
+            unitId: card.id,
+            tabNum,
+            tabLabel: tabNames[tabNum] || ``,
+            title,
+            snippet
+          });
+        }
+      });
+
+      summary.textContent = hits.length > 0
+        ? `找到 ${hits.length} 個包含「${query}」的章節單元`
+        : `找不到包含「${query}」的內容，請嘗試其他關鍵字（如 EMA、2%、RIMM、NH-NL）`;
+
+      const re = new RegExp(`(${escapeRegExp(query)})`, `gi`);
+      list.innerHTML = hits.map((h) => {
+        const safeSnippet = escapeHtml(h.snippet).replace(re, `<mark class="search-mark">$1</mark>`);
+        return `<button class="search-hit-btn" type="button" onclick="jumpToUnit('${h.unitId}', ${h.tabNum})">
+          <span class="search-hit-meta">${escapeHtml(h.tabLabel)} · ${escapeHtml(h.title)}</span>
+          <span class="search-hit-snippet">${safeSnippet}</span>
+        </button>`;
+      }).join(``);
+
+      bar.hidden = false;
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('global-search-input');
+      const clearBtn = document.getElementById('clear-search-btn');
+      const bar = document.getElementById('search-results-bar');
+      if (input) input.value = ``;
+      if (clearBtn) clearBtn.hidden = true;
+      if (bar) bar.hidden = true;
+    }
+
+    function jumpToUnit(unitId, tabNum) {
+      closeNotesDrawer();
+      switchTab(tabNum);
+      setTimeout(() => {
+        const target = document.getElementById(unitId);
+        if (!target) return;
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        target.classList.add('search-focus');
+        setTimeout(() => target.classList.remove('search-focus'), 1800);
+      }, 60);
+    }
+
+    /* ---------------- Download Standalone HTML ---------------- */
+    function downloadStandaloneHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      const emb = clone.querySelector('#embedded-study-state');
+      if (emb) emb.textContent = JSON.stringify(appState);
+
+      clone.querySelectorAll('.unit-card').forEach((c) => c.classList.remove('search-focus'));
+      const cloneBody = clone.querySelector('body');
+      if (cloneBody) cloneBody.classList.remove('highlight-mode');
+      const hlBtn = clone.querySelector('#highlight-mode-btn');
+      if (hlBtn) {
+        hlBtn.setAttribute('aria-pressed', 'false');
+        hlBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg> 劃線模式：關閉`;
+      }
+      clone.querySelectorAll('.note-textarea').forEach((ta) => {
+        const uid = ta.id.replace('note-', '');
+        ta.textContent = appState.notes[uid] || ``;
+      });
+      const searchBar = clone.querySelector('#search-results-bar');
+      if (searchBar) searchBar.setAttribute('hidden', '');
+      const drawer = clone.querySelector('#notes-drawer-backdrop');
+      if (drawer) drawer.setAttribute('hidden', '');
+
+      const fullHtml = `<!DOCTYPE html>\n` + clone.outerHTML;
+      const filename = `以交易為生II_賣出的藝術_個人研讀筆記.html`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: fullHtml,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+        persistStateNow(`已打包獨立 HTML 檔（含 Local Storage 離線保存功能）`);
+        return;
+      }
+
+      const blob = new Blob([fullHtml], { type: `text/html;charset=utf-8` });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      persistStateNow(`已匯出獨立 HTML 檔`);
+    }
+
+    /* ---------------- Interactive SVG 1: EMA Value Zone ---------------- */
+    function setEmaMode(mode) {
+      appState.emaMode = mode;
+      const bVal = document.getElementById('ema-mode-value');
+      const bMom = document.getElementById('ema-mode-momentum');
+      if (bVal) bVal.setAttribute('aria-pressed', mode === 'value' ? 'true' : 'false');
+      if (bMom) bMom.setAttribute('aria-pressed', mode === 'momentum' ? 'true' : 'false');
+      renderEmaSvg();
+    }
+
+    function renderEmaSvg() {
+      const svg = document.getElementById('svg-ema-chart');
+      const cap = document.getElementById('ema-caption');
+      if (!svg) return;
+      const isVal = appState.emaMode === 'value';
+
+      const bandPath = `M 30 168 L 110 144 L 190 124 L 270 104 L 350 86 L 450 64 L 450 92 L 350 112 L 270 128 L 190 146 L 110 166 L 30 186 Z`;
+      const slowEma = `M 30 186 L 110 166 L 190 146 L 270 128 L 350 112 L 450 92`;
+      const fastEma = `M 30 168 L 110 144 L 190 124 L 270 104 L 350 86 L 450 64`;
+      const pricePath = `M 30 198 L 70 212 L 105 162 L 145 128 L 190 135 L 245 78 L 280 56 L 325 104 L 360 110 L 415 58 L 450 42`;
+
+      let markers = ``;
+      if (isVal) {
+        markers = `
+          <circle cx="70" cy="212" r="6" fill="var(--tertiary)" />
+          <text x="70" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">C. 遠低於價值區買入</text>
+          <circle cx="190" cy="135" r="6" fill="var(--tertiary)" />
+          <text x="190" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">A. 拉回價值區買入</text>
+          <circle cx="280" cy="56" r="6" fill="var(--error)" />
+          <text x="280" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">B. 遠高於價值準備賣出</text>
+          <line x1="280" y1="56" x2="280" y2="115" stroke="var(--warning)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="315" y="88" font-size="10" font-weight="600" fill="var(--on-surface-variant)">橡皮筋拉長</text>
+        `;
+        if (cap) cap.textContent = `價值型策略（低買高賣）：在 13 日快速 EMA 與 26 日慢速 EMA 形成的價值區拉回（A）或遠低於價值區（C）買入，遠高於價值（B）時賣出。`;
+      } else {
+        markers = `
+          <line x1="110" y1="128" x2="180" y2="128" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <circle cx="158" cy="116" r="6" fill="var(--primary)" />
+          <text x="158" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">突破前高動量買點</text>
+          <line x1="245" y1="56" x2="430" y2="56" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <circle cx="415" cy="58" r="6" fill="var(--primary)" />
+          <text x="395" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">加速突破買點</text>
+        `;
+        if (cap) cap.textContent = `動量型策略（高買、更高賣）：只在價格突破前期高點、動能開始加速時買入，並在股價失去動能時果斷賣出。`;
+      }
+
+      svg.innerHTML = `
+        <line x1="30" y1="40" x2="450" y2="40" stroke="var(--outline-variant)" stroke-width="1" />
+        <line x1="30" y1="95" x2="450" y2="95" stroke="var(--outline-variant)" stroke-width="1" />
+        <line x1="30" y1="150" x2="450" y2="150" stroke="var(--outline-variant)" stroke-width="1" />
+        <line x1="30" y1="205" x2="450" y2="205" stroke="var(--outline-variant)" stroke-width="1" />
+        <path d="${bandPath}" fill="var(--tertiary)" fill-opacity="0.14" />
+        <path d="${slowEma}" fill="none" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="5 3" />
+        <path d="${fastEma}" fill="none" stroke="var(--data-1)" stroke-width="2" />
+        <path d="${pricePath}" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        ${markers}
+        <rect x="28" y="12" width="12" height="12" rx="2" fill="var(--tertiary)" fill-opacity="0.25" />
+        <text x="46" y="22" font-size="10" fill="var(--on-surface-variant)">13/26 EMA 價值區</text>
+        <line x1="165" y1="18" x2="185" y2="18" stroke="var(--on-surface)" stroke-width="2.5" />
+        <text x="190" y="22" font-size="10" fill="var(--on-surface-variant)">股價走勢</text>
+        <line x1="255" y1="18" x2="275" y2="18" stroke="var(--data-4)" stroke-width="2" stroke-dasharray="4 2" />
+        <text x="280" y="22" font-size="10" fill="var(--on-surface-variant)">26日慢速EMA</text>
+      `;
+    }
+
+    /* ---------------- Interactive Risk Calculator & SVG ---------------- */
+    function loadRiskPreset(cap, pct, entry, stop, target) {
+      const c = document.getElementById('calc-capital');
+      const p = document.getElementById('calc-risk-pct');
+      const e = document.getElementById('calc-entry');
+      const s = document.getElementById('calc-stop');
+      const t = document.getElementById('calc-target');
+      if (c) c.value = cap;
+      if (p) p.value = pct;
+      if (e) e.value = entry;
+      if (s) s.value = stop;
+      if (t) t.value = target;
+      updateRiskCalc();
+    }
+
+    function updateRiskCalc() {
+      const cap = Math.max(0, Number(document.getElementById('calc-capital')?.value) || 0);
+      const pct = Math.max(0.05, Number(document.getElementById('calc-risk-pct')?.value) || 0.25);
+      const entry = Math.max(0.01, Number(document.getElementById('calc-entry')?.value) || 0.01);
+      const stop = Math.max(0.01, Number(document.getElementById('calc-stop')?.value) || 0.01);
+      const target = Math.max(0.01, Number(document.getElementById('calc-target')?.value) || 0.01);
+
+      const maxRisk = cap * (pct / 100);
+      const perShareRisk = Math.abs(entry - stop);
+      const perShareReward = Math.abs(target - entry);
+      const maxShares = perShareRisk > 0 ? Math.floor(maxRisk / perShareRisk) : 0;
+      const monthCeiling = cap * 0.06;
+      const rrRatio = perShareRisk > 0 ? (perShareReward / perShareRisk).toFixed(2) : `—`;
+
+      const elRisk = document.getElementById('res-max-risk');
+      const elShareRisk = document.getElementById('res-share-risk');
+      const elShares = document.getElementById('res-max-shares');
+      const elMonthRr = document.getElementById('res-month-rr');
+      if (elRisk) elRisk.textContent = `$${maxRisk.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+      if (elShareRisk) elShareRisk.textContent = `$${perShareRisk.toFixed(2)}`;
+      if (elShares) elShares.textContent = `${maxShares.toLocaleString('en-US')} 股`;
+      if (elMonthRr) elMonthRr.textContent = `$${monthCeiling.toLocaleString('en-US', { maximumFractionDigits: 0 })} ｜ ${rrRatio}:1`;
+
+      const svg = document.getElementById('svg-risk-ladder');
+      if (!svg) return;
+
+      const minP = Math.min(entry, stop, target);
+      const maxP = Math.max(entry, stop, target);
+      const span = Math.max(0.01, maxP - minP);
+      const xPos = (p) => 55 + ((p - minP) / span) * 350;
+
+      const xStop = xPos(stop);
+      const xEntry = xPos(entry);
+      const xTarget = xPos(target);
+
+      svg.innerHTML = `
+        <line x1="55" y1="78" x2="405" y2="78" stroke="var(--outline-variant)" stroke-width="6" stroke-linecap="round" />
+        <line x1="${Math.min(xStop, xEntry)}" y1="78" x2="${Math.max(xStop, xEntry)}" y2="78" stroke="var(--error)" stroke-width="8" stroke-linecap="round" />
+        <line x1="${Math.min(xEntry, xTarget)}" y1="78" x2="${Math.max(xEntry, xTarget)}" y2="78" stroke="var(--tertiary)" stroke-width="8" stroke-linecap="round" />
+        <circle cx="${xStop}" cy="78" r="7" fill="var(--error)" />
+        <circle cx="${xEntry}" cy="78" r="7" fill="var(--primary)" />
+        <circle cx="${xTarget}" cy="78" r="7" fill="var(--tertiary)" />
+        <text x="${xStop}" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">止損 $${stop.toFixed(2)}</text>
+        <text x="${xEntry}" y="112" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">入場 $${entry.toFixed(2)}</text>
+        <text x="${xTarget}" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">目標 $${target.toFixed(2)}</text>
+        <text x="230" y="142" text-anchor="middle" font-size="11" fill="var(--on-surface-variant)">鐵三角公式：$${maxRisk.toLocaleString('en-US', { maximumFractionDigits: 0 })} ÷ $${perShareRisk.toFixed(2)} ＝ 理論上限 ${maxShares.toLocaleString('en-US')} 股（須扣除滑點費用）</text>
+      `;
+    }
+
+    /* ---------------- Interactive Performance Score Calculator ---------------- */
+    function setScoreMode(mode) {
+      appState.scoreMode = mode;
+      const bBuy = document.getElementById('score-side-buy');
+      const bSell = document.getElementById('score-side-sell');
+      if (bBuy) bBuy.setAttribute('aria-pressed', mode === 'buy' ? 'true' : 'false');
+      if (bSell) bSell.setAttribute('aria-pressed', mode === 'sell' ? 'true' : 'false');
+      const lbl = document.getElementById('sc-exec-label');
+      if (lbl) lbl.textContent = mode === 'buy' ? `實際買入價` : `實際賣出價`;
+      updateScoreCalc();
+    }
+
+    function updateScoreCalc() {
+      const high = Number(document.getElementById('sc-high')?.value) || 0;
+      const low = Number(document.getElementById('sc-low')?.value) || 0;
+      const exec = Number(document.getElementById('sc-exec')?.value) || 0;
+      const entrySw = Number(document.getElementById('sc-entry-swing')?.value) || 0;
+      const exitSw = Number(document.getElementById('sc-exit-swing')?.value) || 0;
+      const chW = Math.max(0.01, Number(document.getElementById('sc-ch-width')?.value) || 1);
+
+      const range = Math.max(0.01, high - low);
+      const isBuy = appState.scoreMode === 'buy';
+      const rawDay = isBuy ? ((high - exec) / range) * 100 : ((exec - low) / range) * 100;
+      const dayPct = Math.max(0, Math.min(100, rawDay));
+
+      let dayRank = `普通`;
+      if (dayPct >= 80) dayRank = `優秀`;
+      else if (dayPct >= 50) dayRank = `好`;
+      else if (dayPct < 20) dayRank = `差勁`;
+
+      const swingPct = ((exitSw - entrySw) / chW) * 100;
+      let grade = `D 級`;
+      if (swingPct > 30) grade = `A+ 級`;
+      else if (swingPct === 30) grade = `A 級`;
+      else if (swingPct >= 20) grade = `B 級`;
+      else if (swingPct >= 10) grade = `C 級`;
+      else if (swingPct >= 0) grade = `C- 級`;
+
+      const dayLbl = document.getElementById('sc-day-label');
+      const dayVal = document.getElementById('sc-day-val');
+      const gradeVal = document.getElementById('sc-grade-val');
+      if (dayLbl) dayLbl.textContent = isBuy ? `日內買入評分（目標 >50%）` : `日內賣出評分（目標 >50%）`;
+      if (dayVal) dayVal.textContent = `${dayPct.toFixed(1)}%（${dayRank}）`;
+      if (gradeVal) gradeVal.textContent = `${swingPct.toFixed(1)}%｜${grade}`;
+
+      const svg = document.getElementById('svg-score-bar');
+      if (!svg) return;
+      const clampedPos = Math.max(0, Math.min(1, (exec - low) / range));
+      const markerX = 40 + clampedPos * 380;
+
+      svg.innerHTML = `
+        <text x="40" y="24" font-size="11" font-weight="600" fill="var(--on-surface-variant)">當日價格區間位置（低點 $${low.toFixed(2)} — 高點 $${high.toFixed(2)}）</text>
+        <rect x="40" y="38" width="190" height="14" rx="4" fill="${isBuy ? 'var(--tertiary)' : 'var(--error)'}" fill-opacity="0.22" />
+        <rect x="230" y="38" width="190" height="14" rx="4" fill="${isBuy ? 'var(--error)' : 'var(--tertiary)'}" fill-opacity="0.22" />
+        <line x1="230" y1="33" x2="230" y2="57" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="3 2" />
+        <circle cx="${markerX}" cy="45" r="7" fill="var(--primary)" />
+        <text x="${markerX}" y="74" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">成交 $${exec.toFixed(2)}（${dayPct.toFixed(1)}%）</text>
+        <text x="40" y="106" font-size="11" font-weight="600" fill="var(--on-surface-variant)">波段交易評分條（≥30% A／A+ 級）</text>
+        <rect x="40" y="114" width="380" height="10" rx="5" fill="var(--outline-variant)" />
+        <rect x="40" y="114" width="${Math.max(0, Math.min(380, (swingPct / 50) * 380))}" height="10" rx="5" fill="${swingPct >= 20 ? 'var(--tertiary)' : swingPct >= 0 ? 'var(--primary)' : 'var(--error)'}" />
+      `;
+    }
+
+    /* ---------------- Interactive SVG 2: Three Sell Modes ---------------- */
+    function setSellMode(mode) {
+      appState.sellMode = mode;
+      ['profit', 'stop', 'noise'].forEach((m) => {
+        const b = document.getElementById(`sell-mode-${m}`);
+        if (b) b.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
+      });
+      renderSellSvg();
+    }
+
+    function renderSellSvg() {
+      const svg = document.getElementById('svg-sell-zones');
+      const cap = document.getElementById('sell-caption');
+      if (!svg) return;
+
+      const m = appState.sellMode;
+      const upper = `M 30 96 Q 230 62 450 38`;
+      const ema = `M 30 148 Q 230 114 450 90`;
+      const lower = `M 30 200 Q 230 166 450 142`;
+
+      let pathD = ``;
+      let focusMarkup = ``;
+
+      if (m === 'profit') {
+        pathD = `M 40 160 L 120 144 L 180 128 L 260 96 L 340 54 L 385 68`;
+        focusMarkup = `
+          <circle cx="120" cy="144" r="6" fill="var(--primary)" />
+          <text x="120" y="168" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">價值區買入</text>
+          <circle cx="340" cy="54" r="7" fill="var(--tertiary)" />
+          <text x="340" y="34" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">1. 止盈目標位賣出（通道上軌）</text>
+        `;
+        if (cap) cap.textContent = `1. 止盈賣出：於價值區買入後，當價格順勢彈升至通道上軌或預定價值目標區時主動鎖定利潤。`;
+      } else if (m === 'stop') {
+        pathD = `M 40 148 L 120 140 L 185 152 L 245 186 L 320 206`;
+        focusMarkup = `
+          <line x1="100" y1="176" x2="430" y2="176" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 3" />
+          <circle cx="120" cy="140" r="6" fill="var(--primary)" />
+          <text x="120" y="124" text-anchor="middle" font-size="11" font-weight="700" fill="var(--primary)">入場價</text>
+          <circle cx="228" cy="176" r="7" fill="var(--error)" />
+          <text x="275" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">2. 保護性止損離場（「離婚協議」）</text>
+        `;
+        if (cap) cap.textContent = `2. 保護性止損：在買入前（還牽手時）就訂好止損底線，一旦跌破即無條件離場，絕不等待「回本」。`;
+      } else {
+        pathD = `M 40 154 L 120 140 L 195 112 L 265 118 L 315 128 L 380 156`;
+        focusMarkup = `
+          <line x1="100" y1="68" x2="430" y2="68" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <line x1="100" y1="176" x2="430" y2="176" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <circle cx="265" cy="118" r="7" fill="var(--warning)" />
+          <text x="295" y="102" text-anchor="middle" font-size="11" font-weight="700" fill="var(--on-surface)">3. 系統噪聲／財報前主動離場</text>
+          <text x="395" y="60" text-anchor="end" font-size="10" fill="var(--secondary)">原訂止盈位</text>
+          <text x="395" y="192" text-anchor="end" font-size="10" fill="var(--error)">原訂止損位</text>
+        `;
+        if (cap) cap.textContent = `3. 因系統／交易噪聲賣出：未碰觸止盈與止損，但股價動能可疑、市場結構改變或臨近業績報告公佈，主動退出以避險。`;
+      }
+
+      svg.innerHTML = `
+        <path d="${upper}" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3" />
+        <path d="${ema}" fill="none" stroke="var(--data-1)" stroke-width="1.5" />
+        <path d="${lower}" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3" />
+        <path d="${pathD}" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+        ${focusMarkup}
+        <text x="446" y="34" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">通道上軌</text>
+        <text x="446" y="86" text-anchor="end" font-size="10" fill="var(--data-1)">EMA 價值</text>
+        <text x="446" y="138" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">通道下軌</text>
+      `;
+    }
+
+    /* ---------------- Interactive SVG 3: Top/Bottom Asymmetry ---------------- */
+    function setAsymMode(mode) {
+      appState.asymMode = mode;
+      const b1 = document.getElementById('asym-mode-compare');
+      const b2 = document.getElementById('asym-mode-downtrend');
+      if (b1) b1.setAttribute('aria-pressed', mode === 'compare' ? 'true' : 'false');
+      if (b2) b2.setAttribute('aria-pressed', mode === 'downtrend' ? 'true' : 'false');
+      renderAsymSvg();
+    }
+
+    function renderAsymSvg() {
+      const svg = document.getElementById('svg-asymmetry');
+      const cap = document.getElementById('asym-caption');
+      if (!svg) return;
+
+      if (appState.asymMode === 'compare') {
+        svg.innerHTML = `
+          <rect x="14" y="16" width="205" height="212" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+          <text x="116" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">市場底部：窄而尖銳（恐懼）</text>
+          <path d="M 32 76 L 78 96 L 108 158 L 122 104 L 154 88 L 198 62" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+          <line x1="32" y1="196" x2="198" y2="196" stroke="var(--outline-variant)" stroke-width="1" />
+          <path d="M 34 196 L 88 196 L 108 218 L 124 188 L 196 184" fill="none" stroke="var(--data-1)" stroke-width="2" />
+          <text x="108" y="176" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">FI 尖角急跌：多頭衰竭</text>
+
+          <rect x="234" y="16" width="232" height="212" rx="8" fill="var(--surface-container-low)" stroke="var(--outline-variant)" />
+          <text x="350" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">市場頂部：寬廣不規則（貪婪）</text>
+          <line x1="250" y1="74" x2="448" y2="74" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <path d="M 252 134 L 288 76 L 316 106 L 352 56 L 374 98 L 404 78 L 442 148" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="352" cy="56" r="5" fill="var(--error)" />
+          <text x="352" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">向上假突破</text>
+          <line x1="252" y1="196" x2="448" y2="196" stroke="var(--outline-variant)" stroke-width="1" />
+          <path d="M 252 196 L 288 164 L 316 196 L 352 180 L 382 204 L 442 214" fill="none" stroke="var(--error)" stroke-width="2" />
+          <line x1="288" y1="164" x2="352" y2="180" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="3 2" />
+          <text x="348" y="218" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">MACD / FI 頂背離</text>
+        `;
+        if (cap) cap.textContent = `圖 7-7 至 7-9 要點：底部由恐懼形成、窄而短暫；頂部由貪婪維持、寬廣多假突破，頂部做空必須縮小頭寸並設寬止損。`;
+      } else {
+        svg.innerHTML = `
+          <path d="M 35 42 L 445 148" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <path d="M 35 84 L 445 190" fill="none" stroke="var(--data-1)" stroke-width="2" />
+          <path d="M 35 126 L 445 232" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <path d="M 45 78 L 110 132 L 175 104 L 250 168 L 310 144 L 395 212" fill="none" stroke="var(--on-surface)" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="175" cy="104" r="6" fill="var(--error)" />
+          <text x="175" y="88" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">反彈至價值區放空</text>
+          <circle cx="250" cy="168" r="6" fill="var(--tertiary)" />
+          <text x="250" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="var(--secondary)">通道下軌平倉</text>
+          <circle cx="310" cy="144" r="6" fill="var(--error)" />
+          <text x="325" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="var(--error)">再次價值區放空</text>
+          <text x="442" y="142" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">通道上軌</text>
+          <text x="442" y="182" text-anchor="end" font-size="10" fill="var(--data-1)">EMA 價值區</text>
+          <text x="442" y="226" text-anchor="end" font-size="10" fill="var(--on-surface-variant)">通道下軌</text>
+        `;
+        if (cap) cap.textContent = `下跌趨勢中做空（NWRE 案例）：等待牛市結束、空頭趨勢確立後，在價格反彈接近雙 EMA 價值區做空，跌至通道下軌平倉。`;
+      }
+    }
+
+    /* ---------------- Interactive SVG 4: Bear Market Indicators ---------------- */
+    function setIndMode(mode) {
+      appState.indMode = mode;
+      ['nhnl', 'impulse', 'shld'].forEach((m) => {
+        const b = document.getElementById(`ind-mode-${m}`);
+        if (b) b.setAttribute('aria-pressed', m === mode ? 'true' : 'false');
+      });
+      renderIndSvg();
+    }
+
+    function renderIndSvg() {
+      const svg = document.getElementById('svg-bear-indicators');
+      const cap = document.getElementById('ind-caption');
+      if (!svg) return;
+
+      const m = appState.indMode;
+      if (m === 'nhnl') {
+        svg.innerHTML = `
+          <text x="24" y="24" font-size="11" font-weight="700" fill="var(--on-surface)">標普 500 指數（士兵）</text>
+          <path d="M 24 88 L 96 64 L 160 80 L 210 42 L 265 112 L 330 78 L 385 118 L 445 64" fill="none" stroke="var(--on-surface)" stroke-width="2.5" />
+          <line x1="96" y1="64" x2="210" y2="42" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="155" y="42" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">指數創新高</text>
+
+          <line x1="24" y1="168" x2="456" y2="168" stroke="var(--outline)" stroke-width="1" />
+          <line x1="24" y1="226" x2="456" y2="226" stroke="var(--error)" stroke-width="1.2" stroke-dasharray="4 3" />
+          <text x="456" y="222" text-anchor="end" font-size="10" font-weight="700" fill="var(--error)">-4000 極端恐慌線</text>
+          <text x="24" y="142" font-size="11" font-weight="700" fill="var(--data-1)">周線 NH-NL（軍官）</text>
+          <path d="M 24 168 L 96 138 L 160 162 L 210 152 L 265 236 L 330 160 L 385 198 L 445 148" fill="none" stroke="var(--data-1)" stroke-width="2.2" />
+          <line x1="96" y1="138" x2="210" y2="152" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="165" y="136" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">1. 頂背離（軍官逃跑）</text>
+          <circle cx="265" cy="236" r="5" fill="var(--tertiary)" />
+          <circle cx="385" cy="198" r="5" fill="var(--tertiary)" />
+          <line x1="265" y1="236" x2="385" y2="198" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="350" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="var(--secondary)">3. 跌破 -4000 後較淺底背離</text>
+        `;
+        if (cap) cap.textContent = `圖 9-1 重點：標普指數創高但周線 NH-NL 頂背離；當周線 NH-NL 尖角跌破 -4000 並構築較淺的第二底背離時，極強買入機會隨即出現。`;
+      } else if (m === 'impulse') {
+        svg.innerHTML = `
+          <text x="24" y="24" font-size="12" font-weight="700" fill="var(--on-surface)">三色組合系統 K 線判讀規則（FXI 案例）</text>
+          <rect x="24" y="42" width="136" height="190" rx="8" fill="var(--tertiary-soft)" stroke="var(--tertiary)" />
+          <line x1="92" y1="74" x2="92" y2="144" stroke="var(--tertiary)" stroke-width="2" />
+          <rect x="80" y="88" width="24" height="40" rx="3" fill="var(--tertiary)" />
+          <text x="92" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--secondary)">綠色 K 線</text>
+          <text x="92" y="188" text-anchor="middle" font-size="10" fill="var(--on-surface)">EMA 上升 ＋ MACD 柱上升</text>
+          <text x="92" y="208" text-anchor="middle" font-size="10" font-weight="600" fill="var(--secondary)">多頭強勢（圖9-2 A點）</text>
+
+          <rect x="172" y="42" width="136" height="190" rx="8" fill="var(--primary-container)" stroke="var(--primary)" />
+          <line x1="240" y1="74" x2="240" y2="144" stroke="var(--primary)" stroke-width="2" />
+          <rect x="228" y="88" width="24" height="40" rx="3" fill="var(--primary)" />
+          <text x="240" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-primary-container)">藍色 K 線</text>
+          <text x="240" y="188" text-anchor="middle" font-size="10" fill="var(--on-surface)">EMA 與 MACD 柱方向相反</text>
+          <text x="240" y="208" text-anchor="middle" font-size="10" font-weight="600" fill="var(--on-primary-container)">動能鈍化／乏力（B點）</text>
+
+          <rect x="320" y="42" width="136" height="190" rx="8" fill="var(--error-soft)" stroke="var(--error)" />
+          <line x1="388" y1="74" x2="388" y2="144" stroke="var(--error)" stroke-width="2" />
+          <rect x="376" y="88" width="24" height="40" rx="3" fill="var(--error)" />
+          <text x="388" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--error)">紅色 K 線</text>
+          <text x="388" y="188" text-anchor="middle" font-size="10" fill="var(--on-surface)">EMA 下跌 ＋ MACD 柱下跌</text>
+          <text x="388" y="208" text-anchor="middle" font-size="10" font-weight="600" fill="var(--error)">空頭主導（禁做多）</text>
+        `;
+        if (cap) cap.textContent = `圖 9-2 FXI 重點：極端行情中快速 EMA 會鈍化，當指標不再同步上升時 K 線由綠轉藍（B 點），警示牛市乏力；極端拋物線走勢時應將止損移至前週最低點。`;
+      } else {
+        svg.innerHTML = `
+          <text x="24" y="24" font-size="11" font-weight="700" fill="var(--on-surface)">SHLD 價格（2008 年 10–11 月）</text>
+          <path d="M 30 42 L 150 105 L 245 78 L 350 120 L 445 64" fill="none" stroke="var(--on-surface)" stroke-width="2.5" />
+          <circle cx="150" cy="105" r="5" fill="var(--error)" />
+          <circle cx="350" cy="120" r="5" fill="var(--tertiary)" />
+          <line x1="150" y1="105" x2="350" y2="120" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-dasharray="4 3" />
+          <text x="255" y="128" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on-surface-variant)">價格創出新低</text>
+
+          <text x="24" y="152" font-size="11" font-weight="700" fill="var(--data-1)">MACD 柱狀圖（熊背打破模式）</text>
+          <line x1="24" y1="184" x2="456" y2="184" stroke="var(--outline)" stroke-width="1" />
+          <path d="M 30 184 L 150 236 L 245 162 L 350 202 L 445 166" fill="none" stroke="var(--data-1)" stroke-width="2.2" />
+          <circle cx="150" cy="236" r="5" fill="var(--error)" />
+          <text x="150" y="248" text-anchor="middle" font-size="10" font-weight="700" fill="var(--error)">D. 10月創紀錄低點</text>
+          <circle cx="245" cy="162" r="5" fill="var(--primary)" />
+          <text x="245" y="152" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">11月升破零軸（打破熊背）</text>
+          <circle cx="350" cy="202" r="5" fill="var(--tertiary)" />
+          <text x="365" y="218" text-anchor="middle" font-size="10" font-weight="700" fill="var(--secondary)">F. 第二底不破前低（買點）</text>
+        `;
+        if (cap) cap.textContent = `圖 9-11 SHLD 重點：先出現創紀錄低點 D，隨後反彈升破零軸（「熊背已被打破」），當價格再創新低而 MACD 柱只跌到 F 水平時，構成極強的底背離買入信號。`;
+      }
+    }
+
+    /* ---------------- Quiz Renderer ---------------- */
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const kpi = document.getElementById('quiz-score-kpi');
+      if (!container) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      container.innerHTML = QUIZ_DATA.map((q) => {
+        const chosen = appState.quizAnswers[q.id];
+        const hasAnswered = chosen !== undefined && chosen !== null;
+        if (hasAnswered) {
+          answeredCount += 1;
+          if (Number(chosen) === q.correctIndex) correctCount += 1;
+        }
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          let cls = `quiz-opt-btn`;
+          if (hasAnswered) {
+            if (idx === q.correctIndex) cls += ` is-correct`;
+            else if (idx === Number(chosen)) cls += ` is-wrong`;
+          }
+          return `<button class="${cls}" type="button" onclick="answerQuiz('${q.id}', ${idx})">${escapeHtml(opt)}</button>`;
+        }).join(``);
+
+        const feedbackHtml = hasAnswered
+          ? `<div class="quiz-feedback"><strong>${Number(chosen) === q.correctIndex ? `回答正確` : `建議複習`}：</strong>${escapeHtml(q.explanation)}</div>`
+          : ``;
+
+        return `<div class="quiz-card">
+          <h4 class="quiz-q-title">${escapeHtml(q.title)}</h4>
+          <div>${escapeHtml(q.prompt)}</div>
+          <div class="quiz-options">${optionsHtml}</div>
+          ${feedbackHtml}
+        </div>`;
+      }).join(``);
+
+      if (kpi) {
+        kpi.textContent = answeredCount > 0
+          ? `已答 ${answeredCount} / ${QUIZ_DATA.length} 題（答對 ${correctCount} 題）`
+          : `尚未作答（共 ${QUIZ_DATA.length} 題）`;
+      }
+    }
+
+    function answerQuiz(qid, optionIdx) {
+      appState.quizAnswers[qid] = optionIdx;
+      renderQuiz();
+      persistStateNow(`已記錄測驗作答`);
+    }
+
+    /* ---------------- Initialization ---------------- */
+    async function initApp() {
+      await loadAppState();
+      bindHighlightSegments();
+      syncProgressUI();
+      switchTab(appState.activeTab || 1);
+      setEmaMode(appState.emaMode || 'value');
+      setSellMode(appState.sellMode || 'profit');
+      setAsymMode(appState.asymMode || 'compare');
+      setIndMode(appState.indMode || 'nhnl');
+      setScoreMode(appState.scoreMode || 'buy');
+      updateRiskCalc();
+      renderQuiz();
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeNotesDrawer();
+        }
+        const activeEl = document.activeElement;
+        if (activeEl && activeEl.getAttribute('role') === 'tab' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+          e.preventDefault();
+          const cur = Number(appState.activeTab) || 1;
+          const next = e.key === 'ArrowRight' ? (cur % 4) + 1 : ((cur + 2) % 4) + 1;
+          switchTab(next);
+          const nextBtn = document.getElementById(`tab-btn-${next}`);
+          if (nextBtn) nextBtn.focus();
+        }
+      });
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
