@@ -1,0 +1,2264 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>冰島特斯拉駕駛與冬季自駕指南</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln base + user-requested warm rice-paper #FAF8F2 & low-saturation moss green */
+      --background: #FAF8F2;
+      --surface-container-low: #F3EFE5;
+      --surface-container: #EAE4D7;
+      --surface-container-high: #E0D9C8;
+      --surface-paper: #FDFCF8;
+
+      /* Ink */
+      --on-surface: #22211D;
+      --on-surface-variant: #5C594F;
+
+      /* Rules */
+      --outline: #2B2A25;
+      --outline-variant: #D8D1C2;
+
+      /* Accents: low-saturation dark moss green + Kiln cinnabar seal */
+      --primary: #3A523B;
+      --on-primary: #FAF8F2;
+      --primary-container: #E5ECE4;
+      --on-primary-container: #273A28;
+      --secondary: #4A5D46;
+      --tertiary: #9E3B2B;
+      --error: #9E2A22;
+      --on-error: #FAF8F2;
+
+      /* Semantic */
+      --positive: #3A523B;
+      --warning: #8A6F48;
+      --focus: #3A523B;
+
+      /* Data series */
+      --data-1: #3A523B;
+      --data-2: #8A6F48;
+      --data-3: #22211D;
+      --data-4: #9E3B2B;
+      --data-context: #C9C1B0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Dashboard/Explorer) */
+      --display-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: 0.9375rem;
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+
+      /* Rules & effects (no shadows, no neon glows) */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* 100vh Locked App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--background);
+    }
+
+    /* Top Header */
+    header.app-header {
+      position: static !important;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--background);
+      border-bottom: var(--rule-linen);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .seal-stamp {
+      flex: 0 0 auto;
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.1;
+      padding: var(--space-xs) var(--space-xs);
+      writing-mode: vertical-rl;
+      letter-spacing: 0.1em;
+      user-select: none;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-titles h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      color: var(--on-surface);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-md);
+      flex-wrap: nowrap;
+    }
+
+    .search-field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      width: clamp(220px, 24vw, 340px);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: var(--space-sm);
+      pointer-events: none;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: var(--space-sm) 40px var(--space-sm) 36px;
+      background-color: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary);
+      background-color: var(--surface-paper);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: var(--space-xs);
+      width: 34px;
+      height: 34px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+
+    .search-clear-btn.is-visible {
+      display: flex;
+    }
+
+    .search-clear-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* Progress & utility bar */
+    .utility-group {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .progress-widget {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 148px;
+      padding-bottom: var(--space-xs);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      height: 6px;
+      width: 100%;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .btn {
+      height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border: 1px solid var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-danger-armed {
+      background-color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+      color: var(--on-error);
+    }
+
+    /* Main Split Workspace */
+    .app-workspace {
+      flex: 1 1 0;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 288px minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    /* Left Category Navigation */
+    aside.category-nav {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      background-color: var(--surface-container-low);
+      border-right: var(--rule-linen);
+      padding: var(--space-md) var(--space-md);
+      gap: var(--space-lg);
+    }
+
+    .nav-section-header {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: 0 var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-sm);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .category-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .category-btn {
+      width: 100%;
+      min-height: 52px;
+      text-align: left;
+      background-color: transparent;
+      border: none;
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .category-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .category-btn.is-active {
+      background-color: var(--primary-container);
+      border-left: var(--rule-moss-left);
+      color: var(--on-primary-container);
+    }
+
+    .category-btn-icon {
+      flex: 0 0 auto;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .category-btn.is-active .category-btn-icon {
+      color: var(--primary);
+    }
+
+    .category-btn-text {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .category-btn-title {
+      font-weight: 500;
+      font-size: var(--body-size);
+      line-height: 1.35;
+    }
+
+    .category-btn-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Personal Trip Memo Box in Sidebar */
+    .memo-panel {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .memo-textarea {
+      width: 100%;
+      min-height: 82px;
+      resize: vertical;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .memo-textarea:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .memo-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.1em;
+    }
+
+    .source-credits {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    /* Right Detail Panel */
+    main.detail-panel {
+      height: 100%;
+      overflow-y: auto;
+      padding: var(--space-lg) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      min-width: 0;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+      flex-wrap: wrap;
+    }
+
+    .detail-heading-group {
+      max-width: 65ch;
+      min-width: 0;
+    }
+
+    .detail-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin-bottom: var(--space-xs);
+    }
+
+    .detail-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .detail-summary {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+    }
+
+    .detail-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Search Status Banner */
+    .search-status-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--primary-container);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      color: var(--on-primary-container);
+      font-size: var(--body-size);
+    }
+
+    .search-status-bar.is-active {
+      display: flex;
+    }
+
+    /* Visual SVG Stage */
+    .visual-stage {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .visual-stage.is-hidden {
+      display: none;
+    }
+
+    .visual-stage-caption {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .visual-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .visual-svg-wrap svg {
+      display: block;
+      width: 100%;
+      min-width: 580px;
+      height: auto;
+    }
+
+    .svg-interactive-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .svg-interactive-node:hover {
+      opacity: 0.78;
+    }
+
+    /* Accordion Cards List */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding-bottom: var(--space-lg);
+    }
+
+    .accordion-card {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-card.is-checked {
+      border-left-color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+
+    .accordion-header {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .check-toggle {
+      flex: 0 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-right: var(--rule-linen);
+      cursor: pointer;
+      padding: 0;
+      min-height: 48px;
+    }
+
+    .check-toggle:hover {
+      background-color: var(--surface-container);
+    }
+
+    .check-box-svg {
+      width: 20px;
+      height: 20px;
+      display: block;
+    }
+
+    .accordion-trigger {
+      flex: 1 1 auto;
+      min-width: 0;
+      min-height: 54px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .accordion-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .accordion-cat-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .accordion-tags {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .tag-chip {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 1px var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+    }
+
+    .tag-chip.is-caution {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+      background-color: var(--surface-paper);
+    }
+
+    .chevron-icon {
+      flex: 0 0 auto;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+
+    .accordion-trigger[aria-expanded="true"] .chevron-icon {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .accordion-body {
+      padding: var(--space-md) var(--space-lg) var(--space-lg);
+      border-top: var(--rule-linen);
+      background-color: var(--surface-paper);
+      max-width: 72ch;
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+
+    .accordion-body[hidden] {
+      display: none;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .accordion-body p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .accordion-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .accordion-body ul, .accordion-body ol {
+      margin: var(--space-xs) 0 var(--space-sm) 0;
+      padding-left: 1.35rem;
+    }
+
+    .accordion-body li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .callout-note {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--tertiary);
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    .callout-moss {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--primary-container);
+      border-left: var(--rule-moss-left);
+      font-size: 0.9rem;
+      color: var(--on-primary-container);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-weight: 500;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-sm);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .data-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    mark.search-hit {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 2px;
+      border-bottom: 1px solid var(--primary);
+    }
+
+    .empty-state {
+      padding: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      max-width: 52ch;
+    }
+
+    .empty-state h3 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--on-surface);
+      color: var(--background);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      border-radius: var(--rounded);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      z-index: 50;
+    }
+
+    .toast-msg.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container-level responsiveness */
+    .accordion-list { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .accordion-header { flex-wrap: nowrap; }
+      .accordion-body { padding: var(--space-md); }
+    }
+
+    /* Mobile breakpoint (max-width: 640px) */
+    @media (max-width: 640px) {
+      header.app-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+      }
+      .header-controls {
+        flex-wrap: wrap;
+        gap: var(--space-sm);
+      }
+      .search-field-wrap {
+        width: 100%;
+      }
+      .utility-group {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .app-workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto minmax(0, 1fr);
+      }
+      aside.category-nav {
+        height: auto;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-right: none;
+        border-bottom: var(--rule-linen);
+        padding: var(--space-sm) var(--space-md);
+        gap: var(--space-sm);
+      }
+      .nav-section-header,
+      .memo-panel,
+      .source-credits {
+        display: none;
+      }
+      .category-list {
+        flex-direction: row;
+        gap: var(--space-xs);
+      }
+      .category-btn {
+        flex: 0 0 auto;
+        width: auto;
+        min-height: 44px;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .category-btn.is-active {
+        border-left: none;
+        border-bottom: 2px solid var(--primary);
+      }
+      main.detail-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-block">
+        <div class="seal-stamp" aria-hidden="true">冰島冬季</div>
+        <div class="brand-titles">
+          <h1>冰島特斯拉駕駛與冬季自駕指南</h1>
+          <p class="brand-subtitle">基本車輛操作・冬季入冬節能・充電貼士・語系切換・門市據點</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-field-wrap">
+          <label for="search-input" class="field-label">
+            <span>關鍵字即時搜尋</span>
+            <span>全篇條文篩選</span>
+          </label>
+          <div class="search-input-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+              </svg>
+            </span>
+            <input id="search-input" class="search-input" type="search" placeholder="搜尋：雪花、鑰匙卡、Model Y、語系、KEF…" autocomplete="off">
+            <button id="search-clear-btn" class="search-clear-btn" type="button" aria-label="清除搜尋關鍵字" onclick="clearSearch()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="utility-group">
+          <div class="progress-widget" aria-label="條文確認進度">
+            <div class="progress-meta">
+              <span>已確認條文</span>
+              <span id="progress-label">0 / 0</span>
+            </div>
+            <div class="progress-track">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <button id="export-btn" class="btn btn-secondary" type="button" onclick="exportChecklistText()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M12 3v12"></path>
+              <polyline points="7 11 12 16 17 11"></polyline>
+              <path d="M5 20h14"></path>
+            </svg>
+            <span>匯出檢核表</span>
+          </button>
+
+          <button id="reset-btn" class="btn btn-secondary" type="button" onclick="handleResetProgress(this)">
+            <span>重設狀態</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <div class="app-workspace">
+      <!-- Left Category Sidebar -->
+      <aside class="category-nav" aria-label="指南分類選單">
+        <div>
+          <div class="nav-section-header">
+            <span>指南目錄</span>
+            <span>6 項主題</span>
+          </div>
+          <ul id="category-nav-list" class="category-list"></ul>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+          <div class="memo-panel">
+            <label for="memo-input" class="field-label">
+              <span>個人行前備忘</span>
+              <span>自動儲存</span>
+            </label>
+            <textarea id="memo-input" class="memo-textarea" placeholder="記錄個人班機、租車門市確認或出發檢查事項…" oninput="handleMemoInput(this.value)"></textarea>
+            <div id="memo-status" class="memo-status">尚未輸入備忘</div>
+          </div>
+
+          <div class="source-credits">
+            內容僅整理自：Hertz 冰島《冰島駕駛特斯拉入門指南：如何進出、冬季駕駛建議》與 YouTube 頻道 No Waffling《How to CHANGE LANGUAGE Tesla Model Y - Beginners guide》。
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Detail Panel -->
+      <main id="detail-panel" class="detail-panel">
+        <div id="search-status" class="search-status-bar" role="status">
+          <span id="search-status-text"></span>
+          <button class="btn btn-secondary" type="button" style="height:34px;" onclick="clearSearch()">返回分類檢視</button>
+        </div>
+
+        <div class="detail-header">
+          <div class="detail-heading-group">
+            <div id="detail-kicker" class="detail-kicker"></div>
+            <h2 id="detail-title" class="detail-title"></h2>
+            <p id="detail-summary" class="detail-summary"></p>
+          </div>
+          <div class="detail-actions">
+            <button id="expand-all-btn" class="btn btn-secondary" type="button" onclick="setAllAccordions(true)">全部展開</button>
+            <button id="collapse-all-btn" class="btn btn-secondary" type="button" onclick="setAllAccordions(false)">全部收合</button>
+          </div>
+        </div>
+
+        <section id="visual-stage" class="visual-stage" aria-label="主題結構圖解"></section>
+
+        <section id="accordion-list" class="accordion-list" aria-label="詳細條文手風琴列表"></section>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast-msg" class="toast-msg" role="status" aria-live="polite"></div>
+
+  <api-shim></api-shim>
+  <script>
+    const GUIDE_CATEGORIES = [
+      {
+        id: `basic-ops`,
+        code: `01 / 基本操作`,
+        title: `車輛進出與啟動操作`,
+        summary: `涵蓋門把按壓開啟、KeyFob 與鑰匙卡啟動、右側選檔桿換檔、再生煞車、自動熄火與 15 秒自動上鎖機制。`,
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="8" width="18" height="9" rx="1.5"></rect><circle cx="7.5" cy="17" r="2"></circle><circle cx="16.5" cy="17" r="2"></circle><path d="M6 8l2.5-3.5h7L18 8"></path></svg>`,
+        visualCaption: `結構示意圖（點擊各區可展開對應條文）`,
+        renderSvg: function () {
+          return `
+            <svg viewBox="0 0 760 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="特斯拉門把、感應區與選檔桿操作示意圖">
+              <!-- Panel A: Door & Key Card -->
+              <g class="svg-interactive-node" onclick="focusItemById('op-entry')">
+                <rect x="4" y="4" width="240" height="198" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="16" y="24" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">A / 進出門把與車外解鎖</text>
+                <!-- Car door outline -->
+                <path d="M36 112 L68 56 L186 56 L216 112 L216 172 L36 172 Z" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.3"/>
+                <path d="M74 64 L178 64 L196 106 L52 106 Z" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <!-- B-pillar circle sensor -->
+                <circle cx="188" cy="86" r="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                <circle cx="188" cy="86" r="3" fill="var(--primary)"/>
+                <text x="162" y="47" font-family="var(--font-body)" font-size="10.5" fill="var(--primary)">駕駛側窗外側圓圈</text>
+                <!-- Door handle -->
+                <rect x="134" y="120" width="44" height="10" rx="1" fill="var(--surface-paper)" stroke="var(--outline)" stroke-width="1.4"/>
+                <circle cx="170" cy="123" r="3.5" fill="var(--tertiary)"/>
+                <text x="48" y="150" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">拇指按壓門把最高處彈出</text>
+                <text x="48" y="165" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">車內按扶手頂部按鈕解鎖</text>
+              </g>
+
+              <!-- Panel B: Console Key Card -->
+              <g class="svg-interactive-node" onclick="focusItemById('op-start')">
+                <rect x="260" y="4" width="240" height="198" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="272" y="24" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">B / 中控台啟動感應</text>
+                <!-- Console top-down -->
+                <rect x="330" y="44" width="100" height="138" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.3"/>
+                <!-- Two cupholders -->
+                <circle cx="358" cy="76" r="16" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+                <circle cx="402" cy="76" r="16" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+                <text x="362" y="57" font-family="var(--font-body)" font-size="10" fill="var(--on-surface-variant)">杯架</text>
+                <!-- Key card slot behind cupholders -->
+                <rect x="348" y="106" width="64" height="42" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+                <rect x="360" y="115" width="40" height="24" rx="1" fill="var(--surface-paper)" stroke="var(--primary)" stroke-width="1.2"/>
+                <text x="365" y="131" font-family="var(--font-label)" font-size="9.5" fill="var(--primary)">KEY</text>
+                <text x="284" y="168" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">鑰匙卡放杯架後方控制台</text>
+                <text x="284" y="184" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">啟動後可移開・KeyFob 放車內即可</text>
+              </g>
+
+              <!-- Panel C: Gear Stalk -->
+              <g class="svg-interactive-node" onclick="focusItemById('op-gear')">
+                <rect x="516" y="4" width="240" height="198" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="528" y="24" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">C / 方向盤右側後方選檔桿</text>
+                <!-- Steering wheel -->
+                <circle cx="584" cy="112" r="42" fill="none" stroke="var(--outline)" stroke-width="3"/>
+                <circle cx="584" cy="112" r="14" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+                <!-- Right Stalk -->
+                <line x1="600" y1="112" x2="676" y2="112" stroke="var(--outline)" stroke-width="4" stroke-linecap="round"/>
+                <!-- End button (P) -->
+                <rect x="674" y="106" width="10" height="12" rx="1" fill="var(--primary)"/>
+                <!-- Up arrow R -->
+                <path d="M642 98 L642 66" stroke="var(--primary)" stroke-width="1.8"/>
+                <polyline points="637,72 642,65 647,72" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+                <text x="652" y="72" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">上推：倒車檔 (R)</text>
+                <!-- Down arrow D -->
+                <path d="M642 126 L642 158" stroke="var(--primary)" stroke-width="1.8"/>
+                <polyline points="637,152 642,159 647,152" fill="none" stroke="var(--primary)" stroke-width="1.8"/>
+                <text x="652" y="158" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">下推：前進檔 (D)</text>
+                <!-- P label -->
+                <text x="688" y="116" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--primary)">末端按：停車</text>
+                <text x="532" y="186" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">觸控螢幕同步顯示目前檔位</text>
+              </g>
+            </svg>
+          `;
+        }
+      },
+      {
+        id: `winter-model`,
+        code: `02 / 冬季車款`,
+        title: `冬季入冬順序與推薦車款`,
+        summary: `冰島冬季（11月至3月）各地區入冬順序、雪地結冰複雜路況，以及雙馬達全輪驅動 Tesla Model Y 優勢。`,
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2v20M4.93 4.93l14.14 14.14M2 12h20M19.07 4.93L4.93 19.07"></path></svg>`,
+        visualCaption: `冰島六階段入冬順序與全輪驅動結構圖`,
+        renderSvg: function () {
+          return `
+            <svg viewBox="0 0 760 214" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="冰島冬季入冬順序六階段與 Model Y 雙馬達示意圖">
+              <!-- Timeline header band -->
+              <rect x="4" y="4" width="752" height="106" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="16" y="24" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">冰島各地區一般入冬順序（每年 9 月底至 10 月開始逐步入冬；冬季期間為 11 月至 3 月）</text>
+
+              <!-- 6 steps horizontal progression -->
+              <line x1="65" y1="60" x2="695" y2="60" stroke="var(--outline-variant)" stroke-width="1.5"/>
+
+              <g>
+                <circle cx="65" cy="60" r="14" fill="var(--primary)" />
+                <text x="65" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-primary)">1</text>
+                <text x="65" y="92" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">內陸中央高地</text>
+              </g>
+              <g>
+                <circle cx="191" cy="60" r="14" fill="var(--primary)" opacity="0.88"/>
+                <text x="191" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-primary)">2</text>
+                <text x="191" y="92" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">西峽灣地區</text>
+              </g>
+              <g>
+                <circle cx="317" cy="60" r="14" fill="var(--primary)" opacity="0.78"/>
+                <text x="317" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-primary)">3</text>
+                <text x="317" y="92" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">北峽灣及北部</text>
+              </g>
+              <g>
+                <circle cx="443" cy="60" r="14" fill="var(--primary)" opacity="0.68"/>
+                <text x="443" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-primary)">4</text>
+                <text x="443" y="92" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">東峽灣及東部</text>
+              </g>
+              <g>
+                <circle cx="569" cy="60" r="14" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="569" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--primary)">5</text>
+                <text x="569" y="92" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">斯奈山半島</text>
+              </g>
+              <g>
+                <circle cx="695" cy="60" r="14" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="695" y="64" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--primary)">6</text>
+                <text x="695" y="92" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">南岸與首都地區</text>
+              </g>
+
+              <!-- Bottom row: Dual Motor AWD schematic -->
+              <rect x="4" y="120" width="752" height="90" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="16" y="140" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">冬季推薦租賃車款：四輪驅動 Tesla Model Y（雙馬達全輪驅動）</text>
+
+              <!-- Chassis schematic -->
+              <rect x="28" y="152" width="166" height="44" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+              <rect x="44" y="146" width="22" height="8" rx="1" fill="var(--on-surface)"/>
+              <rect x="44" y="194" width="22" height="8" rx="1" fill="var(--on-surface)"/>
+              <rect x="156" y="146" width="22" height="8" rx="1" fill="var(--on-surface)"/>
+              <rect x="156" y="194" width="22" height="8" rx="1" fill="var(--on-surface)"/>
+              <!-- Front and rear motors -->
+              <rect x="46" y="164" width="18" height="20" rx="1" fill="var(--primary)"/>
+              <rect x="158" y="164" width="18" height="20" rx="1" fill="var(--primary)"/>
+              <line x1="64" y1="174" x2="158" y2="174" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+              <text x="216" y="165" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">兩個獨立馬達同時控制前後輪扭力</text>
+              <text x="216" y="184" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">車輪陷入雪地較高機率可脫困・循跡防滑控制系統適用雨天／下雪／泥地／非鋪裝路面</text>
+              <text x="216" y="200" font-family="var(--font-body)" font-size="10.5" fill="var(--secondary)">替代建議：若不租用 Tesla，冬季自駕冰島亦推薦選擇四輪驅動 SUV</text>
+            </svg>
+          `;
+        }
+      },
+      {
+        id: `winter-energy`,
+        code: `03 / 低溫節能`,
+        title: `低溫駕駛與電池節能建議`,
+        summary: `寒冷月份電耗較快屬正常現象。包含出發前預熱兩步驟、藍色雪花圖示判讀與行駛節電三招。`,
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="16" height="10" rx="1.5"></rect><line x1="21" y1="10" x2="21" y2="14"></line><polyline points="11 9.5 9 12.5 12 12.5 10 15.5"></polyline></svg>`,
+        visualCaption: `行前預熱、雪花警示應對與行中節電流程`,
+        renderSvg: function () {
+          return `
+            <svg viewBox="0 0 760 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="低溫駕駛預熱步驟、藍色雪花提示與節電流程圖">
+              <!-- Box 1: Pre-heat -->
+              <g class="svg-interactive-node" onclick="focusItemById('win-preheat')">
+                <rect x="4" y="8" width="234" height="186" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <rect x="4" y="8" width="4" height="186" fill="var(--primary)"/>
+                <text x="20" y="30" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">STEP 1–2 / 行前預熱準備</text>
+                <text x="20" y="58" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">預定出發功能</text>
+                <text x="20" y="76" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">設定出發時間讓車輛預熱，充電</text>
+                <text x="20" y="92" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">時能自動決定充電與恆溫調節時機</text>
+                <line x1="20" y1="108" x2="222" y2="108" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="20" y="130" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">Tesla App 恆溫調節</text>
+                <text x="20" y="148" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">啟動恆溫調節或除霜預熱車輛，</text>
+                <text x="20" y="164" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">可於旅程中充電時節省大量電力</text>
+              </g>
+
+              <!-- Arrow 1 -->
+              <line x1="242" y1="101" x2="258" y2="101" stroke="var(--outline)" stroke-width="1.5"/>
+              <polyline points="253,96 259,101 253,106" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- Box 2: Snowflake Warning -->
+              <g class="svg-interactive-node" onclick="focusItemById('win-snowflake')">
+                <rect x="262" y="8" width="234" height="186" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <rect x="262" y="8" width="4" height="186" fill="var(--tertiary)"/>
+                <text x="278" y="30" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">CAUTION / 藍色雪花圖示</text>
+                <!-- Pure SVG Snowflake -->
+                <g transform="translate(379,76)" stroke="var(--primary)" stroke-width="1.8" fill="none">
+                  <line x1="0" y1="-20" x2="0" y2="20"/>
+                  <line x1="-17.3" y1="-10" x2="17.3" y2="10"/>
+                  <line x1="17.3" y1="-10" x2="-17.3" y2="10"/>
+                  <polyline points="-5,-14 0,-10 5,-14"/>
+                  <polyline points="-5,14 0,10 5,14"/>
+                </g>
+                <text x="278" y="122" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">電池溫度過低提示</text>
+                <text x="278" y="140" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">代表電池電力與再生煞車因低溫受限</text>
+                <rect x="278" y="154" width="202" height="26" rx="2" fill="var(--primary-container)"/>
+                <text x="379" y="171" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-primary-container)">對策：充電・駕駛・預熱快速升溫</text>
+              </g>
+
+              <!-- Arrow 2 -->
+              <line x1="500" y1="101" x2="516" y2="101" stroke="var(--outline)" stroke-width="1.5"/>
+              <polyline points="511,96 517,101 511,106" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+
+              <!-- Box 3: Driving Saving -->
+              <g class="svg-interactive-node" onclick="focusItemById('win-drive-save')">
+                <rect x="520" y="8" width="236" height="186" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <rect x="520" y="8" width="4" height="186" fill="var(--primary)"/>
+                <text x="536" y="30" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">STEP 3 / 行車途中節約電能</text>
+
+                <circle cx="544" cy="64" r="9" fill="var(--primary-container)"/>
+                <text x="544" y="68" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--primary)">1</text>
+                <text x="562" y="68" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">以中等速度行駛</text>
+
+                <circle cx="544" cy="108" r="9" fill="var(--primary-container)"/>
+                <text x="544" y="112" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--primary)">2</text>
+                <text x="562" y="106" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">避免快速頻繁加減速</text>
+                <text x="562" y="122" font-family="var(--font-body)" font-size="10.5" fill="var(--secondary)">推薦使用「Chill 模式」駕駛</text>
+
+                <circle cx="544" cy="156" r="9" fill="var(--primary-container)"/>
+                <text x="544" y="160" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--primary)">3</text>
+                <text x="562" y="154" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">降低車廂溫度設定</text>
+                <text x="562" y="170" font-family="var(--font-body)" font-size="10.5" fill="var(--secondary)">改以座椅加熱器提高溫度</text>
+              </g>
+            </svg>
+          `;
+        }
+      },
+      {
+        id: `winter-charging`,
+        code: `04 / 充電貼士`,
+        title: `冰島冬季充電與路線貼士`,
+        summary: `利用動力傳動熱能與 Supercharger 升溫電池、內建導航規劃路線，以及停車維持插電保溫策略。`,
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"></path></svg>`,
+        visualCaption: `冬季充電三原則循環示意圖`,
+        renderSvg: function () {
+          return `
+            <svg viewBox="0 0 760 178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="冰島冬季充電三原則流程圖">
+              <g class="svg-interactive-node" onclick="focusItemById('chg-warmup')">
+                <rect x="4" y="8" width="234" height="162" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="18" y="32" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">TIP 01 / 電池升溫加速充電</text>
+                <text x="18" y="60" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">行駛產熱 ＋ 超充升溫</text>
+                <text x="18" y="84" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">• 動力傳動系統行駛產熱提升電池溫度</text>
+                <text x="18" y="104" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">• 使用冰島 Tesla Supercharger 快速升溫</text>
+                <text x="18" y="124" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">• 無超充站地區請先設定恆溫調節預熱</text>
+              </g>
+
+              <line x1="242" y1="89" x2="258" y2="89" stroke="var(--primary)" stroke-width="1.5"/>
+              <polyline points="253,84 259,89 253,94" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+
+              <g class="svg-interactive-node" onclick="focusItemById('chg-nav')">
+                <rect x="262" y="8" width="234" height="162" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="276" y="32" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">TIP 02 / 導航規劃與快充時機</text>
+                <text x="276" y="60" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">內建導航串聯超級充電站</text>
+                <text x="276" y="84" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">• 策劃涵蓋超級充電站的自駕路線</text>
+                <text x="276" y="104" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">• 長途駕駛建議待電池升溫後，</text>
+                <text x="276" y="122" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">  以較低的充電狀態開始快速充電</text>
+              </g>
+
+              <line x1="500" y1="89" x2="516" y2="89" stroke="var(--primary)" stroke-width="1.5"/>
+              <polyline points="511,84 517,89 511,94" fill="none" stroke="var(--primary)" stroke-width="1.5"/>
+
+              <g class="svg-interactive-node" onclick="focusItemById('chg-plugin')">
+                <rect x="520" y="8" width="236" height="162" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="534" y="32" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">TIP 03 / 停放維持插電</text>
+                <text x="534" y="60" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--on-surface)">保持電源插入狀態</text>
+                <text x="534" y="84" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">• 不使用車輛時盡可能保持插電</text>
+                <text x="534" y="104" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">• 直接以充電系統維持車輛溫度，</text>
+                <text x="534" y="122" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">  避免消耗電池自身電能</text>
+              </g>
+            </svg>
+          `;
+        }
+      },
+      {
+        id: `screen-lang`,
+        code: `05 / 語系切換`,
+        title: `觸控螢幕語言切換指南`,
+        summary: `依 No Waffling 實測教學整理：租賃外語系統 Model Y 時，透過圖示辨識進入顯示設定，切換五大語系並重啟螢幕。`,
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>`,
+        visualCaption: `Model Y 觸控螢幕語言切換操作路徑圖`,
+        renderSvg: function () {
+          return `
+            <svg viewBox="0 0 760 202" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tesla Model Y 觸控螢幕切換語言介面步驟圖">
+              <!-- Touchscreen Frame -->
+              <rect x="4" y="6" width="440" height="190" rx="4" fill="var(--surface-paper)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="18" y="26" font-family="var(--font-label)" font-size="10.5" fill="var(--secondary)">MODEL Y TOUCHSCREEN / 圖示導覽</text>
+
+              <!-- Left Menu of Screen -->
+              <rect x="16" y="36" width="132" height="120" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="26" y="56" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">⋯ 控制 / Controls</text>
+              <rect x="20" y="68" width="124" height="28" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1"/>
+              <!-- Display Icon -->
+              <rect x="28" y="75" width="14" height="10" rx="1" fill="none" stroke="var(--primary)" stroke-width="1.4"/>
+              <line x1="35" y1="85" x2="35" y2="89" stroke="var(--primary)" stroke-width="1.4"/>
+              <text x="48" y="86" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-primary-container)">顯示 (Display)</text>
+              <text x="26" y="114" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">⋯ 向下捲動清單</text>
+
+              <!-- Right Menu: 5 language items -->
+              <rect x="158" y="36" width="272" height="120" rx="2" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="170" y="54" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">五大語系設定項目</text>
+              <text x="170" y="74" font-family="var(--font-body)" font-size="10.5" fill="var(--primary)">1. 觸控螢幕語言 (Touchscreen Language)</text>
+              <text x="170" y="92" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">2. 語音辨識 (Voice Recognition)</text>
+              <text x="170" y="110" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">3. 語音導航 (Voice Navigation)</text>
+              <text x="170" y="128" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">4. 鍵盤語言 (Keyboards)</text>
+              <text x="170" y="146" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">5. 地區格式 (Region Format)</text>
+
+              <!-- Bottom Bar Car Icon -->
+              <rect x="16" y="162" width="414" height="26" rx="2" fill="var(--surface-container)" />
+              <rect x="24" y="167" width="32" height="16" rx="2" fill="var(--primary)"/>
+              <text x="40" y="179" text-anchor="middle" font-family="var(--font-label)" font-size="9.5" fill="var(--on-primary)">CAR</text>
+              <text x="66" y="179" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">Step 1：點選底部汽車圖示開啟選單</text>
+
+              <!-- Step 4 Reboot Card -->
+              <rect x="464" y="6" width="292" height="190" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+              <text x="480" y="28" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">重啟確認與外文還原訣竅</text>
+              <text x="480" y="54" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">螢幕自動關閉並重啟</text>
+              <text x="480" y="74" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">切換觸控螢幕語言時，系統會提示螢幕</text>
+              <text x="480" y="90" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">將關閉並重新開啟，按下 OK 確認等待即可。</text>
+              <rect x="480" y="108" width="260" height="44" rx="2" fill="var(--primary-container)"/>
+              <text x="492" y="126" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-primary-container)">不認識當前語言怎麼辦？</text>
+              <text x="492" y="143" font-family="var(--font-body)" font-size="10.5" fill="var(--on-primary-container)">直接辨識「汽車圖示」與「顯示器小圖示」位置</text>
+              <text x="480" y="176" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">重啟後別忘了一併更新鍵盤、導航與語音辨識。</text>
+            </svg>
+          `;
+        }
+      },
+      {
+        id: `rental-locations`,
+        code: `06 / 門市據點`,
+        title: `冰島租車據點與營業時間`,
+        summary: `可租用 Tesla 之主要門市地址與夏冬季營業時間（含 RKV 2026 年 9 月起時段調整）、全島取還點與承租資訊。`,
+        iconSvg: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"></path><circle cx="12" cy="11" r="2"></circle></svg>`,
+        visualCaption: `可租賃 Tesla 之門市營業時間對比圖（24 小時制）`,
+        renderSvg: function () {
+          // 24h axis mapping: x = 230 to 730 (width = 500px -> 1h = 20.833px)
+          return `
+            <svg viewBox="0 0 760 226" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hertz 冰島 Tesla 門市營業時間對比圖表">
+              <rect x="4" y="4" width="752" height="218" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1"/>
+
+              <!-- Hour gridlines -->
+              <g font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">
+                <line x1="230" y1="24" x2="230" y2="196" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="230" y="18" text-anchor="middle">00:00</text>
+                <line x1="355" y1="24" x2="355" y2="196" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 2"/>
+                <text x="355" y="18" text-anchor="middle">06:00</text>
+                <line x1="480" y1="24" x2="480" y2="196" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 2"/>
+                <text x="480" y="18" text-anchor="middle">12:00</text>
+                <line x1="605" y1="24" x2="605" y2="196" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 2"/>
+                <text x="605" y="18" text-anchor="middle">18:00</text>
+                <line x1="730" y1="24" x2="730" y2="196" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="730" y="18" text-anchor="middle">24:00</text>
+              </g>
+
+              <!-- Row 1: KEF Summer (00:00 - 24:00) -->
+              <text x="16" y="46" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">KEF 機場 夏季 (5/1–9/30)</text>
+              <rect x="230" y="34" width="500" height="16" rx="1" fill="var(--primary)"/>
+              <text x="480" y="46" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary)">24小時營業（週一至週日）</text>
+
+              <!-- Row 2: KEF Winter (05:30 - 01:00 next day => 00:00-01:00 + 05:30-24:00) -->
+              <text x="16" y="74" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">KEF 機場 冬季 (10/1–4/30)</text>
+              <rect x="230" y="62" width="20.8" height="16" rx="1" fill="var(--data-2)"/>
+              <rect x="344.6" y="62" width="385.4" height="16" rx="1" fill="var(--data-2)"/>
+              <text x="538" y="74" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary)">05:30–01:00（跨日・週一至週日）</text>
+
+              <!-- Row 3: Reykjavik Downtown Weekday (08:00 - 17:00) -->
+              <text x="16" y="102" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">雷克雅維克市中心 平日</text>
+              <rect x="396.7" y="90" width="187.5" height="16" rx="1" fill="var(--primary)" opacity="0.82"/>
+              <text x="592" y="102" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">08:00–17:00（非營業提供自助取車）</text>
+
+              <!-- Row 4: Reykjavik Downtown Weekend (08:00 - 15:00) -->
+              <text x="16" y="130" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">雷克雅維克市中心 週末</text>
+              <rect x="396.7" y="118" width="145.8" height="16" rx="1" fill="var(--primary)" opacity="0.62"/>
+              <text x="550" y="130" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">08:00–15:00</text>
+
+              <!-- Row 5: RKV Current (08:00-17:00 / 09:00-15:00) -->
+              <text x="16" y="158" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">RKV 國內機場（現行）</text>
+              <rect x="396.7" y="146" width="187.5" height="16" rx="1" fill="var(--data-3)" opacity="0.8"/>
+              <text x="592" y="158" font-family="var(--font-label)" font-size="10" fill="var(--on-surface)">平日 08:00–17:00 ／ 週末 09:00–15:00</text>
+
+              <!-- Row 6: RKV From 2026/09/01 (08:00-16:00 / 08:00-12:00) -->
+              <text x="16" y="186" font-family="var(--font-body)" font-size="11" fill="var(--tertiary)">RKV（2026/9/1 起）</text>
+              <rect x="396.7" y="174" width="166.7" height="16" rx="1" fill="var(--tertiary)"/>
+              <text x="571" y="186" font-family="var(--font-label)" font-size="10" fill="var(--tertiary)">平日 08:00–16:00 ／ 週末 08:00–12:00</text>
+
+              <text x="16" y="212" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">註：冰島國定／公眾假期各門市營業時間有所調整。</text>
+            </svg>
+          `;
+        }
+      }
+    ];
+
+    const GUIDE_ITEMS = [
+      // Category 1: basic-ops
+      {
+        id: `op-entry`,
+        categoryId: `basic-ops`,
+        title: `如何進出特斯拉（門把按壓與車內解鎖）`,
+        tags: [`基礎操作`, `車門把手`],
+        keywords: `進出 車門 門把 拇指 扶手 按鈕 解鎖 關門`,
+        bodyHtml: `
+          <p><strong>進入車輛：</strong>用拇指按下門把手最高的部分，讓車門把手彈出；抓住彈出的把手手柄即可拉開車門。</p>
+          <p><strong>離開車輛：</strong>按下車內扶手手柄頂部的按鈕解鎖車輛，推門即可離開。離開車輛後請記得妥善關好車門。</p>
+        `
+      },
+      {
+        id: `op-start`,
+        categoryId: `basic-ops`,
+        title: `啟動 Tesla 的兩種方式（KeyFob 與鑰匙卡）`,
+        tags: [`啟動電源`, `KeyFob`, `Key Card`],
+        keywords: `啟動 KeyFob 遙控鑰匙 鑰匙卡 Key Card 杯架 控制台 剎車 安全帶`,
+        bodyHtml: `
+          <ol>
+            <li><strong>使用遙控鑰匙（KeyFob）：</strong>將您的 KeyFob 放在車內的任何位置以啟動汽車。完全就座並繫好安全帶後，踩煞車並讓汽車掛入檔位就可啟程。</li>
+            <li><strong>使用鑰匙卡（Key Card）：</strong>將鑰匙卡放在位於杯架後面的控制台上以打開車輛電源。完全就座並繫好安全帶後，踩煞車並讓汽車掛入檔位就可啟程。車輛啟動後就可以移開鑰匙卡。</li>
+          </ol>
+        `
+      },
+      {
+        id: `op-gear`,
+        categoryId: `basic-ops`,
+        title: `如何掛檔（方向盤右側後方選檔桿）`,
+        tags: [`掛檔`, `倒車/前進/停車`],
+        keywords: `掛檔 選檔桿 變速桿 方向盤 右側 倒車 前進 停車 觸控螢幕`,
+        bodyHtml: `
+          <p>選檔桿位於車輛方向盤右側的後方，您可以在觸控螢幕上看到當前的檔位選擇：</p>
+          <ul>
+            <li><strong>倒車檔：</strong>向上推桿即可掛倒車檔。</li>
+            <li><strong>前進檔：</strong>向下推桿即可掛前進檔。</li>
+            <li><strong>停車檔：</strong>如果需要停車，請按下變速桿末端的按鈕。</li>
+          </ul>
+        `
+      },
+      {
+        id: `op-regen`,
+        categoryId: `basic-ops`,
+        title: `再生煞車（Regenerative Braking）如何運作`,
+        tags: [`回饋製動`, `減速習慣`],
+        keywords: `再生煞車 回饋製動 加速器 電池電量 減速`,
+        bodyHtml: `
+          <p>特斯拉的再生煞車（回饋製動）是一種製動模式——當您將腳從加速器上移開時，車輛會自動施加製動，從而增加電池電量和可用駕駛時間。</p>
+          <p>汽車不會因此自動行進到停止，而是會逐步減速。雖然這會感覺與傳統的製動方法不同，但大部分駕駛者會在幾公里後適應並可以自行進行調整。</p>
+        `
+      },
+      {
+        id: `op-off`,
+        categoryId: `basic-ops`,
+        title: `如何熄火（離車自動熄火與手動關閉）`,
+        tags: [`熄火`, `鑰匙攜帶`],
+        keywords: `熄火 KeyFob 鑰匙卡 關門 手動熄火 觸控螢幕`,
+        bodyHtml: `
+          <p>只要您離開車輛，汽車將自動熄火：請記得把 KeyFob 或鑰匙卡帶離車輛並關閉所有車門。</p>
+          <div class="callout-note">注意：如果您不取出遙控鑰匙或鑰匙卡，汽車將一直保持啟動及可駕駛狀態。您也可以選擇使用觸控螢幕手動熄火。</div>
+        `
+      },
+      {
+        id: `op-lock`,
+        categoryId: `basic-ops`,
+        title: `如何上鎖與解鎖（遙控鑰匙、鑰匙卡與 15 秒自動上鎖）`,
+        tags: [`上鎖解鎖`, `15秒自動鎖`],
+        keywords: `上鎖 解鎖 遙控鑰匙 嗶嗶聲 鑰匙卡 側窗 圓圈 15秒 駐車檔`,
+        bodyHtml: `
+          <p><strong>1. 使用遙控鑰匙（KeyFob）：</strong></p>
+          <ul>
+            <li>按<strong>一次</strong>遙控鑰匙：汽車會發出一聲嗶嗶聲，Tesla 將被上鎖。</li>
+            <li>按<strong>兩次</strong>遙控鑰匙：汽車會發出兩次嗶嗶聲，Tesla 將被解鎖。</li>
+          </ul>
+          <p><strong>2. 使用鑰匙卡（Key Card）與車內操作：</strong></p>
+          <ul>
+            <li>站在車外鎖定和解鎖汽車時，將鑰匙卡放在駕駛員側窗外側的圓圈附近即可操作完成。</li>
+            <li>進入車內後，可在觸控螢幕上選擇鎖定圖案鎖車門。如果不手動上鎖／解鎖，車門在車輛行駛 <strong>15 秒</strong>內將會自動鎖定；換入駐車檔時車門則會自動解鎖。</li>
+          </ul>
+        `
+      },
+
+      // Category 2: winter-model
+      {
+        id: `mod-season`,
+        categoryId: `winter-model`,
+        title: `冰島冬季期間與各地區入冬順序`,
+        tags: [`11月至3月`, `入冬時序`],
+        keywords: `冬季 11月 3月 九月底 十月 中央高地 西峽灣 北峽灣 東峽灣 斯奈山半島 南岸 首都`,
+        bodyHtml: `
+          <p>冰島冬季自駕主要指 <strong>11 月至 3 月</strong>期間。每年從九月底十月開始，全國各地逐步進入下雪、積雪、風暴與暴雪狀態。</p>
+          <p>一般地區的入冬順序為：</p>
+          <ol>
+            <li>內陸中央高地（最早入冬）</li>
+            <li>西峽灣地區（Westfjords）</li>
+            <li>北峽灣及北部</li>
+            <li>東峽灣及東部</li>
+            <li>斯奈山半島（Snæfellsnes）</li>
+            <li>南岸和首都地區（最後入冬）</li>
+          </ol>
+          <div class="callout-note">若該年天氣不理想、氣溫低，冰島全國有可能提早入冬（即十月開始即便是平常較暖和的首都地區也可能開始下雪、積雪）。</div>
+        `
+      },
+      {
+        id: `mod-road`,
+        categoryId: `winter-model`,
+        title: `冰島冬季天氣變化與路面挑戰`,
+        tags: [`路況提醒`, `雪地結冰`],
+        keywords: `大雪 大雨 積雪 風暴 結冰 能見度低 地滑`,
+        bodyHtml: `
+          <p>冰島冬季天氣變化速度快——大雪、大雨、大面積地區積雪、風暴等都是普遍的天氣情況。</p>
+          <p>在此天氣影響下，冰島冬季路況相對複雜，公路積雪、結冰、能見度低、地滑等都比較常見，對於完全沒有任何雪地自駕經驗的遊客來說，自駕挑戰性較高。</p>
+        `
+      },
+      {
+        id: `mod-y`,
+        categoryId: `winter-model`,
+        title: `為何推薦租賃四輪驅動的 Tesla Model Y`,
+        tags: [`雙馬達全輪驅動`, `Model Y`],
+        keywords: `四輪驅動 Model Y 雙馬達 全輪驅動 扭力 脫困 循跡防滑 SUV`,
+        bodyHtml: `
+          <p>出於冰島冬季實際路況、出行安全與駕駛體驗考量，推薦冬季自駕選擇租用<strong>四輪驅動的 Tesla Model Y</strong>：</p>
+          <ul>
+            <li>雙馬達全輪驅動有兩個獨立馬達可同時控制前後輪的扭力，即便面對車輪陷入雪地、難以動彈的情況，也有相對高的機率可脫困。</li>
+            <li>Model Y 具備循跡防滑控制系統，適合在雨天、下雪天、泥地和非鋪裝路面上行駛。</li>
+          </ul>
+          <div class="callout-moss">即便最終不準備租用 Tesla，也推薦選擇一輛四輪驅動的 SUV 在冬天自駕冰島。</div>
+        `
+      },
+
+      // Category 3: winter-energy
+      {
+        id: `win-preheat`,
+        categoryId: `winter-energy`,
+        title: `步驟一與步驟二：預定出發與 App 恆溫預熱`,
+        tags: [`預定出發`, `Tesla App`],
+        keywords: `預定出發 恆溫調節 除霜 預熱 充電 電能消耗 續航`,
+        bodyHtml: `
+          <p>在氣溫低、寒冷的月份，Tesla 的電能消耗速度較快，屬於正常情況。建議在開車前做好以下兩項預熱步驟，以保持電池溫度並節省電力消耗：</p>
+          <ul>
+            <li><strong>步驟一（預定出發）：</strong>使用「預定出發」功能設定下次出發時間、讓車輛預熱。如果在為車輛充電時使用此功能，車輛也能自行決定開始充電與啟動恆溫調節的最佳時間，為出行做好準備。</li>
+            <li><strong>步驟二（Tesla App 恆溫調節）：</strong>使用 Tesla app 啟動恆溫調節或除霜來預熱車輛，這能讓您在旅程中充電時節省大量的電力。</li>
+          </ul>
+        `
+      },
+      {
+        id: `win-snowflake`,
+        categoryId: `winter-energy`,
+        title: `留意觸控螢幕「藍色雪花圖案」提示`,
+        tags: [`低溫警示`, `電池受限`],
+        isCaution: true,
+        keywords: `雪花 藍色雪花 低溫 再生煞車 受限 充電 駕駛 預熱`,
+        bodyHtml: `
+          <p>如果您的車輛電池溫度太低以致無法使用儲存的電能，觸控螢幕上會出現<strong>藍色雪花圖示</strong>。</p>
+          <p>這代表您的 Tesla 電池電力以及再生煞車因低溫而受到限制。</p>
+          <div class="callout-note">應對方式：看到雪花圖案時，推薦透過<strong>充電、駕駛和預熱車輛</strong>來快速提高電池溫度。</div>
+        `
+      },
+      {
+        id: `win-drive-save`,
+        categoryId: `winter-energy`,
+        title: `步驟三：開車途中節約電能的三種方法`,
+        tags: [`Chill 模式`, `座椅加熱器`],
+        keywords: `中等速度 加速 減速 Chill 模式 車廂溫度 座椅加熱器 續航`,
+        bodyHtml: `
+          <p>可透過改變駕駛方式以及限制車廂內使用電力來降低電力消耗。以下三個方法在全年皆有助於提高續航里程和效能，在寒冷月份效果更顯著：</p>
+          <ul>
+            <li>以中等速度行駛。</li>
+            <li>盡可能不要快速且頻繁地加速和減速，推薦使用<strong>「Chill 模式」</strong>駕駛。</li>
+            <li>如果可以，請降低車廂溫度設定並使用<strong>座椅加熱器</strong>來提高溫度。</li>
+          </ul>
+        `
+      },
+      {
+        id: `win-videos`,
+        categoryId: `winter-energy`,
+        title: `指南提及的三大駕駛教學影片主題`,
+        tags: [`行前預習`],
+        keywords: `教學影片 導航 充電站 換檔位 預定出發時間`,
+        bodyHtml: `
+          <p>Hertz 冰島入門頁面亦提供三支操作教學影片供駕駛者行前熟悉操作：</p>
+          <ol>
+            <li>規劃包含沿途充電站的自駕路線導航操作方法</li>
+            <li>換檔位</li>
+            <li>預定出發時間</li>
+          </ol>
+        `
+      },
+
+      // Category 4: winter-charging
+      {
+        id: `chg-warmup`,
+        categoryId: `winter-charging`,
+        title: `貼士一：提升電池溫度以加速充電`,
+        tags: [`Supercharger`, `恆溫預熱`],
+        keywords: `動力傳動系統 熱能 電池溫度 Supercharger 超級充電站 恆溫調節`,
+        bodyHtml: `
+          <p>汽車電池溫度升高可加速充電：行駛時，動力傳動系統會產生熱能，有助於提升車輛電池溫度。使用冰島 Tesla Supercharger 有助汽車電池快速升溫。</p>
+          <div class="callout-moss">如果您造訪的地區沒有 Tesla 超級充電站，建議先將車輛設成恆溫調節，以便車輛電池在您出發前開始預熱。</div>
+        `
+      },
+      {
+        id: `chg-nav`,
+        categoryId: `winter-charging`,
+        title: `貼士二：內建導航規劃路線與低電量快充時機`,
+        tags: [`內建導航`, `快充時機`],
+        keywords: `內建導航 超級充電站 長途駕駛 較低充電狀態 快速充電`,
+        bodyHtml: `
+          <p>使用 Tesla 內建導航系統策劃涵蓋超級充電站的自駕路線。</p>
+          <p>如果您準備長途駕駛，建議在<strong>電池溫度上升後</strong>，以<strong>較低的充電狀態</strong>開始快速充電。</p>
+        `
+      },
+      {
+        id: `chg-plugin`,
+        categoryId: `winter-charging`,
+        title: `貼士三：不用車時盡可能保持電源插入狀態`,
+        tags: [`插電保溫`, `停車習慣`],
+        keywords: `電源插入 插電 保持溫度 消耗電池能量`,
+        bodyHtml: `
+          <p>建議您在不使用車輛時，盡可能將 Tesla 保持在電源插入狀態。這樣可以使用充電系統維持車輛溫度，而不會消耗電池能量。</p>
+        `
+      },
+
+      // Category 5: screen-lang
+      {
+        id: `lang-path`,
+        categoryId: `screen-lang`,
+        title: `從任何語言進入 Model Y 語言設定路徑`,
+        tags: [`圖示辨識`, `Model Y`],
+        keywords: `語言 英文 法文 Car 圖示 Display 顯示設定 小圖示 租車`,
+        bodyHtml: `
+          <p>依 YouTube 頻道「No Waffling」教學：在海外租車遇到不熟悉的介面語言時，可透過圖示辨識完成切換：</p>
+          <ol>
+            <li>點擊觸控螢幕上的<strong>汽車圖示（Car icon）</strong>開啟設定選單。</li>
+            <li>往下尋找並點選<strong>顯示（Display）</strong>頁面（即使當前是外文，也能透過左側列表對應的小圖示辨識）。</li>
+            <li>在右側頁面向下捲動，即可找到語言與地區格式選項區域。</li>
+          </ol>
+        `
+      },
+      {
+        id: `lang-items`,
+        categoryId: `screen-lang`,
+        title: `可調整的五項語言與格式設定`,
+        tags: [`五大語系設定`],
+        keywords: `觸控螢幕語言 語音辨識 語音導航 鍵盤語言 地區格式 Touchscreen Voice Keyboards Region`,
+        bodyHtml: `
+          <p>在顯示設定下方共提供五項語系與格式設定，建議一併調整為目標語言：</p>
+          <ul>
+            <li>觸控螢幕語言（Touchscreen Language）</li>
+            <li>語音辨識（Voice Recognition）</li>
+            <li>語音導航（Voice Navigation）</li>
+            <li>鍵盤語言（Keyboards）</li>
+            <li>地區格式（Region Format）</li>
+          </ul>
+        `
+      },
+      {
+        id: `lang-reboot`,
+        categoryId: `screen-lang`,
+        title: `變更螢幕語言後的自動重啟流程`,
+        tags: [`重啟確認`, `OK`],
+        keywords: `重啟 關閉 重新開啟 OK 確認 法文 英文`,
+        bodyHtml: `
+          <p>當變更觸控螢幕主語言（例如由法文切回英文，或英文切換至其他語言）時，系統會跳出提示視窗，說明螢幕將會自動關閉並重新開啟。</p>
+          <p>點選確認（<strong>OK</strong>）後靜候螢幕重啟完成，介面即會切換至新語言；重啟後再檢查並逐一更新鍵盤、語音導航與語音辨識等項目。</p>
+        `
+      },
+
+      // Category 6: rental-locations
+      {
+        id: `loc-tesla-branches`,
+        categoryId: `rental-locations`,
+        title: `可租到 Tesla 的三大門市地址與營業時間`,
+        tags: [`KEF`, `雷克雅維克`, `RKV`],
+        keywords: `凱夫拉維克 KEF 雷克雅維克 市中心 RKV 國內機場 24小時 05:30 01:00 08:00 17:00 2026年9月1日`,
+        bodyHtml: `
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>門市據點與地址</th>
+                <th>營業時間與注意事項</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>冰島凱夫拉維克國際機場入境大廳 (KEF)</strong><br>Leifur Eiríksson International Airport (KEF), 235 Reykjanesbaer</td>
+                <td>夏季（5月1日－9月30日）週一至週日：24小時營業<br>冬季（10月1日－4月30日）週一至週日：05:30－01:00<br>公眾假期營業時間有所調整。</td>
+              </tr>
+              <tr>
+                <td><strong>雷克雅維克市中心 (Reykjavik)</strong><br>Flugvallarvegi 5, 101 Reykjavík</td>
+                <td>週一至週五：08:00 - 17:00<br>週六至週日：08:00 - 15:00<br>非營業時間提供自助取車服務；國定假日時間可能不同。</td>
+              </tr>
+              <tr>
+                <td><strong>雷克雅維克國內機場 (RKV)</strong><br>Reykjavík Domestic Airport, 102 Reykjavík</td>
+                <td>現行：週一至五 08:00 - 17:00；週六、日 09:00 - 15:00<br>自 2026 年 9 月 1 日起：週一至週五 08:00 - 16:00；週六至週日 08:00 - 12:00</td>
+              </tr>
+            </tbody>
+          </table>
+        `
+      },
+      {
+        id: `loc-all-points`,
+        categoryId: `rental-locations`,
+        title: `預訂系統提供之冰島全國取還車據點清單`,
+        tags: [`取還車據點`],
+        keywords: `凱夫拉維克鎮 哈夫納夫約杜爾 阿克雷里 AEY 埃伊爾斯塔濟 EGS 伊薩菲厄澤 IFJ 赫本鎮 HFN 比爾德達勒 BIU 斯卡加斯特倫`,
+        bodyHtml: `
+          <p>除上述三大可租 Tesla 門市外，Hertz 冰島取還車系統亦列出以下據點供選擇：</p>
+          <ul>
+            <li>凱夫拉維克鎮市中心 (Keflavik)</li>
+            <li>哈夫納夫約杜爾 (Hafnarfjörður)</li>
+            <li>阿克雷里機場 (AEY)</li>
+            <li>埃伊爾斯塔濟機場 (EGS)</li>
+            <li>伊薩菲厄澤機場 (IFJ)</li>
+            <li>赫本鎮機場 (HFN)</li>
+            <li>比爾德達勒機場 (BIU)</li>
+            <li>斯卡加斯特倫小鎮 (Skagaströnd)</li>
+          </ul>
+        `
+      },
+      {
+        id: `loc-age-hours`,
+        categoryId: `rental-locations`,
+        title: `承租人年齡級距與取還車時段選項`,
+        tags: [`承租年齡`, `預約時間`],
+        keywords: `承租人年齡 20-22 23-24 25+ 取車時間 還車時間 15分鐘`,
+        bodyHtml: `
+          <p><strong>承租人年齡選項：</strong>20-22、23-24、25+。</p>
+          <p><strong>取還車時間間隔：</strong>系統提供 00:00 至 23:45（每 15 分鐘一單位）之預約時段，且可選擇不同還車地點。</p>
+        `
+      },
+      {
+        id: `loc-contact`,
+        categoryId: `rental-locations`,
+        title: `Hertz 冰島客服聯絡方式`,
+        tags: [`客服聯絡`],
+        keywords: `Hertz Car Rental 電話 +354 522 44 00 電郵 hertz@hertz.is Flugvallarvegi 5`,
+        bodyHtml: `
+          <p>若對冬季車況或租賃有進一步疑問，可聯繫 Hertz 冰島客服部：</p>
+          <ul>
+            <li>地址：Flugvallarvegi 5, 101 Reykjavík</li>
+            <li>電話：(+354) 522 44 00</li>
+            <li>電郵：hertz@hertz.is</li>
+          </ul>
+        `
+      }
+    ];
+
+    const DEFAULT_STATE = {
+      activeCategoryId: `basic-ops`,
+      checkedIds: [],
+      expandedIds: [`op-entry`, `op-start`],
+      memoText: ``
+    };
+
+    let appState = {
+      activeCategoryId: DEFAULT_STATE.activeCategoryId,
+      checkedIds: [...DEFAULT_STATE.checkedIds],
+      expandedIds: [...DEFAULT_STATE.expandedIds],
+      memoText: DEFAULT_STATE.memoText
+    };
+    let searchQuery = ``;
+    let memoTimer = null;
+
+    function cloneDefaultState() {
+      return {
+        activeCategoryId: DEFAULT_STATE.activeCategoryId,
+        checkedIds: [...DEFAULT_STATE.checkedIds],
+        expandedIds: [...DEFAULT_STATE.expandedIds],
+        memoText: DEFAULT_STATE.memoText
+      };
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeCategoryId: appState.activeCategoryId,
+            checkedIds: appState.checkedIds,
+            expandedIds: appState.expandedIds,
+            memoText: appState.memoText
+          });
+        }
+      } catch (err) {
+        // Silent fail in standalone mode
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById(`toast-msg`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add(`is-visible`);
+      setTimeout(function () {
+        el.classList.remove(`is-visible`);
+      }, 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function highlightText(htmlOrText, query) {
+      if (!query) return htmlOrText;
+      const safeQ = query.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+      const regex = new RegExp(`(${safeQ})`, `gi`);
+      // Highlight text nodes safely outside HTML tags
+      return htmlOrText.replace(/(>|^)([^<]+)/g, function (match, prefix, textPart) {
+        return prefix + textPart.replace(regex, `<mark class="search-hit">$1</mark>`);
+      });
+    }
+
+    function getCategoryById(id) {
+      return GUIDE_CATEGORIES.find(function (c) { return c.id === id; }) || GUIDE_CATEGORIES[0];
+    }
+
+    function getMatchingItems(query) {
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        return GUIDE_ITEMS.filter(function (item) {
+          return item.categoryId === appState.activeCategoryId;
+        });
+      }
+      return GUIDE_ITEMS.filter(function (item) {
+        const plainBody = item.bodyHtml.replace(/<[^>]+>/g, ` `);
+        const haystack = `${item.title} ${item.tags.join(` `)} ${item.keywords} ${plainBody}`.toLowerCase();
+        return haystack.indexOf(q) !== -1;
+      });
+    }
+
+    function renderSidebar() {
+      const listEl = document.getElementById(`category-nav-list`);
+      if (!listEl) return;
+      const q = searchQuery.trim().toLowerCase();
+
+      listEl.innerHTML = GUIDE_CATEGORIES.map(function (cat) {
+        const catItems = GUIDE_ITEMS.filter(function (it) { return it.categoryId === cat.id; });
+        const checkedCount = catItems.filter(function (it) { return appState.checkedIds.indexOf(it.id) !== -1; }).length;
+        let metaText = `${checkedCount}/${catItems.length} 已確認`;
+
+        if (q) {
+          const hitCount = catItems.filter(function (item) {
+            const plainBody = item.bodyHtml.replace(/<[^>]+>/g, ` `);
+            const haystack = `${item.title} ${item.tags.join(` `)} ${item.keywords} ${plainBody}`.toLowerCase();
+            return haystack.indexOf(q) !== -1;
+          }).length;
+          metaText = `符合 ${hitCount} 則`;
+        }
+
+        const isActive = !q && appState.activeCategoryId === cat.id;
+        return `
+          <li>
+            <button type="button" class="category-btn${isActive ? ` is-active` : ``}" onclick="selectCategory('${cat.id}')">
+              <span class="category-btn-icon">${cat.iconSvg}</span>
+              <span class="category-btn-text">
+                <span class="category-btn-title">${escapeHtml(cat.title)}</span>
+                <span class="category-btn-meta">${escapeHtml(metaText)}</span>
+              </span>
+            </button>
+          </li>
+        `;
+      }).join(``);
+    }
+
+    function renderProgress() {
+      const total = GUIDE_ITEMS.length;
+      const done = appState.checkedIds.length;
+      const labelEl = document.getElementById(`progress-label`);
+      const fillEl = document.getElementById(`progress-fill`);
+      if (labelEl) labelEl.textContent = `${done} / ${total}`;
+      if (fillEl) {
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        fillEl.style.width = `${pct}%`;
+      }
+    }
+
+    function renderDetailPanel() {
+      const q = searchQuery.trim();
+      const statusBar = document.getElementById(`search-status`);
+      const statusText = document.getElementById(`search-status-text`);
+      const kickerEl = document.getElementById(`detail-kicker`);
+      const titleEl = document.getElementById(`detail-title`);
+      const summaryEl = document.getElementById(`detail-summary`);
+      const visualStage = document.getElementById(`visual-stage`);
+      const accordionList = document.getElementById(`accordion-list`);
+
+      const items = getMatchingItems(q);
+
+      if (q) {
+        if (statusBar) statusBar.classList.add(`is-active`);
+        if (statusText) statusText.textContent = `關鍵字「${q}」共篩選出 ${items.length} 則相關條文`;
+        if (kickerEl) kickerEl.textContent = `SEARCH / 全篇搜尋結果`;
+        if (titleEl) titleEl.textContent = `搜尋：「${q}」`;
+        if (summaryEl) summaryEl.textContent = `以下列出包含「${q}」的操作步驟、冬季注意事項或門市資訊，點擊標題可展開或收合。`;
+        if (visualStage) {
+          visualStage.classList.add(`is-hidden`);
+          visualStage.innerHTML = ``;
+        }
+      } else {
+        const cat = getCategoryById(appState.activeCategoryId);
+        if (statusBar) statusBar.classList.remove(`is-active`);
+        if (kickerEl) kickerEl.textContent = cat.code;
+        if (titleEl) titleEl.textContent = cat.title;
+        if (summaryEl) summaryEl.textContent = cat.summary;
+        if (visualStage) {
+          visualStage.classList.remove(`is-hidden`);
+          visualStage.innerHTML = `
+            <div class="visual-stage-caption">
+              <span>${escapeHtml(cat.visualCaption)}</span>
+              <span>純 SVG 向量繪製</span>
+            </div>
+            <div class="visual-svg-wrap">${cat.renderSvg()}</div>
+          `;
+        }
+      }
+
+      if (!accordionList) return;
+
+      if (items.length === 0) {
+        accordionList.innerHTML = `
+          <div class="empty-state">
+            <h3>找不到符合「${escapeHtml(q)}」的條文</h3>
+            <p>請嘗試搜尋「鑰匙卡」、「雪花」、「Model Y」、「Chill」、「Supercharger」、「語系」或「KEF」等關鍵字。</p>
+            <div>
+              <button type="button" class="btn btn-primary" onclick="clearSearch()">清除搜尋條件</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      accordionList.innerHTML = items.map(function (item) {
+        const isChecked = appState.checkedIds.indexOf(item.id) !== -1;
+        const isExpanded = q ? true : (appState.expandedIds.indexOf(item.id) !== -1);
+        const catObj = getCategoryById(item.categoryId);
+
+        const checkSvg = isChecked
+          ? `<svg class="check-box-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="var(--primary)" stroke="var(--primary)" stroke-width="1.5"></rect><polyline points="7.5 12.5 10.5 15.5 16.5 8.5" stroke="var(--on-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>`
+          : `<svg class="check-box-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1.5"></rect></svg>`;
+
+        const tagsHtml = item.tags.map(function (t) {
+          return `<span class="tag-chip${item.isCaution ? ` is-caution` : ``}">${escapeHtml(t)}</span>`;
+        }).join(``);
+
+        const titleDisplay = q ? highlightText(escapeHtml(item.title), q) : escapeHtml(item.title);
+        const bodyDisplay = q ? highlightText(item.bodyHtml, q) : item.bodyHtml;
+
+        return `
+          <article class="accordion-card${isChecked ? ` is-checked` : ``}" data-item-id="${item.id}">
+            <div class="accordion-header">
+              <button type="button" class="check-toggle" aria-label="標記「${escapeHtml(item.title)}」為已確認" aria-pressed="${isChecked ? `true` : `false`}" onclick="toggleChecked('${item.id}')">
+                ${checkSvg}
+              </button>
+              <button type="button" class="accordion-trigger" aria-expanded="${isExpanded ? `true` : `false`}" onclick="toggleAccordion('${item.id}')">
+                <span class="accordion-title-wrap">
+                  ${q ? `<span class="accordion-cat-badge">${escapeHtml(catObj.title)}</span>` : ``}
+                  <span class="accordion-title">${titleDisplay}</span>
+                  <span class="accordion-tags">${tagsHtml}</span>
+                </span>
+                <svg class="chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            <div class="accordion-body"${isExpanded ? `` : ` hidden`}>
+              ${bodyDisplay}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function renderAll() {
+      renderSidebar();
+      renderProgress();
+      renderDetailPanel();
+    }
+
+    // Hoisted global interactive handlers
+    function selectCategory(categoryId) {
+      searchQuery = ``;
+      const searchEl = document.getElementById(`search-input`);
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (searchEl) searchEl.value = ``;
+      if (clearBtn) clearBtn.classList.remove(`is-visible`);
+
+      appState.activeCategoryId = categoryId;
+      // Ensure at least the first item of the newly selected category is expanded if none in it are open
+      const catItems = GUIDE_ITEMS.filter(function (it) { return it.categoryId === categoryId; });
+      const hasAnyOpen = catItems.some(function (it) { return appState.expandedIds.indexOf(it.id) !== -1; });
+      if (!hasAnyOpen && catItems.length > 0) {
+        appState.expandedIds.push(catItems[0].id);
+      }
+
+      const panel = document.getElementById(`detail-panel`);
+      if (panel) panel.scrollTop = 0;
+
+      renderAll();
+      persistState();
+    }
+
+    function toggleAccordion(itemId) {
+      const idx = appState.expandedIds.indexOf(itemId);
+      if (idx === -1) {
+        appState.expandedIds.push(itemId);
+      } else {
+        appState.expandedIds.splice(idx, 1);
+      }
+      renderDetailPanel();
+      persistState();
+    }
+
+    function focusItemById(itemId) {
+      if (appState.expandedIds.indexOf(itemId) === -1) {
+        appState.expandedIds.push(itemId);
+      }
+      renderDetailPanel();
+      persistState();
+      const target = document.querySelector(`[data-item-id="${itemId}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+      }
+    }
+
+    function toggleChecked(itemId) {
+      const idx = appState.checkedIds.indexOf(itemId);
+      if (idx === -1) {
+        appState.checkedIds.push(itemId);
+        showToast(`已標記確認`);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderSidebar();
+      renderProgress();
+      renderDetailPanel();
+      persistState();
+    }
+
+    function setAllAccordions(expand) {
+      const visibleItems = getMatchingItems(searchQuery);
+      if (expand) {
+        visibleItems.forEach(function (it) {
+          if (appState.expandedIds.indexOf(it.id) === -1) {
+            appState.expandedIds.push(it.id);
+          }
+        });
+      } else {
+        const visibleIds = visibleItems.map(function (it) { return it.id; });
+        appState.expandedIds = appState.expandedIds.filter(function (id) {
+          return visibleIds.indexOf(id) === -1;
+        });
+      }
+      renderDetailPanel();
+      persistState();
+    }
+
+    function clearSearch() {
+      searchQuery = ``;
+      const searchEl = document.getElementById(`search-input`);
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (searchEl) {
+        searchEl.value = ``;
+        searchEl.focus();
+      }
+      if (clearBtn) clearBtn.classList.remove(`is-visible`);
+      renderAll();
+    }
+
+    function handleMemoInput(val) {
+      appState.memoText = val;
+      const statusEl = document.getElementById(`memo-status`);
+      if (statusEl) {
+        statusEl.textContent = val.trim() ? `已暫存（${val.length} 字）` : `尚未輸入備忘`;
+      }
+      clearTimeout(memoTimer);
+      memoTimer = setTimeout(function () {
+        persistState();
+        if (statusEl && val.trim()) {
+          statusEl.textContent = `已儲存於本次紀錄`;
+        }
+      }, 320);
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.remove(`btn-secondary`);
+        btn.classList.add(`btn-danger-armed`);
+        btn.innerHTML = `<span>再按一次確認重設</span>`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.classList.add(`btn-secondary`);
+            btn.innerHTML = `<span>重設狀態</span>`;
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.classList.add(`btn-secondary`);
+      btn.innerHTML = `<span>重設狀態</span>`;
+
+      appState = cloneDefaultState();
+      searchQuery = ``;
+      const searchEl = document.getElementById(`search-input`);
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      const memoEl = document.getElementById(`memo-input`);
+      const memoStatus = document.getElementById(`memo-status`);
+      if (searchEl) searchEl.value = ``;
+      if (clearBtn) clearBtn.classList.remove(`is-visible`);
+      if (memoEl) memoEl.value = ``;
+      if (memoStatus) memoStatus.textContent = `尚未輸入備忘`;
+
+      renderAll();
+      persistState();
+      showToast(`已重設確認進度與備忘`);
+    }
+
+    function exportChecklistText() {
+      const lines = [
+        `冰島特斯拉駕駛與冬季自駕指南 — 個人檢核紀錄`,
+        `========================================`,
+        `已確認進度：${appState.checkedIds.length} / ${GUIDE_ITEMS.length} 項`,
+        ``
+      ];
+
+      GUIDE_CATEGORIES.forEach(function (cat) {
+        lines.push(`【${cat.title}】`);
+        GUIDE_ITEMS.filter(function (it) { return it.categoryId === cat.id; }).forEach(function (it) {
+          const mark = appState.checkedIds.indexOf(it.id) !== -1 ? `[已完成]` : `[未確認]`;
+          lines.push(`  ${mark} ${it.title}`);
+        });
+        lines.push(``);
+      });
+
+      if (appState.memoText && appState.memoText.trim()) {
+        lines.push(`【個人行前備忘】`);
+        lines.push(appState.memoText.trim());
+      }
+
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `iceland-tesla-checklist.txt`
+        });
+        showToast(`已匯出檢核紀錄檔`);
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `iceland-tesla-checklist.txt`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast(`已下載檢核紀錄檔`);
+      }
+    }
+
+    async function initApp() {
+      const searchEl = document.getElementById(`search-input`);
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (searchEl) {
+        searchEl.addEventListener(`input`, function (e) {
+          searchQuery = e.target.value || ``;
+          if (clearBtn) {
+            if (searchQuery.trim()) {
+              clearBtn.classList.add(`is-visible`);
+            } else {
+              clearBtn.classList.remove(`is-visible`);
+            }
+          }
+          renderSidebar();
+          renderDetailPanel();
+        });
+      }
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.activeCategoryId === `string`) {
+              appState.activeCategoryId = saved.activeCategoryId;
+            }
+            if (Array.isArray(saved.checkedIds)) {
+              appState.checkedIds = saved.checkedIds;
+            }
+            if (Array.isArray(saved.expandedIds)) {
+              appState.expandedIds = saved.expandedIds;
+            }
+            if (typeof saved.memoText === `string`) {
+              appState.memoText = saved.memoText;
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      const memoEl = document.getElementById(`memo-input`);
+      const memoStatus = document.getElementById(`memo-status`);
+      if (memoEl && appState.memoText) {
+        memoEl.value = appState.memoText;
+        if (memoStatus) memoStatus.textContent = `已載入上次備忘（${appState.memoText.length} 字）`;
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
