@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>財富階梯｜互動式決策架構圖鑑</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln + User-requested warm cream #FAF8F2 & low-saturation ink green */
+      --background: #FAF8F2;
+      --surface-container-low: #F2EEE4;
+      --surface-container: #EAE4D7;
+      --surface-container-high: #E0D9C9;
+
+      /* Ink */
+      --on-surface: #1C1B18;
+      --on-surface-variant: #57534A;
+
+      /* Rules */
+      --outline: #1C1B18;
+      --outline-variant: #D5CEBF;
+
+      /* Accents */
+      --primary: #3A5043;
+      --on-primary: #FAF8F2;
+      --primary-container: #E4EBE6;
+      --on-primary-container: #26362D;
+      --secondary: #4A5D46;
+      --tertiary: #9E3B2B;
+      --error: #9E2A22;
+      --on-error: #FAF8F2;
+
+      /* Data series */
+      --data-1: #3A5043;
+      --data-2: #9E3B2B;
+      --data-3: #1C1B18;
+      --data-4: #8A6F48;
+      --data-context: #CFC8B8;
+
+      /* Fonts (Non-Latin TC listed first, Geist Mono for figures) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 3px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #3A5043;
+      --warning: #8A6F48;
+      --focus: #3A5043;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --body-size: 0.9375rem;
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Header (static per design foundation) */
+    header.app-header {
+      position: static !important;
+      flex-shrink: 0;
+      background-color: var(--background);
+      border-bottom: var(--rule-linen);
+      padding: var(--space-sm) var(--space-lg);
+      display: grid;
+      grid-template-columns: auto minmax(260px, 1fr) auto;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.6875rem;
+      line-height: 1.15;
+      padding: 0.3125rem 0.25rem;
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Search area */
+    .search-zone {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .search-field-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      height: 40px;
+      padding: 0 var(--space-sm);
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input-box:focus-within {
+      background-color: var(--background);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .search-input-box svg {
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .search-input-box input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: var(--body-size);
+      outline: none;
+      padding: 0;
+    }
+
+    .search-input-box input::placeholder {
+      color: var(--on-surface-variant);
+      opacity: 0.75;
+    }
+
+    .btn-icon-clear {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      padding: var(--space-xs);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      min-width: 28px;
+      min-height: 28px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-icon-clear:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .history-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+      min-height: 22px;
+    }
+
+    .history-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .history-chip {
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      padding: 1px var(--space-sm);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .history-chip:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .history-clear-btn {
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      cursor: pointer;
+      padding: 1px var(--space-xs);
+      text-decoration: underline;
+    }
+
+    .history-clear-btn:hover {
+      color: var(--tertiary);
+    }
+
+    /* Header right controls */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      background-color: var(--primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 40px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .btn-outline[data-armed="true"] {
+      background-color: var(--tertiary);
+      color: var(--on-error);
+      border-color: var(--tertiary);
+    }
+
+    /* Main Split App Workspace */
+    .app-workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 296px minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    /* Left Sidebar */
+    aside.sidebar {
+      background-color: var(--surface-container-low);
+      border-right: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .sidebar-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-group-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      padding: 0 var(--space-sm) var(--space-xs);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-xs);
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-left: 3px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-item:hover {
+      background-color: var(--surface-container);
+    }
+
+    .nav-item.active {
+      background-color: var(--primary-container);
+      border-left-color: var(--primary);
+    }
+
+    .nav-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+
+    .nav-item-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .nav-item.active .nav-item-title {
+      color: var(--on-primary-container);
+    }
+
+    .nav-item-badge {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    .nav-item-sub {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    .sidebar-footer {
+      flex-shrink: 0;
+      border-top: var(--rule-linen);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Right Detail Content Panel */
+    main.detail-panel {
+      min-height: 0;
+      min-width: 0;
+      overflow-y: auto;
+      padding: var(--space-lg) var(--space-xl) var(--space-2xl);
+      background-color: var(--background);
+    }
+
+    .detail-container {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Header */
+    .section-hero {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 68ch;
+    }
+
+    /* KPI Washi Cards Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .washi-card.moss {
+      border-left-color: var(--primary);
+    }
+
+    .washi-card.cinnabar {
+      border-left-color: var(--tertiary);
+    }
+
+    .washi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .washi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--on-surface);
+      line-height: 1.25;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .washi-note {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
+    /* Visual / SVG Panel */
+    .visual-panel {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .visual-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    .visual-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .visual-subtitle {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 2px 0 0;
+    }
+
+    .svg-frame {
+      width: 100%;
+      min-height: 220px;
+      display: block;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .visual-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+    }
+
+    /* Interactive Probe / Calculator Box */
+    .probe-box {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(240px, 1.2fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .probe-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .probe-input-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .probe-input-row input[type="number"] {
+      width: 140px;
+      height: 40px;
+      padding: 0 var(--space-sm);
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+    }
+
+    .probe-input-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .preset-btn {
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 32px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .preset-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .preset-btn.selected {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .probe-outputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-sm);
+    }
+
+    .probe-stat {
+      background-color: var(--surface-container-low);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+    }
+
+    .probe-stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .probe-stat-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accordion Section */
+    .accordion-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      padding-top: var(--space-xs);
+    }
+
+    .accordion-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .accordion-actions {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .btn-ghost {
+      border: var(--rule-linen);
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 34px;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-card.is-open {
+      background-color: var(--background);
+      border-left: var(--rule-moss-left);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: var(--space-md);
+      min-height: 52px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--surface-container);
+    }
+
+    .accordion-card.is-open .accordion-trigger:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .accordion-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .accordion-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .tag-mono {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      padding: 1px 6px;
+      border-radius: var(--rounded);
+    }
+
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .accordion-chevron {
+      flex-shrink: 0;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+
+    .accordion-card.is-open .accordion-chevron {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: var(--rule-linen);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      line-height: 1.7;
+    }
+
+    .accordion-card.is-open .accordion-body {
+      display: block;
+    }
+
+    .accordion-body p {
+      margin: var(--space-sm) 0;
+      max-width: 68ch;
+    }
+
+    .accordion-body ul {
+      margin: var(--space-sm) 0;
+      padding-left: 1.25rem;
+      max-width: 68ch;
+    }
+
+    .accordion-body li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .quote-block {
+      margin: var(--space-md) 0;
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--rule-sumi-left);
+      background-color: var(--surface-container-low);
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+
+    /* Data Table (Kiln spec: 1px sumi top/bottom header, linen row dividers) */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: var(--space-sm) 0;
+    }
+
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.kiln-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-sm);
+      white-space: nowrap;
+    }
+
+    table.kiln-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      color: var(--on-surface);
+    }
+
+    /* Search Highlight */
+    mark.search-hl {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 2px;
+      border-bottom: 1px solid var(--primary);
+    }
+
+    .search-jump-btn {
+      margin-top: var(--space-sm);
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .search-jump-btn:hover {
+      background-color: var(--primary-container);
+    }
+
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      padding: var(--space-xl);
+      text-align: center;
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Liquidity Switcher Pills */
+    .tab-strip {
+      display: inline-flex;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      overflow: hidden;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: var(--space-xs) var(--space-md);
+      min-height: 36px;
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .tab-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Scrollbar quiet styling */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--outline-variant); border-radius: var(--rounded); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--on-surface-variant); }
+
+    /* Mobile / Narrow Pane Adaptation */
+    @media (max-width: 820px) {
+      header.app-header {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+      }
+      .header-actions {
+        justify-content: space-between;
+      }
+      .probe-box {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      body {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      .app-workspace {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+      aside.sidebar {
+        border-right: none;
+        border-bottom: var(--rule-linen);
+        max-height: none;
+        overflow: visible;
+      }
+      .sidebar-scroll {
+        flex-direction: row;
+        overflow-x: auto;
+        padding: var(--space-sm);
+        gap: var(--space-sm);
+      }
+      .nav-group {
+        flex-direction: row;
+        align-items: stretch;
+        flex-shrink: 0;
+      }
+      .nav-group-title {
+        display: none;
+      }
+      .nav-item {
+        width: auto;
+        min-width: 148px;
+        border-left: none;
+        border-bottom: 3px solid transparent;
+        background-color: var(--background);
+      }
+      .nav-item.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--primary);
+      }
+      .sidebar-footer {
+        display: none;
+      }
+      main.detail-panel {
+        overflow-y: visible;
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-block">
+      <div class="seal-stamp" aria-hidden="true">階梯圖鑑</div>
+      <div class="brand-titles">
+        <h1 class="brand-title">財富階梯</h1>
+        <p class="brand-sub">THE WEALTH LADDER｜尼克．馬朱利六層架構</p>
+      </div>
+    </div>
+
+    <div class="search-zone">
+      <div class="search-row">
+        <div class="search-field-wrap">
+          <label for="search-input" class="field-label">
+            <span>即時檢索關鍵字（階層、法則、資產或數據）</span>
+            <span id="search-count-label"></span>
+          </label>
+          <div class="search-input-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+            </svg>
+            <input type="text" id="search-input" placeholder="輸入例如：0.01%、流動淨資產、創業、複利、62歲…" oninput="onSearchInput(this.value)" onkeydown="onSearchKeydown(event)">
+            <button type="button" id="search-clear-btn" class="btn-icon-clear" onclick="clearSearch()" title="清除搜尋" aria-label="清除搜尋" style="display:none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="history-bar" id="history-bar">
+        <span class="history-caption">近期檢索：</span>
+        <span id="history-chips" class="history-bar"></span>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <span id="storage-status" class="status-pill">本地狀態已同步</span>
+      <button type="button" id="reset-state-btn" class="btn-outline" onclick="handleResetState(this)">重設狀態</button>
+    </div>
+  </header>
+
+  <div class="app-workspace">
+    <aside class="sidebar" aria-label="主題分類選單">
+      <div class="sidebar-scroll" id="sidebar-nav"></div>
+      <div class="sidebar-footer">
+        <span id="sidebar-active-label">總覽</span>
+        <span id="sidebar-expanded-count">已展開 0 項</span>
+      </div>
+    </aside>
+
+    <main class="detail-panel" id="detail-panel">
+      <div class="detail-container" id="detail-container"></div>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const NAV_GROUPS = [
+      {
+        title: `總覽架構`,
+        items: [
+          { id: `overview`, title: `六層財富階梯全景`, badge: `總論`, sub: `淨資產10倍分級・人口分布` }
+        ]
+      },
+      {
+        title: `第 1 階至第 6 階財富階層`,
+        items: [
+          { id: `tier-1`, title: `第 1 階：＜ 1 萬美元`, badge: `約台幣30萬以下`, sub: `月光族・重點：安全` },
+          { id: `tier-2`, title: `第 2 階：1 萬～10 萬美元`, badge: `約30萬～300萬`, sub: `雜貨店自由・重點：教育` },
+          { id: `tier-3`, title: `第 3 階：10 萬～100 萬美元`, badge: `約300萬～3,000萬`, sub: `餐廳自由・重點：投資` },
+          { id: `tier-4`, title: `第 4 階：100 萬～1,000 萬美元`, badge: `約3,000萬～3億`, sub: `旅行自由・重點：創業` },
+          { id: `tier-5`, title: `第 5 階：1,000 萬～1 億美元`, badge: `約3億～30億`, sub: `住宅自由・重點：擴大規模` },
+          { id: `tier-6`, title: `第 6 階：1 億美元以上`, badge: `約台幣30億以上`, sub: `影響力自由・重點：保護財富` }
+        ]
+      },
+      {
+        title: `核心決策法則`,
+        items: [
+          { id: `rule-001`, title: `萬分之一法則（0.01%）`, badge: `消費準則`, sub: `單次消費與收入波動風險` },
+          { id: `rule-01`, title: `百分之一法則（1%）與槓桿`, badge: `職涯策略`, sub: `機會成本・四大槓桿模型` }
+        ]
+      },
+      {
+        title: `資產分配與時間哲學`,
+        items: [
+          { id: `assets-liquidity`, title: `資產分配與流動性`, badge: `生財 vs 消耗`, sub: `110萬流動案例・40年複利` },
+          { id: `time-happiness`, title: `時間流動與幸福曲線`, badge: `PSID・對數曲線`, sub: `年齡分布・鹽巴比喻` }
+        ]
+      }
+    ];
+
+    const TIERS_DATA = [
+      {
+        tier: 1,
+        usdRange: `< 1萬美元`,
+        twdRange: `約台幣30萬元以下`,
+        className: `底層階級`,
+        freedom: `月光族（paycheck-to-paycheck）`,
+        rule001: `0.01～0.99 美元（台幣30元以下）`,
+        rule01: `時薪工作：10～100 美元（台灣約時薪台幣200～3,000元）`,
+        assets: `現金和車輛`,
+        focus: `安全`,
+        homePct: 6,
+        stay10yr: `46%`
+      },
+      {
+        tier: 2,
+        usdRange: `1萬～10萬美元`,
+        twdRange: `約台幣30萬～300萬元`,
+        className: `工人階級`,
+        freedom: `雜貨店自由（grocery freedom）`,
+        rule001: `1～9.99 美元（台幣30～300元）`,
+        rule01: `高技能工作：100～1,000 美元（約台幣3,000～3萬元）`,
+        assets: `車輛和主要自用住宅`,
+        focus: `教育`,
+        homePct: 42,
+        stay10yr: `38%`
+      },
+      {
+        tier: 3,
+        usdRange: `10萬～100萬美元`,
+        twdRange: `約台幣300萬～3,000萬元`,
+        className: `中產階級`,
+        freedom: `餐廳自由（restaurant freedom）`,
+        rule001: `10～99 美元（台幣300～3,000元）`,
+        rule01: `職業晉陞、副業、小額投資：1,000～1萬美元（約台幣3萬～30萬元）`,
+        assets: `主要自用住宅和退休金帳戶`,
+        focus: `投資`,
+        homePct: 90,
+        stay10yr: `72%`
+      },
+      {
+        tier: 4,
+        usdRange: `100萬～1,000萬美元`,
+        twdRange: `約台幣3,000萬～3億元`,
+        className: `中上階級`,
+        freedom: `旅行自由（travel freedom）`,
+        rule001: `100～999 美元（台幣3,000～3萬元）`,
+        rule01: `職業轉型、創業、中型投資：1萬～10萬美元（約台幣30萬～300萬元）`,
+        assets: `主要自用住宅、退休金帳戶、股票`,
+        focus: `創業`,
+        homePct: null,
+        stay10yr: `72%`
+      },
+      {
+        tier: 5,
+        usdRange: `1,000萬～1億美元`,
+        twdRange: `約台幣3億～30億元`,
+        className: `上層階級`,
+        freedom: `住宅自由（house freedom）`,
+        rule001: `1,000～9,999 美元（台幣3萬～30萬元）`,
+        rule01: `拓展事業、大型投資：10萬～100萬美元（約台幣300萬～3,000萬元）`,
+        assets: `事業股權、股票、退休金帳戶`,
+        focus: `擴大事業規模`,
+        homePct: null,
+        stay10yr: `41%下滑至第4階`
+      },
+      {
+        tier: 6,
+        usdRange: `1億美元以上`,
+        twdRange: `約台幣30億元以上`,
+        className: `超級富豪`,
+        freedom: `影響力自由（impact freedom）`,
+        rule001: `1萬美元以上（約台幣30萬元以上）`,
+        rule01: `創建一個企業、重大投資：100萬美元以上（約台幣3,000萬元以上）`,
+        assets: `事業股權和股票`,
+        focus: `保護你的財富`,
+        homePct: null,
+        stay10yr: `全球約3萬人`
+      }
+    ];
+
+    const SECTIONS = {
+      'overview': {
+        kicker: `架構總論｜THE WEALTH LADDER OVERVIEW`,
+        title: `六層財富階梯全景`,
+        lede: `財富指的是個人淨資產（資產減去負債）。財富帶來的生活享受並非直線上升，而是以 10 倍為區隔呈階梯式跳躍。在錯的階層使用對的策略，只會忙得團團轉。`,
+        kpis: [
+          { label: `分級定義`, value: `淨資產 10 倍區隔`, note: `所有資產減去所有負債`, accent: `moss` },
+          { label: `全球第 1 階人數`, value: `約 15 億成年人`, note: `2023年全球第 6 階僅約 3 萬人`, accent: `` },
+          { label: `美國多數家庭`, value: `約 5,600 萬戶在第 3 階`, note: `10萬～100萬美元；第 6 階約 1 萬戶`, accent: `` },
+          { label: `山徑與冰坡分水嶺`, value: `第 1–4 階 vs 第 5–6 階`, note: `受薪與投資可達第 4 階；第 5 階以上需成功創業`, accent: `cinnabar` }
+        ],
+        accordions: [
+          {
+            id: `ov-1`,
+            tag: `核心定義`,
+            title: `為何財富是階梯式提升，而非直線成長？`,
+            body: `<p>作者尼克．馬朱利指出，「財富」指你的淨資產（net worth），也就是所有你擁有的東西（房地產、金融資產、現金等）減掉所有你欠別人的東西（抵押貸款、學生貸款、信用卡負債等）。</p>
+            <p>擁有 50 萬美元的人過的生活，跟擁有 40 萬美元的人過的生活差不了多少；儘管相差 10 萬美元，他們仍在相似商店購物、開同級車款、住類似房子。因此財富帶來的享受水準不是每增加 1 美元就上升，而是以 <strong>10 倍</strong> 為區隔的階梯式提升。</p>`
+          },
+          {
+            id: `ov-2`,
+            tag: `爬山比喻`,
+            title: `綠角推薦序：普通山徑與垂直冰坡的策略分水嶺`,
+            body: `<p>財經作家綠角在推薦序中以爬山比擬六層階梯：<strong>第 1 到第 4 階</strong>如同普通山徑，只要有腳力與耐心，在職涯上力求表現並搭配合理投資成果，就能逐步升高。</p>
+            <p>然而站上<strong>第 4 階</strong>高度再往上看，往上的山路完全不同——有厚雪、垂直冰坡與碎石壁面。要累積 <strong>1,000 萬美元</strong>以上的淨資產（第 5 階以上），需要完全不同的技巧與裝備，那就是<strong>開創一個成功的事業</strong>。</p>`
+          },
+          {
+            id: `ov-3`,
+            tag: `西洋棋啟示`,
+            title: `為何「多努力幾百小時」仍贏不了高手？`,
+            body: `<p>作者在高二西洋棋賽中遇見選手維多，發現自己靠記憶前 5 至 10 步開局的策略，即使再練數百小時也無法與維多抗衡。前英特爾執行長安迪．葛洛夫曾說：「太多人那麼努力，成就卻那麼少。」</p>
+            <p>問題不在努力與否，而在於決策參考架構。理財專家看似矛盾的建議（有人說預算規畫最重要，有人說創業才關鍵）其實都對，只是他們建議的對象分屬財富階梯上的不同階層。</p>`
+          },
+          {
+            id: `ov-4`,
+            tag: `總覽對照表`,
+            title: `六層財富階梯完整指標矩陣（2023年／書中彙整）`,
+            body: `<div class="data-table-wrap"><table class="kiln-table">
+              <thead>
+                <tr><th>階層</th><th>淨資產範圍（美元／約台幣）</th><th>經濟階級</th><th>消費自由度</th><th>0.01% 法則</th><th>最重要專注點</th></tr>
+              </thead>
+              <tbody>
+                ${TIERS_DATA.map(t => `<tr>
+                  <td><strong>第 ${t.tier} 階</strong></td>
+                  <td>${t.usdRange}<br><span style="color:var(--on-surface-variant);font-size:0.75rem">${t.twdRange}</span></td>
+                  <td>${t.className}</td>
+                  <td>${t.freedom}</td>
+                  <td>${t.rule001}</td>
+                  <td><strong>${t.focus}</strong></td>
+                </tr>`).join(``)}
+              </tbody>
+            </table></div>`
+          }
+        ]
+      },
+
+      'tier-1': {
+        kicker: `第 1 階｜TIER 1 · UNDER $10,000`,
+        title: `第 1 階：＜ 1 萬美元（月光族）`,
+        lede: `約台幣 30 萬元以下，對應底層階級。此階段機會有限且壞運氣會被放大，首要專注點是「安全」與建立緊急預備金。`,
+        tierNum: 1,
+        defaultProbe: 5000,
+        minProbe: 100,
+        maxProbe: 9999,
+        presets: [
+          { label: `100 美元（書中雞蛋案例）`, val: 100 },
+          { label: `5,000 美元`, val: 5000 },
+          { label: `9,900 美元`, val: 9900 }
+        ],
+        kpis: [
+          { label: `淨資產範圍`, value: `＜ 1 萬美元`, note: `約台幣 30 萬元以下`, accent: `` },
+          { label: `消費自由度`, value: `月光族`, note: `0.01% 法則：0.01～0.99 美元（台幣30元以下）`, accent: `cinnabar` },
+          { label: `1% 法則職涯門檻`, value: `10～100 美元`, note: `時薪工作（台灣約時薪台幣 200～3,000 元）`, accent: `moss` },
+          { label: `最重要專注點`, value: `安全`, note: `美國第 1 階僅 6% 擁有自宅`, accent: `moss` }
+        ],
+        accordions: [
+          {
+            id: `t1-1`,
+            tag: `現實處境`,
+            title: `壞運氣的放大效應與惡性循環`,
+            body: `<p>在第 1 階，每塊錢支出都必須精打細算，此階層也包含背負沉重負債的人。對高階層而言只是小麻煩的事情，在第 1 階可能演變成危機：受傷可能失去工作、失去工作便陷入負債。</p>
+            <p>這解釋了為何在美國，不到 <strong>10%</strong> 的人經歷了超過半數的財務困境事件。麥克．布萊克（Mike Black）的「百萬美元回歸」實驗也顯示，即使具備教育背景與技能，從零起步的一年內依然難以賺到 100 萬美元。</p>`
+          },
+          {
+            id: `t1-2`,
+            tag: `消費實例`,
+            title: `多花 1 美元買非籠養雞蛋為何可能改變人生？`,
+            body: `<p>在雜貨店決定買一盒 3.99 美元的雞蛋，或 4.99 美元的非籠養雞蛋時，若你的淨資產只有 <strong>100 美元</strong>，這多出的 1 美元代表總財富的 <strong>1%</strong>，對財務有重大影響；唯有淨資產超過 1 萬美元時，這 1 美元才降至 0.01% 而變得微不足道。</p>`
+          },
+          {
+            id: `t1-3`,
+            tag: `破局資源`,
+            title: `看不見的財富：善用人際關係與互助契約`,
+            body: `<p>提高收入與建立技能是長期解方；若需要快速解方，應善用銀行戶頭之外的財富——<strong>關係與人脈</strong>。美國教育家露比．佩恩指出：「在貧窮中，人是一種財產，為了生存，人們相互依賴。」</p>
+            <p>研究發現幾乎每個最貧窮家庭都會非正式地向親友借錢，並在能力所及時伸出援手。先借助親友支援走出財務困境，未來脫離第 1 階後再將善意傳遞出去。</p>`
+          },
+          {
+            id: `t1-4`,
+            tag: `第 1 階摘要`,
+            title: `後續行動、機會、風險與思考框架`,
+            body: `<ul>
+              <li><strong>後續行動：</strong>檢視你如何花時間與金錢，降低負債，建立緊急預備金。</li>
+              <li><strong>機會：</strong>專注以不花錢的方式建立有市場價值的技能；必要時向親友求助；把握兼差或第二份工作（46% 在十年後仍留第 1 階，需積極行動）。</li>
+              <li><strong>風險：</strong>信用卡卡債、無望帶來更高收入的學生貸款，及其他重大財務負擔。</li>
+              <li><strong>思考框架：</strong>不尋常的結果，需要不尋常行動。</li>
+            </ul>`
+          }
+        ]
+      },
+
+      'tier-2': {
+        kicker: `第 2 階｜TIER 2 · $10,000 – $100,000`,
+        title: `第 2 階：1 萬～10 萬美元（雜貨店自由）`,
+        lede: `約台幣 30 萬～300 萬元，對應工人階級。此階段職業選擇的影響被放大，最重要專注點是「教育」，從更努力工作轉向更聰明工作。`,
+        tierNum: 2,
+        defaultProbe: 30000,
+        minProbe: 10000,
+        maxProbe: 99999,
+        presets: [
+          { label: `1 萬美元（雜貨店自由起點）`, val: 10000 },
+          { label: `2 萬美元（書中失業情境）`, val: 20000 },
+          { label: `3 萬美元`, val: 30000 }
+        ],
+        kpis: [
+          { label: `淨資產範圍`, value: `1 萬～10 萬美元`, note: `約台幣 30 萬～300 萬元`, accent: `` },
+          { label: `消費自由度`, value: `雜貨店自由`, note: `0.01% 法則：1～9.99 美元（台幣 30～300 元）`, accent: `moss` },
+          { label: `1% 法則職涯門檻`, value: `100～1,000 美元`, note: `高技能工作（約台幣 3,000～3 萬元）`, accent: `moss` },
+          { label: `最重要專注點`, value: `教育`, note: `十年內 44% 晉升第 3 階，17% 滑落第 1 階`, accent: `` }
+        ],
+        accordions: [
+          {
+            id: `t2-1`,
+            tag: `核心策略`,
+            title: `現在學，終身賺：從打零工轉向提升時薪`,
+            body: `<p>打零工與第二份工作能幫助你脫離第 1 階，但無法幫助你突破第 2 階。在第 2 階，職業選擇的影響被放大，應著重於透過工作中學習、付費課程或自主進修提升技能，讓未來能獲得更高時薪或提高接案收費。</p>
+            <p>拉斯洛．波爾加對歷史天才的研究顯示兩大共同點：投入大量時間鑽研技能，以及從年輕時就開始學習。</p>`
+          },
+          {
+            id: `t2-2`,
+            tag: `實務警示`,
+            title: `有資產卻沒收入時的雜貨店自由限制`,
+            body: `<p>書中舉例：若你存了 <strong>2 萬美元</strong> 卻突然失業，雖然名義上已站在第 2 階（雜貨店自由），但若沒有其他收入來源，2 萬美元按 0.01% 法則每天僅能多花 <strong>2 美元</strong>（每週 14 美元），不足以在發達國家維生。</p>
+            <p>因此，銀行戶頭有 3 萬美元但沒工作的人，花錢必須比銀行戶頭只有 1 萬美元但年收入 20 萬美元的人更加謹慎。</p>`
+          },
+          {
+            id: `t2-3`,
+            tag: `流動數據`,
+            title: `為何有人十年後從第 2 階滑落第 1 階？`,
+            body: `<p>根據密西根大學追蹤資料（PSID）：起始於第 2 階的家庭中，十年後有 <strong>44%</strong> 晉升至第 3 階、<strong>38%</strong> 續留第 2 階、約 <strong>17%</strong> 滑落至第 1 階。</p>
+            <p>對比收支數據：續留第 2 階的家庭年均收入 <strong>65,336 美元</strong>、年均支出 <strong>37,847 美元</strong>；滑落至第 1 階的家庭年均收入 <strong>61,662 美元</strong>，年均支出卻高達 <strong>38,970 美元</strong>——賺得更少卻花得更多。</p>`
+          },
+          {
+            id: `t2-4`,
+            tag: `資產結構`,
+            title: `第 2 階最常見資產與槓桿切入點`,
+            body: `<p>第 2 階家庭最常見的資產類別為<strong>車輛與主要自用住宅</strong>（美國第 2 階家庭擁屋率為 <strong>42%</strong>）。在槓桿應用上，<strong>內容槓桿</strong>適合從第 2 階至第 4 階開始累積，屬於低進入門檻且無需許可的擴展工具。</p>`
+          }
+        ]
+      },
+
+      'tier-3': {
+        kicker: `第 3 階｜TIER 3 · $100,000 – $1,000,000`,
+        title: `第 3 階：10 萬～100 萬美元（餐廳自由）`,
+        lede: `約台幣 300 萬～3,000 萬元，對應中產階級（美國多數家庭所在階層，約 5,600 萬戶）。此階段投資決策的影響被放大，思考框架是「持續買進」。`,
+        tierNum: 3,
+        defaultProbe: 250000,
+        minProbe: 100000,
+        maxProbe: 999999,
+        presets: [
+          { label: `10 萬美元（餐廳自由起點）`, val: 100000 },
+          { label: `25 萬美元（書中流動資產例）`, val: 250000 },
+          { label: `50 萬美元`, val: 500000 }
+        ],
+        kpis: [
+          { label: `淨資產範圍`, value: `10 萬～100 萬美元`, note: `約台幣 300 萬～3,000 萬元`, accent: `` },
+          { label: `消費自由度`, value: `餐廳自由`, note: `0.01% 法則：10～99 美元（台幣 300～3,000 元）`, accent: `moss` },
+          { label: `1% 法則職涯門檻`, value: `1,000～1 萬美元`, note: `職業晉陞、副業、小額投資（約台幣 3 萬～30 萬）`, accent: `moss` },
+          { label: `最重要專注點`, value: `投資（持續買進）`, note: `90% 擁有自宅，住宅平均占資產近 65%`, accent: `cinnabar` }
+        ],
+        accordions: [
+          {
+            id: `t3-1`,
+            tag: `投資威力`,
+            title: `航海家計畫啟示：本金規模放大投資報酬差距`,
+            body: `<p>在第 3 階，投資策略能徹底改變未來財富水準。簡單的數學是：10 萬美元即使只有 <strong>2%</strong> 報酬（2,000 美元），依然大於 1 萬美元的 <strong>10%</strong> 報酬（1,000 美元）。</p>
+            <p>就像 NASA 航行者 1 號在四十年前決定進入更快軌道後依靠物理定律持續遠行（截至 2024 年中已距離地球逾 150 億英哩、每秒遠離 10 英哩），越早投資生財資產，越能爭取時間讓錢為你工作。</p>`
+          },
+          {
+            id: `t3-2`,
+            tag: `高價風險`,
+            title: `過度支出的主要禍因：自用住宅占近 65% 資產`,
+            body: `<p>美國第 3 階家庭有高達 <strong>90%</strong> 擁有自宅，且第 3 階擁屋者平均有近 <strong>65%</strong> 的資產集中在他們的住宅。住宅在許多方面屬於消費財，會持續消耗維護與稅金而非創造收益。</p>
+            <p>數據顯示，起始於第 3 階的家庭中有 <strong>72%</strong> 在十年後仍留在第 3 階（10% 滑落至第 1 或第 2 階），<strong>61.5%</strong> 在二十年後依然停留在第 3 階。過度支出於買房或買車，是阻礙攀升至第 4 階的重要原因。</p>`
+          },
+          {
+            id: `t3-3`,
+            tag: `生財資產清單`,
+            title: `第 3 階應該開始布局的生財資產類別`,
+            body: `<p>雖然第 1 至 3 階家庭的生財資產占總資產比例平均為 <strong>20% 或更低</strong>（退休金外股票僅不到 3%），但要突破第 3 階，必須實踐「持續買進」生財資產：</p>
+            <ul>
+              <li>股票／股權、債券／固定收益（如股票指數基金與 ETF）</li>
+              <li>房地產／租賃物業、農地</li>
+              <li>小型企業、權利金、自己的事業／產品</li>
+            </ul>`
+          },
+          {
+            id: `t3-4`,
+            tag: `第 3 階摘要`,
+            title: `後續行動、機會、風險與思考框架`,
+            body: `<ul>
+              <li><strong>後續行動：</strong>研究適合自己的投資種類；考慮將副業規模化（例如從自己當家教擴展為透過廣告接案並聘請旗下老師）。</li>
+              <li><strong>機會：</strong>投資於生財資產，開發更多收入來源；此階亦可開始運用勞動力槓桿與資本槓桿。</li>
+              <li><strong>風險：</strong>過度支出於高價商品（特別是超出負擔能力的房屋與車輛）。</li>
+              <li><strong>思考框架：</strong>持續買進。</li>
+            </ul>`
+          }
+        ]
+      },
+
+      'tier-4': {
+        kicker: `第 4 階｜TIER 4 · $1,000,000 – $10,000,000`,
+        title: `第 4 階：100 萬～1,000 萬美元（旅行自由）`,
+        lede: `約台幣 3,000 萬～3 億元，對應中上階級。這是「最難突破」的財富階層：20 年後仍有 64% 停留於此，僅 8% 晉升第 5 階。最重要專注點是「創業」。`,
+        tierNum: 4,
+        defaultProbe: 2000000,
+        minProbe: 1000000,
+        maxProbe: 9999999,
+        presets: [
+          { label: `100 萬美元（旅行自由起點）`, val: 1000000 },
+          { label: `200 萬美元（書中投資試算例）`, val: 2000000 },
+          { label: `500 萬美元（儲蓄占比試算）`, val: 5000000 }
+        ],
+        kpis: [
+          { label: `淨資產範圍`, value: `100 萬～1,000 萬美元`, note: `約台幣 3,000 萬～3 億元`, accent: `` },
+          { label: `消費自由度`, value: `旅行自由`, note: `0.01% 法則：100～999 美元（台幣 3,000～3 萬元）`, accent: `moss` },
+          { label: `家庭中位數年齡`, value: `62 歲`, note: `僅 10% 在 43 歲以下、25% 在 51 歲以下`, accent: `` },
+          { label: `20 年晉升第 5 階率`, value: `僅 8%`, note: `64% 在 20 年後仍留第 4 階；需靠「創業」突破`, accent: `cinnabar` }
+        ],
+        accordions: [
+          {
+            id: `t4-1`,
+            tag: `投資＞工作`,
+            title: `投資組合的報酬正式超越勞動年儲蓄`,
+            body: `<p>在第 4 階，投資決策對年度財富變動影響最大。書中試算：假設年薪 <strong>25 萬美元</strong>（躋身 2022 年美國家庭收入前 10%），稅後收入 17 萬美元並存下一半，工作每年僅增加 <strong>8.5 萬美元</strong>財富；若擁有 <strong>200 萬美元</strong>投資組合，僅需 <strong>5%</strong> 年報酬率就能創造 <strong>10 萬美元</strong>，已大於工作儲蓄。</p>
+            <p>當財富達到 <strong>500 萬美元</strong>時，若想靠儲蓄讓財富增加 10%（50 萬美元），計入稅負與生活費後年薪必須超過 100 萬美元（接近美國收入前 1%）。</p>`
+          },
+          {
+            id: `t4-2`,
+            tag: `薪酬天花板`,
+            title: `為何年薪 50 萬美元也極難突破第 4 階？`,
+            body: `<p>馬歇爾．葛史密斯名言：「<strong>先前的成功之道，不會再引領你爬得更高。</strong>」（What got you here won't get you there.）</p>
+            <ul>
+              <li>剛入第 4 階（100 萬美元）若不再存錢，以 5% 報酬需 <strong>47 年</strong>才到 1,000 萬美元。</li>
+              <li>若每年稅後存 <strong>10 萬美元</strong>（5% 報酬），需 <strong>28 年</strong>。</li>
+              <li>即使年薪 50 萬美元、每年稅後存 <strong>20 萬美元</strong>，5% 報酬仍需 <strong>21 年</strong>（10% 報酬仍需近 <strong>15 年</strong>）。</li>
+              <li>即使每年存 <strong>30 萬美元</strong>（5% 報酬），依然得花 <strong>17 年</strong>！</li>
+            </ul>
+            <p>由於第 4 階家庭中位數年齡已達 <strong>62 歲</strong>（30 多歲僅 5%、40 多歲僅 15%），多數人不可能再靠高壓薪資工作苦撐數十年。</p>`
+          },
+          {
+            id: `t4-3`,
+            tag: `突破關鍵`,
+            title: `第 5 階門票：持有具高價出售潛力的事業股權`,
+            body: `<p>哈里森集團針對可任意支配收入 50 萬美元以上家庭的研究指出，其財富來源為：<strong>自創或早期加入事業（63%）</strong>、金融投資（17%）、房地產（13%）、繼承遺產（4%）、其他（3%）。</p>
+            <p>因此除了少數明星運動員或藝人，脫離第 4 階最務實的途徑是成為企業主或早期取得高價值股權（如同梅格．惠特曼加入 eBay、霍華．舒茲加入星巴克）。第 4 至 6 階家庭的生財資產占總資產達 <strong>50% 或更高</strong>，且退休金帳戶占比以第 4 階為各階最高。</p>`
+          }
+        ]
+      },
+
+      'tier-5': {
+        kicker: `第 5 階｜TIER 5 · $10,000,000 – $100,000,000`,
+        title: `第 5 階：1,000 萬～1 億美元（住宅自由）`,
+        lede: `約台幣 3 億～30 億元，對應上層階級。此階層人際關係的影響被放大，最重要專注點是「擴大事業規模」，並慎防 41% 在十年內下滑至第 4 階的風險。`,
+        tierNum: 5,
+        defaultProbe: 10000000,
+        minProbe: 10000000,
+        maxProbe: 99999999,
+        presets: [
+          { label: `1,000 萬美元（住宅自由起點）`, val: 10000000 },
+          { label: `3,000 萬美元`, val: 30000000 },
+          { label: `5,000 萬美元`, val: 50000000 }
+        ],
+        kpis: [
+          { label: `淨資產範圍`, value: `1,000 萬～1 億美元`, note: `約台幣 3 億～30 億元`, accent: `` },
+          { label: `消費自由度`, value: `住宅自由`, note: `0.01% 法則：1,000～9,999 美元（台幣 3 萬～30 萬）`, accent: `moss` },
+          { label: `事業股權平均占比`, value: `31%`, note: `股票與共同基金為第 5 階最大比例資產類別`, accent: `moss` },
+          { label: `10 年向下流動率`, value: `41% 滑落第 4 階`, note: `集中使人致富，分散使人留在第 5 階`, accent: `cinnabar` }
+        ],
+        accordions: [
+          {
+            id: `t5-1`,
+            tag: `決策交叉點`,
+            title: `賣掉事業分散風險，還是繼續擴大成為獨角獸？`,
+            body: `<p>第 5 階人士平均資產中有 <strong>31%</strong> 是事業股權。繼續經營需擴大獲利與估值倍數，但牛仔創投公司資料庫顯示，僅不到 <strong>0.1%</strong>（約每 1,500 家僅 1 家）的新創能成長到 10 億美元獨角獸。</p>
+            <p>書中指出，聽到後悔當初沒有賣掉事業的故事，遠多於太早賣掉事業。出售事業（或部分股權）能降低單一事業衰落的風險：<strong>集中可能使你晉升至第 5 階，分散將使你留在第 5 階。</strong></p>`
+          },
+          {
+            id: `t5-2`,
+            tag: `隱藏成本`,
+            title: `千萬豪宅維護費、稅負與超額責任險`,
+            body: `<p>在第 5 階購買夢想住宅只是起點。書中實例：朋友父母賣掉公司後，用 <strong>1,000 萬美元</strong>出頭在西雅圖買下花園住宅，光是每月維護與景觀美化就超過 <strong>3,000 美元</strong>（一年約 <strong>36,000 美元</strong>），占其 1,000 萬美元按 4% 提領額（一年約 40 萬美元）的近十分之一！</p>
+            <p>誠如理財顧問弗雷澤．萊斯所言：「只為了相當小幅度的便利與體驗提升，費用就成幾何級數增加。」此外，必須聘請會計師、遺產規劃專家並投保超額責任險，防範官司與稅務錯誤。</p>`
+          },
+          {
+            id: `t5-3`,
+            tag: `邊際反思`,
+            title: `99% 體驗已可取得：財富的負面影響與家庭對話`,
+            body: `<p>在第 5 階，這世上 <strong>99%</strong> 的體驗都已能取得，極少有東西是第 6 階能買而第 5 階買不起的。同時，財富不適用經濟學「單調偏好」（越多越好）的假設——超越第 4 階後，可能出現失去信任、孤立與家庭資源分配矛盾。</p>
+            <p>白手起家企業家艾力克斯．霍莫齊說：「你嚮往的人生，就在幾場艱難對話的彼岸。」在財富分配引起紛爭前，必須先與家人建立清楚預期與溝通。</p>`
+          },
+          {
+            id: `t5-4`,
+            tag: `第 5 階摘要`,
+            title: `後續行動、機會與風險`,
+            body: `<ul>
+              <li><strong>後續行動：</strong>決定是要賣掉現有事業、創立新事業，或徹底停止繼續攀升。</li>
+              <li><strong>機會：</strong>出售多個事業，或擴大現有事業規模（例如名人創立品牌：蕾哈娜創立芬蒂美妝、喬治．克魯尼創立卡薩明戈）。</li>
+              <li><strong>風險：</strong>過度集中事業持股、忽視個人責任風險、壓力增加、失去信任與家庭關係改變。</li>
+            </ul>`
+          }
+        ]
+      },
+
+      'tier-6': {
+        kicker: `第 6 階｜TIER 6 · $100,000,000+`,
+        title: `第 6 階：1 億美元以上（影響力自由）`,
+        lede: `約台幣 30 億元以上，對應超級富豪（2023年全球僅約 3 萬人、美國約 1 萬戶）。此階段「賺更多錢」最不重要，首要專注點是「保護財富」與思考「傳承 ＝ 行動 × 財富」。`,
+        tierNum: 6,
+        defaultProbe: 100000000,
+        minProbe: 100000000,
+        maxProbe: 450000000,
+        presets: [
+          { label: `1 億美元（影響力自由起點）`, val: 100000000 },
+          { label: `3 億美元（胡格特．克拉克身價）`, val: 300000000 },
+          { label: `4.5 億美元（Jay-Z 2011年估計）`, val: 450000000 }
+        ],
+        kpis: [
+          { label: `淨資產範圍`, value: `1 億美元以上`, note: `約台幣 30 億元以上`, accent: `` },
+          { label: `消費自由度`, value: `影響力自由`, note: `0.01% 法則：每次決策 1 萬美元以上（台幣 30 萬以上）`, accent: `moss` },
+          { label: `全球人數／年齡`, value: `全球約 3 萬人`, note: `美國約 1 萬戶，僅十分之一在 50 歲以下`, accent: `` },
+          { label: `思考框架`, value: `傳承 ＝ 行動 × 財富`, note: `首要專注：保護你的財富`, accent: `cinnabar` }
+        ],
+        accordions: [
+          {
+            id: `t6-1`,
+            tag: `守護優先`,
+            title: `從累積轉向守護：組建跨領域專家諮詢團隊`,
+            body: `<p>除了購買私人噴射機、大遊艇或多處豪宅外，擁有 10 億美元與 1 億美元在日常消費上相當相似。因此第 6 階首要關心的是防止不當投資、過度消費與糟糕決策，必須聘請涵蓋理財、稅務與遺產等專業團隊。</p>
+            <p>此階最大比例的資產類別是<strong>事業股權</strong>，其次為<strong>股票與共同基金</strong>（第 4 至 6 階退休金外股票占總資產 12%～25%）。</p>`
+          },
+          {
+            id: `t6-2`,
+            tag: `心理陷阱`,
+            title: `相對剝奪感與財富的孤立代價`,
+            body: `<p>作家米夏．索爾指出，在鐘形曲線右端，人與相鄰者的差距會迅速拉大（富比士第 1 名與第 100 名差距達 2,000 億美元，第 100 名與第 200 名差距 70 億美元），導致「相對剝奪感」。</p>
+            <div class="quote-block">威廉．范德比爾感嘆：「他的財富不及我的百分之一，卻比我更懂得享受生活的真正樂趣……更重要的是，他能信任他的朋友。」</div>
+            <p>胡格特．克拉克繼承父母財富後因懷疑他人動機而與世隔絕，2011 年 104 歲離世時身價估計 <strong>3 億美元</strong>，卻沒有一個親屬出席葬禮。</p>`
+          },
+          {
+            id: `t6-3`,
+            tag: `傳承公式`,
+            title: `傳承 ＝ 行動 × 財富`,
+            body: `<p>阿佛烈．諾貝爾的故事與諾貝爾獎展現了巨額財富的責任與遺產傳承。然而財富只是放大影響力的工具，真正定義我們的是行動。</p>
+            <ul>
+              <li><strong>後續行動：</strong>保護你所擁有的；把重心放在人際關係、友誼與健康等金錢買不到的領域。</li>
+              <li><strong>機會：</strong>思考你的影響力與傳承（收購事業、大規模慈善活動等）。</li>
+              <li><strong>風險：</strong>離婚、官司、動機與觀念改變、過度承擔風險。</li>
+            </ul>`
+          }
+        ]
+      },
+
+      'rule-001': {
+        kicker: `消費決策準則｜THE 0.01% RULE`,
+        title: `萬分之一法則（0.01% Rule）`,
+        lede: `只要單次額外消費低於個人淨資產的 0.01%（萬分之一），通常不會對長期財務造成實質影響。在工作階段，用收入處理必要開銷，用資產處理升級享受。`,
+        kpis: [
+          { label: `核心門檻`, value: `淨資產 × 0.01%`, note: `微不足道、不影響長期財務的單次額外支出`, accent: `moss` },
+          { label: `年化對應基礎`, value: `約 3.7% 實質報酬`, note: `假設投資經通膨調整後每天成長 0.01%`, accent: `moss` },
+          { label: `實用法則`, value: `收入支應基本開銷`, note: `資產（財富）提供升級享受`, accent: `` },
+          { label: `收入驟降風險`, value: `10%～12% 家庭`, note: `兩年內收入下滑 50% 的比例（NBER／研究）`, accent: `cinnabar` }
+        ],
+        accordions: [
+          {
+            id: `r001-1`,
+            tag: `數學邏輯`,
+            title: `為什麼是 0.01%？每日收益與永續消費的關係`,
+            body: `<p>假設你的財富已經投資，經過通膨率調整後<strong>每天成長 0.01%</strong>，這相當於每年成長約 <strong>3.7%</strong> 的保守年化報酬率。在此條件下，每天花掉 0.01% 的收益（例如 10 萬美元每天產生 <strong>10 美元</strong>），並不會減少你的長期淨資產。</p>
+            <p>這個基準說明了花錢的相對性：埃及女王克麗奧佩托拉一餐將價值 1 千萬古羅馬幣（約今 2 千萬美元）的珍珠溶於醋中豪賭；饒舌歌手傑斯（Jay-Z）2011 年淨資產估計 4.5 億美元，歌詞裡的 5 萬美元正巧約占其財富的 <strong>0.01%</strong>。</p>`
+          },
+          {
+            id: `r001-2`,
+            tag: `消費紀律`,
+            title: `為何應根據「財富階層」消費，而非根據「收入」？`,
+            body: `<p>若你年賺 100 萬美元但淨資產為零（第 1 階），你就不該頻繁頭等艙或豪飲頂級紅酒；若你能從中存下 20 萬美元登上第 3 階，才代表展現了財務自律，擁有餐廳自由的底氣。</p>
+            <p>美國國家經濟研究局（NBER）研究指出：「高收入者受到的正面衝擊往往相當短暫，但他們受到的負面衝擊卻很持久。」研究也顯示，在兩年期間遭遇收入下滑 <strong>50%</strong> 的家庭比例，從 1970 年代約 <strong>7%</strong> 上升至 2000 年代初期 <strong>12%</strong>（金融危機前夕回落至 10%）。這也解釋了為何美國四大運動聯盟 2020 年平均年薪超過 <strong>450 萬美元</strong>，仍有運動員最終陷入財務困境。</p>
+            <div class="quote-block">書中金句：「若你難以根據你的財富階層來支出，那麼，你擁有的最昂貴的東西，是你的自尊心。」</div>`
+          },
+          {
+            id: `r001-3`,
+            tag: `彈性調整`,
+            title: `通貨膨脹與不同國家的彈性調整`,
+            body: `<p>財富階梯不是僵化科學，而是一種判斷藝術。若經濟體系所有物品價格一夜翻倍（例如牛奶從每加侖 5 美元漲至 10 美元、汽車從 2 萬漲至 4 萬美元），第 1 階便會變成「＜ 2 萬美元」，第 2 階變成「2 萬～20 萬美元」，相對比例不變。</p>
+            <p>同樣地，在退休無工作收入時（如 65 歲退休人士持有 100 萬美元 vs 35 歲上班族持有 100 萬美元），即使同處第 4 階底端，無工作收入者花錢仍必須更加保守。</p>`
+          }
+        ]
+      },
+
+      'rule-01': {
+        kicker: `職涯與收入策略｜THE 1% RULE & LEVERAGE`,
+        title: `百分之一法則（1%）與四大槓桿`,
+        lede: `來自艾瑞克．喬根森的洞察：當一項職涯或收入機會能使你的淨資產至少提高 1% 時才值得投入，否則果斷放棄。攀登更高階時，必須從親力親為轉向槓桿運作。`,
+        kpis: [
+          { label: `收入決策門檻`, value: `淨資產 × 1%`, note: `比消費的 0.01% 法則嚴格 100 倍`, accent: `moss` },
+          { label: `高收入家庭致富源`, value: `63% 來自事業`, note: `哈里森集團：金融 17%、房地產 13%、繼承 4%、其他 3%`, accent: `moss` },
+          { label: `美國企業存活率`, value: `25% 一年內倒閉`, note: `65% 在頭十年內失敗收場`, accent: `cinnabar` },
+          { label: `獨角獸機率`, value: `不到 0.1%`, note: `每 1,500 家新創公司僅約 1 家估值達 10 億美元`, accent: `cinnabar` }
+        ],
+        accordions: [
+          {
+            id: `r01-1`,
+            tag: `機會成本`,
+            title: `為何不能一直撿空罐頭？重新評估你的時間價格`,
+            body: `<p>作者高中時在加州撿空罐頭換取每個 5 美分，幾袋就能換四五十美元；但當技能提升、寫作一篇部落格需要 5 小時且能賺取遠高於此的收益時，撿空罐頭就不再值得投入。</p>
+            <p>松下幸之助 15 歲進入電器業、22 歲成為公司最高薪督導後，因改良插座未獲主管青睞而創業，從親力親為到建立自主事業部門授權管理，最終打造出全球最大的消費性電子公司。正如饒舌歌手肥仔喬所說：「今日的價格不再是昨日的價格。」</p>`
+          },
+          {
+            id: `r01-2`,
+            tag: `收入與財富`,
+            title: `SCF 四分位數實證：一切都取決於你的收入`,
+            body: `<p>收入是攀爬階梯的首要工具。根據 2022 年消費者財務狀況調查（SCF）將美國家庭依年收入分為四組（＜ 3.5萬、3.5萬～7萬、7萬～14萬、＞ 14萬美元）：</p>
+            <div class="data-table-wrap"><table class="kiln-table">
+              <thead><tr><th>年收入群體（約略區間）</th><th>第 25 百分位財富</th><th>第 50 百分位（中位數）</th><th>第 75 百分位財富</th></tr></thead>
+              <tbody>
+                <tr><td>最低 25%（＜ 3.5 萬美元）</td><td>630 美元</td><td>18,360 美元</td><td>135,900 美元</td></tr>
+                <tr><td>最高 25%（＞ 14 萬美元）</td><td><strong>532,080 美元</strong></td><td>—（遠高於前組）</td><td>—</td></tr>
+              </tbody>
+            </table></div>
+            <p>最高收入群體中<strong>財富水準最低的前 25%（532,080 美元）</strong>，仍是最低收入群體中<strong>財富最高前 25%（135,900 美元）</strong>的近 <strong>4 倍</strong>，展現收入與財富間極強的正相關。</p>`
+          },
+          {
+            id: `r01-3`,
+            tag: `納瓦爾四槓桿`,
+            title: `四大槓桿詳解：勞動力、資本、內容、程式碼`,
+            body: `<ul>
+              <li><strong>勞動力槓桿（適用第 3 至 6 階）：</strong>以修剪草坪為例，一人每天處理 12 片（每片 50 美元、設備 15%），日賺 510 美元；以時薪 20 美元僱用助手可處理 18 片（營收 900 美元，扣 15% 設備與 160 美元工資），日獲利升至 605 美元。利在營收與薪資差額，弊在人員管理挑戰。</li>
+              <li><strong>資本槓桿（適用第 3 至 6 階）：</strong>運用自有或他人資金。若贏過大盤 10%，自投 10 萬美元年賺 1 萬；募資 1,000 萬美元並收超額報酬 30% 績效費，年值可達 30 萬美元。利在快速擴張，弊在募資難、道德壓力與財務風險。</li>
+              <li><strong>內容槓桿（適用第 2 至 4 階）：</strong>1440 年古騰堡印刷術與網際網路使複製成本趨近於零（傑克．布徹：「造一次，賣兩次」）。無需許可、進入障礙低，但競爭激烈且熱度短暫，攀上第 5 階常需搭配勞動力槓桿打造團隊與高價服務。</li>
+              <li><strong>程式碼槓桿：</strong>開發一次可複製千萬或數十億次（例：9.99 美元手機遊戲有 1 萬人下載即近 10 萬美元總營收），無需許可但需要高度技能與持續學習。</li>
+            </ul>`
+          }
+        ]
+      },
+
+      'assets-liquidity': {
+        kicker: `資產配置與時間複利｜ASSETS & LIQUIDITY`,
+        title: `資產分配、流動性與複利效力`,
+        lede: `財富演進遵循「現金／車輛 → 住宅／退休金帳戶 → 股票／事業所有權」的軌跡。花錢必須以「流動淨資產」為準，投資則要儘早買進生財資產。`,
+        kpis: [
+          { label: `生財資產躍升分界`, value: `≤20% → ≥50%`, note: `第 1–3 階僅占 20% 以下；第 4–6 階達 50% 以上`, accent: `moss` },
+          { label: `退休金外股票占比`, value: `＜3% → 12%–25%`, note: `第 5 階最大資產類別為股票與共同基金`, accent: `moss` },
+          { label: `110萬案例流動資產`, value: `僅 25 萬美元`, note: `房屋淨值 60 萬與退休金 25 萬不可輕易動用`, accent: `cinnabar` },
+          { label: `40年7%複利總值`, value: `約 200 萬美元`, note: `總本金 40 萬，第一筆 1 萬成長至 14 萬（占 7%）`, accent: `` }
+        ],
+        accordions: [
+          {
+            id: `al-1`,
+            tag: `流動性檢核`,
+            title: `總淨資產 110 萬美元，為何仍應按第 3 階消費？`,
+            body: `<p>假設某人總淨資產達 <strong>110 萬美元</strong>（理論上屬第 4 階），組成為：證券帳戶 <strong>25 萬美元</strong>、退休金帳戶 <strong>25 萬美元</strong>、房屋淨值 <strong>60 萬美元</strong>。</p>
+            <p>除非賣掉房子（且賣房後仍須支付持續性房租），否則房屋淨值不該計入消費能力；退休金帳戶則是為未來預留（提領須付手續費）。因此實際可立即動用的<strong>流動淨資產僅有 25 萬美元（第 3 階）</strong>，為保穩健並繼續攀升，應依第 3 階標準支出，避免落入「有房子，沒現金」的壓力。</p>`
+          },
+          {
+            id: `al-2`,
+            tag: `結構差異`,
+            title: `生財資產 vs. 消耗性資產（SCF 2022 實證）`,
+            body: `<ul>
+              <li><strong>第 1 階：</strong>現金和車輛。</li>
+              <li><strong>第 2 階：</strong>車輛和主要自用住宅。</li>
+              <li><strong>第 3 階：</strong>主要自用住宅和退休金帳戶。</li>
+              <li><strong>第 4 階：</strong>主要自用住宅、退休金帳戶、股票（退休金帳戶占比最高）。</li>
+              <li><strong>第 5 階：</strong>事業股權（平均占 31%）、股票（最大比例）、退休金帳戶。</li>
+              <li><strong>第 6 階：</strong>事業股權（最大比例）和股票（次大比例）。</li>
+            </ul>
+            <p>作者強調：單憑事業所有權並不保證成為比爾．蓋茲（就像訪談樂透得主發現他們每週買樂透，不代表買樂透是好策略），但多數高階層者確實透過大量持有<strong>生財資產</strong>建立財富。</p>`
+          },
+          {
+            id: `al-3`,
+            tag: `複利實證`,
+            title: `40 年複利模擬：第一年的 1 萬美元貢獻了最終資產的 7%`,
+            body: `<p>假設每年存 <strong>1 萬美元</strong>，持續 <strong>40 年</strong>，年化報酬率 <strong>7%</strong>：總投入本金為 <strong>40 萬美元</strong>，40 年後投資資產總值約 <strong>200 萬美元</strong>（其中 160 萬美元來自投資增值）。</p>
+            <p>其中第一筆 1 萬美元（僅占總投入本金 1/40 即 <strong>2.5%</strong>）最終成長至 <strong>14 萬美元</strong>，占最終總資產的 <strong>7%</strong>。此外，達到第一個 100 萬美元花了超過 <strong>30 年</strong>，這印證了「大舉投資，之後可以停手（Go Big, Then Stop）」與「持續買進」的核心洞察。</p>`
+          }
+        ]
+      },
+
+      'time-happiness': {
+        kicker: `時間與幸福哲學｜MOBILITY & HAPPINESS`,
+        title: `時間流動性、年齡分布與幸福哲學`,
+        lede: `財富累積需要時間：美國第 4 階家庭中位數年齡是 62 歲。攀爬財富階梯的最終目的不是囤積金錢，而是透過「像鹽一樣的金錢」為熱愛的人生提味。`,
+        kpis: [
+          { label: `第 4 階典型年齡`, value: `中位數 62 歲`, note: `打破三、四十歲暴富迷思（43歲以下僅 10%）`, accent: `moss` },
+          { label: `中間階層黏著度`, value: `72% 十年留原階`, note: `第 3 階與第 4 階在十年後皆有 72% 留在原階`, accent: `` },
+          { label: `高階向下流動率`, value: `41% 從第5階滑落`, note: `第 4 及第 5 階最可能在十年後下滑一級`, accent: `cinnabar` },
+          { label: `情緒幸福門檻`, value: `年收入 75,000 美元`, note: `康納曼與迪頓研究；財富與幸福呈對數遞減關係`, accent: `moss` }
+        ],
+        accordions: [
+          {
+            id: `th-1`,
+            tag: `年齡實證`,
+            title: `各階層年齡分布與 10 年財富流動率（SCF / PSID）`,
+            body: `<p>根據消費者財務狀況調查，第 4 階（100萬～1,000萬美元）美國家庭中位數年齡為 <strong>62 歲</strong>（25% 在 51 歲或以下、10% 在 43 歲或以下；30 多歲僅占 5%、40 多歲僅占 15%）；第 6 階家庭中只有十分之一在 <strong>50 歲以下</strong>。</p>
+            <p>根據密西根大學收入動態追蹤調查（PSID，追蹤同一群家庭）十年變化：起始第 1 階有 <strong>46%</strong> 留原階；起始第 2 階有 <strong>38%</strong> 留原階、<strong>44%</strong> 升至第 3 階、<strong>17%</strong> 降至第 1 階；起始第 3 階有 <strong>72%</strong> 留第 3 階；起始第 4 階有 <strong>72%</strong> 留第 4 階；起始第 5 階有 <strong>41%</strong> 在十年後下滑至第 4 階。</p>`
+          },
+          {
+            id: `th-2`,
+            tag: `幸福對數曲線`,
+            title: `金錢與幸福：對數關係與永遠嫌不夠的「再多一點」`,
+            body: `<p>諾貝爾獎得主丹尼爾．康納曼與安格斯．迪頓 2010 年論文指出，年收入超過 <strong>75,000 美元</strong>後，更多收入不再顯著增加日常情緒幸福感，但仍持續改善人們對整體生活的評價。</p>
+            <p>金錢與幸福呈<strong>對數關係</strong>（增幅遞減）：Axios 分析調查指出，年收入超過 <strong>20 萬美元</strong>者認為需要 <strong>35 萬美元</strong>才更快樂，底層收入者認為 <strong>33,250 美元</strong>就夠了；1987 年《芝加哥論壇報》民調亦顯示低於 3 萬者想 5 萬、高於 10 萬者需 25 萬。約翰．洛克菲勒被問多少錢足夠時答道：「再多一點。」</p>`
+          },
+          {
+            id: `th-3`,
+            tag: `人生提味`,
+            title: `鹽巴比喻與金錢真正能買到的幸福：時間、體驗與助人`,
+            body: `<p>綠角推薦序引用書中絕佳比喻：<strong>錢就像鹽</strong>。鹽不能單獨拿來吃，而是用來為本來就喜歡的菜餚提味（例如有錢可以跟親友聽現場演唱會）；若直接把累積金錢當作終極目標，就像廚房堆滿鹽卻沒有任何食物可煮。</p>
+            <p>作者也分享自己聘請居家清潔團隊減輕討厭家務的幸福感，並引用研究指出花錢在他人身上能帶來更高幸福感——金錢就像飛機上的氧氣面罩，先戴上自己的，才能協助他人。</p>`
+          },
+          {
+            id: `th-4`,
+            tag: `健康基石`,
+            title: `金錢買不到的根本資產：肌力訓練與心肺適能（VO2 max）`,
+            body: `<p>2024 年《美國心臟病學會期刊》研究（樣本約 22.5 萬名女性，僅 <strong>20%</strong> 每週進行肌力訓練）指出，每週 2 到 3 次肌力訓練最能降低女性全因與心血管死亡率。</p>
+            <p>彼得．阿提亞（Dr. Peter Attia）亦指出，比較同年齡最大攝氧量（VO2 max）最低的 <strong>25%</strong> 與最高的 <strong>2.5%</strong> 族群，兩者的全因死亡率相差了 <strong>400%</strong>。第 1 階是安全、第 2 階是教育、第 3 階是投資、第 4 階是創業、第 5 階是擴大規模、第 6 階是保護財富——但最終目標始終是打造健康且豐盛的人生。</p>`
+          }
+        ]
+      }
+    };
+
+    const APP_STATE = {
+      activeSection: `overview`,
+      searchQuery: ``,
+      searchHistory: [],
+      expandedIds: [`ov-1`, `ov-2`],
+      probeValues: {
+        'tier-1': 5000,
+        'tier-2': 30000,
+        'tier-3': 250000,
+        'tier-4': 2000000,
+        'tier-5': 10000000,
+        'tier-6': 100000000
+      },
+      liquidityTab: `liquid`
+    };
+
+    function formatCurrencyUSD(val) {
+      if (val >= 100000000) return `$${(val / 100000000).toFixed(2)} 億`;
+      if (val >= 10000) return `$${(val / 10000).toFixed(2)} 萬`;
+      return `$${Number(val).toLocaleString('en-US', { maximumFractionDigits: 2 })}`;
+    }
+
+    function formatExactUSD(val) {
+      return `$${Number(val).toLocaleString('en-US', { minimumFractionDigits: val < 10 ? 2 : 0, maximumFractionDigits: 2 })}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function highlightMatch(htmlText, query) {
+      if (!query || !query.trim()) return htmlText;
+      const safeQ = query.trim().replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+      const re = new RegExp(`(${safeQ})(?![^<]*>)`, `gi`);
+      return htmlText.replace(re, `<mark class="search-hl">$1</mark>`);
+    }
+
+    async function persistState() {
+      const statusEl = document.getElementById(`storage-status`);
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState({
+            activeSection: APP_STATE.activeSection,
+            searchQuery: APP_STATE.searchQuery,
+            searchHistory: APP_STATE.searchHistory,
+            expandedIds: APP_STATE.expandedIds,
+            probeValues: APP_STATE.probeValues,
+            liquidityTab: APP_STATE.liquidityTab
+          });
+          if (statusEl) statusEl.textContent = `已保存至本地狀態`;
+        }
+      } catch (e) {
+        if (statusEl) statusEl.textContent = `本地狀態就緒`;
+      }
+    }
+
+    async function restoreState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeSection && SECTIONS[saved.activeSection]) {
+              APP_STATE.activeSection = saved.activeSection;
+            }
+            if (typeof saved.searchQuery === `string`) {
+              APP_STATE.searchQuery = saved.searchQuery;
+            }
+            if (Array.isArray(saved.searchHistory)) {
+              APP_STATE.searchHistory = saved.searchHistory.slice(0, 6);
+            }
+            if (Array.isArray(saved.expandedIds)) {
+              APP_STATE.expandedIds = saved.expandedIds;
+            }
+            if (saved.probeValues && typeof saved.probeValues === `object`) {
+              APP_STATE.probeValues = Object.assign({}, APP_STATE.probeValues, saved.probeValues);
+            }
+            if (saved.liquidityTab === `liquid` || saved.liquidityTab === `total`) {
+              APP_STATE.liquidityTab = saved.liquidityTab;
+            }
+          }
+        }
+      } catch (e) {
+        // Fallback silently to default state
+      }
+    }
+
+    function renderSidebar() {
+      const navEl = document.getElementById(`sidebar-nav`);
+      if (!navEl) return;
+      let html = ``;
+      NAV_GROUPS.forEach(group => {
+        html += `<div class="nav-group"><div class="nav-group-title">${group.title}</div>`;
+        group.items.forEach(item => {
+          const isActive = APP_STATE.activeSection === item.id && !APP_STATE.searchQuery.trim();
+          html += `<button type="button" class="nav-item${isActive ? ` active` : ``}" onclick="selectSection('${item.id}')">
+            <span class="nav-item-top">
+              <span class="nav-item-title">${item.title}</span>
+              <span class="nav-item-badge">${item.badge}</span>
+            </span>
+            <span class="nav-item-sub">${item.sub}</span>
+          </button>`;
+        });
+        html += `</div>`;
+      });
+      navEl.innerHTML = html;
+
+      const activeLabel = document.getElementById(`sidebar-active-label`);
+      const expandedLabel = document.getElementById(`sidebar-expanded-count`);
+      if (activeLabel) {
+        const sec = SECTIONS[APP_STATE.activeSection];
+        activeLabel.textContent = APP_STATE.searchQuery.trim() ? `搜尋模式` : (sec ? sec.title.split(`：`)[0] : `總覽`);
+      }
+      if (expandedLabel) {
+        expandedLabel.textContent = `已展開 ${APP_STATE.expandedIds.length} 項`;
+      }
+    }
+
+    function renderHistoryBar() {
+      const chipsEl = document.getElementById(`history-chips`);
+      if (!chipsEl) return;
+      if (!APP_STATE.searchHistory.length) {
+        chipsEl.innerHTML = `<span class="history-caption" style="opacity:0.75;">尚無紀錄（按 Enter 或點擊搜尋結果自動保存）</span>`;
+        return;
+      }
+      let html = APP_STATE.searchHistory.map((term, idx) =>
+        `<button type="button" class="history-chip" onclick="applyHistoryTerm(${idx})">${escapeHtml(term)}</button>`
+      ).join(``);
+      html += `<button type="button" class="history-clear-btn" onclick="clearSearchHistory()">清除紀錄</button>`;
+      chipsEl.innerHTML = html;
+    }
+
+    function addSearchHistory(term) {
+      const clean = term.trim();
+      if (!clean) return;
+      APP_STATE.searchHistory = [clean, ...APP_STATE.searchHistory.filter(t => t !== clean)].slice(0, 6);
+      renderHistoryBar();
+      persistState();
+    }
+
+    function applyHistoryTerm(idx) {
+      const term = APP_STATE.searchHistory[idx];
+      if (!term) return;
+      APP_STATE.searchQuery = term;
+      const input = document.getElementById(`search-input`);
+      if (input) input.value = term;
+      updateSearchUI();
+      renderDetailPanel();
+      renderSidebar();
+      persistState();
+    }
+
+    function clearSearchHistory() {
+      APP_STATE.searchHistory = [];
+      renderHistoryBar();
+      persistState();
+    }
+
+    function updateSearchUI() {
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (clearBtn) {
+        clearBtn.style.display = APP_STATE.searchQuery.trim() ? `inline-flex` : `none`;
+      }
+    }
+
+    function onSearchInput(val) {
+      APP_STATE.searchQuery = val;
+      updateSearchUI();
+      renderDetailPanel();
+      renderSidebar();
+      persistState();
+    }
+
+    function onSearchKeydown(evt) {
+      if (evt.key === `Enter`) {
+        addSearchHistory(APP_STATE.searchQuery);
+      }
+    }
+
+    function clearSearch() {
+      APP_STATE.searchQuery = ``;
+      const input = document.getElementById(`search-input`);
+      if (input) {
+        input.value = ``;
+        input.focus();
+      }
+      updateSearchUI();
+      renderDetailPanel();
+      renderSidebar();
+      persistState();
+    }
+
+    function selectSection(sectionId) {
+      if (!SECTIONS[sectionId]) return;
+      if (APP_STATE.searchQuery.trim()) {
+        addSearchHistory(APP_STATE.searchQuery);
+        APP_STATE.searchQuery = ``;
+        const input = document.getElementById(`search-input`);
+        if (input) input.value = ``;
+        updateSearchUI();
+      }
+      APP_STATE.activeSection = sectionId;
+      renderSidebar();
+      renderDetailPanel();
+      const panel = document.getElementById(`detail-panel`);
+      if (panel) panel.scrollTop = 0;
+      persistState();
+    }
+
+    function toggleAccordion(accId) {
+      const idx = APP_STATE.expandedIds.indexOf(accId);
+      if (idx === -1) {
+        APP_STATE.expandedIds.push(accId);
+      } else {
+        APP_STATE.expandedIds.splice(idx, 1);
+      }
+      if (APP_STATE.searchQuery.trim()) {
+        addSearchHistory(APP_STATE.searchQuery);
+      }
+      const card = document.getElementById(`acc-${accId}`);
+      if (card) {
+        const isOpen = APP_STATE.expandedIds.indexOf(accId) !== -1;
+        card.classList.toggle(`is-open`, isOpen);
+        const btn = card.querySelector(`.accordion-trigger`);
+        if (btn) btn.setAttribute(`aria-expanded`, isOpen ? `true` : `false`);
+      }
+      const expandedLabel = document.getElementById(`sidebar-expanded-count`);
+      if (expandedLabel) {
+        expandedLabel.textContent = `已展開 ${APP_STATE.expandedIds.length} 項`;
+      }
+      persistState();
+    }
+
+    function expandAllInSection(sectionId) {
+      const sec = SECTIONS[sectionId];
+      if (!sec) return;
+      sec.accordions.forEach(a => {
+        if (APP_STATE.expandedIds.indexOf(a.id) === -1) {
+          APP_STATE.expandedIds.push(a.id);
+        }
+      });
+      renderDetailPanel();
+      renderSidebar();
+      persistState();
+    }
+
+    function collapseAllInSection(sectionId) {
+      const sec = SECTIONS[sectionId];
+      if (!sec) return;
+      const ids = sec.accordions.map(a => a.id);
+      APP_STATE.expandedIds = APP_STATE.expandedIds.filter(id => ids.indexOf(id) === -1);
+      renderDetailPanel();
+      renderSidebar();
+      persistState();
+    }
+
+    function syncProbeFromSlider(sectionId, val) {
+      const numVal = Number(val);
+      APP_STATE.probeValues[sectionId] = numVal;
+      const numEl = document.getElementById(`probe-number`);
+      if (numEl) numEl.value = numVal;
+      updateProbeOutputs(numVal);
+      persistState();
+    }
+
+    function syncProbeFromNumber(sectionId, val) {
+      const sec = SECTIONS[sectionId];
+      if (!sec) return;
+      let numVal = Number(val);
+      if (isNaN(numVal)) numVal = sec.defaultProbe;
+      numVal = Math.max(sec.minProbe, Math.min(sec.maxProbe, numVal));
+      APP_STATE.probeValues[sectionId] = numVal;
+      const sliderEl = document.getElementById(`probe-slider`);
+      if (sliderEl) sliderEl.value = numVal;
+      updateProbeOutputs(numVal);
+      persistState();
+    }
+
+    function applyProbePreset(sectionId, val) {
+      APP_STATE.probeValues[sectionId] = val;
+      const sliderEl = document.getElementById(`probe-slider`);
+      const numEl = document.getElementById(`probe-number`);
+      if (sliderEl) sliderEl.value = val;
+      if (numEl) numEl.value = val;
+      updateProbeOutputs(val);
+      document.querySelectorAll(`.preset-btn`).forEach(btn => {
+        btn.classList.toggle(`selected`, Number(btn.dataset.val) === val);
+      });
+      persistState();
+    }
+
+    function updateProbeOutputs(netWorth) {
+      const spendEl = document.getElementById(`probe-out-001`);
+      const earnEl = document.getElementById(`probe-out-01`);
+      if (spendEl) spendEl.textContent = formatExactUSD(netWorth * 0.0001);
+      if (earnEl) earnEl.textContent = formatExactUSD(netWorth * 0.01);
+    }
+
+    function setLiquidityTab(mode) {
+      APP_STATE.liquidityTab = mode;
+      renderDetailPanel();
+      persistState();
+    }
+
+    function handleResetState(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重設`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重設狀態`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設狀態`;
+      APP_STATE.activeSection = `overview`;
+      APP_STATE.searchQuery = ``;
+      APP_STATE.searchHistory = [];
+      APP_STATE.expandedIds = [`ov-1`, `ov-2`];
+      APP_STATE.liquidityTab = `liquid`;
+      const input = document.getElementById(`search-input`);
+      if (input) input.value = ``;
+      updateSearchUI();
+      renderHistoryBar();
+      renderSidebar();
+      renderDetailPanel();
+      persistState();
+    }
+
+    /* ---------------- PURE SVG VISUAL BUILDERS (100% Grounded Source Data) ---------------- */
+
+    function buildOverviewSVG() {
+      const steps = TIERS_DATA.map((t, i) => {
+        const x = 36 + i * 130;
+        const h = 42 + i * 26;
+        const y = 212 - h;
+        const isHigh = t.tier >= 5;
+        const fill = isHigh ? `var(--data-2)` : `var(--data-1)`;
+        const opacity = 0.22 + i * 0.13;
+        return `<g style="cursor:pointer" onclick="selectSection('tier-${t.tier}')">
+          <rect x="${x}" y="${y}" width="118" height="${h}" fill="${fill}" fill-opacity="${opacity.toFixed(2)}" stroke="var(--outline)" stroke-width="1.25"/>
+          <text x="${x + 8}" y="${y + 18}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-surface)">第 ${t.tier} 階</text>
+          <text x="${x + 8}" y="${y + 34}" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--on-surface)">${t.freedom.split(`（`)[0]}</text>
+          <text x="${x + 59}" y="230" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">${t.usdRange}</text>
+          <text x="${x + 59}" y="246" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--secondary)">重點：${t.focus}</text>
+        </g>`;
+      }).join(``);
+
+      return `<div class="visual-panel">
+        <div class="visual-header">
+          <div>
+            <h3 class="visual-title">財富階梯六層示意圖（點擊任意階梯可直接切換）</h3>
+            <p class="visual-subtitle">每往上一階代表淨資產增加 10 倍，第 4 至第 5 階之間為受薪投資轉向創業股權的關鍵分水嶺</p>
+          </div>
+          <span class="tag-mono">SVG 互動階梯模型</span>
+        </div>
+        <div class="svg-frame">
+          <svg viewBox="0 0 840 264" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="財富階梯六層示意圖">
+            <line x1="24" y1="212" x2="816" y2="212" stroke="var(--outline)" stroke-width="1.2"/>
+            <line x1="24" y1="150" x2="816" y2="150" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="24" y1="90" x2="816" y2="90" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            ${steps}
+            <!-- Mountain / Ice wall divider between Tier 4 and Tier 5 -->
+            <line x1="550" y1="22" x2="550" y2="212" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <rect x="438" y="14" width="224" height="22" fill="var(--background)" stroke="var(--data-2)" stroke-width="1"/>
+            <text x="550" y="29" text-anchor="middle" font-family="var(--font-body)" font-size="11" font-weight="600" fill="var(--data-2)">第 1–4 階普通山徑 ｜ 第 5–6 階垂直冰坡（需創業）</text>
+          </svg>
+        </div>
+        <div class="visual-caption">
+          <span>2023年全球分佈：第 1 階約 15 億成年人 → 第 6 階約 3 萬人</span>
+          <span>美國家庭分佈：多數落於第 3 階（約 5,600 萬戶），第 6 階約 1 萬戶</span>
+        </div>
+      </div>`;
+    }
+
+    function buildTierSVG(tierNum) {
+      const t = TIERS_DATA[tierNum - 1];
+      const bars = TIERS_DATA.map((item, idx) => {
+        const x = 40 + idx * 124;
+        const h = 28 + idx * 18;
+        const y = 148 - h;
+        const isCurrent = item.tier === tierNum;
+        const fill = isCurrent ? `var(--data-1)` : `var(--data-context)`;
+        return `<g style="cursor:pointer" onclick="selectSection('tier-${item.tier}')">
+          <rect x="${x}" y="${y}" width="106" height="${h}" fill="${fill}" fill-opacity="${isCurrent ? `0.85` : `0.45`}" stroke="${isCurrent ? `var(--outline)` : `var(--outline-variant)`}" stroke-width="${isCurrent ? `1.75` : `1`}"/>
+          <text x="${x + 53}" y="${y - 6}" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="${isCurrent ? `700` : `400`}" fill="${isCurrent ? `var(--primary)` : `var(--on-surface-variant)`}">第 ${item.tier} 階${isCurrent ? `（目前）` : ``}</text>
+          <text x="${x + 53}" y="166" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" font-weight="${isCurrent ? `600` : `400`}" fill="var(--on-surface)">${item.freedom.split(`（`)[0]}</text>
+        </g>`;
+      }).join(``);
+
+      return `<div class="visual-panel">
+        <div class="visual-header">
+          <div>
+            <h3 class="visual-title">第 ${t.tier} 階位置定位與 0.01%／1% 決策試算器</h3>
+            <p class="visual-subtitle">調整第 ${t.tier} 階範圍內的淨資產數值，即時換算萬分之一消費上限與百分之一機會門檻</p>
+          </div>
+          <span class="tag-mono">最常見資產：${t.assets}</span>
+        </div>
+        <div class="svg-frame" style="min-height:175px;">
+          <svg viewBox="0 0 800 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="第${t.tier}階在六層階梯中的位置">
+            <line x1="28" y1="148" x2="772" y2="148" stroke="var(--outline)" stroke-width="1.2"/>
+            ${bars}
+          </svg>
+        </div>
+        ${buildProbeBox(`tier-${tierNum}`)}
+      </div>`;
+    }
+
+    function buildProbeBox(sectionId) {
+      const sec = SECTIONS[sectionId];
+      if (!sec) return ``;
+      const currentVal = APP_STATE.probeValues[sectionId] || sec.defaultProbe;
+      return `<div class="probe-box">
+        <div class="probe-controls">
+          <label for="probe-number" class="field-label">
+            <span>輸入第 ${sec.tierNum} 階模擬淨資產（美元）</span>
+            <span class="tag-mono">${formatCurrencyUSD(currentVal)}</span>
+          </label>
+          <div class="probe-input-row">
+            <input type="number" id="probe-number" min="${sec.minProbe}" max="${sec.maxProbe}" value="${currentVal}" oninput="syncProbeFromNumber('${sectionId}', this.value)">
+            <input type="range" id="probe-slider" min="${sec.minProbe}" max="${sec.maxProbe}" step="${sec.tierNum <= 2 ? 100 : (sec.tierNum <= 4 ? 10000 : 500000)}" value="${currentVal}" oninput="syncProbeFromSlider('${sectionId}', this.value)">
+          </div>
+          <div class="preset-row">
+            ${sec.presets.map(p => `<button type="button" class="preset-btn${currentVal === p.val ? ` selected` : ``}" data-val="${p.val}" onclick="applyProbePreset('${sectionId}', ${p.val})">${p.label}</button>`).join(``)}
+          </div>
+        </div>
+        <div class="probe-outputs">
+          <div class="probe-stat">
+            <div class="probe-stat-label">0.01% 法則（單次微不足道消費）</div>
+            <div class="probe-stat-val" id="probe-out-001">${formatExactUSD(currentVal * 0.0001)}</div>
+          </div>
+          <div class="probe-stat">
+            <div class="probe-stat-label">1% 法則（職涯機會最低門檻）</div>
+            <div class="probe-stat-val" id="probe-out-01">${formatExactUSD(currentVal * 0.01)}</div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function buildRule001SVG() {
+      const rows = [
+        { label: `第 1 階（＜ 1萬）`, range: `0.01～0.99 美元`, w: 42 },
+        { label: `第 2 階（1萬～10萬）`, range: `1～9.99 美元`, w: 96 },
+        { label: `第 3 階（10萬～100萬）`, range: `10～99 美元`, w: 175 },
+        { label: `第 4 階（100萬～1,000萬）`, range: `100～999 美元`, w: 270 },
+        { label: `第 5 階（1,000萬～1億）`, range: `1,000～9,999 美元`, w: 380 },
+        { label: `第 6 階（1億以上）`, range: `1萬美元以上`, w: 480 }
+      ];
+      const bars = rows.map((r, i) => {
+        const y = 26 + i * 36;
+        return `<g>
+          <text x="16" y="${y + 16}" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">${r.label}</text>
+          <rect x="200" y="${y}" width="${r.w}" height="22" fill="var(--data-1)" fill-opacity="${(0.32 + i * 0.12).toFixed(2)}" stroke="var(--outline)" stroke-width="1"/>
+          <text x="${208 + r.w}" y="${y + 15}" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--on-surface)">${r.range}</text>
+        </g>`;
+      }).join(``);
+
+      return `<div class="visual-panel">
+        <div class="visual-header">
+          <div>
+            <h3 class="visual-title">0.01% 法則（萬分之一法則）：各階層單次額外消費尺度（對數比例圖）</h3>
+            <p class="visual-subtitle">每提升一個階層，單次不影響長期財務的額外支出門檻放大 10 倍（對數尺度繪製）</p>
+          </div>
+          <span class="tag-mono">圖表 1-1 數據對照</span>
+        </div>
+        <div class="svg-frame">
+          <svg viewBox="0 0 820 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="萬分之一法則各階層消費尺度圖">
+            <line x1="200" y1="18" x2="200" y2="236" stroke="var(--outline)" stroke-width="1.2"/>
+            ${bars}
+          </svg>
+        </div>
+        <div class="visual-caption">
+          <span>假設投資年實質報酬 3.7%（每日約 0.01%），每日花掉 0.01% 收益可維持本金不變</span>
+          <span>實例：Jay-Z 淨資產約 4.5 億美元時，5 萬美元約占 0.01%</span>
+        </div>
+      </div>`;
+    }
+
+    function buildRule01SVG() {
+      // Exact years from Chapter 7 math (starting at $1M to reach $10M):
+      // No savings (5%): 47 yrs; $100k/yr (5%): 28 yrs; $200k/yr (5%): 21 yrs; $300k/yr (5%): 17 yrs; $200k/yr (10%): ~15 yrs
+      const timelines = [
+        { label: `不再儲蓄（5% 年化）`, years: 47, color: `var(--data-context)` },
+        { label: `年存 10 萬美元（5% 年化）`, years: 28, color: `var(--data-4)` },
+        { label: `年存 20 萬美元（5% 年化）`, years: 21, color: `var(--data-1)` },
+        { label: `年存 30 萬美元（5% 年化）`, years: 17, color: `var(--data-1)` },
+        { label: `年存 20 萬美元（10% 年化）`, years: 15, color: `var(--data-2)` }
+      ];
+      const maxW = 420;
+      const bars = timelines.map((d, i) => {
+        const y = 30 + i * 38;
+        const w = Math.round((d.years / 50) * maxW);
+        return `<g>
+          <text x="16" y="${y + 16}" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">${d.label}</text>
+          <rect x="230" y="${y}" width="${w}" height="22" fill="${d.color}" stroke="var(--outline)" stroke-width="1"/>
+          <text x="${238 + w}" y="${y + 16}" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">${d.tierNote || ``}${d.years === 15 ? `近 15 年` : `${d.years} 年`}</text>
+        </g>`;
+      }).join(``);
+
+      // Harrison Group donut / bar: 63% business, 17% financial, 13% real estate, 4% inheritance, 3% other
+      const sources = [
+        { name: `自創／早期事業`, pct: 63, color: `var(--data-1)` },
+        { name: `金融投資`, pct: 17, color: `var(--data-4)` },
+        { name: `房地產`, pct: 13, color: `var(--data-3)` },
+        { name: `繼承遺產`, pct: 4, color: `var(--data-context)` },
+        { name: `其他`, pct: 3, color: `var(--surface-container-high)` }
+      ];
+      let curX = 230;
+      const totalBarW = 480;
+      const stackedRects = sources.map(s => {
+        const sw = (s.pct / 100) * totalBarW;
+        const rect = `<rect x="${curX.toFixed(1)}" y="242" width="${sw.toFixed(1)}" height="24" fill="${s.color}" stroke="var(--outline)" stroke-width="1"/>`;
+        curX += sw;
+        return rect;
+      }).join(``);
+
+      return `<div class="visual-panel">
+        <div class="visual-header">
+          <div>
+            <h3 class="visual-title">第 4 階天花板實證：從 100 萬美元靠薪水存到 1,000 萬美元所需年數</h3>
+            <p class="visual-subtitle">對比哈里森集團統計（可任意支配收入 50 萬美元以上家庭之財富來源結構）</p>
+          </div>
+          <span class="tag-mono">第 7 章試算＆哈里森研究</span>
+        </div>
+        <div class="svg-frame">
+          <svg viewBox="0 0 800 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="從100萬存到1000萬美元所需年數與高收入家庭財富來源">
+            <line x1="230" y1="20" x2="230" y2="218" stroke="var(--outline)" stroke-width="1.2"/>
+            ${bars}
+            <line x1="16" y1="226" x2="770" y2="226" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="16" y="258" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--on-surface)">高收入家庭財富來源（≥50萬可支配）</text>
+            ${stackedRects}
+            <text x="230" y="286" font-family="var(--font-label)" font-size="11" fill="var(--primary)">■ 事業 63%</text>
+            <text x="330" y="286" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">■ 金融投資 17%</text>
+            <text x="455" y="286" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">■ 房地產 13%</text>
+            <text x="570" y="286" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">□ 繼承 4% · 其他 3%</text>
+          </svg>
+        </div>
+      </div>`;
+    }
+
+    function buildAssetsLiquiditySVG() {
+      const isLiquid = APP_STATE.liquidityTab === `liquid`;
+      // Case study: Total 110萬 (證券 25萬, 退休金 25萬, 房屋淨值 60萬)
+      // Also Compounding 40 yrs 7% -> 200萬 (本金40萬, 增值160萬; Year 1 $1萬 -> $14萬 = 7%)
+      return `<div class="visual-panel">
+        <div class="visual-header">
+          <div>
+            <h3 class="visual-title">流動淨資產解剖（110 萬美元案例）與生財資產階級躍升</h3>
+            <p class="visual-subtitle">切換檢視書中「帳面第 4 階」與「實際可動用第 3 階」之差異，以及生財資產占總資產比率</p>
+          </div>
+          <div class="tab-strip" role="tablist" aria-label="淨資產口徑切換">
+            <button type="button" class="tab-btn${isLiquid ? ` active` : ``}" onclick="setLiquidityTab('liquid')">依流動淨資產（建議：第 3 階）</button>
+            <button type="button" class="tab-btn${!isLiquid ? ` active` : ``}" onclick="setLiquidityTab('total')">依帳面總淨資產（第 4 階）</button>
+          </div>
+        </div>
+        <div class="svg-frame">
+          <svg viewBox="0 0 860 278" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="110萬美元資產流動性分解與生財資產比例">
+            <!-- Left side: 110W Breakdown -->
+            <text x="16" y="24" font-family="var(--font-headline)" font-size="13" font-weight="600" fill="var(--on-surface)">案例：總淨資產 110 萬美元結構拆解</text>
+            <rect x="16" y="42" width="114" height="44" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1.2"/>
+            <text x="73" y="62" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-primary)">證券帳戶</text>
+            <text x="73" y="78" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary)">25萬</text>
+
+            <rect x="132" y="42" width="114" height="44" fill="${isLiquid ? `var(--data-context)` : `var(--data-4)`}" fill-opacity="${isLiquid ? `0.5` : `0.85`}" stroke="var(--outline)" stroke-width="1"/>
+            <text x="189" y="62" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">退休金帳戶</text>
+            <text x="189" y="78" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">25萬${isLiquid ? `（鎖定）` : ``}</text>
+
+            <rect x="248" y="42" width="276" height="44" fill="${isLiquid ? `var(--data-context)` : `var(--data-3)`}" fill-opacity="${isLiquid ? `0.35` : `0.8`}" stroke="var(--outline)" stroke-width="1"/>
+            <text x="386" y="62" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="${isLiquid ? `var(--on-surface-variant)` : `var(--on-primary)`}">房屋淨值</text>
+            <text x="386" y="78" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="${isLiquid ? `var(--on-surface-variant)` : `var(--on-primary)`}">60萬美元${isLiquid ? `（不可輕易動用）` : ``}</text>
+
+            <rect x="544" y="42" width="300" height="44" fill="var(--background)" stroke="${isLiquid ? `var(--primary)` : `var(--data-2)`}" stroke-width="1.5"/>
+            <text x="556" y="61" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="${isLiquid ? `var(--primary)` : `var(--data-2)`}">${isLiquid ? `適用消費階級：第 3 階（25 萬美元）` : `帳面階級：第 4 階（110 萬美元）`}</text>
+            <text x="556" y="78" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">${isLiquid ? `僅計算可立即動用證券帳戶，避免現金流吃緊` : `若依此支出，恐因房屋淨值無法變現而失衡`}</text>
+
+            <line x1="16" y1="110" x2="844" y2="110" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Bottom comparison: Income-producing assets & Compounding -->
+            <text x="16" y="136" font-family="var(--font-headline)" font-size="13" font-weight="600" fill="var(--on-surface)">生財資產占總資產比例（SCF 2022）＆ 40 年複利效應（7% 年化）</text>
+
+            <!-- Left Mini Chart: Income Producing Assets -->
+            <text x="16" y="166" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">第 1–3 階生財資產占比</text>
+            <rect x="172" y="152" width="60" height="20" fill="var(--data-context)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="240" y="166" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--on-surface)">20% 或更低</text>
+
+            <text x="16" y="202" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">第 4–6 階生財資產占比</text>
+            <rect x="172" y="188" width="150" height="20" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="330" y="202" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--primary)">50% 或更高</text>
+
+            <text x="16" y="238" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">第 5 階事業股權占比</text>
+            <rect x="172" y="224" width="93" height="20" fill="var(--data-2)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="273" y="238" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--data-2)">平均 31%</text>
+
+            <!-- Right Mini Chart: 40-yr compounding $400k principal -> $2M total -->
+            <line x1="436" y1="146" x2="436" y2="256" stroke="var(--outline-variant)" stroke-width="1"/>
+            <text x="456" y="166" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">40年總投入本金</text>
+            <rect x="618" y="152" width="40" height="20" fill="var(--data-context)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="666" y="166" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface)">40 萬美元（20%）</text>
+
+            <text x="456" y="202" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">40年後投資增值</text>
+            <rect x="618" y="188" width="160" height="20" fill="var(--data-1)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="626" y="202" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--on-primary)">160 萬（80%）</text>
+
+            <text x="456" y="238" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">首年1萬（占本金2.5%）</text>
+            <rect x="618" y="224" width="40" height="20" fill="var(--data-4)" stroke="var(--outline)" stroke-width="1"/>
+            <text x="666" y="238" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--data-4)">增至 14 萬（占總值 7%）</text>
+          </svg>
+        </div>
+      </div>`;
+    }
+
+    function buildTimeHappinessSVG() {
+      const mobility = [
+        { label: `起始第 1 階`, stay: 46, note: `46% 留第 1 階` },
+        { label: `起始第 2 階`, stay: 38, up: 44, down: 17, note: `44% 升3階 · 38% 留 · 17% 降` },
+        { label: `起始第 3 階`, stay: 72, down: 10, note: `72% 留第 3 階 · 10% 降` },
+        { label: `起始第 4 階`, stay: 72, note: `72% 留第 4 階（20年 8% 升）` },
+        { label: `起始第 5 階`, down: 41, note: `41% 十年下滑至第 4 階` }
+      ];
+      const mobBars = mobility.map((m, i) => {
+        const y = 42 + i * 36;
+        const val = m.stay || m.down;
+        const w = Math.round(val * 1.65);
+        const fill = m.down && !m.stay ? `var(--data-2)` : `var(--data-1)`;
+        return `<g>
+          <text x="16" y="${y + 15}" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">${m.label}</text>
+          <rect x="104" y="${y}" width="${w}" height="20" fill="${fill}" fill-opacity="0.82" stroke="var(--outline)" stroke-width="1"/>
+          <text x="${112 + w}" y="${y + 14}" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface)">${m.note}</text>
+        </g>`;
+      }).join(``);
+
+      return `<div class="visual-panel">
+        <div class="visual-header">
+          <div>
+            <h3 class="visual-title">十年財富流動性（PSID）與幸福對數遞減曲線（圖表 11-1 概念）</h3>
+            <p class="visual-subtitle">中間階層（第 3、4 階）流動黏著度高達 72%；幸福感隨財富呈對數遞減增長</p>
+          </div>
+          <span class="tag-mono">圖表 10-5 ＆ 11-1</span>
+        </div>
+        <div class="svg-frame">
+          <svg viewBox="0 0 860 246" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="十年財富流動性與幸福感對數曲線圖">
+            <text x="16" y="22" font-family="var(--font-headline)" font-size="13" font-weight="600" fill="var(--on-surface)">美國家庭十年財富變化（PSID）</text>
+            <line x1="104" y1="34" x2="104" y2="226" stroke="var(--outline)" stroke-width="1.2"/>
+            ${mobBars}
+
+            <line x1="466" y1="16" x2="466" y2="232" stroke="var(--outline-variant)" stroke-width="1"/>
+
+            <!-- Right: Logarithmic Happiness Curve -->
+            <text x="486" y="22" font-family="var(--font-headline)" font-size="13" font-weight="600" fill="var(--on-surface)">幸福感隨財富變化（對數曲線）</text>
+            <line x1="498" y1="204" x2="840" y2="204" stroke="var(--outline)" stroke-width="1.2"/>
+            <line x1="498" y1="42" x2="498" y2="204" stroke="var(--outline)" stroke-width="1.2"/>
+            <line x1="498" y1="120" x2="840" y2="120" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="498" y1="68" x2="840" y2="68" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+
+            <!-- Logarithmic path -->
+            <path d="M 504 198 C 529 110, 580 76, 826 54" fill="none" stroke="var(--data-1)" stroke-width="2.5"/>
+            <circle cx="529" cy="134" r="4" fill="var(--data-1)"/>
+            <text x="539" y="138" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">初期小額增加即大幅提升</text>
+
+            <circle cx="609" cy="84" r="4" fill="var(--data-2)"/>
+            <text x="619" y="96" font-family="var(--font-label)" font-size="10.5" fill="var(--data-2)">$75,000 年收（情緒幸福門檻）</text>
+
+            <circle cx="790" cy="57" r="4" fill="var(--data-3)"/>
+            <text x="660" y="48" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">愈富有，邊際增幅愈遞減</text>
+
+            <text x="668" y="224" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">財富水準（對數遞增：第 1 階 → 第 6 階）</text>
+          </svg>
+        </div>
+      </div>`;
+    }
+
+    function renderVisualForSection(sectionId) {
+      if (sectionId === `overview`) return buildOverviewSVG();
+      if (sectionId.startsWith(`tier-`)) return buildTierSVG(Number(sectionId.replace(`tier-`, ``)));
+      if (sectionId === `rule-001`) return buildRule001SVG();
+      if (sectionId === `rule-01`) return buildRule01SVG();
+      if (sectionId === `assets-liquidity`) return buildAssetsLiquiditySVG();
+      if (sectionId === `time-happiness`) return buildTimeHappinessSVG();
+      return ``;
+    }
+
+    function renderAccordionCard(acc, query, showJumpSectionId) {
+      const isOpen = APP_STATE.expandedIds.indexOf(acc.id) !== -1;
+      const titleHtml = query ? highlightMatch(escapeHtml(acc.title), query) : escapeHtml(acc.title);
+      const bodyHtml = query ? highlightMatch(acc.body, query) : acc.body;
+      const jumpBtn = showJumpSectionId
+        ? `<button type="button" class="search-jump-btn" onclick="selectSection('${showJumpSectionId}')">前往所屬章節：${escapeHtml(SECTIONS[showJumpSectionId].title.split(`：`)[0])} →</button>`
+        : ``;
+
+      return `<article class="accordion-card${isOpen ? ` is-open` : ``}" id="acc-${acc.id}">
+        <button type="button" class="accordion-trigger" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleAccordion('${acc.id}')">
+          <span class="accordion-title-wrap">
+            <span class="accordion-meta">
+              <span class="tag-mono">${escapeHtml(acc.tag)}</span>
+            </span>
+            <span class="accordion-title">${titleHtml}</span>
+          </span>
+          <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="accordion-body">
+          ${bodyHtml}
+          ${jumpBtn}
+        </div>
+      </article>`;
+    }
+
+    function renderDetailPanel() {
+      const container = document.getElementById(`detail-container`);
+      const countLabel = document.getElementById(`search-count-label`);
+      if (!container) return;
+
+      const q = APP_STATE.searchQuery.trim();
+      if (q) {
+        const lowerQ = q.toLowerCase();
+        const matches = [];
+        Object.keys(SECTIONS).forEach(secId => {
+          const sec = SECTIONS[secId];
+          sec.accordions.forEach(acc => {
+            const plainText = (acc.title + ` ` + acc.tag + ` ` + acc.body.replace(/<[^>]+>/g, ` `)).toLowerCase();
+            if (plainText.indexOf(lowerQ) !== -1) {
+              matches.push({ secId, secTitle: sec.title, acc });
+            }
+          });
+        });
+
+        if (countLabel) countLabel.textContent = `找到 ${matches.length} 筆符合`;
+
+        if (!matches.length) {
+          container.innerHTML = `<div class="section-hero">
+              <span class="section-kicker">SEARCH RESULTS｜全域關鍵字檢索</span>
+              <h2 class="section-title">找不到「${escapeHtml(q)}」相關條目</h2>
+            </div>
+            <div class="empty-state">
+              <p style="margin:0;color:var(--on-surface-variant);">來源文獻中沒有符合「${escapeHtml(q)}」的段落。請試著搜尋書中明確出現的詞彙，例如：<code>0.01%</code>、<code>1%</code>、<code>流動淨資產</code>、<code>複利</code>、<code>62歲</code>、<code>鹽</code>。</p>
+              <button type="button" class="btn-outline" onclick="clearSearch()">清除搜尋並返回圖鑑</button>
+            </div>`;
+          return;
+        }
+
+        const cardsHtml = matches.map(m => {
+          // Auto-expand matched cards visually in search or respect user state? Respect state, plus let user toggle!
+          return renderAccordionCard(m.acc, q, m.secId);
+        }).join(``);
+
+        container.innerHTML = `<div class="section-hero">
+            <span class="section-kicker">SEARCH RESULTS｜全域關鍵字檢索</span>
+            <h2 class="section-title">關鍵字「${escapeHtml(q)}」檢索結果（共 ${matches.length} 筆）</h2>
+            <p class="section-lede">點擊手風琴標題即可展開細節（已支援本地狀態記憶），或直接跳轉至對應財富階層章節。</p>
+          </div>
+          <div class="accordion-list">${cardsHtml}</div>`;
+        return;
+      }
+
+      if (countLabel) countLabel.textContent = ``;
+
+      const sec = SECTIONS[APP_STATE.activeSection] || SECTIONS[`overview`];
+      const kpisHtml = sec.kpis.map(k => `<div class="washi-card ${k.accent || ``}">
+        <span class="washi-label">${k.label}</span>
+        <span class="washi-value">${k.value}</span>
+        <span class="washi-note">${k.note}</span>
+      </div>`).join(``);
+
+      const visualHtml = renderVisualForSection(APP_STATE.activeSection);
+      const accordionsHtml = sec.accordions.map(acc => renderAccordionCard(acc, ``, null)).join(``);
+
+      container.innerHTML = `<section class="section-hero">
+          <span class="section-kicker">${sec.kicker}</span>
+          <h2 class="section-title">${sec.title}</h2>
+          <p class="section-lede">${sec.lede}</p>
+        </section>
+
+        <section class="kpi-grid" aria-label="關鍵數據摘要">${kpisHtml}</section>
+
+        ${visualHtml}
+
+        <section aria-label="細節條文與實證案例">
+          <div class="accordion-toolbar">
+            <h3 class="accordion-heading">細節條文與實證數據</h3>
+            <div class="accordion-actions">
+              <button type="button" class="btn-ghost" onclick="expandAllInSection('${APP_STATE.activeSection}')">全部展開</button>
+              <button type="button" class="btn-ghost" onclick="collapseAllInSection('${APP_STATE.activeSection}')">全部收合</button>
+            </div>
+          </div>
+          <div class="accordion-list" style="margin-top: var(--space-sm);">${accordionsHtml}</div>
+        </section>`;
+    }
+
+    async function initApp() {
+      await restoreState();
+      const input = document.getElementById(`search-input`);
+      if (input && APP_STATE.searchQuery) {
+        input.value = APP_STATE.searchQuery;
+      }
+      updateSearchUI();
+      renderHistoryBar();
+      renderSidebar();
+      renderDetailPanel();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
