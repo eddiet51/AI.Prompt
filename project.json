@@ -14,6 +14,13 @@
     "description": "賣出與做空交易策略指南"
   },
   {
+    "id": "wealth-ladder",
+    "title": "財富階梯",
+    "filename": "NoteBookLM/財富階梯.html",
+    "category": "金融投資",
+    "description": "財富分類"
+  },
+  {
     "id": "bible-handbook",
     "title": "聖經使用手冊",
     "filename": "NoteBookLM/Ryken's.Bible.Handbook.html",
