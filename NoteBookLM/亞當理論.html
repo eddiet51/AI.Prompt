@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="dashboard">
+<meta name="design-style" content="kiln">
+<title>亞當理論：跨世紀順勢交易大師經典之作｜互動式極簡知識指南</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Kiln base adapted with user-requested #FAF8F2 warm cream & low-saturation ink-moss green */
+  --background: #FAF8F2;
+  --surface-container-low: #F3EFE4;
+  --surface-container: #EAE4D5;
+  --surface-container-high: #E0D8C6;
+
+  /* Ink */
+  --on-surface: #1C1B18;
+  --on-surface-variant: #59554C;
+
+  /* Rules */
+  --outline: #2C2A25;
+  --outline-variant: #D5CEBE;
+
+  /* Accents — low-saturation ink-moss green */
+  --primary: #3C5040;
+  --on-primary: #FAF8F2;
+  --primary-container: #E5EBE3;
+  --on-primary-container: #27362A;
+  --secondary: #4A5D46;
+  --tertiary: #9E3B2B;
+  --error: #9E2A22;
+  --on-error: #FAF8F2;
+
+  /* Semantic */
+  --positive: #3C5040;
+  --warning: #8A6F48;
+  --focus: #3C5040;
+
+  /* Data series */
+  --data-1: #3C5040;
+  --data-2: #9E3B2B;
+  --data-3: #1C1B18;
+  --data-4: #8A6F48;
+  --data-context: #C7BFB0;
+
+  /* Typography */
+  --font-headline: 'Noto Serif TC', serif;
+  --font-body: 'Noto Sans TC', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+  /* Type scale (Dashboard / Explorer) */
+  --display-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+  --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+
+  /* Shape & rules */
+  --rounded: 0.125rem;
+  --rounded-lg: 0.25rem;
+  --rule-sumi-left: 2px solid var(--outline);
+  --rule-moss-left: 3px solid var(--primary);
+  --rule-sumi: 1px solid var(--outline);
+  --rule-linen: 1px solid var(--outline-variant);
+  --label-tracking: 0.12em;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 380ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Desktop 100vh App Shell */
+.app-shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  background: var(--background);
+}
+
+/* Top Bar */
+.top-bar {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: var(--rule-sumi);
+  background: var(--background);
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.seal-stamp {
+  border: 1px solid var(--tertiary);
+  color: var(--tertiary);
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  padding: var(--space-xs) 0.3rem;
+  writing-mode: vertical-rl;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  color: var(--on-surface);
+  letter-spacing: 0.02em;
+}
+
+.brand-sub {
+  margin: 0;
+  font-size: var(--label-size);
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+/* Search Control */
+.search-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-width: 460px;
+  width: 100%;
+  justify-self: center;
+}
+
+.search-label {
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.search-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.75rem;
+  width: 16px;
+  height: 16px;
+  color: var(--on-surface-variant);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-sm) 2.5rem var(--space-sm) 2.25rem;
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.search-input:focus {
+  background: var(--background);
+  border-color: var(--primary);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 0.35rem;
+  min-width: 36px;
+  min-height: 36px;
+  border: none;
+  background: transparent;
+  color: var(--on-surface-variant);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rounded);
+}
+
+.search-clear-btn:hover {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+
+/* Top Actions */
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  background: var(--primary-container);
+  border: var(--rule-linen);
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--rounded);
+  white-space: nowrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: var(--rule-linen);
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+
+.btn:hover {
+  background: var(--surface-container);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--on-primary-container);
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--on-surface-variant);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* Main Workspace Two-Column Split */
+.workspace {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Left Sidebar Menu */
+.sidebar {
+  border-right: var(--rule-linen);
+  background: var(--surface-container-low);
+  overflow-y: auto;
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.sidebar-heading {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+  padding: 0 var(--space-xs);
+  margin: 0;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.nav-item-btn {
+  width: 100%;
+  min-height: 48px;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  border-radius: var(--rounded);
+  background: transparent;
+  color: var(--on-surface);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+
+.nav-item-btn:hover {
+  background: var(--surface-container);
+}
+
+.nav-item-btn.active {
+  background: var(--primary-container);
+  border-left: 3px solid var(--primary);
+  color: var(--on-primary-container);
+}
+
+.nav-item-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.nav-item-code {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  color: var(--secondary);
+  letter-spacing: var(--label-tracking);
+}
+
+.nav-item-title {
+  font-family: var(--font-headline);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.nav-item-sub {
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+  line-height: 1.3;
+}
+
+.nav-badge {
+  font-family: var(--font-label);
+  font-size: 0.7rem;
+  color: var(--on-surface-variant);
+  background: var(--background);
+  border: var(--rule-linen);
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--rounded);
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: var(--space-md);
+  border-top: var(--rule-linen);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--on-surface-variant);
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--surface-container-high);
+  border-radius: var(--rounded);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  width: 0%;
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.storage-status {
+  font-size: 0.75rem;
+  color: var(--secondary);
+  line-height: 1.4;
+}
+
+/* Right Detail Pane */
+.detail-pane {
+  overflow-y: auto;
+  padding: var(--space-xl) var(--space-xl) var(--space-2xl);
+  min-width: 0;
+}
+
+.detail-inner {
+  max-width: 880px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+/* Section Header */
+.section-head {
+  padding-bottom: var(--space-md);
+  border-bottom: var(--rule-linen);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+}
+
+.section-kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  letter-spacing: var(--label-tracking);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.2;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.section-lead {
+  margin: var(--space-sm) 0 0 0;
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+}
+
+.accordion-toolbar {
+  display: flex;
+  gap: var(--space-xs);
+  flex-shrink: 0;
+}
+
+/* Washi Summary Grid */
+.washi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+  gap: var(--space-md);
+}
+
+.washi-card {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.washi-card.moss {
+  border-left: var(--rule-moss-left);
+}
+
+.washi-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+.washi-value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.25rem;
+  color: var(--on-surface);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.washi-note {
+  font-size: 0.8125rem;
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+/* Quote Block */
+.quote-block {
+  background: var(--surface-container-low);
+  border-left: var(--rule-moss-left);
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--rounded);
+  margin: 0;
+}
+
+.quote-block p {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--on-surface);
+}
+
+.quote-cite {
+  display: block;
+  margin-top: var(--space-sm);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  color: var(--secondary);
+  font-weight: 500;
+}
+
+/* Accordion Cards */
+.accordion-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.acc-card {
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  transition: background-color var(--dur-micro) var(--ease-out);
+}
+
+.acc-card.is-open {
+  background: var(--background);
+  border-left: var(--rule-moss-left);
+}
+
+.acc-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.acc-toggle {
+  flex: 1;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: var(--on-surface);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+}
+
+.acc-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.acc-meta {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--secondary);
+}
+
+.acc-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.0375rem;
+  line-height: 1.35;
+}
+
+.acc-chevron {
+  width: 18px;
+  height: 18px;
+  color: var(--on-surface-variant);
+  flex-shrink: 0;
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.acc-card.is-open .acc-chevron {
+  transform: rotate(180deg);
+  color: var(--primary);
+}
+
+.acc-check-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--rounded);
+  color: var(--on-surface-variant);
+  flex-shrink: 0;
+}
+
+.acc-check-btn:hover {
+  background: var(--surface-container);
+}
+
+.acc-check-btn.checked {
+  color: var(--primary);
+}
+
+.acc-body {
+  display: none;
+  padding: 0 var(--space-md) var(--space-md) var(--space-md);
+  border-top: var(--rule-linen);
+}
+
+.acc-card.is-open .acc-body {
+  display: block;
+}
+
+.acc-prose {
+  padding-top: var(--space-md);
+  color: var(--on-surface);
+  max-width: 68ch;
+}
+
+.acc-prose p {
+  margin: 0 0 var(--space-sm) 0;
+}
+
+.acc-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.acc-prose ul, .acc-prose ol {
+  margin: var(--space-xs) 0 var(--space-sm) 0;
+  padding-left: 1.35rem;
+}
+
+.acc-prose li {
+  margin-bottom: 0.35rem;
+}
+
+.acc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.tag {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  color: var(--secondary);
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--rounded);
+}
+
+/* Interactive Lab Panel (SVG Diagrams) */
+.lab-panel {
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: var(--rule-moss-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.lab-title {
+  margin: 0;
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 600;
+  color: var(--on-surface);
+}
+
+.lab-desc {
+  margin: var(--space-xs) 0 0 0;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  max-width: 62ch;
+}
+
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: flex-end;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.control-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--on-surface-variant);
+}
+
+.seg-group {
+  display: inline-flex;
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  background: var(--background);
+}
+
+.seg-btn {
+  min-height: 40px;
+  padding: 0 0.85rem;
+  border: none;
+  border-right: var(--rule-linen);
+  background: transparent;
+  color: var(--on-surface);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.seg-btn:last-child {
+  border-right: none;
+}
+
+.seg-btn:hover {
+  background: var(--surface-container);
+}
+
+.seg-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.svg-stage {
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  min-height: 260px;
+}
+
+.svg-stage svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lab-caption {
+  font-size: 0.875rem;
+  color: var(--on-surface);
+  background: var(--primary-container);
+  border-left: 2px solid var(--primary);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+}
+
+/* Comparison Table */
+.data-table-wrap {
+  overflow-x: auto;
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+}
+
+.data-table th {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--secondary);
+  padding: 0.65rem 0.85rem;
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  background: var(--surface-container-low);
+}
+
+.data-table td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: var(--rule-linen);
+  vertical-align: top;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Personal Reflection & Notes Area */
+.notes-panel {
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.notes-textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.notes-textarea:focus {
+  border-color: var(--primary);
+}
+
+.notes-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.inline-msg {
+  font-size: 0.8125rem;
+  color: var(--secondary);
+  min-height: 1.2em;
+}
+
+/* Search Highlight */
+mark.hl {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+  padding: 0 0.15rem;
+  border-radius: 2px;
+}
+
+/* Empty State */
+.empty-state {
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* Mobile Navigation Tabs (hidden on desktop) */
+.mobile-nav {
+  display: none;
+}
+
+/* Responsive Breakpoint */
+@media (max-width: 860px) {
+  .app-shell {
+    height: auto;
+    max-height: none;
+    min-height: 100vh;
+    overflow: visible;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .top-bar {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+  }
+
+  .search-wrap {
+    max-width: none;
+  }
+
+  .top-actions {
+    justify-content: space-between;
+  }
+
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobile-nav {
+    display: flex;
+    gap: var(--space-xs);
+    overflow-x: auto;
+    padding: var(--space-sm) var(--space-md);
+    background: var(--surface-container-low);
+    border-bottom: var(--rule-linen);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .mobile-tab-btn {
+    min-height: 44px;
+    padding: 0 var(--space-md);
+    border: var(--rule-linen);
+    border-radius: var(--rounded);
+    background: var(--background);
+    color: var(--on-surface);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .mobile-tab-btn.active {
+    background: var(--primary);
+    color: var(--on-primary);
+    border-color: var(--primary);
+  }
+
+  .detail-pane {
+    overflow: visible;
+    padding: var(--space-md) var(--space-md) var(--space-2xl);
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-text h1 {
+    font-size: 1.0625rem;
+  }
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .lab-panel {
+    padding: var(--space-md);
+  }
+  .status-pill {
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="brand-lockup">
+      <div class="seal-stamp" aria-hidden="true">內部對稱</div>
+      <div class="brand-text">
+        <h1>亞當理論：順勢交易經典指南</h1>
+        <p class="brand-sub">J. Welles Wilder, Jr.｜獻給 Jim Sloman（1987）</p>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <label for="search-input" class="search-label">
+        <span>關鍵字即時檢索</span>
+        <span id="search-count">全書 7 大主題</span>
+      </label>
+      <div class="search-input-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+        </svg>
+        <input type="text" id="search-input" class="search-input" placeholder="搜尋原則、案例或概念（如：停損、棉花、第二反射、10%）" oninput="handleSearch(this.value)">
+        <button type="button" id="search-clear" class="search-clear-btn" onclick="clearSearch()" aria-label="清除搜尋" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <span class="status-pill" id="top-progress-pill">已檢視 0 / 0 條</span>
+      <button type="button" class="btn btn-primary btn-sm" onclick="downloadStandaloneHtml()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        <span>下載獨立 HTML</span>
+      </button>
+      <button type="button" id="reset-state-btn" class="btn btn-sm" onclick="handleResetState(this)">重設紀錄</button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Strip -->
+  <nav class="mobile-nav" id="mobile-nav" aria-label="章節分類導覽"></nav>
+
+  <!-- Main Split Workspace -->
+  <div class="workspace">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" aria-label="亞當理論分類選單">
+      <p class="sidebar-heading">INDEX / 章節架構</p>
+      <ul class="nav-list" id="sidebar-nav"></ul>
+
+      <div class="sidebar-footer">
+        <div class="progress-meta">
+          <span>研讀與檢核進度</span>
+          <span id="sidebar-progress-pct">0%</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="sidebar-progress-bar"></div>
+        </div>
+        <div class="storage-status" id="storage-status">準備就緒</div>
+      </div>
+    </aside>
+
+    <!-- Right Detail Pane -->
+    <main class="detail-pane" id="detail-pane" tabindex="-1">
+      <div class="detail-inner" id="detail-content"></div>
+    </main>
+  </div>
+</div>
+
+<api-shim></api-shim>
+<script>
+// ==================== SOURCE-GROUNDED DATA ====================
+// Every single concept, quote, number, and case study is strictly sourced from
+// the provided excerpts of 《亞當理論：跨世紀順勢交易大師經典之作》.
+
+const CATEGORIES = [
+  {
+    id: `origin`,
+    code: `01 / ORIGIN`,
+    title: `導讀與成書緣起`,
+    subtitle: `河流哲學、三境界與百萬美元之問`,
+    kicker: `PROLOGUE & BACKGROUND`,
+    lead: `威爾斯．威爾德曾發明 RSI、DMI、ATR 與 SAR 等著名技術指標，卻在後期轉向最純粹的「亞當理論」，揭示市場內部對稱性與順流而下的本質。`,
+    quote: {
+      text: `亞當理論追求的是與盤勢一致，而不是和我一致。如果我堅持盤勢要和我的想法一致，那這種心態就太過傲慢，最終會毀了我。想要和盤勢一致，就要抱持謙遜的態度，願意跟著它的腳步走。`,
+      cite: `吉姆．史洛門（Jim Sloman）—— 河流的比喻`
+    },
+    metrics: [
+      { label: `原書撰寫年份`, value: `1987 年`, note: `繼三角洲理論之後出版` },
+      { label: `傳授知識代價`, value: `100 萬美元`, note: `1985/12/07 付清尾款` },
+      { label: `技術指標長期準確率`, value: `不超過八成`, note: `單一指標通常僅六、七成` }
+    ],
+    diagram: `stages`,
+    items: [
+      {
+        id: `ori-1`,
+        meta: `獻詞｜吉姆．史洛門`,
+        title: `河流的比喻：不逆流對抗，轉為與河流方向一致`,
+        tags: [`順勢`, `謙遜`, `河流比喻`],
+        body: [
+          `作者威爾斯．威爾德（J. Welles Wilder, Jr.）將本書謹獻給吉姆．史洛門（Jim Sloman），雖引述並轉述其言論，但史洛門本人並未參與撰寫與出版，亦不為本書內容負責。書中開宗明義指出資料處理技巧與程序（包括人工或電腦計算）皆在專利申請中，且「亞當理論不保證獲利」。`,
+          `史洛門以河流比喻市場：如果逆流而上對抗河流，河流就會成為永不休息的敵人，不斷推著、阻擋著人；但並非河流刻意作對，它只是依照自己的方向流動。若能轉為與河流方向一致，反映它、順著它的方向走，操作就會非常輕鬆、平穩、美好的順流而下。`
+        ]
+      },
+      {
+        id: `ori-2`,
+        meta: `導讀｜安納金`,
+        title: `大道至簡：投資者的三個階段與老手的日常`,
+        tags: [`見山還是山`, `技術指標`, `小賠大賺`],
+        body: [
+          `威爾德是上世紀最偉大的技術分析大師之一，全世界最常用的 RSI、DMI、ATR 及 SAR 指標皆源自於他。然而到了後期，他放棄自己一生鑽研的技術分析指標，表示：「世上沒有任何技術指標，可以準確預測股市方向」，並推出「亞當理論」取而代之。`,
+          `安納金指出投資人會走過三個階段：1.「見山是山」：剛接觸技術分析，覺得客觀且不需內線；2.「見山不是山」：單一指標準確率通常僅六、七成，即便同時參考數十種指標，長期平均準確率也不會超過八成，過度相信指標而在失準時加碼攤平，一次慘賠就把獲利全數吐光甚至倒賠；3.「見山還是山」：體認市場難以預測而懷有敬畏之心，把重點放在市場行進的動態變化，做到「只會有小賠、小賺、大賺，不會有大賠的狀況」。`
+        ]
+      },
+      {
+        id: `ori-3`,
+        meta: `自序｜1983–1985`,
+        title: `從三角洲理論（DELTA）到一百萬美元的亞當理論`,
+        tags: [`1983 年秋季`, `三角洲國際學會`, `內部對稱性`],
+        body: [
+          `1983 年秋季，吉姆．史洛門致電威爾德，邀他前往芝加哥展示「三角洲理論（DELTA）」——一套不需要數學、能揭示所有市場秩序與下一個高低點發生時間的方法。威爾德當場付了一大筆錢買下，並花六個月研究過去資料驗證，在 1985 年創辦「三角洲國際學會（DSI）」，提供未來反轉點資訊直到 2000 年。`,
+          `1985 年春天，吉姆再提出一個新問題：「在市場上操作時，該怎麼做才能賺到錢？」幾個月後以一百萬美元出售答案。威爾德於 1985 年 12 月 7 日在南加州付清一百萬尾款。三角洲理論談的是「市場的外部對稱性」，亞當理論則是「市場的內部對稱性」。`
+        ]
+      },
+      {
+        id: `ori-4`,
+        meta: `自序與前言`,
+        title: `為何公開百萬美元祕訣？以及當代期貨大師的兩句話`,
+        tags: [`全球兒童慈善`, `價量未平倉量`, `一億美元`],
+        body: [
+          `威爾德出版此書的三個原因（由低到高）：1. 價格考量（大部分獲利進入非他管理的信託基金，支援全球兒童慈善事業）；2. 知識愈普遍就愈不會影響市場（如 1800 年代道氏理論前的支撐與壓力至今依然有效）；3. 最重要的是讓吉姆．史洛門的發現獲得肯定與榮耀。`,
+          `前言指出，傳統技術分析至少有五十種方法，但皆只以「價、量、未平倉量」三者為基礎。一位靠期貨短短幾年賺進超過一億美元的當代大師在雜誌受訪時只說了兩句話，這也是威爾德花一百萬美元學到的第一與第二件事：「操作其實沒有大多數人以為的那麼複雜」，以及「其實最重要的是，不要去管太多的事情」。`
+        ]
+      }
+    ]
+  },
+  {
+    id: `philosophy`,
+    code: `02 / PHILOSOPHY`,
+    title: `核心哲學：當下與順勢`,
+    subtitle: `丟掉「應該」，用五歲小孩的眼光看盤`,
+    kicker: `CHAPTERS 01 – 08`,
+    lead: `在市場上成功的第三大障礙，不是我們知道的不夠多，而是我們知道的太多了。唯有放掉預設立場，才能看清「正在發生的現況」。`,
+    quote: {
+      text: `如果市場上漲，我就會買一些。如果繼續往上漲，我會再買一些。再往上，我就再買。如果下跌了，我會賣出一些。如果再跌，我會再賣。如果繼續跌，我就繼續賣。`,
+      cite: `第 3 章｜芝加哥樓上交易員 羅伯（S&P 500 操作心法）`
+    },
+    metrics: [
+      { label: `核心答案四個字`, value: `順勢而為`, note: `想要獲利必須遵循的通則` },
+      { label: `唯一重要的資訊`, value: `價格（現況）`, note: `反映量、未平倉量與基本面` },
+      { label: `最終衡量標準`, value: `每日獲利`, note: `不在於研究市場運作方式` }
+    ],
+    diagram: `system_compare`,
+    items: [
+      {
+        id: `phi-1`,
+        meta: `第 1 章`,
+        title: `亞當理論是……？不須數學的視覺性概念`,
+        tags: [`任何時間範圍`, `K 線圖表`, `進出場`],
+        body: [
+          `亞當理論是在任何可自由交易的市場中操作獲利，只利用市場提供的資訊，推斷出市場未來最可能行進的路徑。投資人只需要看圖問自己：「我想要操作嗎？」答案是「想」就進場；隔天再問：「我還想再操作嗎？」直到答案變成「不想」，理論便會告知如何出場。`,
+          `亞當理論可以應用於任何時間範圍——日線、週線、月線，甚至一小時、五分鐘的線圖皆可。它是一個視覺性的概念，在簡單的 K 線圖表中看得最清楚，完全不需要用到數學。`
+        ]
+      },
+      {
+        id: `phi-2`,
+        meta: `第 2 章｜現代童話`,
+        title: `「市場樂園」：正確先生與五歲女兒「當下」`,
+        tags: [`阿哲霍夫數字`, `墨林沙頻率`, `五歲小孩`],
+        body: [
+          `在「市場樂園」裡，玩家們擁有各種神奇招數（達克底爾數列、普東提夫波浪、詹東線、齊格達調波、歐波特與卡里恩的妙招、存貨與占星圖等）。專家「正確」先生因「阿哲霍夫數字」和「墨林沙頻率」一致看漲而建立大量多頭，市場卻一直跌。`,
+          `他五歲的女兒「當下」走進房間，盯著螢幕說：「爸爸，我完全不懂市場，但它看起來一直在往下走。」正確先生頓悟：當分析與現實分歧，必須回歸現實。他立刻平掉多頭大舉放空，從此改打高爾夫球、陪伴家人，並賺了非常多錢。`
+        ]
+      },
+      {
+        id: `phi-3`,
+        meta: `第 3–4 章`,
+        title: `一無所知才能完全靈活：羅伯與威廉的故事`,
+        tags: [`嫉妒心極強的情婦`, `一分鐘多翻空`, `40 口轉空 60 口`],
+        body: [
+          `亞當理論就像個嫉妒心極強的情婦，要求我們在一無所知的情況下進場，不能與原有技術工具混用；只要帶著「應該這樣走」的知識包袱，遲早會固執地抱著虧損部位不放。`,
+          `第 4 章記載的傳奇交易員「威廉」完全沒有操作系統，也從不預測走勢。有一次他買進 40 口標普 500 指數且正繼續加碼時，市場忽然急跌 30 點。大多數人會嚇呆，威廉卻立刻確認螢幕無誤，馬上賣出 40 口並反手放空 10 口，接下來一分鐘內累積放空 60 口，賺進可觀利潤。`
+        ]
+      },
+      {
+        id: `phi-4`,
+        meta: `第 5–7 章`,
+        title: `價格就是現況，沒有「應該」，也不做沒道理的事`,
+        tags: [`價格`, `RSI 高於 80`, `不預設立場`],
+        body: [
+          `第 5 章：「只有價格才重要，價格就是實際情況。」量、未平倉量、基本面與供需全已充分反映在價格上。第 6 章指出，投資人常想著「RSI 高於 80 應該跌」、「農作物歉收應該漲」，但市場沒有應不應該，唯一重要的是「正在發生的事」。`,
+          `第 7 章定義「沒有道理」為讓突然的念頭或狂想做決定——例如隨意規定單筆絕不賠超過 300 美元、獲利 1000 美元就出場，或人為規定幾日均線區間。最不預設立場的做法，是讓市場決定：突破前高進場、停損設在略低於最近低點、持續順勢移動出場點。`
+        ]
+      },
+      {
+        id: `phi-5`,
+        meta: `第 8 章`,
+        title: `完美操作系統的 8 項特質 vs. 傳統技術指標`,
+        tags: [`落後指標`, `自動化系統`, `八百萬美元`],
+        body: [
+          `理想的操作系統應具備 8 項特質：1. 簡單；2. 跟隨市場；3. 可調整、有彈性；4. 適用於任何時間範圍（一週與三十分鐘表現一樣好）；5. 不要落後；6. 精準衡量（市場自己衡量）；7. 不能沒有道理；8. 反映市場走勢。`,
+          `傳統工具各有盲點：移動平均線會落後且需人為選天數；震盪指標（如 RSI，書中提及作者所發明之相對強弱指標）旨在猜轉折「應該」怎樣且同樣需自訂期間；艾略特波浪、線性迴歸、相反理論皆偏重預測「應該」；趨勢線雖較客觀但仍需選點與期間。任何自動化系統只能處理不斷變化的表象而遲早嚴重失靈——正如前一年獲利八百萬美元的投資人所言：「唯一能控制下行風險的方法，就是做務實的決定。」`
+        ]
+      }
+    ]
+  },
+  {
+    id: `symmetry`,
+    code: `03 / SYMMETRY`,
+    title: `核心機制：對稱與第二反射`,
+    subtitle: `趨勢就是重複，用描圖紙翻轉出最可能路徑`,
+    kicker: `CHAPTERS 09 – 15`,
+    lead: `趨勢最基本的定義就是「重複」。完美的重複會產生「對稱」，而在時間與價格構成的二度空間中，最明顯的對稱就是「第二反射」。`,
+    quote: {
+      text: `第二反射就是市場預測自己未來最有可能的走勢，並且持續的更新。市場愈接近「現在」，而且移動速度愈快，則市場預測的未來走向就愈準確。`,
+      cite: `第 13 章｜完美對稱的兩大要素`
+    },
+    metrics: [
+      { label: `趨勢的本質定義`, value: `重複`, note: `最基本的重複形態是完美重複` },
+      { label: `時間×價格的對稱`, value: `第二反射`, note: `同時跨越橫軸與縱軸（雙重反射）` },
+      { label: `速率公式`, value: `價格 ÷ 時間`, note: `即「趨勢」斜率，愈陡愈對稱` }
+    ],
+    diagram: `symmetry_lab`,
+    items: [
+      {
+        id: `sym-1`,
+        meta: `第 9–12 章`,
+        title: `從「重複」到「單一反射」與「雙重（第二）反射」`,
+        tags: [`A 點與 B 點`, `四象限`, `跨越雙軸`],
+        body: [
+          `第 9–10 章透過高中穿麂皮鞋的例子引導出：市場上價格趨勢的本質就是「重複」。在二度空間中有 A 點（過去）與 B 點（現在），若要推斷最合理的未來 C 點，就是「完美的重複」——即對稱。`,
+          `第 12 章定義兩種反射：只跨越縱軸（從第一象限翻到第三象限，或第二象限翻到第四象限）稱為「單一反射」；同時跨越 X 軸與 Y 軸（從第一象限翻轉至第四象限，或從第二象限翻轉至第三象限）則稱為「雙重（第二）反射」。在時間／價格的二度空間中，反射次數等於維度數，因此第二反射就是最標準的對稱。`
+        ]
+      },
+      {
+        id: `sym-2`,
+        meta: `第 13 章`,
+        title: `完美對稱的兩大要素：接近「現在」與「速率」`,
+        tags: [`時間軸`, `價格軸`, `趨勢斜率`],
+        body: [
+          `要素一、接近「現在」：愈接近「現在」的點，就愈接近對稱，愈能準確預測該點未來的位置。`,
+          `要素二、該點的速率：橫軸為「時間」，縱軸為「價格」，速率＝價格 ÷ 時間。當價格增加速度比時間快，速率提升，連接各價位點的直線就愈陡峭（即趨勢愈陡），市場移動愈快，第二反射的預測就愈準確。`
+        ]
+      },
+      {
+        id: `sym-3`,
+        meta: `第 14 章`,
+        title: `K 線投射細節：日高變日低、日低變日高`,
+        tags: [`a 點到 j 點`, `b’ 點到 j’ 點`, `持續更新`],
+        body: [
+          `若將過去收盤價記為 a 點（現在）至 j 點，將過去每一點與「現在」a 點之間以相同的距離與角度延伸投射至未來，即得對應點 b’ 至 j’。每出現一個新的收盤價，「現在」就移至新收盤點，並重新投射所有過去的點。`,
+          `在單日高、低、收盤價的投射中（如過去 b 天投射至未來 b’ 天）：過去的日高點經過雙重反射後，會變成未來的日低點；過去的日低點會變成未來的日高點；而過去收在交易區間某一端的收盤點，落到未來時則會收在另一端的位置。`
+        ]
+      },
+      {
+        id: `sym-4`,
+        meta: `第 15 章`,
+        title: `描圖紙實作法與每日一問：「我想要進場操作嗎？」`,
+        tags: [`描圖紙`, `翻轉兩次`, `1987/01/14 範例`],
+        body: [
+          `不用繁複計算，只需一張描圖紙就能在幾秒內完成：1. 把描圖紙放在 K 線圖上描出過去走勢；2. 像翻書一樣往右翻（水平翻轉），再由下往上翻（垂直翻轉），使線圖上左邊的第一天對齊最後一天（現在）。`,
+          `看雙重反射圖後，只問自己一個問題：「如果這就是市場未來的走勢，我今天想要進場操作嗎？」答案只有「想」、「不想」或「不確定」，唯有答案是「想」時才進場。如書中 1987 年 1 月 14 日的範例：市場突破先前所有高點，且雙重反射圖預估還會向上突破兩百八十點才拉回，這就是理想的進場時機。`
+        ]
+      }
+    ]
+  },
+  {
+    id: `clues`,
+    code: `04 / CLUES & POINTS`,
+    title: `進場三線索與十一基本要點`,
+    subtitle: `只操作有動作的市場，賺取主升段 50% 範圍`,
+    kicker: `CHAPTERS 17–19, 24–25`,
+    lead: `亞當理論不試圖猜測頭部與底部，而是等待市場發出明確的「動作線索」，搭上速度最快的列車。`,
+    quote: {
+      text: `史洛門，如果大盤一直跌，我就會一直賣到大盤跌到零為止。……沒錯，如果它一直漲翻天，我就會一直買翻天。`,
+      cite: `第 17 章｜威廉（不到半小時賺 5 萬美元的實戰對話）`
+    },
+    metrics: [
+      { label: `亞當買賣哲學`, value: `買高，賣更高`, note: `永遠不會太高不能買、太低不能賣` },
+      { label: `只賺取的波段`, value: `主升段 50%`, note: `圖中 C 點至 E 點之間` },
+      { label: `1982 年秋季標普`, value: `震盪 200+ 點`, note: `盤整春季則應轉戰大宗商品` }
+    ],
+    diagram: `clues_and_50pct`,
+    items: [
+      {
+        id: `clu-1`,
+        meta: `第 24 章｜全書總綱`,
+        title: `亞當理論的 11 條基本要點（完整條文）`,
+        tags: [`11 條要點`, `總整理`],
+        body: [
+          `1. 亞當理論是什麼？是在市場中操作獲利。重要的是每日獲利；想要獲利，投資人就必須——順勢而為。`,
+          `2. 市場裡哪些因素重要？一、價格（一切都包含在價格中，反映真實情況）；二、趨勢（對價格來說，趨勢就是一切）。`,
+          `3. 趨勢是什麼？趨勢就是重複的東西。`,
+          `4. 最基本的重複型態是什麼？完美的重複。`,
+          `5. 完美的重複會有什麼結果？對稱。`,
+          `6. 最標準的對稱是什麼？反射的次數等於維度的數。在時間／價格的函數中，就是第二反射。`,
+          `7. 什麼會導致完美的對稱？一、趨勢的最高速；二、最接近現在的時間點。`,
+          `8. 繪製第二反射圖最簡單的方式？在描圖紙上描出過去的走勢，然後翻轉兩次。`,
+          `9. 第二反射圖代表什麼？市場預測自己未來最有可能的走勢，並持續更新。`,
+          `10. 預測中包含什麼資訊？已知的所有市場資訊，即使增加資訊的量，也無法提升資訊的質。`,
+          `11. 為何亞當理論與其他系統不同？一、不做沒有道理的事；二、只看「現況」，而不是「應該」；三、很簡單。`
+        ]
+      },
+      {
+        id: `clu-2`,
+        meta: `第 25 章`,
+        title: `進場的三個線索：突破、趨勢改變、跳空與日高低差`,
+        tags: [`線索一`, `線索二`, `線索三`],
+        body: [
+          `線索一、突破：大盤已突破線圖中先前多個或所有的高點（做空則跌破先前多個或所有低點），顯示背後有足夠動力驅動價格進入新區間。突破的期間拉得愈長，動作愈顯著（突破六個月高點比突破三個月高點勢態更明顯）。`,
+          `線索二、趨勢改變：大盤已打破長期且明顯的下跌趨勢，且新的上升趨勢已超越先前幾個高點（做空則為打破上升趨勢）。長期趨勢需要很大力道才能扭轉。`,
+          `線索三、跳空漲或跌，和／或日高日低拉大：原本走勢平淡的市場忽然跳空向上，且當日高、低點區間範圍拉大，顯示大盤已經醒了。若結合線索一、二，情況更明確。`
+        ]
+      },
+      {
+        id: `clu-3`,
+        meta: `第 17–18 章`,
+        title: `儘管追逐趨勢：買高賣更高，選擇波動最大的市場`,
+        tags: [`威廉 5 萬美元`, `牛頓慣性`, `振動的弦`],
+        body: [
+          `第 17 章：標普 500 盤整後 5 分鐘重挫 50 點，威廉放空 30 口；再跌 50 點加碼至 60 口；再跌 100 點後拉回平倉。吉姆覺得便宜想買，威廉反問：「只要市場還在跌，我為什麼要買？」隨後破低再加碼 60 口、再跌 150 點平倉，不到半小時賺了 5 萬美元。市場正在上漲最好的證據，就是它正在上漲；不要等拉回低接，也不要找頭部。`,
+          `第 18 章引述牛頓慣性（愛因斯坦稱為「惰性」）與「振動的弦」：移動中的市場傾向繼續移動。1982 年秋季標普 500 不到一小時震盪兩百多點極易獲利；但隔年春季陷入盤整時，仍死守標普的公司甚至倒閉，聰明做法是轉進正在大幅移動的大宗商品期貨。`
+        ]
+      },
+      {
+        id: `clu-4`,
+        meta: `第 19 章`,
+        title: `絕不摸頭探底：流浪漢與火車的比喻，只賺 C 到 E 點`,
+        tags: [`主升段 50%`, `自尊與貪婪`, `趨勢是朋友`],
+        body: [
+          `為了摸頭和探底而慘賠的人，比因其他原因慘賠加起來還要多。想搭乘往西的火車（多頭），就該等西向列車啟動再搭上車，而不是在它往東開（A 點下跌趨勢）時先上車等它減速轉向（B 點底部）。`,
+          `「除了騙子之外，我不相信任何人有本事能確認頭部和底部。我只會操作主升段那 50％ 的範圍。」交易時應把趨勢當成永遠不會結束，讓市場自己證明已經觸頂或觸底；當反轉真的發生時，亞當理論只會錯一次便立即帶你出場。`
+        ]
+      }
+    ]
+  },
+  {
+    id: `rules`,
+    code: `05 / 10 RULES`,
+    title: `十大原則與資金紀律`,
+    subtitle: `可勾選的下單前檢核清單，守住本金才有大賺`,
+    kicker: `CHAPTERS 20–22, 28–29`,
+    lead: `亞當理論只是給你進場的理由；真正讓你能在市場裡活下來並把錢守住的，是每次下單前絕不能違反的「十大原則」。`,
+    quote: {
+      text: `我們所能犯下的最大錯誤就是：沒有每次都停損。如果不這麼做，就無法生存下去。第二大錯誤是：沒有跟著趨勢走。第三大錯誤是：獲利了結。`,
+      cite: `第 21 章｜吉姆．史洛門摘要三大錯誤`
+    },
+    metrics: [
+      { label: `核心八字箴言`, value: `適時停損，持續獲利`, note: `小額認賠是這門生意的「保費」` },
+      { label: `單筆／單日風險上限`, value: `不超過 10%`, note: `避免部位過多同時反向重創` },
+      { label: `理想回檔修正期`, value: `1 到 3 天`, note: `確認趨勢恢復時才加碼` }
+    ],
+    diagram: `rules_checklist`,
+    items: [
+      {
+        id: `rul-1`,
+        meta: `十大原則｜一至五`,
+        title: `風險防線：不攤平、必設停損、不反向移動、守住 10% 上限`,
+        tags: [`不可原諒的錯誤`, `保費`, `格鬥士`],
+        body: [
+          `原則一、賠錢的部位絕不要加碼「攤平」：虧損代表你錯了，你會一直錯到部位轉盈或停損為止；加碼虧損部位只會錯上加錯。`,
+          `原則二、買進或加碼操作時，絕不能不設判斷錯誤時的停損點：只有在進場前才能客觀決定願意賠多少，進場後期望會取代客觀，沒有心理停損點這回事。`,
+          `原則三、絕不要取消或移動出場點，除非是往你操作的方向移動：把停損往反方向移，代表「期望」已取代冷靜計算，是一場災難。`,
+          `原則四、絕不要讓賠小錢演變成重大損失：市場像格鬥場上的格鬥士，只要放下戒心一次就會猛烈出擊。被針戳不致命，大傷口才會大失血。`,
+          `原則五、一次操作或一天之內絕不虧損超過 10％：持有太多停損點接近的部位，一旦同時反向就可能單日重創。`
+        ]
+      },
+      {
+        id: `rul-2`,
+        meta: `十大原則｜六至十`,
+        title: `心態紀律：不猜頭摸底、不擋火車、保持靈活與自省`,
+        tags: [`自尊與貪婪`, `可能性`, `了解自己`],
+        body: [
+          `原則六、別試著猜頭摸底，讓頭部和底部自己出現：摸頭探底出於自尊（想向朋友炫耀神準）與貪婪（想多賺反轉段），機率比賭城玩角子老虎機還低。`,
+          `原則七、別站在火車前面：爆發性走勢中不要逆勢，沒有漲太高漲不上去或跌太多跌不下去的市場。`,
+          `原則八、保持靈活度：亞當理論討論的是「可能性高的事」，不是絕對確定的事。連續獲利六、七次後最容易加倍下注並失去彈性，成為市場反撲的目標。`,
+          `原則九、虧損時，請出場：連續虧損就認賠暫時遠離市場，讓情緒冷靜、頭腦恢復理智。`,
+          `原則十、請問問自己是不是真的想在市場上賺錢，然後仔細聽聽你的答案：有些人內心想賠錢或只想要刺激，請「了解自己」。`
+        ]
+      },
+      {
+        id: `rul-3`,
+        meta: `第 20–21 章`,
+        title: `小賠是「保費」，停損不停利（讓市場決定何時出場）`,
+        tags: [`墨菲定律`, `損失不影響生活`, `不設獲利目標`],
+        body: [
+          `操作是一門生意，佣金、圖表與小額認賠就是這門生意的支出與「保費」，用來避免大額虧損。作者提到曾有一位了不起的投資人說：「損失不能大到影響你的生活。」`,
+          `第 21 章強調，太早獲利了結或設定固定獲利目標（認為「應該」漲到這），是最沒道理的事。因為嚴守停損時，虧損次數往往等於甚至多於獲利次數，一年下來想要賺錢，唯一方法就是讓平均獲利遠大於平均虧損——也就是不斷往操作方向移動出場點，直到大盤反轉觸及停損為止。`
+        ]
+      },
+      {
+        id: `rul-4`,
+        meta: `第 22 章`,
+        title: `回檔不加碼、金字塔加碼上限，與愛德華／李佛摩的警示`,
+        tags: [`加碼不超過原部位`, `愛德華`, `傑西．李佛摩`],
+        body: [
+          `回檔（低於趨勢高點）時絕不加碼；正確時機是在大盤走勢強勁、歷經 1 到 3 天修正後，當趨勢恢復且第二反射圖顯示可加碼時再加碼。加碼部位絕不能超過原先買進的口數（例如原本買 3 口，絕不加碼超過 3 口；謹慎者會加碼 2 口或更少），且新部位都要另設停損。`,
+          `吉姆講述交易員「愛德華」的故事：連賺幾個月後在某個下午疏忽固執，不停損還攤平，一個下午就賠光所有錢。傑西．李佛摩（Jesse Livermore）一生賺了上億美元卻也全部輸光，因為「重點不在於我們賺多少錢，重點在於我們能守住多少錢。」`
+        ]
+      }
+    ]
+  },
+  {
+    id: `cases`,
+    code: `06 / CASE STUDIES`,
+    title: `三大實戰案例演練`,
+    subtitle: `棉花、柯達、咖啡——精確的線索與停損階梯`,
+    kicker: `CHAPTERS 26–27, 30–31`,
+    lead: `透過書中完整的三個真實圖表範例，檢視如何結合三線索進場、利用第二反射圖預估回檔，並嚴格執行「停損只進不退」的移動出場點。`,
+    quote: {
+      text: `雖然你很想這麼做，但是千萬不要！絕對不要禁不起誘惑而調降停損點……要把市場想像成一個對手，他可以設陷阱騙你，然後打敗你！`,
+      cite: `第 26 章｜棉花實例演練中的關鍵戒律`
+    },
+    metrics: [
+      { label: `實例一：棉花（做多）`, value: `38.20 進場`, note: `停損 34 → 42 → 44 → 45` },
+      { label: `實例二：柯達（做多）`, value: `59 美元進場`, note: `突破三個月高點，停損 55` },
+      { label: `實例三：咖啡（做空）`, value: `+8,456.25 美元`, note: `210.55 空 → 188 出場，每合約 22.55 點` }
+    ],
+    diagram: `cases_viewer`,
+    items: [
+      {
+        id: `cas-1`,
+        meta: `第 26–27 章｜期貨做多`,
+        title: `棉花期貨實戰：如何避開調降停損的致命誘惑`,
+        tags: [`8 月 29 日`, `買進 5 口`, `38.20 美元`],
+        body: [
+          `進場線索：出現線索二（打破長期明確下跌趨勢）與線索三（日高日低拉大、多次跳空上漲），並突破上升前高 4、5 與跌勢高點 1、2、3。在點 1 時第二反射圖雖看漲到 B 點，但預估先拉回 C 點略低於進場點，故選擇觀望。`,
+          `進場與移動停損：8 月 29 日點 2 時，反射圖顯示下次回檔將高於現價，遂以 38.20 美元買進 5 口，原始停損設於前次低點下方的 34 美元。9 月 22 日回檔後，9 月 25 日預估回檔低於 42.80 美元，停損上移至 42 美元；續創新高後預估下次回檔在 45 美元附近，停損上移至 44 美元；再漲後預估拉回落於 46 美元之下，停損上移至 45 美元。`,
+          `最終考驗：盤整時反射圖顯示回檔可能跌破 45 美元，此時絕不能將停損調降至 44 美元！一旦違規調降卻僥倖獲勝，未來就會再度犯錯，終至慘賠。整個過程部位完全未曾虧損，完美操作了主升段 50% 的範圍。`
+        ]
+      },
+      {
+        id: `cas-2`,
+        meta: `第 30 章｜股票做多`,
+        title: `伊士曼柯達（Kodak）：1986 年 6 月至 1987 年 2 月`,
+        tags: [`10 月 24 日`, `59 美元買進`, `55 美元停損`],
+        body: [
+          `期間為 1986 年 6 月至 1987 年 2 月。柯達股價在 10 月 24 日突破三個月高點，並連續兩天開高走高；新的上升趨勢漲破五個前高以及最近低點前的三個月高點，確立了「線索一」與「線索三」。`,
+          `檢視第二反射圖顯示上升趨勢很可能持續，且預估拉回價位就在現價附近。因此於隔天以 59 美元買進，並將停損點設定在略低於先前回檔的 55 美元。`
+        ]
+      },
+      {
+        id: `cas-3`,
+        meta: `第 31 章｜期貨做空`,
+        title: `咖啡期貨實戰：大跌後依然放空，每合約賺 8,456.25 美元`,
+        tags: [`5 月 28 日`, `210.55 空`, `7 月 16 日 188 出場`],
+        body: [
+          `進場時機：5 月中時咖啡期貨已跌深，多數投資人以為「很便宜」而尋找雙重底，結果價格反而跳空跌破前低（線索一與線索三）。於 5 月 28 日以 210.55 美元放空，原始停損設於前高 225 美元。`,
+          `一路下移停損：6 月 6 日反彈後再度跳空下挫，第二反射圖顯示出場點為 212 美元，將停損下移至 215 美元；6 月 13 日回檔預估拉回至 200 美元，停損下移至 203 美元；7 月 1 日再拉回預估反彈至 182 美元，停損下移至 185 美元。`,
+          `戰果結算：價格於 7 月 9 日觸底，於 7 月 16 日開盤價 188 美元觸及出場點平倉。雖未空在頭部、也未平在底部，但每合約仍獲利 22.55 點，換算每合約賺了 8,456.25 美元。`
+        ]
+      }
+    ]
+  },
+  {
+    id: `mindset`,
+    code: `07 / MINDSET`,
+    title: `觀想訓練與愉快交易心法`,
+    subtitle: `十一項觀想畫面、八個不愉快的理由與尾聲`,
+    kicker: `CHAPTERS 32–33 & EPILOGUE`,
+    lead: `操作應該是件有趣的事，別把它變成負擔。有智慧的人會放手，順著河流移動，淡定並以玩樂的心態盡全力。`,
+    quote: {
+      text: `我的學習過程是從非常複雜，到非常簡單。現在想一想，我很驚訝市場中最重要的事，竟然就是最簡單的事。我覺得很幸運能學到這些事。`,
+      cite: `尾聲｜威爾斯．威爾德（1972–1987 的領悟）`
+    },
+    metrics: [
+      { label: `正面觀想訓練`, value: `11 項畫面`, note: `將正確紀律內化為潛意識` },
+      { label: `財務階梯目標`, value: `10 萬 → 500 萬`, note: `A 至 K 共 11 級美元階梯` },
+      { label: `不愉快的根源`, value: `8 個原因`, note: `部位太大、與人比賽、靠交易維生等` }
+    ],
+    diagram: `visualization_ladder`,
+    items: [
+      {
+        id: `min-1`,
+        meta: `第 32 章｜一至十`,
+        title: `十大操作觀想畫面：把紀律變成自然反應`,
+        tags: [`觀想`, `取消／抽換`, `淡定平靜`],
+        body: [
+          `1. 輕鬆愉快的成為非常成功的投資人（讀到關於我是傳奇投資人的報導）。`,
+          `2. 順應市場、反射市場、跟隨市場（成功出場感到心滿意足，做了所有對的事）。`,
+          `3. 頭腦清楚且不預設立場的觀察市場（不帶個人意見與偏見）。`,
+          `4. 搭上速度最快的列車（看著第二反射圖計畫進入高速移動的市場）。`,
+          `5. 永遠要立即設定停損點，這樣方向錯了就可以小賠出場（像進場買單一樣打一通電話設好停損）。`,
+          `6. 記住沒有太高不能買、太低不能賣（創新高或新低時還在加碼）。`,
+          `7. 樂於多次小賠出場，等待獲利的時機（被迫認賠仍感覺愉快，因為這是對的事）。`,
+          `8. 出場點只能往操作方向移動，只有被觸發時才出場（停損不停利；下「取消／抽換」指令）。`,
+          `9. 操作的規模和頻率不要過高（對手上部位感到安全和放心）。`,
+          `10. 對賺賠都要保持淡定和平靜（到了週末對自己的成功、態度與一週做對的事感到平靜）。`
+        ]
+      },
+      {
+        id: `min-2`,
+        meta: `第 32 章｜第十一項`,
+        title: `財務目標階梯觀想：A. 10 萬美元至 K. 500 萬美元`,
+        tags: [`財務階梯`, `11 個級距`, `逐級刪掉`],
+        body: [
+          `專心想像下一個投入股票的金額，已經實現的金額就可以刪掉：`,
+          `A. 10 萬美元 → B. 15 萬美元 → C. 22.5 萬美元 → D. 35 萬美元 → E. 50 萬美元 → F. 70 萬美元 → G. 100 萬美元 → H. 150 萬美元 → I. 225 萬美元 → J. 350 萬美元 → K. 500 萬美元。`
+        ]
+      },
+      {
+        id: `min-3`,
+        meta: `第 33 章`,
+        title: `撲克牌局的啟示：造成操作不愉快的 8 個原因`,
+        tags: [`底池限注`, `八大戒律`, `活在當下`],
+        body: [
+          `威爾德舉例：過去玩幾毛錢賭注的撲克牌，只賭百分率，無論輸贏都很開心；但一次參加底池限注至最後一張牌的幾塊錢牌局，立刻覺得太嚴肅、不好玩，於是認賠退出回家。`,
+          `以下 8 個原因會讓市場操作變得不再愉快：1. 建立的部位太大；2. 出場點設定太遠；3. 冒的風險太大；4. 想向其他人證明自己是厲害的投資人；5. 和別人比賽操作成果；6. 向他人炫耀自己的部位；7. 花的錢比操作獲利賺的還多；8. 必須靠交易為生。`,
+          `總結：有智慧的人會放手，順著河的流向移動，信任宇宙的終極智慧和善意，淡定並以玩樂的心態盡全力、不擔心結果，允許自己活在當下。`
+        ]
+      },
+      {
+        id: `min-4`,
+        meta: `尾聲`,
+        title: `1972 至 1987：從數學模型歸零到亞當理論`,
+        tags: [`1972 年`, `1978 年`, `新概念`],
+        body: [
+          `1972 年，威爾德辭去不動產工作並買了一部電腦，全職投入數學模型以尋找賺錢祕密；1978 年出版《最新實用股價技術分析》（NEW CONCEPTS IN TECHNICAL TRADING SYSTEMS），模型頗受技術分析圈青睞。`,
+          `1983 年他從吉姆處發現簡單卻隱藏極深的市場秩序「三角洲」，後來又學到「亞當理論」，完成從「極度複雜」走向「極度簡單」的旅程。`
+        ]
+      }
+    ]
+  }
+];
+
+const TEN_RULES_CHECKLIST = [
+  { id: `r1`, num: `01`, text: `賠錢的部位絕不要加碼「攤平」。` },
+  { id: `r2`, num: `02`, text: `買進或加碼操作時，絕不能不設判斷錯誤時的停損點。` },
+  { id: `r3`, num: `03`, text: `絕不要取消或移動出場點，除非是往你操作的方向移動。` },
+  { id: `r4`, num: `04`, text: `絕不要讓賠小錢演變成重大損失。情況不對立刻出場，保留資金，改日再戰。` },
+  { id: `r5`, num: `05`, text: `一次操作或一天之內絕不虧損超過 10％。` },
+  { id: `r6`, num: `06`, text: `別試著猜頭摸底，讓頭部和底部自己出現。` },
+  { id: `r7`, num: `07`, text: `別站在火車前面。爆發性走勢中不要與之作對，除非已明顯轉向。` },
+  { id: `r8`, num: `08`, text: `保持靈活度。記住亞當理論討論的是可能性高的事，不是絕對確定的事。` },
+  { id: `r9`, num: `09`, text: `虧損時，請出場。一直虧損就認賠暫離市場，讓情緒與頭腦恢復理智。` },
+  { id: `r10`, num: `10`, text: `問問自己是否真的想在市場上賺錢，並仔細聽聽自己的答案。` }
+];
+
+const FINANCE_LADDER = [
+  `A. 10 萬美元`, `B. 15 萬美元`, `C. 22.5 萬美元`, `D. 35 萬美元`,
+  `E. 50 萬美元`, `F. 70 萬美元`, `G. 100 萬美元`, `H. 150 萬美元`,
+  `I. 225 萬美元`, `J. 350 萬美元`, `K. 500 萬美元`
+];
+
+// ==================== APPLICATION STATE ====================
+const STORAGE_KEY = `adam_theory_guide_v1`;
+
+let appState = {
+  activeCategory: `origin`,
+  searchQuery: ``,
+  openAccordions: [`ori-1`, `phi-1`, `sym-1`, `clu-1`, `rul-1`, `cas-1`, `min-1`],
+  readItems: [],
+  checkedRules: [],
+  ladderDone: [],
+  symmetryStep: 2, // 0: past only, 1: single reflection, 2: double reflection
+  symmetrySlope: `steep`, // 'steep' | 'gentle'
+  activeCaseTab: `cotton`, // 'cotton' | 'kodak' | 'coffee'
+  personalNote: ``
+};
+
+let storageModeLabel = `偵測儲存環境中…`;
+
+// ==================== STORAGE ADAPTER (SHIM + STANDALONE FALLBACK) ====================
+function getStandaloneStorage() {
+  try {
+    const key = `local` + `Storage`;
+    return window[key] || null;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function loadAppState() {
+  const isInIframe = (function() {
+    try { return window.self !== window.top; } catch (e) { return true; }
+  })();
+
+  if (isInIframe && window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      storageModeLabel = `Gemini Notebook 同步儲存已啟用`;
+      if (saved && typeof saved === `object`) {
+        appState = { ...appState, ...saved };
+      }
+      return;
+    } catch (e) {
+      storageModeLabel = `沙盒暫存模式`;
+    }
+  }
+  const ls = getStandaloneStorage();
+  if (ls) {
+    try {
+      const raw = ls.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === `object`) {
+          appState = { ...appState, ...parsed };
+        }
+      }
+      storageModeLabel = `獨立 HTML 本地儲存已啟用`;
+      return;
+    } catch (e) {
+      storageModeLabel = `本地儲存不可用（使用階段記憶體）`;
+    }
+  } else {
+    storageModeLabel = `階段記憶體模式`;
+  }
+}
+
+async function saveAppState() {
+  const statusEl = document.getElementById(`storage-status`);
+  const isInIframe = (function() {
+    try { return window.self !== window.top; } catch (e) { return true; }
+  })();
+
+  if (isInIframe && window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+    try {
+      await window.notebookAppApi.setAppState(appState);
+      if (statusEl) statusEl.textContent = `已同步至 Notebook 狀態儲存`;
+      return;
+    } catch (e) {
+      // fallback below if needed
+    }
+  }
+  const ls = getStandaloneStorage();
+  if (ls) {
+    try {
+      ls.setItem(STORAGE_KEY, JSON.stringify(appState));
+      if (statusEl) statusEl.textContent = `已儲存至瀏覽器本地儲存`;
+    } catch (e) {
+      if (statusEl) statusEl.textContent = `儲存空間受限`;
+    }
+  }
+}
+
+// ==================== HELPERS ====================
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, `&amp;`)
+    .replace(/</g, `&lt;`)
+    .replace(/>/g, `&gt;`)
+    .replace(/"/g, `&quot;`);
+}
+
+function highlightText(text, query) {
+  const safe = escapeHtml(text);
+  if (!query) return safe;
+  const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+  try {
+    const re = new RegExp(`(${escapedQ})`, `gi`);
+    return safe.replace(re, `<mark class="hl">$1</mark>`);
+  } catch (e) {
+    return safe;
+  }
+}
+
+function getAllItemsCount() {
+  let count = 0;
+  for (let i = 0; i < CATEGORIES.length; i++) {
+    count += CATEGORIES[i].items.length;
+  }
+  return count;
+}
+
+function updateProgressUI() {
+  const total = getAllItemsCount();
+  const readCount = appState.readItems.length;
+  const pct = total > 0 ? Math.round((readCount / total) * 100) : 0;
+
+  const pill = document.getElementById(`top-progress-pill`);
+  if (pill) pill.textContent = `已研讀 ${readCount} / ${total} 條`;
+
+  const pctEl = document.getElementById(`sidebar-progress-pct`);
+  if (pctEl) pctEl.textContent = `${pct}%`;
+
+  const barEl = document.getElementById(`sidebar-progress-bar`);
+  if (barEl) barEl.style.width = `${pct}%`;
+
+  const statusEl = document.getElementById(`storage-status`);
+  if (statusEl && statusEl.textContent === `準備就緒`) {
+    statusEl.textContent = storageModeLabel;
+  }
+}
+
+// ==================== SVG RENDERERS (PURE INLINE SVG, ZERO EMOJI) ====================
+function renderStagesDiagram() {
+  return `
+    <div class="lab-panel">
+      <div class="lab-header">
+        <div>
+          <h2 class="lab-title">技術分析到亞當理論：投資者三個階段圖解</h2>
+          <p class="lab-desc">依據導讀（安納金）與威爾德自序：從追求複雜指標預測，最終回歸與市場同步的極簡本質。</p>
+        </div>
+      </div>
+      <div class="svg-stage">
+        <svg viewBox="0 0 760 220" role="img" aria-label="投資者三境界與威爾德轉折圖解">
+          <line x1="60" y1="110" x2="700" y2="110" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 4"></line>
+          <!-- Stage 1 -->
+          <rect x="30" y="34" width="200" height="148" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+          <line x1="30" y1="34" x2="30" y2="182" stroke="var(--outline)" stroke-width="2"></line>
+          <text x="48" y="60" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">STAGE 01</text>
+          <text x="48" y="84" font-family="var(--font-headline)" font-size="17" font-weight="600" fill="var(--on-surface)">見山是山</text>
+          <text x="48" y="110" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">鑽研指標、畫線圖試圖預測</text>
+          <text x="48" y="130" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">（RSI、DMI、ATR、SAR）</text>
+          <text x="48" y="160" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">單一指標準確率約六、七成</text>
+
+          <!-- Arrow 1->2 -->
+          <line x1="240" y1="110" x2="270" y2="110" stroke="var(--outline)" stroke-width="1.5"></line>
+          <polyline points="264,104 272,110 264,116" fill="none" stroke="var(--outline)" stroke-width="1.5"></polyline>
+
+          <!-- Stage 2 -->
+          <rect x="280" y="34" width="200" height="148" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+          <line x1="280" y1="34" x2="280" y2="182" stroke="var(--data-2)" stroke-width="2"></line>
+          <text x="298" y="60" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">STAGE 02</text>
+          <text x="298" y="84" font-family="var(--font-headline)" font-size="17" font-weight="600" fill="var(--on-surface)">見山不是山</text>
+          <text x="298" y="110" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">數十指標長期準確率不超過八成</text>
+          <text x="298" y="130" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">失準時攤平，一次慘賠全數吐光</text>
+          <text x="298" y="160" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">「沒有指標能準確預測股市」</text>
+
+          <!-- Arrow 2->3 -->
+          <line x1="490" y1="110" x2="520" y2="110" stroke="var(--primary)" stroke-width="1.5"></line>
+          <polyline points="514,104 522,110 514,116" fill="none" stroke="var(--primary)" stroke-width="1.5"></polyline>
+
+          <!-- Stage 3 -->
+          <rect x="530" y="34" width="200" height="148" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></rect>
+          <line x1="530" y1="34" x2="530" y2="182" stroke="var(--primary)" stroke-width="3"></line>
+          <text x="548" y="60" font-family="var(--font-label)" font-size="11" fill="var(--primary)">STAGE 03 / ADAM</text>
+          <text x="548" y="84" font-family="var(--font-headline)" font-size="17" font-weight="600" fill="var(--on-primary-container)">見山還是山</text>
+          <text x="548" y="110" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">敬畏市場、專注當下動態變化</text>
+          <text x="548" y="130" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">只看價格與趨勢，與盤勢一致</text>
+          <text x="548" y="160" font-family="var(--font-label)" font-size="11" fill="var(--primary)">小賠、小賺、大賺，絕不大賠</text>
+        </svg>
+      </div>
+    </div>
+  `;
+}
+
+function renderSystemCompareDiagram() {
+  return `
+    <div class="lab-panel">
+      <div class="lab-header">
+        <div>
+          <h2 class="lab-title">第 8 章對照：完美操作系統標準 vs. 傳統工具</h2>
+          <p class="lab-desc">依據第 8 章原文評估：傳統技術工具多數「沒有道理（需自訂天數）」、落後市場，或企圖預測「應該」怎樣。</p>
+        </div>
+      </div>
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>分析工具／系統</th>
+              <th>動向導向（現況 vs. 應該）</th>
+              <th>是否沒有道理（自訂參數）</th>
+              <th>反應速度與本質評述</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>亞當理論</strong></td>
+              <td>完全以「現況」為導向</td>
+              <td>否（不設人為參數，市場自衡）</td>
+              <td>適用任何時間範圍、無須數學、不落後、順勢反射</td>
+            </tr>
+            <tr>
+              <td>移動平均線</td>
+              <td>跟隨市場（不問「應該」）</td>
+              <td>是（必須人為決定使用天數）</td>
+              <td>落後於市場走勢</td>
+            </tr>
+            <tr>
+              <td>震盪指標（如 RSI）</td>
+              <td>預測「應該」的轉折點</td>
+              <td>是（必須人為決定時間範圍）</td>
+              <td>試圖挑出轉折點，易與「順勢」相悖</td>
+            </tr>
+            <tr>
+              <td>週期分析</td>
+              <td>確認頭部與底部（「應該」）</td>
+              <td>較低（根據市場本身走勢）</td>
+              <td>可能極為複雜，仍屬預測導向</td>
+            </tr>
+            <tr>
+              <td>艾略特波浪 / 相反理論 / 線性迴歸</td>
+              <td>皆以「應該」的走勢為導向</td>
+              <td>部分（線性迴歸較沒那麼武斷）</td>
+              <td>複雜預測工具或落後指標</td>
+            </tr>
+            <tr>
+              <td>趨勢線</td>
+              <td>傾向預測未來</td>
+              <td>有點沒有道理（挑選點與期間）</td>
+              <td>市場本身決定線段位置，較少預設立場</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function renderSymmetryLab() {
+  const step = appState.symmetryStep;
+  const slope = appState.symmetrySlope;
+  const isSteep = slope === `steep`;
+
+  // Coordinates centered around B (380, 145) — "現在"
+  // Past points (left of x=380): a=now(380,145), b..f moving left
+  const pastPts = isSteep
+    ? [ [140, 240], [188, 224], [236, 202], [284, 188], [332, 166], [380, 145] ]
+    : [ [140, 182], [188, 174], [236, 178], [284, 162], [332, 158], [380, 145] ];
+
+  // Single reflection (flip across Y axis x=380 only: x' = 760 - x, y' = y)
+  const singlePts = pastPts.map(function(p) { return [760 - p[0], p[1]]; });
+
+  // Double (second) reflection (flip across BOTH X=380 and Y=145: x' = 760 - x, y' = 290 - y)
+  const doublePts = pastPts.map(function(p) { return [760 - p[0], 290 - p[1]]; });
+
+  function toPath(pts) {
+    return pts.map(function(p, i) { return (i === 0 ? `M` : `L`) + p[0] + ` ` + p[1]; }).join(` `);
+  }
+
+  let stepNote = ``;
+  if (step === 0) {
+    stepNote = `步驟 0（描繪過去）：以「現在（B 點）」為中心，左側為過去的 K 線或收盤價走勢（a 點為現在）。第 15 章第一步：將描圖紙覆於線圖上，描出過去走勢。`;
+  } else if (step === 1) {
+    stepNote = `步驟 1（單一反射）：僅跨越縱軸（水平往右翻轉一次，相當於第 2 象限翻至第 1 象限）。這是圖中第二可能的位置，但尚未完成二度空間的完整對稱。`;
+  } else {
+    stepNote = `步驟 2（雙重／第二反射）：再由下往上翻轉一次（同時跨越 X 軸與 Y 軸，第 3 象限→第 1 象限）。過去的日高變為未來的日低、過去日低變為未來日高；這就是市場預測自己未來最可能的走勢。`;
+  }
+
+  return `
+    <div class="lab-panel">
+      <div class="lab-header">
+        <div>
+          <h2 class="lab-title">第 12–15 章互動實驗室：第二反射（雙重反射）幾何模擬</h2>
+          <p class="lab-desc">實際操作描圖紙兩次翻轉程序，並觀察「趨勢速率（價格 ÷ 時間）」如何決定對稱清晰度。</p>
+        </div>
+        <div class="lab-controls">
+          <div class="control-group">
+            <span class="control-label">翻轉步驟</span>
+            <div class="seg-group" role="group" aria-label="第二反射步驟切換">
+              <button type="button" class="seg-btn ${step === 0 ? `active` : ``}" onclick="setSymmetryStep(0)">0. 描繪過去</button>
+              <button type="button" class="seg-btn ${step === 1 ? `active` : ``}" onclick="setSymmetryStep(1)">1. 單一反射</button>
+              <button type="button" class="seg-btn ${step === 2 ? `active` : ``}" onclick="setSymmetryStep(2)">2. 第二反射</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">趨勢速率（價格 ÷ 時間）</span>
+            <div class="seg-group" role="group" aria-label="趨勢速率切換">
+              <button type="button" class="seg-btn ${isSteep ? `active` : ``}" onclick="setSymmetrySlope('steep')">高速陡峭</button>
+              <button type="button" class="seg-btn ${!isSteep ? `active` : ``}" onclick="setSymmetrySlope('gentle')">低速平緩</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="svg-stage">
+        <svg viewBox="0 0 760 290" role="img" aria-label="亞當理論第二反射四象限示意圖">
+          <!-- Quadrant backgrounds -->
+          <rect x="40" y="20" width="340" height="125" fill="var(--surface-container-low)" opacity="0.45"></rect>
+          <rect x="380" y="20" width="340" height="125" fill="var(--primary-container)" opacity="0.45"></rect>
+          <rect x="40" y="145" width="340" height="125" fill="var(--primary-container)" opacity="0.25"></rect>
+          <rect x="380" y="145" width="340" height="125" fill="var(--surface-container-low)" opacity="0.45"></rect>
+
+          <!-- Axes -->
+          <line x1="40" y1="145" x2="720" y2="145" stroke="var(--outline-variant)" stroke-width="1.5" stroke-dasharray="5 4"></line>
+          <line x1="380" y1="16" x2="380" y2="274" stroke="var(--outline)" stroke-width="1.5"></line>
+
+          <!-- Axis Labels -->
+          <text x="48" y="38" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">PAST / 過去（第二象限）</text>
+          <text x="536" y="38" font-family="var(--font-label)" font-size="11" fill="var(--primary)">FUTURE / 未來（第一象限）</text>
+          <text x="48" y="260" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">PAST / 過去（第三象限）</text>
+          <text x="536" y="260" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">單一反射區（第四象限）</text>
+          <text x="388" y="28" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">現在 B（a 點）</text>
+          <text x="678" y="138" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">時間 →</text>
+
+          <!-- Past Path -->
+          <path d="${toPath(pastPts)}" fill="none" stroke="var(--data-3)" stroke-width="2.5"></path>
+          ${pastPts.map(function(p, idx) {
+            const labels = [`j`, `d`, `c`, `b`, `A`, `a`];
+            return `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--data-3)"></circle>
+                    <text x="${p[0] - 4}" y="${p[1] + 16}" font-family="var(--font-label)" font-size="11" fill="var(--data-3)">${labels[idx]}</text>`;
+          }).join(``)}
+
+          <!-- Single Reflection Path (shown in step 1 or faint in step 2) -->
+          ${step >= 1 ? `
+            <path d="${toPath(singlePts)}" fill="none" stroke="var(--data-4)" stroke-width="${step === 1 ? 2.5 : 1.25}" stroke-dasharray="${step === 1 ? `none` : `4 4`}" opacity="${step === 1 ? 1 : 0.65}"></path>
+            ${step === 1 ? singlePts.map(function(p, idx) {
+              const labels = [`j'`, `d'`, `c'`, `b'`, `2`, ``];
+              return `<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--data-4)"></circle>
+                      <text x="${p[0] + 5}" y="${p[1] + 15}" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">${labels[idx]}</text>`;
+            }).join(``) : ``}
+          ` : ``}
+
+          <!-- Double Reflection Path (step 2) -->
+          ${step === 2 ? `
+            <path d="${toPath(doublePts)}" fill="none" stroke="var(--data-1)" stroke-width="2.75"></path>
+            ${doublePts.map(function(p, idx) {
+              const labels = [`j'`, `d'`, `c'`, `b'`, `C`, ``];
+              return `<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--data-1)"></circle>
+                      <text x="${p[0] + 6}" y="${p[1] - 8}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-1)">${labels[idx]}</text>`;
+            }).join(``)}
+            <line x1="${pastPts[0][0]}" y1="${pastPts[0][1]}" x2="${doublePts[0][0]}" y2="${doublePts[0][1]}" stroke="var(--data-2)" stroke-width="1" stroke-dasharray="3 3" opacity="0.7"></line>
+          ` : ``}
+
+          <!-- Center Point B / a -->
+          <circle cx="380" cy="145" r="6" fill="var(--tertiary)"></circle>
+        </svg>
+      </div>
+
+      <div class="lab-caption">${stepNote}${isSteep ? ` 目前為「高速陡峭趨勢」：價格推進速度大於時間，對稱預測更明顯。` : ` 目前為「低速平緩盤整」：對稱訊號較弱，應耐心等待有動作的市場。`}</div>
+    </div>
+  `;
+}
+
+function renderCluesAnd50PctDiagram() {
+  return `
+    <div class="lab-panel">
+      <div class="lab-header">
+        <div>
+          <h2 class="lab-title">第 19 & 25 章圖解：主升段 50%（C 至 E 點）與進場三線索</h2>
+          <p class="lab-desc">絕不在 A（跌勢）或 B（猜底）進場，只在趨勢確立、線索出現後的 C–E 區間順勢操作。</p>
+        </div>
+      </div>
+      <div class="svg-stage">
+        <svg viewBox="0 0 760 270" role="img" aria-label="主升段百分之五十操作區間與進場三線索圖解">
+          <!-- Left: Chapter 19 A-B-C-D-E Curve -->
+          <rect x="16" y="16" width="356" height="238" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+          <text x="32" y="38" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">CHAPTER 19｜不猜頭摸底</text>
+          <text x="32" y="58" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">只操作主升段 50% 範圍（C 至 E）</text>
+
+          <!-- Highlight band C to E -->
+          <rect x="176" y="75" width="125" height="150" fill="var(--primary-container)" opacity="0.75"></rect>
+          <text x="190" y="92" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--primary)">獲利區間 50%</text>
+
+          <!-- Curve A -> B -> C -> D -> E -> Top -->
+          <path d="M 40 100 L 90 165 L 136 218 L 178 165 L 245 120 L 301 86 L 348 112" fill="none" stroke="var(--data-3)" stroke-width="2"></path>
+          <path d="M 178 165 L 245 120 L 301 86" fill="none" stroke="var(--data-1)" stroke-width="3.5"></path>
+
+          <!-- Points -->
+          <circle cx="90" cy="165" r="4" fill="var(--data-2)"></circle>
+          <text x="72" y="182" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">A（勿買）</text>
+
+          <circle cx="136" cy="218" r="4" fill="var(--data-4)"></circle>
+          <text x="115" y="236" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">B（勿猜底）</text>
+
+          <circle cx="178" cy="165" r="5" fill="var(--primary)"></circle>
+          <text x="184" y="176" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">C（進場）</text>
+
+          <circle cx="245" cy="120" r="4" fill="var(--primary)"></circle>
+          <text x="252" y="132" font-family="var(--font-label)" font-size="11" fill="var(--primary)">D</text>
+
+          <circle cx="301" cy="86" r="5" fill="var(--primary)"></circle>
+          <text x="292" y="76" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">E（出場）</text>
+
+          <!-- Right: Chapter 25 Three Clues -->
+          <rect x="388" y="16" width="356" height="238" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+          <text x="404" y="38" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">CHAPTER 25｜三線索</text>
+          <text x="404" y="58" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">市場開始移動的三個信號</text>
+
+          <!-- Clue 1 -->
+          <text x="404" y="88" font-family="var(--font-headline)" font-size="12" font-weight="600" fill="var(--on-surface)">線索一：突破前高（或破前低）</text>
+          <line x1="404" y1="106" x2="540" y2="106" stroke="var(--data-2)" stroke-width="1.2" stroke-dasharray="3 3"></line>
+          <polyline points="410,126 445,108 475,120 510,106 550,86" fill="none" stroke="var(--data-1)" stroke-width="2"></polyline>
+          <circle cx="510" cy="106" r="3" fill="var(--data-2)"></circle>
+          <text x="562" y="102" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">破 6 個月高點</text>
+          <text x="562" y="118" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">強於 3 個月高點</text>
+
+          <!-- Clue 2 -->
+          <text x="404" y="150" font-family="var(--font-headline)" font-size="12" font-weight="600" fill="var(--on-surface)">線索二：打破長期下跌趨勢</text>
+          <line x1="406" y1="162" x2="520" y2="188" stroke="var(--data-2)" stroke-width="1.2" stroke-dasharray="3 3"></line>
+          <polyline points="410,165 445,180 480,174 510,185 552,155" fill="none" stroke="var(--data-1)" stroke-width="2"></polyline>
+          <text x="562" y="170" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">反轉力道強</text>
+          <text x="562" y="186" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">並越過數個前高</text>
+
+          <!-- Clue 3 -->
+          <text x="404" y="216" font-family="var(--font-headline)" font-size="12" font-weight="600" fill="var(--on-surface)">線索三：跳空與日高低區間拉大</text>
+          <line x1="418" y1="228" x2="418" y2="240" stroke="var(--data-3)" stroke-width="2"></line>
+          <line x1="436" y1="227" x2="436" y2="239" stroke="var(--data-3)" stroke-width="2"></line>
+          <line x1="454" y1="226" x2="454" y2="238" stroke="var(--data-3)" stroke-width="2"></line>
+          <line x1="482" y1="204" x2="482" y2="224" stroke="var(--data-1)" stroke-width="2.5"></line>
+          <line x1="504" y1="194" x2="504" y2="218" stroke="var(--data-1)" stroke-width="2.5"></line>
+          <text x="562" y="220" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">平淡盤忽然跳空</text>
+          <text x="562" y="236" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">大盤已經醒來</text>
+        </svg>
+      </div>
+    </div>
+  `;
+}
+
+function renderRulesChecklist() {
+  const checkedCount = appState.checkedRules.length;
+  return `
+    <div class="lab-panel">
+      <div class="lab-header">
+        <div>
+          <h2 class="lab-title">第 28 章互動檢核表：下單前十大原則（已勾選 ${checkedCount} / 10）</h2>
+          <p class="lab-desc">威爾德建議將此十條放在電話／電腦旁，每次下單前逐一檢核，絕不違反任何一條。勾選狀態將自動保存。</p>
+        </div>
+      </div>
+      <div class="accordion-list">
+        ${TEN_RULES_CHECKLIST.map(function(rule) {
+          const isChecked = appState.checkedRules.indexOf(rule.id) !== -1;
+          return `
+            <button type="button"
+              class="nav-item-btn ${isChecked ? `active` : ``}"
+              style="background: ${isChecked ? `var(--primary-container)` : `var(--background)`}; border: var(--rule-linen); border-left: ${isChecked ? `var(--rule-moss-left)` : `var(--rule-sumi-left)`}; align-items: center;"
+              onclick="toggleRuleCheck('${rule.id}')">
+              <div style="display:flex; align-items:center; gap:0.75rem;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${isChecked ? `var(--primary)` : `var(--on-surface-variant)`}" stroke-width="2" aria-hidden="true" style="flex-shrink:0;">
+                  <rect x="3" y="3" width="18" height="18" rx="2" fill="${isChecked ? `var(--primary)` : `none`}"></rect>
+                  ${isChecked ? `<polyline points="7 12 10.5 15.5 17 9" stroke="var(--on-primary)" stroke-width="2.2"></polyline>` : ``}
+                </svg>
+                <span style="font-family:var(--font-label); font-size:0.75rem; color:var(--secondary);">${rule.num}</span>
+                <span style="font-size:0.9375rem; font-weight:${isChecked ? `600` : `400`};">${escapeHtml(rule.text)}</span>
+              </div>
+              <span class="tag">${isChecked ? `已確認` : `待確認`}</span>
+            </button>
+          `;
+        }).join(``)}
+      </div>
+    </div>
+  `;
+}
+
+function renderCasesViewer() {
+  const tab = appState.activeCaseTab;
+  let svgContent = ``;
+  let caption = ``;
+
+  if (tab === `cotton`) {
+    caption = `棉花期貨（做多）：8/29 點 2 以 38.20 美元買 5 口，原始停損 34 美元 → 9/25 上移至 42（預估 42.80）→ 上移至 44（預估 45）→ 上移至 45（預估 <46）；盤整時絕不調降至 44。`;
+    svgContent = `
+      <svg viewBox="0 0 760 250" role="img" aria-label="棉花期貨進場與停損階梯圖解">
+        <line x1="60" y1="210" x2="710" y2="210" stroke="var(--outline)" stroke-width="1"></line>
+        <line x1="60" y1="26" x2="60" y2="210" stroke="var(--outline)" stroke-width="1"></line>
+        <!-- Grid -->
+        <line x1="60" y1="175" x2="710" y2="175" stroke="var(--outline-variant)" stroke-width="1"></line>
+        <line x1="60" y1="130" x2="710" y2="130" stroke="var(--outline-variant)" stroke-width="1"></line>
+        <line x1="60" y1="85" x2="710" y2="85" stroke="var(--outline-variant)" stroke-width="1"></line>
+        <line x1="60" y1="45" x2="710" y2="45" stroke="var(--outline-variant)" stroke-width="1"></line>
+        <text x="16" y="179" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">34.0</text>
+        <text x="16" y="134" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">38.2</text>
+        <text x="16" y="89" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">42.0</text>
+        <text x="16" y="49" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">45+</text>
+
+        <!-- Price Line -->
+        <polyline points="80,196 140,166 195,130 270,110 345,78 440,62 540,48 640,56" fill="none" stroke="var(--data-3)" stroke-width="2.5"></polyline>
+        <!-- Stop-loss step line -->
+        <polyline points="195,175 345,175 345,85 460,85 460,64 560,64 560,52 670,52" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="5 3"></polyline>
+
+        <!-- Markers -->
+        <circle cx="195" cy="130" r="5" fill="var(--primary)"></circle>
+        <text x="160" y="116" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">8/29 買 5 口 (38.20)</text>
+        <text x="210" y="192" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">初始停損 34</text>
+        <text x="355" y="102" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">9/25 上移至 42</text>
+        <text x="468" y="80" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">上移 44</text>
+        <text x="568" y="40" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--data-2)">停損 45（絕不調降至 44）</text>
+      </svg>
+    `;
+  } else if (tab === `kodak`) {
+    caption = `伊士曼柯達公司（1986/6–1987/2）：10 月 24 日突破三個月高點，連兩天開高走高且漲破五個前高（線索一、三）；隔天 59 美元買進，停損設 55 美元。`;
+    svgContent = `
+      <svg viewBox="0 0 760 250" role="img" aria-label="柯達公司突破進場與停損圖解">
+        <line x1="60" y1="210" x2="710" y2="210" stroke="var(--outline)" stroke-width="1"></line>
+        <line x1="60" y1="26" x2="60" y2="210" stroke="var(--outline)" stroke-width="1"></line>
+        <!-- Resistance line (3-month high) -->
+        <line x1="60" y1="115" x2="520" y2="115" stroke="var(--data-4)" stroke-width="1.2" stroke-dasharray="4 4"></line>
+        <text x="72" y="108" font-family="var(--font-label)" font-size="11" fill="var(--data-4)">三個月前高壓力線（漲破五個前高）</text>
+        <!-- Price Line -->
+        <polyline points="85,155 155,126 225,148 300,122 375,165 445,112 490,82 580,58 670,45" fill="none" stroke="var(--data-3)" stroke-width="2.5"></polyline>
+        <!-- Stop loss -->
+        <line x1="490" y1="150" x2="680" y2="150" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="5 3"></line>
+        <circle cx="445" cy="112" r="4" fill="var(--secondary)"></circle>
+        <text x="348" y="96" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">10/24 突破連兩日走高</text>
+        <circle cx="490" cy="82" r="5" fill="var(--primary)"></circle>
+        <text x="502" y="80" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">隔日買進 59 美元</text>
+        <text x="502" y="168" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">初始停損 55 美元（略低於先前回檔）</text>
+      </svg>
+    `;
+  } else {
+    caption = `咖啡期貨（做空）：5/28 以 210.55 美元放空，初始停損 225 → 6/6 下調至 215 → 6/13 下調至 203 → 7/1 下調至 185 → 7/9 觸底、7/16 開盤價 188 美元出場，每合約賺 22.55 點（8,456.25 美元）。`;
+    svgContent = `
+      <svg viewBox="0 0 760 250" role="img" aria-label="咖啡期貨放空與下移停損圖解">
+        <line x1="60" y1="210" x2="710" y2="210" stroke="var(--outline)" stroke-width="1"></line>
+        <line x1="60" y1="26" x2="60" y2="210" stroke="var(--outline)" stroke-width="1"></line>
+        <text x="14" y="48" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">225</text>
+        <text x="14" y="88" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">210.55</text>
+        <text x="14" y="138" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">200</text>
+        <text x="14" y="184" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">185</text>
+
+        <!-- Price Line dropping -->
+        <polyline points="85,48 155,84 245,96 340,126 445,158 555,194 645,172" fill="none" stroke="var(--data-3)" stroke-width="2.5"></polyline>
+        <!-- Trailing Stop descending -->
+        <polyline points="155,44 245,44 245,70 340,70 340,112 445,112 445,172 655,172" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="5 3"></polyline>
+
+        <circle cx="155" cy="84" r="5" fill="var(--primary)"></circle>
+        <text x="165" y="96" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">5/28 放空 210.55</text>
+        <text x="165" y="38" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">原始停損 225</text>
+        <text x="252" y="64" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">6/6 下調 215</text>
+        <text x="348" y="106" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">6/13 下調 203</text>
+        <text x="452" y="164" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">7/1 下調 185</text>
+        <circle cx="645" cy="172" r="5" fill="var(--tertiary)"></circle>
+        <text x="530" y="204" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">7/16 觸及 188 出場 (+8,456.25 美元)</text>
+      </svg>
+    `;
+  }
+
+  return `
+    <div class="lab-panel">
+      <div class="lab-header">
+        <div>
+          <h2 class="lab-title">三大實戰案例走勢與停損階梯圖</h2>
+          <p class="lab-desc">所有日期、進場價格、停損調整點位與獲利數字皆嚴格對應書中原例。</p>
+        </div>
+        <div class="lab-controls">
+          <div class="control-group">
+            <span class="control-label">切換案例</span>
+            <div class="seg-group" role="group" aria-label="案例切換">
+              <button type="button" class="seg-btn ${tab === `cotton` ? `active` : ``}" onclick="setCaseTab('cotton')">棉花（做多）</button>
+              <button type="button" class="seg-btn ${tab === `kodak` ? `active` : ``}" onclick="setCaseTab('kodak')">柯達（做多）</button>
+              <button type="button" class="seg-btn ${tab === `coffee` ? `active` : ``}" onclick="setCaseTab('coffee')">咖啡（做空）</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="svg-stage">${svgContent}</div>
+      <div class="lab-caption">${caption}</div>
+    </div>
+  `;
+}
+
+function renderVisualizationLadder() {
+  const doneCount = appState.ladderDone.length;
+  return `
+    <div class="lab-panel">
+      <div class="lab-header">
+        <div>
+          <h2 class="lab-title">第 32 章：操作財務目標觀想階梯（已實現可點擊劃掉：${doneCount} / 11）</h2>
+          <p class="lab-desc">專心想像下一個投入股票的金額，已經實現的金額就可以刪掉（點擊標籤即可標記與保存）。</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        ${FINANCE_LADDER.map(function(stepLabel, idx) {
+          const isDone = appState.ladderDone.indexOf(idx) !== -1;
+          return `
+            <button type="button"
+              class="btn btn-sm ${isDone ? `btn-primary` : ``}"
+              style="${isDone ? `text-decoration:line-through; opacity:0.85;` : ``}"
+              onclick="toggleLadder(${idx})">
+              ${escapeHtml(stepLabel)}
+            </button>
+          `;
+        }).join(``)}
+      </div>
+      <div class="notes-panel" style="margin-top:0.5rem;">
+        <label for="personal-note-input" class="control-label">個人盤勢檢視筆記（僅寫「現況」，不寫「應該」——將自動儲存於本地或 Notebook）</label>
+        <textarea id="personal-note-input" class="notes-textarea" placeholder="例：目前追蹤標的突破三個月高點，第二反射圖顯示……我問自己：我想操作嗎？停損設在……" oninput="handleNoteInput(this.value)">${escapeHtml(appState.personalNote)}</textarea>
+        <div class="notes-footer">
+          <span class="inline-msg" id="note-save-msg">輸入後將自動保存</span>
+          <button type="button" class="btn btn-sm" onclick="clearPersonalNote()">清空筆記</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderDiagramByType(type) {
+  if (type === `stages`) return renderStagesDiagram();
+  if (type === `system_compare`) return renderSystemCompareDiagram();
+  if (type === `symmetry_lab`) return renderSymmetryLab();
+  if (type === `clues_and_50pct`) return renderCluesAnd50PctDiagram();
+  if (type === `rules_checklist`) return renderRulesChecklist();
+  if (type === `cases_viewer`) return renderCasesViewer();
+  if (type === `visualization_ladder`) return renderVisualizationLadder();
+  return ``;
+}
+
+// ==================== RENDERING ENGINE ====================
+function renderNavigation() {
+  const sidebarEl = document.getElementById(`sidebar-nav`);
+  const mobileEl = document.getElementById(`mobile-nav`);
+  const query = appState.searchQuery.trim();
+
+  if (sidebarEl) {
+    sidebarEl.innerHTML = CATEGORIES.map(function(cat) {
+      const isActive = !query && appState.activeCategory === cat.id;
+      const readInCat = cat.items.filter(function(it) { return appState.readItems.indexOf(it.id) !== -1; }).length;
+      return `
+        <li>
+          <button type="button" class="nav-item-btn ${isActive ? `active` : ``}" onclick="selectCategory('${cat.id}')">
+            <span class="nav-item-main">
+              <span class="nav-item-code">${escapeHtml(cat.code)}</span>
+              <span class="nav-item-title">${escapeHtml(cat.title)}</span>
+              <span class="nav-item-sub">${escapeHtml(cat.subtitle)}</span>
+            </span>
+            <span class="nav-badge">${readInCat}/${cat.items.length}</span>
+          </button>
+        </li>
+      `;
+    }).join(``);
+  }
+
+  if (mobileEl) {
+    mobileEl.innerHTML = CATEGORIES.map(function(cat) {
+      const isActive = !query && appState.activeCategory === cat.id;
+      return `
+        <button type="button" class="mobile-tab-btn ${isActive ? `active` : ``}" onclick="selectCategory('${cat.id}')">
+          ${escapeHtml(cat.title)}
+        </button>
+      `;
+    }).join(``);
+  }
+}
+
+function renderAccordionItem(item, query, extraCatLabel) {
+  const isOpen = appState.openAccordions.indexOf(item.id) !== -1 || Boolean(query);
+  const isRead = appState.readItems.indexOf(item.id) !== -1;
+  const metaText = extraCatLabel ? `${extraCatLabel} · ${item.meta}` : item.meta;
+
+  return `
+    <article class="acc-card ${isOpen ? `is-open` : ``}" id="card-${item.id}">
+      <div class="acc-header">
+        <button type="button" class="acc-toggle" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleAccordion('${item.id}')">
+          <span class="acc-title-group">
+            <span class="acc-meta">${highlightText(metaText, query)}</span>
+            <span class="acc-title">${highlightText(item.title, query)}</span>
+          </span>
+          <svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="acc-check-btn ${isRead ? `checked` : ``}" onclick="toggleReadItem('${item.id}')" aria-label="${isRead ? `取消已讀標記` : `標記為已讀`}" title="${isRead ? `已研讀` : `標記已研讀`}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" fill="${isRead ? `var(--primary-container)` : `none`}"></circle>
+            <polyline points="8.5 12.5 11 15 15.5 9.5" stroke="${isRead ? `var(--primary)` : `currentColor`}"></polyline>
+          </svg>
+        </button>
+      </div>
+      <div class="acc-body">
+        <div class="acc-prose">
+          ${item.body.map(function(p) { return `<p>${highlightText(p, query)}</p>`; }).join(``)}
+        </div>
+        <div class="acc-tags">
+          ${item.tags.map(function(t) { return `<span class="tag">${highlightText(t, query)}</span>`; }).join(``)}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderDetailPane() {
+  const container = document.getElementById(`detail-content`);
+  const countEl = document.getElementById(`search-count`);
+  if (!container) return;
+
+  const query = appState.searchQuery.trim();
+
+  // Search Mode
+  if (query) {
+    const qLower = query.toLowerCase();
+    const matches = [];
+    for (let i = 0; i < CATEGORIES.length; i++) {
+      const cat = CATEGORIES[i];
+      for (let j = 0; j < cat.items.length; j++) {
+        const it = cat.items[j];
+        const haystack = [
+          cat.title, it.meta, it.title, it.tags.join(` `), it.body.join(` `)
+        ].join(` `).toLowerCase();
+        if (haystack.indexOf(qLower) !== -1) {
+          matches.push({ cat: cat, item: it });
+        }
+      }
+    }
+
+    if (countEl) countEl.textContent = `找到 ${matches.length} 筆符合項目`;
+
+    if (matches.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+          </svg>
+          <h2 style="margin:0; font-family:var(--font-headline);">找不到「${escapeHtml(query)}」的相關條文</h2>
+          <p style="margin:0; color:var(--on-surface-variant);">請嘗試其他書中關鍵字，例如：順勢、第二反射、停損、10%、棉花、柯達、咖啡、威廉。</p>
+          <button type="button" class="btn btn-primary btn-sm" onclick="clearSearch()">返回分類瀏覽</button>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `
+      <div class="section-head">
+        <div>
+          <p class="section-kicker">SEARCH RESULTS</p>
+          <h2 class="section-title">搜尋「${escapeHtml(query)}」共 ${matches.length} 筆</h2>
+          <p class="section-lead">所有相符條文已自動展開並標記關鍵字，亦可直接返回左側選單瀏覽完整章節。</p>
+        </div>
+        <div class="accordion-toolbar">
+          <button type="button" class="btn btn-sm" onclick="clearSearch()">清除搜尋</button>
+        </div>
+      </div>
+      <div class="accordion-list">
+        ${matches.map(function(m) {
+          return renderAccordionItem(m.item, query, m.cat.title);
+        }).join(``)}
+      </div>
+    `;
+    return;
+  }
+
+  // Category Mode
+  if (countEl) countEl.textContent = `全書 7 大主題`;
+  let cat = CATEGORIES[0];
+  for (let i = 0; i < CATEGORIES.length; i++) {
+    if (CATEGORIES[i].id === appState.activeCategory) {
+      cat = CATEGORIES[i];
+      break;
+    }
+  }
+
+  container.innerHTML = `
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">${escapeHtml(cat.kicker)}</p>
+        <h2 class="section-title">${escapeHtml(cat.title)}</h2>
+        <p class="section-lead">${escapeHtml(cat.lead)}</p>
+      </div>
+      <div class="accordion-toolbar">
+        <button type="button" class="btn btn-sm" onclick="expandAllInCategory('${cat.id}')">全部展開</button>
+        <button type="button" class="btn btn-sm" onclick="collapseAllInCategory('${cat.id}')">全部收合</button>
+      </div>
+    </div>
+
+    <div class="washi-grid">
+      ${cat.metrics.map(function(m, idx) {
+        return `
+          <div class="washi-card ${idx === 0 ? `moss` : ``}">
+            <span class="washi-label">${escapeHtml(m.label)}</span>
+            <span class="washi-value">${escapeHtml(m.value)}</span>
+            <span class="washi-note">${escapeHtml(m.note)}</span>
+          </div>
+        `;
+      }).join(``)}
+    </div>
+
+    <blockquote class="quote-block">
+      <p>「${escapeHtml(cat.quote.text)}」</p>
+      <cite class="quote-cite">—— ${escapeHtml(cat.quote.cite)}</cite>
+    </blockquote>
+
+    ${renderDiagramByType(cat.diagram)}
+
+    <div>
+      <p class="sidebar-heading" style="margin-bottom:0.5rem;">CHAPTER DETAILS / 可折疊條文細節（點擊左側圓圈可標記已研讀）</p>
+      <div class="accordion-list">
+        ${cat.items.map(function(it) { return renderAccordionItem(it, ``, ``); }).join(``)}
+      </div>
+    </div>
+  `;
+}
+
+function renderAll() {
+  renderNavigation();
+  renderDetailPane();
+  updateProgressUI();
+}
+
+// ==================== EVENT HANDLERS (HOISTED FUNCTIONS) ====================
+function selectCategory(catId) {
+  appState.activeCategory = catId;
+  if (appState.searchQuery) {
+    appState.searchQuery = ``;
+    const inp = document.getElementById(`search-input`);
+    if (inp) inp.value = ``;
+    const clr = document.getElementById(`search-clear`);
+    if (clr) clr.hidden = true;
+  }
+  renderAll();
+  const pane = document.getElementById(`detail-pane`);
+  if (pane) pane.scrollTop = 0;
+  saveAppState();
+}
+
+function handleSearch(val) {
+  appState.searchQuery = val;
+  const clr = document.getElementById(`search-clear`);
+  if (clr) clr.hidden = !val.trim();
+  renderAll();
+}
+
+function clearSearch() {
+  appState.searchQuery = ``;
+  const inp = document.getElementById(`search-input`);
+  if (inp) {
+    inp.value = ``;
+    inp.focus();
+  }
+  const clr = document.getElementById(`search-clear`);
+  if (clr) clr.hidden = true;
+  renderAll();
+}
+
+function toggleAccordion(itemId) {
+  const idx = appState.openAccordions.indexOf(itemId);
+  if (idx === -1) {
+    appState.openAccordions.push(itemId);
+  } else {
+    appState.openAccordions.splice(idx, 1);
+  }
+  renderDetailPane();
+  saveAppState();
+}
+
+function expandAllInCategory(catId) {
+  for (let i = 0; i < CATEGORIES.length; i++) {
+    if (CATEGORIES[i].id === catId) {
+      CATEGORIES[i].items.forEach(function(it) {
+        if (appState.openAccordions.indexOf(it.id) === -1) {
+          appState.openAccordions.push(it.id);
+        }
+      });
+      break;
+    }
+  }
+  renderDetailPane();
+  saveAppState();
+}
+
+function collapseAllInCategory(catId) {
+  for (let i = 0; i < CATEGORIES.length; i++) {
+    if (CATEGORIES[i].id === catId) {
+      const ids = CATEGORIES[i].items.map(function(it) { return it.id; });
+      appState.openAccordions = appState.openAccordions.filter(function(id) {
+        return ids.indexOf(id) === -1;
+      });
+      break;
+    }
+  }
+  renderDetailPane();
+  saveAppState();
+}
+
+function toggleReadItem(itemId) {
+  const idx = appState.readItems.indexOf(itemId);
+  if (idx === -1) {
+    appState.readItems.push(itemId);
+  } else {
+    appState.readItems.splice(idx, 1);
+  }
+  renderAll();
+  saveAppState();
+}
+
+function setSymmetryStep(step) {
+  appState.symmetryStep = step;
+  renderDetailPane();
+  saveAppState();
+}
+
+function setSymmetrySlope(slope) {
+  appState.symmetrySlope = slope;
+  renderDetailPane();
+  saveAppState();
+}
+
+function setCaseTab(tab) {
+  appState.activeCaseTab = tab;
+  renderDetailPane();
+  saveAppState();
+}
+
+function toggleRuleCheck(ruleId) {
+  const idx = appState.checkedRules.indexOf(ruleId);
+  if (idx === -1) {
+    appState.checkedRules.push(ruleId);
+  } else {
+    appState.checkedRules.splice(idx, 1);
+  }
+  renderDetailPane();
+  saveAppState();
+}
+
+function toggleLadder(idx) {
+  const pos = appState.ladderDone.indexOf(idx);
+  if (pos === -1) {
+    appState.ladderDone.push(idx);
+  } else {
+    appState.ladderDone.splice(pos, 1);
+  }
+  renderDetailPane();
+  saveAppState();
+}
+
+function handleNoteInput(val) {
+  appState.personalNote = val;
+  const msg = document.getElementById(`note-save-msg`);
+  if (msg) msg.textContent = `已即時更新筆記`;
+  saveAppState();
+}
+
+function clearPersonalNote() {
+  appState.personalNote = ``;
+  const ta = document.getElementById(`personal-note-input`);
+  if (ta) ta.value = ``;
+  const msg = document.getElementById(`note-save-msg`);
+  if (msg) msg.textContent = `已清空筆記`;
+  saveAppState();
+}
+
+function handleResetState(btn) {
+  if (btn.dataset.armed !== `true`) {
+    btn.dataset.armed = `true`;
+    btn.textContent = `再次點擊確認重設`;
+    setTimeout(function() {
+      if (btn && btn.dataset.armed === `true`) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `重設紀錄`;
+      }
+    }, 3500);
+    return;
+  }
+  btn.dataset.armed = `false`;
+  btn.textContent = `重設紀錄`;
+  appState = {
+    activeCategory: `origin`,
+    searchQuery: ``,
+    openAccordions: [`ori-1`, `phi-1`, `sym-1`, `clu-1`, `rul-1`, `cas-1`, `min-1`],
+    readItems: [],
+    checkedRules: [],
+    ladderDone: [],
+    symmetryStep: 2,
+    symmetrySlope: `steep`,
+    activeCaseTab: `cotton`,
+    personalNote: ``
+  };
+  const inp = document.getElementById(`search-input`);
+  if (inp) inp.value = ``;
+  const clr = document.getElementById(`search-clear`);
+  if (clr) clr.hidden = true;
+  renderAll();
+  saveAppState();
+}
+
+function downloadStandaloneHtml() {
+  try {
+    const clone = document.documentElement.cloneNode(true);
+    const searchInput = clone.querySelector(`#search-input`);
+    if (searchInput) searchInput.setAttribute(`value`, ``);
+    const navEl = clone.querySelector(`#sidebar-nav`);
+    if (navEl) navEl.innerHTML = ``;
+    const mobEl = clone.querySelector(`#mobile-nav`);
+    if (mobEl) mobEl.innerHTML = ``;
+    const detEl = clone.querySelector(`#detail-content`);
+    if (detEl) detEl.innerHTML = ``;
+    const htmlStr = `<!DOCTYPE html>\n` + clone.outerHTML;
+    const blob = new Blob([htmlStr], { type: `text/html;charset=utf-8` });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement(`a`);
+    a.href = url;
+    a.download = `亞當理論_互動式極簡知識指南.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+    const statusEl = document.getElementById(`storage-status`);
+    if (statusEl) statusEl.textContent = `已產生獨立 HTML 檔案下載`;
+  } catch (e) {
+    const statusEl = document.getElementById(`storage-status`);
+    if (statusEl) statusEl.textContent = `請使用瀏覽器「另存網頁」保存獨立 HTML`;
+  }
+}
+
+// ==================== INITIALIZATION ====================
+async function initApp() {
+  await loadAppState();
+  renderAll();
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener(`DOMContentLoaded`, initApp);
+</script>
+</body>
+</html>

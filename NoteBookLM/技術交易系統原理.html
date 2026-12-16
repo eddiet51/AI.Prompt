@@ -1,0 +1,3127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>技術交易系統原理｜威爾斯．威爾德互動式系統索引</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln base adapted with user-requested #FAF8F2 warm off-white & muted ink green */
+      --background: #FAF8F2;
+      --surface-container-low: #F3EFE6;
+      --surface-container: #EAE4D7;
+      --surface-container-high: #E1D9C8;
+      --surface-card: #FDFCF8;
+
+      /* Ink */
+      --on-surface: #22211E;
+      --on-surface-variant: #5D5950;
+
+      /* Rules */
+      --outline: #22211E;
+      --outline-variant: #DDD6C7;
+
+      /* Accents: low-saturation ink green primary + cinnabar seal tertiary */
+      --primary: #3B5243;
+      --on-primary: #FAF8F2;
+      --primary-container: #E5ECE6;
+      --on-primary-container: #283A2F;
+      --secondary: #4E6354;
+      --tertiary: #9E3B2B;
+      --error: #9E2A22;
+      --on-error: #FAF8F2;
+
+      /* Data series */
+      --data-1: #3B5243;
+      --data-2: #9E3B2B;
+      --data-3: #22211E;
+      --data-4: #8A6F48;
+      --data-context: #C8C0B0;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* Shared tokens */
+      --positive: #3B5243;
+      --warning: #8A6F48;
+      --focus: #3B5243;
+
+      /* Dashboard / Explorer tight type scale */
+      --display-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.875rem);
+      --headline-size: clamp(1.125rem, 1rem + 0.45vw, 1.375rem);
+      --subhead-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.0625rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 0.975rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* App Shell: 100vh non-scrolling outer frame on desktop */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100%;
+      background: var(--background);
+      overflow: hidden;
+    }
+
+    /* Header (position: static required by base reset) */
+    header.app-header {
+      position: static !important;
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: minmax(0, auto) minmax(240px, 420px) auto;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--background);
+      border-bottom: var(--rule-linen);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      margin: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Search box */
+    .search-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+
+    .search-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input-box:focus-within {
+      border-color: var(--primary);
+      background: var(--surface-card);
+    }
+
+    .search-icon {
+      flex-shrink: 0;
+      margin-left: var(--space-sm);
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: none;
+      background: transparent;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    .search-input:focus {
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--on-surface-variant);
+    }
+
+    .search-clear-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      min-height: 36px;
+      margin-right: var(--space-xs);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+    }
+
+    .search-clear-btn.is-visible {
+      display: inline-flex;
+    }
+
+    .search-clear-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* Header Right: Progress + Vertical Hanko Stamp */
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      justify-self: end;
+    }
+
+    .progress-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-xs);
+    }
+
+    .progress-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      width: 120px;
+      height: 4px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      padding: 0.25rem 0.25rem;
+      writing-mode: vertical-rl;
+      line-height: 1.1;
+      user-select: none;
+    }
+
+    /* Dual-column Workspace */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    /* Left Sidebar Navigation */
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: var(--surface-container-low);
+      border-right: var(--rule-linen);
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      flex-shrink: 0;
+      padding: var(--space-md) var(--space-md) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .sidebar-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .nav-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-sm);
+      text-align: left;
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-item:hover {
+      background: var(--surface-container);
+    }
+
+    .nav-item.is-active {
+      background: var(--primary-container);
+      border-left-color: var(--primary);
+    }
+
+    .nav-item.is-dimmed {
+      opacity: 0.48;
+    }
+
+    .nav-code {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      width: 2.2rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-item.is-active .nav-code {
+      color: var(--on-primary-container);
+      font-weight: 500;
+    }
+
+    .nav-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nav-title {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-badges {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-shrink: 0;
+    }
+
+    .match-badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      padding: 0.1rem 0.35rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .studied-dot {
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Sidebar Footer (Storage Status & Inline Reset) */
+    .sidebar-footer {
+      flex-shrink: 0;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-linen);
+      background: var(--surface-container-low);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .storage-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    .sidebar-actions {
+      display: flex;
+      gap: var(--space-xs);
+    }
+
+    .btn-ghost {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      border-radius: var(--rounded);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      flex: 1;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-container);
+      border-color: var(--on-surface-variant);
+    }
+
+    .btn-ghost.is-armed {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--surface-card);
+    }
+
+    /* Right Detail Pane */
+    .detail-pane {
+      min-height: 0;
+      overflow-y: auto;
+      padding: var(--space-lg) var(--space-xl) var(--space-2xl);
+      background: var(--background);
+    }
+
+    .detail-shell {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .detail-inner {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Search Banner */
+    .search-results-banner {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .search-banner-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .search-banner-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .search-hit-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .hit-chip {
+      min-height: 36px;
+      padding: 0.25rem var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-card);
+      border-radius: var(--rounded);
+      font-size: 0.8rem;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .hit-chip:hover,
+    .hit-chip.is-current {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    /* Chapter Masthead */
+    .chapter-head {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .chapter-head-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .chapter-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .chapter-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .chapter-lead {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-xs) 0 0;
+    }
+
+    .chapter-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-primary.is-studied {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      background: var(--surface-card);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface-variant);
+    }
+
+    /* Key Metrics Strip (Washi cards) */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .washi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.35rem;
+      line-height: 1.25;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .washi-note {
+      font-size: 0.8rem;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
+    /* Interactive SVG Diagram Panel */
+    .visual-panel {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .visual-panel-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    .visual-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .visual-caption {
+      font-size: 0.8rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .svg-stage {
+      width: 100%;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      max-width: 760px;
+      height: auto;
+      display: block;
+    }
+
+    .diagram-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+    }
+
+    .diagram-btn {
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .diagram-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .diagram-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .diagram-readout {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    .diagram-readout code {
+      font-family: var(--font-label);
+      background: var(--surface-container);
+      padding: 0.1rem 0.35rem;
+      border-radius: var(--rounded);
+      font-size: 0.85em;
+    }
+
+    /* Accordion Cards */
+    .accordion-section-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-card {
+      background: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-card.is-open {
+      border-color: var(--primary);
+    }
+
+    .accordion-card.is-search-match {
+      border-left: 3px solid var(--primary);
+    }
+
+    .accordion-header {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .accordion-trigger {
+      flex: 1;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-trigger:hover {
+      background: var(--surface-container-low);
+    }
+
+    .accordion-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .accordion-tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--secondary);
+      background: var(--primary-container);
+      padding: 0.1rem 0.45rem;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .accordion-chevron {
+      flex-shrink: 0;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+
+    .accordion-card.is-open .accordion-chevron {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .pin-btn {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-left: var(--rule-linen);
+      color: var(--on-surface-variant);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .pin-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    .pin-btn.is-pinned {
+      color: var(--tertiary);
+      background: var(--surface-container-low);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-md) var(--space-md);
+      border-top: var(--rule-linen);
+    }
+
+    .accordion-card.is-open .accordion-body {
+      display: block;
+    }
+
+    .accordion-content {
+      padding-top: var(--space-md);
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    .accordion-content p {
+      margin: 0 0 var(--space-sm);
+    }
+
+    .accordion-content p:last-child {
+      margin-bottom: 0;
+    }
+
+    .accordion-content ul,
+    .accordion-content ol {
+      margin: var(--space-xs) 0 var(--space-sm);
+      padding-left: 1.35rem;
+    }
+
+    .accordion-content li {
+      margin-bottom: var(--space-xs);
+    }
+
+    .formula-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-sm) 0;
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: var(--space-sm) 0;
+    }
+
+    table.source-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.source-table th {
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-align: left;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-sm);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+
+    table.source-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    table.source-table tr:hover td {
+      background: var(--surface-container-low);
+    }
+
+    mark.search-hl {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 0.15rem;
+      border-radius: var(--rounded);
+      font-weight: 500;
+    }
+
+    /* Personal Note Card inside Detail Pane */
+    .note-panel {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .note-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .note-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .note-saved-hint {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: var(--space-sm);
+      background: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      resize: vertical;
+      font-size: 0.875rem;
+      line-height: 1.55;
+    }
+
+    .note-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Glossary Filter Bar */
+    .glossary-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Empty state */
+    .empty-state {
+      padding: var(--space-xl);
+      text-align: center;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .source-footer {
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 768px) {
+      html, body {
+        height: auto;
+        overflow-y: auto;
+        overflow-x: clip;
+      }
+
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+
+      header.app-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+          "brand meta"
+          "search search";
+        padding: var(--space-sm) var(--space-md);
+        gap: var(--space-sm);
+      }
+
+      .brand-block { grid-area: brand; }
+      .header-meta { grid-area: meta; }
+      .search-wrap { grid-area: search; }
+      .progress-track { width: 84px; }
+
+      .workspace {
+        display: flex;
+        flex-direction: column;
+        overflow: visible;
+      }
+
+      .sidebar-nav {
+        border-right: none;
+        border-bottom: var(--rule-linen);
+        overflow: visible;
+      }
+
+      .sidebar-header {
+        display: none;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: var(--space-xs) var(--space-sm);
+        gap: var(--space-xs);
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .nav-item {
+        flex: 0 0 auto;
+        width: auto;
+        min-width: 138px;
+        max-width: 190px;
+        border-left: none;
+        border-bottom: 2px solid transparent;
+        padding: var(--space-xs) var(--space-sm);
+      }
+
+      .nav-item.is-active {
+        border-left-color: transparent;
+        border-bottom-color: var(--primary);
+      }
+
+      .nav-code {
+        width: auto;
+      }
+
+      .sidebar-footer {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: var(--space-xs) var(--space-md);
+      }
+
+      .sidebar-actions {
+        flex: 0 0 auto;
+      }
+
+      .detail-pane {
+        overflow: visible;
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .seal-stamp {
+        display: none;
+      }
+      .visual-panel {
+        padding: var(--space-md);
+      }
+      .chapter-head-top {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="app-header">
+      <div class="brand-block">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="1" stroke="var(--primary)" stroke-width="1.5"/>
+          <line x1="9" y1="7" x2="9" y2="21" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <line x1="6" y1="14" x2="9" y2="14" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <line x1="9" y1="10" x2="12" y2="10" stroke="var(--on-surface)" stroke-width="1.5"/>
+          <path d="M14 20 Q18 14 23 8" stroke="var(--tertiary)" stroke-width="1.5" fill="none"/>
+        </svg>
+        <div class="brand-titles">
+          <p class="brand-kicker">WELLES J. WILDER · 原典系統架構</p>
+          <h1 class="brand-title">技術交易系統原理</h1>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <label class="search-label" for="global-search">搜尋指標、公式、規則與縮寫</label>
+        <div class="search-input-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.75" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="10.5" y1="10.5" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="global-search"
+            class="search-input"
+            placeholder="即時搜尋：SAR、ATR、ADXR、TBP、HBOP、ASI…"
+            oninput="handleSearchInput(this.value)"
+          >
+          <button
+            type="button"
+            id="search-clear-btn"
+            class="search-clear-btn"
+            aria-label="清除搜尋關鍵字"
+            onclick="clearSearch()"
+          >
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <line x1="3" y1="3" x2="11" y2="11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="11" y1="3" x2="3" y2="11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <div class="progress-pill">
+          <span class="progress-text" id="progress-text">已研讀 0 / 9 單元</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+        <div class="seal-stamp" aria-hidden="true">技術系統</div>
+      </div>
+    </header>
+
+    <!-- Main 100vh Dual-Column Workspace -->
+    <div class="workspace">
+      <!-- Left Category Sidebar -->
+      <aside class="sidebar-nav" aria-label="章節與系統分類選單">
+        <div class="sidebar-header">
+          <span class="sidebar-label">系統分類目錄</span>
+          <span class="sidebar-label" id="sidebar-match-summary">全 9 單元</span>
+        </div>
+
+        <nav class="nav-list" id="nav-list"></nav>
+
+        <div class="sidebar-footer">
+          <div class="storage-status" id="storage-status">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <rect x="2" y="2.5" width="10" height="9" rx="1" stroke="currentColor" stroke-width="1.25"/>
+              <line x1="4.5" y1="6" x2="9.5" y2="6" stroke="currentColor" stroke-width="1.25"/>
+              <line x1="4.5" y1="8.5" x2="7.5" y2="8.5" stroke="currentColor" stroke-width="1.25"/>
+            </svg>
+            <span id="storage-status-text">狀態已連線同步</span>
+          </div>
+          <div class="sidebar-actions">
+            <button type="button" class="btn-ghost" id="reset-progress-btn" onclick="handleResetProgress(this)">
+              重設紀錄
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Detail Panel -->
+      <main class="detail-pane" id="detail-pane" tabindex="-1">
+        <div class="detail-shell">
+          <div class="detail-inner" id="detail-inner"></div>
+
+          <section class="note-panel" aria-label="本章個人研讀筆記">
+            <div class="note-header">
+              <label class="note-label" id="note-chapter-label" for="chapter-note-input">個人研讀筆記</label>
+              <span class="note-saved-hint" id="note-saved-hint">輸入筆記將自動儲存</span>
+            </div>
+            <textarea
+              id="chapter-note-input"
+              class="note-textarea"
+              placeholder="記錄本章公式推演心得或系統切換筆記…"
+              oninput="handleNoteInput(this.value)"
+            ></textarea>
+          </section>
+
+          <footer class="source-footer">
+            資料來源：《技術交易系統原理：〈亞當理論〉作者、技術指標之父的奠基之作》威爾斯．威爾德（Welles J. Wilder）著。所有算式、參數範圍、工作表數值及縮寫皆嚴格依提供摘錄彙編。
+          </footer>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // Source-Grounded Knowledge Base (100% derived from Welles J. Wilder excerpts)
+    // =========================================================================
+    const CHAPTERS = [
+      {
+        id: 'preface',
+        code: '00',
+        title: '前言與系統設計哲學',
+        subtitle: '十章架構、工作表與參數範圍鐘形曲線',
+        kicker: 'PREFACE & METHODOLOGY',
+        lead: `本書所介紹的觀念、方法和系統，是在市場中學習與研究多年的成果，協助讀者獲得明確的概念、工具與指標以用於市場交易。`,
+        metrics: [
+          { label: '全書架構', value: '10 章節', note: `除第 1 章外皆可獨立閱讀，交易前須先讀第 9、10 章` },
+          { label: '線圖規格', value: '13 × 10 吋', note: `商品觀點（Commodity Perspective）紙本更新格局` },
+          { label: '假設基準常數', value: '30%（0.30）', note: `20 種大宗商品、400 次交易驗證` },
+          { label: '推薦參數範圍', value: '28% – 32%', note: `A 點 28% 至 B 點 32%，長期結果幾乎相同` }
+        ],
+        diagram: {
+          type: 'bell_curve',
+          title: '參數範圍「鐘形曲線」概念圖解',
+          caption: `來源實例：20 種大宗商品、400 次交易下的出場拉回常數比較（20% 至 40%）`
+        },
+        accordions: [
+          {
+            id: 'pref-1',
+            tag: '閱讀順序',
+            title: '觀念的區分與入門路徑',
+            body: `
+              <p>本書分為十個章節。除了第一章之外，每一章都可以獨立出來看，不需要先看過前一章。</p>
+              <ul>
+                <li><strong>先讀第一章：</strong>第一章討論後續章節所使用的基本工具與定義。例如對「動向指標」感興趣者，可讀完第一章後直接跳至第四章。</li>
+                <li><strong>進場前必讀：</strong>在運用任何一個系統開始交易前，請先讀過第九章與第十章。</li>
+                <li><strong>呈現對象：</strong>以較易理解的方式呈現原創內容，兼顧新手交易者與熟悉技術分析的交易者。</li>
+              </ul>
+            `
+          },
+          {
+            id: 'pref-2',
+            tag: '計算與追蹤',
+            title: '可程式計算機、每日工作表與線圖',
+            body: `
+              <p>本書所介紹的每一個指標與系統，都配有每日工作表來幫助追蹤（相對強弱指標除外，因屬解讀線圖的方法）。</p>
+              <ul>
+                <li><strong>計算設備支援：</strong>本書各系統已程式化設計，可供可程式計算機（如 HP-41 CV）、Apple II（+ &amp; E）電腦以及 IBM-PC 使用，輸入最新價格資料數秒即可得出結果。</li>
+                <li><strong>每日工作表：</strong>只要看著各章最後的工作表範例，即可理解操作步驟；附錄提供空白工作表可供影印追蹤。</li>
+                <li><strong>商品觀點線圖：</strong>每張 13 吋高、10 吋寬，最後一個價位列後保留足夠空間供每週一早上更新至前一個星期五資料。</li>
+              </ul>
+            `
+          },
+          {
+            id: 'pref-3',
+            tag: '無限量系統',
+            title: '參數範圍與「鐘形曲線」測試邏輯',
+            body: `
+              <p>為避免交易者使用完全相同的系統使下單集中在同一個點，只要提供參數範圍，即可讓每位交易者選擇範圍內的常數，而長期結果差異不大。</p>
+              <div class="formula-box">假設做多出場拉回常數 = 0.30（從新高到 P 點垂直距離的 30%）</div>
+              <ul>
+                <li><strong>樣本不足的風險：</strong>若只用單一股票或商品交易 8 次決定常數，微調距離即可能讓整體成果大幅減少。</li>
+                <li><strong>大樣本鐘形曲線：</strong>若以 20 種大宗商品、400 次交易測試，將常數改設為 29% 或 31% 結果幾乎完全一樣；28.4% 或 31.6% 差別也非常小；27% 或 33% 開始出現小幅下滑；使用 20% 或 40% 則獲利大幅減少。</li>
+                <li><strong>安全區間：</strong>A 點為 28%，B 點為 32%，只要選用介於 28% 到 32% 之間的常數，長期結果一致。</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch1',
+        code: '01',
+        title: '基本概念與市場選擇原則',
+        subtitle: '交易日價格走勢、重要縮寫定義與技術操作缺口',
+        kicker: 'CHAPTER 01 · BASIC CONCEPTS',
+        lead: `第一章定義了貫穿全書的價格標記符號（LOP、HIP、SIP、SIC、SAR），並點出多數技術分析交易計畫缺少的關鍵拼圖。`,
+        metrics: [
+          { label: '交易計畫組成', value: '2 大部分', note: `1. 技術分析系統  2. 資金管理技巧` },
+          { label: '極端價縮寫', value: 'SIP', note: `做多最高 HI SIP ／ 做空最低 LO SIP` },
+          { label: '重要收盤縮寫', value: 'SIC', note: `做多最高 HIGH SIC ／ 做空最低 LOW SIC` },
+          { label: '反手操作', value: 'SAR', note: `Stop and Reverse：停損反手操作` }
+        ],
+        diagram: {
+          type: 'ch1_bars',
+          title: '第一章重要名詞互動圖解',
+          caption: `切換檢視單日 K 線四價、LOP 低點、HIP 高點與 SIP / SIC / SAR 定義`
+        },
+        accordions: [
+          {
+            id: 'ch1-1',
+            tag: '名詞圖示',
+            title: '單日價格線段、LOP 與 HIP 定義',
+            body: `
+              <ul>
+                <li><strong>單一交易日線段：</strong>線段頂端為當日最高價，底部為當日最低價；左邊橫槓為開盤價，右邊橫槓為收盤價。</li>
+                <li><strong>LOP（低點，LOW POINT）：</strong>一條線段的前後各有一條線段，且前後兩條線段的低點都比 LOP 還要高。</li>
+                <li><strong>HIP（高點，HIGH POINT）：</strong>一條線段的前後各有一條線段，且前後兩條線段的高點都比 HIP 還要低。</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch1-2',
+            tag: '部位核心術語',
+            title: 'SIP、SIC 與 SAR 的意義',
+            body: `
+              <ul>
+                <li><strong>SIP（重要價位，SIGNIFICANT POINT）：</strong>一定是 HI SIP（做多時的最高價位）或 LO SIP（做空時的最低價位）。</li>
+                <li><strong>SIC（重要的收盤價，SIGNIFICANT CLOSE）：</strong>操作時最有利的收盤價。做多時為 HIGH SIC（操作時的最高收盤價），做空時為 LOW SIC（操作時的最低收盤價）。</li>
+                <li><strong>SAR（停損反手操作，STOP AND REVERSE）：</strong>此時結束做多並開始做空，反之亦然。</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch1-3',
+            tag: '市場適配性',
+            title: '大部分技術分析操作缺少的部分',
+            body: `
+              <p>作者指出尚未看過任何一種技術分析方法在所有市場中都能獲利：</p>
+              <ul>
+                <li><strong>順勢系統 vs 反趨勢震盪系統：</strong>跟隨趨勢是在趨勢市場中最賺錢的方法，但盤整時獲利會回吐；震盪期系統在盤整時可獲利，但操作較頻繁、手續費影響顯著，且遇趨勢市場便賺不到錢。</li>
+                <li><strong>解決之道：</strong>設計評等系統判斷商品是否有趨勢（第四章〈動向指標〉）與考量震盪劇烈／波動最快的市場（第三章〈波動率交易系統〉）。</li>
+                <li><strong>第九章〈商品選擇指標〉四大要素：</strong>
+                  <ol>
+                    <li>波動具有高度方向性</li>
+                    <li>波動較大</li>
+                    <li>相對於其波動性和方向性，保證金水位要求較為合理</li>
+                    <li>手續費率合理</li>
+                  </ol>
+                </li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch2',
+        code: '02',
+        title: '拋物線時間／價格系統',
+        subtitle: '加速因子（AF）與停損反手操作（SAR）的動態推進',
+        kicker: 'CHAPTER 02 · PARABOLIC TIME/PRICE SYSTEM',
+        lead: `停損點不只是價格功能，也是時間功能。停損點永遠不會往後退，只會朝操作方向每天移動，適合持續兩、三週的過度期與方向明確市場。`,
+        metrics: [
+          { label: 'AF 初始與增量', value: '0.02', note: `自訂範圍 0.018 – 0.021 固定值` },
+          { label: 'AF 上限值', value: '0.20', note: `自訂範圍最高不超過 0.22` },
+          { label: '進場首日 SAR', value: '前一個 SIP', note: `做多取前空單 LO SIP；做空取前多單 HI SIP` },
+          { label: '最佳適用市場', value: '2 – 3 週趨勢', note: `方向明確之活躍市場` }
+        ],
+        diagram: {
+          type: 'ch2_parabolic',
+          title: '圖 2.1 拋物線 SAR 與價格推進交互演練（第 4 – 12 天）',
+          caption: `點選第 4 至第 12 天，檢視書中每日真實 SAR 公式演算數值（起始 SAR4 = 50.00）`
+        },
+        accordions: [
+          {
+            id: 'ch2-1',
+            tag: '核心公式',
+            title: 'SAR 與加速因子（AF）計算方式',
+            body: `
+              <div class="formula-box">
+                明天的 SAR = 今天的 SAR + AF × (EP - 今天的 SAR)　〔做多〕<br>
+                明天的 SAR = 今天的 SAR - AF × (今天的 SAR - EP)　〔做空〕
+              </div>
+              <ul>
+                <li><strong>EP（極端價格點）：</strong>做多為該筆操作至今的最高價；做空為該筆操作至今的最低價。</li>
+                <li><strong>AF（加速因子）：</strong>第一個 AF 為 0.02，每一次出現新高（做多）或新低（做空）就增加 0.02；若無新高／新低則沿用前一個 AF，最高不超過 0.20。換言之，AF 等於新高（或新低）次數乘以 0.02（例如第 6 次新高時為 0.12，第 8 次為 0.16）。</li>
+                <li><strong>自訂參數範圍：</strong>增幅可選定於 0.018 至 0.021 之間的固定值，最高增加至 0.20（不超過 0.22）。</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch2-2',
+            tag: '嚴格限制',
+            title: '交易規則與區間限制、首次進場法',
+            body: `
+              <ul>
+                <li><strong>進場：</strong>當價格突破 SAR 時進場建立部位；進場第一天 SAR 即為前一個 SIP（做多取前次做空最低價，做空取前次做多最高價）。</li>
+                <li><strong>不得落入最近兩日區間內：</strong>
+                  <ul>
+                    <li>做多：隔日 SAR 絕對不能高於前一日或當日的低點；若算得較高，須改採當日與前一日最低價中較低者作為新 SAR。</li>
+                    <li>做空：隔日 SAR 絕對不能低於前一日或當日的高點；若算得較低，須改採當日與前一日最高價中較高者作為新 SAR。</li>
+                  </ul>
+                </li>
+                <li><strong>第一筆操作起始方法：</strong>
+                  <ol>
+                    <li>若市場大致呈上升趨勢，回溯幾週前的 HI SIP，在其後三、四天跌勢最大一日模擬做空，直至反向轉為做多時正式進場；下跌走勢則回溯 LO SIP 模擬做多，待空頭出現進場做空。</li>
+                    <li>或依第四章〈動向指標〉：動向向上只做多，動向向下只做空。</li>
+                  </ol>
+                </li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch2-3',
+            tag: '工作表實例',
+            title: '圖 2.2 範例工作表關鍵日數值拆解',
+            body: `
+              <div class="data-table-wrap">
+                <table class="source-table">
+                  <thead>
+                    <tr>
+                      <th>交易日</th>
+                      <th>高點 / 低點</th>
+                      <th>當日 (1)SAR</th>
+                      <th>(2)EP</th>
+                      <th>(3)差額</th>
+                      <th>(4)AF</th>
+                      <th>隔日 SAR 與說明</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>第 4 天（反手做多）</td>
+                      <td>52.35 / 51.50</td>
+                      <td>50.00</td>
+                      <td>52.35</td>
+                      <td>2.35</td>
+                      <td>0.02</td>
+                      <td>50.00 + 0.05 = <strong>50.05</strong>（第 5 日 SAR）</td>
+                    </tr>
+                    <tr>
+                      <td>第 5 天（無新高）</td>
+                      <td>52.10 / 51.00</td>
+                      <td>50.05</td>
+                      <td>52.35</td>
+                      <td>2.30</td>
+                      <td>0.02</td>
+                      <td>50.05 + 0.05 = <strong>50.10</strong>（第 6 日 SAR）</td>
+                    </tr>
+                    <tr>
+                      <td>第 8 天（創新高）</td>
+                      <td>高點 52.50</td>
+                      <td>50.19</td>
+                      <td>52.50</td>
+                      <td>2.31</td>
+                      <td>0.04</td>
+                      <td>50.19 + 0.09 = <strong>50.28</strong></td>
+                    </tr>
+                    <tr>
+                      <td>第 16 天（觸及低點限制）</td>
+                      <td>53.50 / 52.10</td>
+                      <td>51.96</td>
+                      <td>54.20</td>
+                      <td>2.24</td>
+                      <td>0.12</td>
+                      <td>算得 52.23（51.96+0.27），因高於當日低點 52.10，移回 <strong>52.10</strong></td>
+                    </tr>
+                    <tr>
+                      <td>第 17 天</td>
+                      <td>—</td>
+                      <td>52.10</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>SAR 維持 <strong>52.10</strong>（不能高於當日或前日區間）</td>
+                    </tr>
+                    <tr>
+                      <td>第 20 天</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>—</td>
+                      <td>0.20</td>
+                      <td>AF 達上限 0.20，後續縱使再創新高仍維持 0.20</td>
+                    </tr>
+                    <tr>
+                      <td>第 26 天（轉為做空）</td>
+                      <td>57.00 / 56.30</td>
+                      <td>58.00</td>
+                      <td>56.30</td>
+                      <td>1.70</td>
+                      <td>0.02</td>
+                      <td>於 56.62 突破反手做空；58.00 - 0.03 = <strong>57.97</strong></td>
+                    </tr>
+                    <tr>
+                      <td>第 27 天（新低點）</td>
+                      <td>低點 56.20</td>
+                      <td>57.97</td>
+                      <td>56.20</td>
+                      <td>1.77</td>
+                      <td>0.04</td>
+                      <td>57.97 - 0.07 = <strong>57.90</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch3',
+        code: '03',
+        title: '波動率交易系統',
+        subtitle: '真實區間（TR1）、平均真實區間（ATR）與 ARC 長線反手機制',
+        kicker: 'CHAPTER 03 · VOLATILITY SYSTEM',
+        lead: `波動率與價格區間呈正比。本系統透過 7 日平均真實區間乘以常數（ARC）自動隨波動率縮放停損距離，設計主旨在於轉向並維持長期趨勢。`,
+        metrics: [
+          { label: 'VI 指標週期', value: '14 天', note: `波動率指標用於搭配動向指標計算 CSI` },
+          { label: '交易系統 ATR', value: '7 天', note: `較快的平均真實區間衡量單位` },
+          { label: '常數 C 範圍', value: '2.80 – 3.10', note: `作者發現 3.0 效果最好；ARC = ATR × C` },
+          { label: '交易頻率特徵', value: '較少交易', note: `主旨在於轉向並維持長期趨勢` }
+        ],
+        diagram: {
+          type: 'ch3_tr',
+          title: '真實區間（TR1）三種最大值衡量情境',
+          caption: `涵蓋盤中波動及漲停、跌停板無區間時前日收盤價之跳空距離`
+        },
+        accordions: [
+          {
+            id: 'ch3-1',
+            tag: '波動率定義',
+            title: '真實區間（TR1）與波動率指標（VI）',
+            body: `
+              <p>若價格漲停或跌停使當日只有單一成交價，真實區間並不是零，而是前一個交易日收盤價到當日漲停或跌停價的距離。因此真實區間（TR1）為以下三者中之最大距離：</p>
+              <ol>
+                <li>當日最高點到當日最低點</li>
+                <li>前一日收盤價到當日最高點</li>
+                <li>前一日收盤價到當日最低點</li>
+              </ol>
+              <p>大量測試顯示，<strong>14 天</strong>是最好的波動率指標（VI）平均天數，用於與動向指標一起計算商品選擇指標（CSI）。</p>
+            `
+          },
+          {
+            id: 'ch3-2',
+            tag: '平滑計算',
+            title: '7 天平均真實區間（ATR）與 ARC 公式',
+            body: `
+              <div class="formula-box">
+                首次 ATR（第 7 日）= 過去 7 日真實區間總和 ÷ 7<br>
+                後續每日 ATR = (前一日 ATR × 6 + 當日真實區間) ÷ 7<br>
+                ARC = ATR × C　（C 介於 2.80 至 3.10，推薦 3.0）
+              </div>
+              <ul>
+                <li><strong>書中範例一（基礎計算）：</strong>前 7 日真實區間總和 10.00 ÷ 7 = <strong>1.43</strong>；至第 8 天收盤時，若前一日 ATR 為 <strong>1.41</strong>，則代公式 (1.41 × 6 + 當日 TR) ÷ 7。</li>
+                <li><strong>書中範例二（工作表第 7 天）：</strong>最初 7 天真實區間總和 4.05 ÷ 7 = <strong>0.58</strong>，乘以 3.00 得到 ARC = <strong>1.74</strong>。</li>
+                <li><strong>開盤價紀錄：</strong>算式雖不使用開盤價，但在每日工作表列出開盤價有助於觀察開盤跳空上漲或跳空跌停。</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch3-3',
+            tag: '交易規則',
+            title: '波動率交易系統進場與 SAR 反手規則',
+            body: `
+              <ul>
+                <li><strong>SIC 定義：</strong>交易期間最佳（最高或最低）收盤價，作者建議放在括號中如（SIC）做參考點。</li>
+                <li><strong>SAR 定義：</strong>SIC 加減 ARC 距離所得到的停損反手操作點。</li>
+                <li><strong>進場點：</strong>當收盤方向和 SAR 的方向相反時，以收盤價進場。</li>
+                <li><strong>多轉空規則：</strong>當收盤價低於「交易以來最高收盤價（SIC）減 ARC 距離」後的價位（即收盤價低於 SAR），就在收盤價將多單出場轉為做空。</li>
+                <li><strong>空轉多規則：</strong>當收盤價高於「交易以來最低收盤價（SIC）加 ARC 距離」後的價位（即收盤價高於 SAR），就在收盤價將空單出場轉為做多。</li>
+                <li><strong>自動調適特性：</strong>波動增加時 ARC 放大、允許較大拉回；波動減弱時 ARC 縮小。本系統適用於第九章〈商品選擇指標〉中較高的市場。</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch4',
+        code: '04',
+        title: '動向指標與動向系統',
+        subtitle: '+DM / -DM 八種日線結構、14 日比例與 ADXR 趨勢分級',
+        kicker: 'CHAPTER 04 · DIRECTIONAL MOVEMENT',
+        lead: `將市場方向性轉化為 1 到 100 的數學評等。在順勢系統於盤整市回吐獲利之前，以 ADXR 先行辨識商品是否具備足夠的方向性。`,
+        metrics: [
+          { label: '範例 +DI / -DI', value: '20% / 36%', note: `TR14=43.32，+DM14=8.82，-DM14=15.75` },
+          { label: '範例動向佔比', value: '56% 有方向', note: `其餘 44% 真實區間為無方向波動` },
+          { label: 'ADXR 順勢門檻', value: '超過 25', note: `低於 20 停用順勢系統；20–25 改用第 5/7 章系統` },
+          { label: '第 41 天 ADXR', value: '22（21.5）', note: `(27 + 16) ÷ 2；同表 ATR14 = 58.96 ÷ 14 = 4.21` }
+        ],
+        diagram: {
+          type: 'ch4_dm',
+          title: '圖 4.1 – 4.8 動向最小增量（+DM / -DM）八種情境檢視器',
+          caption: `點選圖 4.1 至圖 4.8，對照前一日（A–B）與當日（C–D）區間如何決定 +DM 與 -DM`
+        },
+        accordions: [
+          {
+            id: 'ch4-1',
+            tag: '最小增量',
+            title: '+DM 與 -DM 的判定原則',
+            body: `
+              <p>動向的基本增量就是「當日區間超過前一日區間的最大範圍」。動向必須是向上或向下，不能兩者結合：</p>
+              <ul>
+                <li><strong>圖 4.1（純向上）：</strong>當日高點減前日高點為 +DM，忽略低點距離。</li>
+                <li><strong>圖 4.2（純向下）：</strong>當日低點與前日低點之差為 -DM，忽略最高價。</li>
+                <li><strong>圖 4.3 / 4.4（外包日）：</strong>高於前高且低於前低時，只取較大動向（+DM &gt; -DM 取 +DM；-DM &gt; +DM 取 -DM），另一項為 0。</li>
+                <li><strong>圖 4.5 / 4.6（內包日或相等）：</strong>最高與最低價皆在前一日範圍內時，動向為 0。</li>
+                <li><strong>圖 4.7 / 4.8（跳空漲跌停）：</strong>漲停時 +DM 為 C 減 A；跌停時 -DM 為 D 減 B。</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch4-2',
+            tag: '14 日平滑',
+            title: '+DM14、-DM14、+DI 與 -DI 算式與工作表範例',
+            body: `
+              <div class="formula-box">
+                新 TR14 / +DM14 / -DM14 = 前一個總和 - (前一個總和 ÷ 14) + 當日適用數值<br>
+                +DI14 = (+DM14 ÷ TR14) × 100　｜　-DI14 = (-DM14 ÷ TR14) × 100
+              </div>
+              <p>書中工作表（第 15 天）實際數值推演：</p>
+              <ul>
+                <li><strong>第 9 欄 TR14：</strong>43.32</li>
+                <li><strong>第 10 欄 +DM14：</strong>8.82（當日 +DM 為 0，故無加回項）</li>
+                <li><strong>第 11 欄 -DM14：</strong>15.75（加上第 15 天 -DM 值 2.75）</li>
+                <li><strong>第 12 欄 +DI：</strong>8.82 ÷ 43.32 ≈ 0.20 → 乘 100 得 <strong>20</strong>（過去 14 天真實區間 20% 向上）</li>
+                <li><strong>第 13 欄 -DI：</strong>15.75 ÷ 43.32 ≈ 0.36 → 乘 100 得 <strong>36</strong>（過去 14 天真實區間 36% 向下）</li>
+                <li><strong>合計解讀：</strong>20% + 36% = <strong>56%</strong> 的時間有動向，<strong>44%</strong> 的真實區間沒有方向。</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch4-3',
+            tag: 'ADXR 與系統',
+            title: 'ADXR 評估公式、動向系統規則與極端點規則',
+            body: `
+              <div class="formula-box">
+                第 41 天 ADXR = (當日 ADX 27 + 14 天前 ADX 16) ÷ 2 = 43 ÷ 2 = 21.5（四捨五入為 22）<br>
+                ATR14 = TR14 ÷ 14 = 58.96 ÷ 14 = 4.21
+              </div>
+              <ul>
+                <li><strong>動向系統買賣訊號：</strong>當 +DI14 越過 -DI14 時做多；當 -DI14 越過 +DI14 時反手做空。交易商品選擇指標（CSI）量表數值最高的商品可得最佳結果。</li>
+                <li><strong>ADXR 分級大原則：</strong>
+                  <ul>
+                    <li><strong>ADXR 超過 25：</strong>使用動向系統通常會有獲利。</li>
+                    <li><strong>ADXR 介於 20 與 25：</strong>改採「趨勢平衡點系統」（第 5 章）或「反應趨勢系統」（第 7 章）。</li>
+                    <li><strong>ADXR 降低到 20 以下：</strong>不要使用順勢系統。</li>
+                  </ul>
+                </li>
+                <li><strong>極端點規則（Extreme Point Rule）：</strong>當 +DI14 交叉越過 -DI14 的那天，要以當日的極端價（最高或最低價）為反轉點。</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch5',
+        code: '05',
+        title: '動量指標與趨勢平衡點系統',
+        subtitle: '加減速動量因子（MF）、近目標遠停損結構與夾板工作表實戰',
+        kicker: 'CHAPTER 05 · MOMENTUM & TREND BALANCE POINT',
+        lead: `這不是反手操作系統，而是順應短期動量加速度、目標價比停損點更接近現價的高勝率短線交易架構。`,
+        metrics: [
+          { label: '交易頻率', value: '每週 3 – 5 次', note: `適合積極進出市場之交易者` },
+          { label: '獲利比例', value: '70% – 80%', note: `獲利較小但持續，勝率高於多數技術系統` },
+          { label: '停損 TR 乘數', value: '0.90 – 1.00', note: `微調真實區間乘數以避免停損單擁擠` },
+          { label: '夾板範例期別', value: '1978 年 3 月期', note: `1977/8/19 – 1977/9/7 連續交易紀錄` }
+        ],
+        diagram: {
+          type: 'ch5_momentum',
+          title: '圖 5.1 價格加速（正動量）、等速（零動量）與減速（負動量）',
+          caption: `豬肉期貨實例概念與第 1–9 天（加速）、10–12 天（直線）、13–20 天（減速）走勢`
+        },
+        accordions: [
+          {
+            id: 'ch5-1',
+            tag: '動量定義',
+            title: '加速度觀念與動量因子（MF）算式',
+            body: `
+              <p>向上的動量（加速）是「正」，向下的動量（減速）是「負」。以書中豬肉期貨範例說明：</p>
+              <ul>
+                <li>連續 5 日收盤皆比前日高 0.01 美元 → 加速為 0。</li>
+                <li>第 6 天收盤高出 0.015 美元 → 正動量因子（加速）。</li>
+                <li>第 7 天收盤仍高出 0.015 美元 → 動量為 0。</li>
+                <li>第 8 天收盤僅高出 0.0125 美元 → 減速（負動量因子）。</li>
+              </ul>
+              <div class="formula-box">
+                MF（動量因子）= 當日收盤價 - 前兩個交易日的收盤價<br>
+                書中範例：50.25（第 3 天收盤）- 49.25（第 1 天收盤）= +1.00
+              </div>
+            `
+          },
+          {
+            id: 'ch5-2',
+            tag: '完整規則',
+            title: 'X、TBP、STOP 與 TARGET 定義及進出規則',
+            body: `
+              <div class="formula-box">
+                X（X̄）= (當日高點 + 當日低點 + 當日收盤價) ÷ 3<br>
+                STOP（停損，不反手）：做多 = X - TR　｜　做空 = X + TR　（TR 可乘 0.90–1.00）<br>
+                TARGET（目標價，只出場不反手）：做多 = 2X - L　｜　做空 = 2X - H
+              </div>
+              <ul>
+                <li><strong>初次進場與反手：</strong>收盤高於 TBP 以收盤價做多；收盤低於 TBP 以收盤價做空（未觸及目標價或停損點時，亦依收盤與 TBP 相對位置在收盤時反手）。</li>
+                <li><strong>出場與再次進場：</strong>觸及目標價或停損點皆只出場、不立即反手；待收盤時依 TBP 指示重新進場。若欲避免隔夜風險或 FDA 等重大報告衝擊、降低當沖手續費，也可改在隔日開盤再次進場。</li>
+                <li><strong>隔天趨勢平衡點（TBP）取捨：</strong>書中規則取前兩個動能因子（MF）中較低或較高者加上前一日收盤價。</li>
+                <li><strong>為何採「近目標、遠停損」：</strong>動量因子確保維持動量優勢，且若趨勢反轉，通常在觸及較遠的停損點前就會先依 TBP 在收盤反手，避免被小額停損頻繁蠶食獲利。</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch5-3',
+            tag: '實戰工作表',
+            title: '1978 年 3 月期夾板真實工作表紀錄（1977/8/19 – 9/7）',
+            body: `
+              <div class="data-table-wrap">
+                <table class="source-table">
+                  <thead>
+                    <tr>
+                      <th>日期</th>
+                      <th>工作表操作紀錄與關鍵價位</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>1977/8/19</td><td>以收盤價 210.80 進場做空，因收盤價低於趨勢平衡點 217.20。</td></tr>
+                    <tr><td>1977/8/22</td><td>未觸及目標價 208.54，且收盤價仍低於趨勢平衡點 214.50，繼續持有部位。</td></tr>
+                    <tr><td>1977/8/23</td><td>以目標價 208.00 獲利了結；因收盤價低於趨勢平衡點 209.80，再於收盤進場做空。</td></tr>
+                    <tr><td>1977/8/24</td><td>以目標價 200.50 獲利了結；因收盤價低於趨勢平衡點，再於收盤進場做空。</td></tr>
+                    <tr><td>1977/8/25</td><td>以目標價 197.80 獲利了結；因收盤價 196.30 高於趨勢平衡點，收盤時進場做多。</td></tr>
+                    <tr><td>1977/8/26</td><td>在目標價 200.86（200.90）獲利了結；因收盤價高於趨勢平衡點，收盤時進場做多。</td></tr>
+                    <tr><td>1977/8/29</td><td>在目標價 202.66（202.70）獲利了結，然後再次於收盤時進場做多。</td></tr>
+                    <tr><td>1977/9/1</td><td>因收盤價 202.30 低於趨勢平衡點，此時進場做空（跳至虧損部位說明）。</td></tr>
+                    <tr><td>1977/9/2</td><td>目標價或停損點都未觸及，因收盤價低於趨勢平衡點，維持空頭部位。</td></tr>
+                    <tr><td>1977/9/6</td><td>仍未觸及目標價或停損點，因收盤價 205.50 低於趨勢平衡點（原文如此），此時反向做多。</td></tr>
+                    <tr><td>1977/9/7</td><td>目標價 208.50 再度獲利，並以收盤價 208.50 再次進場做多。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch7',
+        code: '07',
+        title: '反應趨勢交易系統',
+        subtitle: '逆勢箱形操作與順勢突破自動切換、B-O-S 九天節律',
+        kicker: 'CHAPTER 07 · REACTION TREND SYSTEM',
+        lead: `平時處於「逆勢策略」在無趨勢市場中於 B1 買、S1 賣；當市場出現暴風雨前的突破越過 HBOP 或 LBOP，立即自動切換為「順勢策略」。`,
+        metrics: [
+          { label: '核心基準 X', value: '(H + L + C) ÷ 3', note: `當日四個行動點皆由 X 與 D1、D2、D3 幾何旋轉產生` },
+          { label: '正常操作模式', value: '逆勢策略', note: `B 日買進 B1、S 日賣出 S1、O 日不進場` },
+          { label: '時間序列週期', value: 'B - O - S（9 天）', note: `依據隨機價格「漲三天、跌兩天」重複特性` },
+          { label: '真實線圖範例', value: '1977 年 5 月大豆粉', note: `極端盤整示範價位 49.00 / 50.00` }
+        ],
+        diagram: {
+          type: 'ch7_reaction',
+          title: '圖 7.1 四個價位行動點幾何旋轉與 B-O-S 循環示意',
+          caption: `切換檢視幾何距離 D1/D2/D3 投射關係，以及第 22–28 天極端箱形整理示範`
+        },
+        accordions: [
+          {
+            id: 'ch7-1',
+            tag: '價位幾何點',
+            title: '四個價位行動點與距離 D1、D2、D3 算式',
+            body: `
+              <p>每一天的高點、低點與收盤價會產生<strong>只適用於下一個交易日</strong>的四個價位行動點：</p>
+              <div class="formula-box">
+                X = (H + L + C) ÷ 3<br>
+                1. B1（買進點）= 2X - H　（D1 為 X 到日高距離，向下旋轉 180 度）<br>
+                2. S1（賣出點）= 2X - L　（D2 為 X 到日低距離，向上旋轉 180 度）<br>
+                3. HBOP（向上突破點）= 2X - 2L + H　（從 X 往上 D3 + D2）<br>
+                4. LBOP（向下突破點）= 2X - 2H + L　（從 X 往下 D3 + D1；D3 = H - L）
+              </div>
+            `
+          },
+          {
+            id: 'ch7-2',
+            tag: '雙模式規則',
+            title: 'B-O-S 順序指定與逆勢／順勢切換規則',
+            body: `
+              <ul>
+                <li><strong>B-O-S 順序指定（圖 7.2）：</strong>回看前兩、三週選擇重要低點設為 B，下一日為 O，再下一日為 S，循環排至當日（代表九天順序 B、O、S、B、O、S、B、O、S）。若大盤處於下跌趨勢，則選重要高點設為 S，下一日為 B，再下一日為 O。</li>
+                <li><strong>逆勢策略操作（價格在 HBOP 與 LBOP 之間）：</strong>
+                  <ul>
+                    <li>只在標示為 B 的交易日做多（B1 進場，目標價與反轉點一律為 S1）。</li>
+                    <li>只在標示為 S 的交易日做空（S1 進場，目標價與反轉點一律為 B1）。</li>
+                    <li>標示為 O 的交易日不要進場（除非價格向上或向下突破）；做多部位可在 O 日出場或 S 日反手，做空部位在 B 日反手。</li>
+                  </ul>
+                </li>
+                <li><strong>順勢策略操作（突破 HBOP 或 LBOP）：</strong>
+                  <ul>
+                    <li>HBOP 與 LBOP 為逆勢部位的停損反轉點，也是新順勢部位進場點。</li>
+                    <li>進入順勢模式後，追蹤停損點變成<strong>前兩個交易日最遠的價格</strong>（突破 HBOP 則為前兩日最高點），觸及追蹤停損點出場並回到逆勢模式。</li>
+                  </ul>
+                </li>
+                <li><strong>實戰安全間距：</strong>在真實市場操作時，務必把「向上突破點（HBOP）」、「向下突破點（LBOP）」及「追蹤停損點」的距離拉大幾格。</li>
+              </ul>
+            `
+          },
+          {
+            id: 'ch7-3',
+            tag: '極端箱形示範',
+            title: '第 22–28 天無趨勢箱形整理假設範例（49.00 / 50.00）',
+            body: `
+              <p>假設市場處於極端箱形整理，每日高、低、收盤價完全一樣：</p>
+              <div class="data-table-wrap">
+                <table class="source-table">
+                  <thead>
+                    <tr><th>交易日</th><th>日代號</th><th>系統操作動作</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>第 22 天</td><td>O</td><td>價位未超越 HBOP 或 LBOP，不進場。</td></tr>
+                    <tr><td>第 23 天</td><td>S</td><td>以 S1 價位 <strong>50.00</strong> 進場做空。</td></tr>
+                    <tr><td>第 24 天</td><td>B</td><td>在 B1 價位 <strong>49.00</strong> 反手操作做多。</td></tr>
+                    <tr><td>第 25 天</td><td>O</td><td>在 <strong>50.00</strong> 獲利了結出場。</td></tr>
+                    <tr><td>第 26 天</td><td>S</td><td>以 <strong>50.00</strong> 做空。</td></tr>
+                    <tr><td>第 27 天</td><td>B</td><td>在 B1 價位 <strong>49.00</strong> 做多。</td></tr>
+                    <tr><td>第 28 天</td><td>O</td><td>以 S1 價位 <strong>50.00</strong> 出場。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>此機制讓交易者在「暴風雨前的寧靜」盤整期仍可獲利，且一旦突破便絕不會錯過方向行情。</p>
+            `
+          }
+        ]
+      },
+      {
+        id: 'ch8',
+        code: '08',
+        title: '擺盪指標與累積擺盪指標',
+        subtitle: 'SI（-100 至 +100）、ASI 真正擺盪線段與 60 點追蹤停損',
+        kicker: 'CHAPTER 08 · SWING INDEX & ASI',
+        lead: `在開盤、日高、日低和收盤價的迷宮中，以數學算式精確找出那條代表市場真正擺盪的看不見線段（ASI），不靠主觀波浪規則即可辨識短期擺盪點。`,
+        metrics: [
+          { label: 'SI 絕對限值', value: '-100 至 +100', note: `以漲跌停至漲跌停衡量（圖 8.1 限值 3.00 下為 -10 至 +32）` },
+          { label: '分子 N 算例', value: '2.05', note: `C2=52.80, O2=51.80, C1=51.50, O1=50.50` },
+          { label: 'ASI 累加範例', value: '0 → 19 → 45 → 38', note: `第 2 日 +19、第 3 日 +26、第 4 日 -7` },
+          { label: '追蹤指標 SAR', value: '60 點 ASI', note: `最有利 ASI 回落至少 60 點時觸發追蹤停損` }
+        ],
+        diagram: {
+          type: 'ch8_asi',
+          title: '圖 8.4 累積擺盪指標（ASI）累計推演與 R 分支計算器',
+          caption: `對照書中第 1–4 日 ASI 階梯累進，以及 R 值三種最大值條件分支`
+        },
+        accordions: [
+          {
+            id: 'ch8-1',
+            tag: '比較維度',
+            title: '兩日比較點與正負加權五大因素',
+            body: `
+              <p>作者指出兩個交易日內的比較點至少有 28 個（列出跨日 16 個點：H2H1, L2L1, O2O1, C2C1, H2L1, H2O1, H2C1, L2H1, L2O1, L2C1, O2H1, O2L1, O2C1, C2H1, C2L1, C2O1；以及當日內 6 個點組：H1O1, H1L1, H1C1, L1O1, L1C1, O1C1 與第 2 日對應組）。</p>
+              <p>收漲交易日最具指標性的五個正因素（收跌日相同但為負值）：</p>
+              <ul>
+                <li>當天收盤價高於前一日收盤價</li>
+                <li>當天收盤價高於開盤價</li>
+                <li>當天的日高比前一天的收盤價高</li>
+                <li>當天的日低比前一天的收盤價高</li>
+                <li>前一天的收盤價高於前一天的開盤價</li>
+              </ul>
+              <p>當日最大值為前一日漲停到當日漲停，最小值為前一日跌停到當日跌停，零值為無變化；絕對限值範圍為 +100 到 -100。</p>
+            `
+          },
+          {
+            id: 'ch8-2',
+            tag: 'SI 數學算式',
+            title: 'K、L、R 分支判斷與分子 N 代入範例',
+            body: `
+              <div class="formula-box">
+                K = max(H2 - C1, L2 - C1)　（取絕對值大數）　｜　L = 漲跌限制<br>
+                R 依據下列三者最大值擇一：<br>
+                　(1) H2 - C1 最大 → R = (H2 - C1) - 0.5(L2 - C1) + 0.25(C1 - O1)<br>
+                　(2) L2 - C1 最大 → R = (L2 - C1) - 0.5(H2 - C1) + 0.25(C1 - O1)<br>
+                　(3) H2 - L2 最大 → R = (H2 - L2) + 0.25(C1 - O1)<br>
+                分子 N = (C2 - C1) + 0.5(C2 - O2) + 0.25(C1 - O1)
+              </div>
+              <p><strong>書中分子代入範例：</strong>O1 = 50.50、C1 = 51.50、O2 = 51.80、C2 = 52.80</p>
+              <div class="formula-box">
+                N = 52.80 - 51.50 + 0.5(52.80 - 51.80) + 0.25(51.50 - 50.50)<br>
+                　= 1.3 + 0.5(1.00) + 0.25(1.00) = 1.3 + 0.50 + 0.25 = 2.05
+              </div>
+            `
+          },
+          {
+            id: 'ch8-3',
+            tag: 'ASI 與交易規則',
+            title: 'HSP、LSP、指標 SAR 與 60 點追蹤指標 SAR 規則',
+            body: `
+              <ul>
+                <li><strong>HSP（最高擺盪點）：</strong>任何一天的 ASI 高於前一天與後一天的 ASI 值（擺盪點要到出現後的第二天才能確定）。</li>
+                <li><strong>LSP（最低擺盪點）：</strong>任何一天的 ASI 低於前一天與後一天的 ASI 值。</li>
+                <li><strong>進場規則：</strong>
+                  <ol>
+                    <li>當 ASI 向上突破前一個重要的 HSP 時，進場做多。</li>
+                    <li>當 ASI 向下突破前一個重要的 LSP 時，進場做空。</li>
+                  </ol>
+                </li>
+                <li><strong>指標 SAR 規則：</strong>
+                  <ul>
+                    <li>做多：反手做多後 SAR 馬上改為前一個 LSP；之後 SAR 為當日新的 HSP 形成後的第一個 LSP。</li>
+                    <li>做空：反手做空後 SAR 馬上改為前一個 HSP；之後 SAR 為當日新的 LSP 形成後的第一個 HSP。</li>
+                  </ul>
+                </li>
+                <li><strong>追蹤指標 SAR（60 點規則）：</strong>在一筆操作過程中，最有利的 ASI 後回落 60 點的 ASI 值。做多時為最高 HSP 與 ASI 下降至少 60 點交易日收盤價兩者間最低的日低；做空時為最低 LSP 與該日收盤價間對應之點位（若新擺盪點未形成，60 點追蹤停損即為最接近的指標停損反手點）。</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: 'appendix',
+        code: '09',
+        title: '附錄：縮寫辭彙表與速查',
+        subtitle: '原典附錄 44 項核心符號與縮寫完整索引',
+        kicker: 'APPENDIX · GLOSSARY & ABBREVIATIONS',
+        lead: `依原著附錄完整收錄全書 44 個縮寫符號，可依系統類別篩選或搭配頂部搜尋欄快速查閱。`,
+        metrics: [
+          { label: '收錄詞條總數', value: '44 項', note: `依原典附錄字母順序 A – X 編列` },
+          { label: '基本價位符號', value: 'O / H / L / C / X', note: `開盤、高點、低點、收盤與平均價` },
+          { label: '反手與極端符號', value: 'SAR / SIP / SIC / EP', note: `貫穿各章順勢與逆勢核心操作點` },
+          { label: '全系統指標群', value: 'VI / DI / ADXR / ASI', note: `含未在摘錄展開之 CSI、RS、RSI 名詞定義` }
+        ],
+        diagram: null,
+        accordions: [
+          {
+            id: 'app-glossary',
+            tag: '完整索引',
+            title: '附錄辭彙表與縮寫（可篩選）',
+            isGlossary: true,
+            body: ''
+          }
+        ]
+      }
+    ];
+
+    const GLOSSARY_TERMS = [
+      { term: 'ABS', cat: 'math', desc: '絕對值' },
+      { term: 'ADX', cat: 'dm', desc: '平均動向指標' },
+      { term: 'ADXR', cat: 'dm', desc: '平均動向指標級別' },
+      { term: 'AF', cat: 'parabolic', desc: '加速因子' },
+      { term: 'ARC', cat: 'vol', desc: '平均區間乘以常數' },
+      { term: 'ATR', cat: 'vol', desc: '平常真實區間（內文亦稱平均真實區間）' },
+      { term: 'B1', cat: 'reaction', desc: '買進點' },
+      { term: 'C', cat: 'price', desc: '收盤價' },
+      { term: 'CSI', cat: 'dm', desc: '商品選擇指標' },
+      { term: 'DIFF', cat: 'math', desc: '兩個價格的差額' },
+      { term: '+DI1', cat: 'dm', desc: '第一天的向上方向指標' },
+      { term: '-DI1', cat: 'dm', desc: '第一天的向下方向指標' },
+      { term: '+DI14', cat: 'dm', desc: '十四天的 +DI1 總和' },
+      { term: '-DI14', cat: 'dm', desc: '十四天的 -DI1 總和' },
+      { term: '+DM1', cat: 'dm', desc: '第一天的向上動向指標' },
+      { term: '-DM1', cat: 'dm', desc: '第一天的向下動向指標' },
+      { term: '+DM14', cat: 'dm', desc: '十四天的 +DM1 總和' },
+      { term: '-DM14', cat: 'dm', desc: '十四天的 -DI1 總和（原書附錄表格印文）' },
+      { term: 'DX', cat: 'dm', desc: '動向指標' },
+      { term: 'EP', cat: 'parabolic', desc: '極端價' },
+      { term: 'H', cat: 'price', desc: '高點' },
+      { term: 'HBOP', cat: 'reaction', desc: '向上突破點' },
+      { term: 'HIP', cat: 'price', desc: '高點（前後兩條線段高點皆較低之高點）' },
+      { term: 'HI SIP', cat: 'price', desc: '做多時的最高價位' },
+      { term: 'HSP', cat: 'swing', desc: '最高擺盪點' },
+      { term: 'K', cat: 'math', desc: '常數（亦用於擺盪指標算式比較大數）' },
+      { term: 'L', cat: 'price', desc: '低點（於擺盪指標算式亦代表漲跌限制）' },
+      { term: 'LBOP', cat: 'reaction', desc: '向下突破點' },
+      { term: 'LOP', cat: 'price', desc: '低點（前後兩條線段低點皆較高之低點）' },
+      { term: 'LO SIP', cat: 'price', desc: '做空時的最低價位' },
+      { term: 'LSP', cat: 'swing', desc: '最低擺盪點' },
+      { term: 'MF', cat: 'momentum', desc: '動量指標（動量因子）' },
+      { term: 'O', cat: 'price', desc: '開盤價（於反應趨勢系統亦指特定交易日代號）' },
+      { term: 'RS', cat: 'momentum', desc: '相對強弱' },
+      { term: 'RSI', cat: 'momentum', desc: '相對強弱指標' },
+      { term: 'S1', cat: 'reaction', desc: '賣出點' },
+      { term: 'SAR', cat: 'parabolic', desc: '停損反手操作點' },
+      { term: 'SI', cat: 'swing', desc: '擺動指標（擺盪指標）' },
+      { term: 'SIC', cat: 'price', desc: '重要收盤價' },
+      { term: 'SIP', cat: 'price', desc: '重要價位' },
+      { term: 'TBP', cat: 'momentum', desc: '趨勢平衡點' },
+      { term: 'TR1', cat: 'vol', desc: '當天的真實區間' },
+      { term: 'TR14', cat: 'vol', desc: '十四天的 TR1 總和' },
+      { term: 'VI', cat: 'vol', desc: '波動率指標' },
+      { term: 'X', cat: 'price', desc: '一天的高、低、收盤價平均' }
+    ];
+
+    const PARABOLIC_DAYS = [
+      { day: 4, high: '52.50', sar: '50.00', af: '0.02', formula: 'SAR5 = 50.00 + 0.02 × (52.50 - 50.00) = 50.00 + 0.05 = 50.05', nextSar: '50.05' },
+      { day: 5, high: '53.00', sar: '50.05', af: '0.04', formula: 'SAR6 = 50.05 + 0.04 × (53.00 - 50.05) = 50.05 + 0.12 = 50.17', nextSar: '50.17' },
+      { day: 6, high: '53.50', sar: '50.17', af: '0.06', formula: 'SAR7 = 50.17 + 0.06 × (53.50 - 50.17) = 50.37', nextSar: '50.37' },
+      { day: 7, high: '54.00', sar: '50.37', af: '0.08', formula: 'SAR8 = 50.37 + 0.08 × (54.00 - 50.37) = 50.66', nextSar: '50.66' },
+      { day: 8, high: '54.50', sar: '50.66', af: '0.10', formula: 'SAR9 = 50.66 + 0.10 × (54.50 - 50.66) = 51.04', nextSar: '51.04' },
+      { day: 9, high: '55.00', sar: '51.04', af: '0.12', formula: 'SAR10 = 51.04 + 0.12 × (55.00 - 51.04) = 51.52', nextSar: '51.52' },
+      { day: 10, high: '55.50', sar: '51.52', af: '0.14', formula: 'SAR11 = 51.52 + 0.14 × (55.50 - 51.52) = 52.08', nextSar: '52.08' },
+      { day: 11, high: '56.00', sar: '52.08', af: '0.16', formula: 'SAR12 = 52.08 + 0.16 × (56.00 - 52.08) = 52.71', nextSar: '52.71' }
+    ];
+
+    const DM_CASES = [
+      { id: '4.1', title: '圖 4.1｜明顯向上', dm: '+DM = C - A', desc: '當日動向顯然向上，上升幅度為 A 點到 C 點（當日最高減昨日最高）。忽略最低價 B 與 D 之距離。' },
+      { id: '4.2', title: '圖 4.2｜明顯向下', dm: '-DM = B - D', desc: '當日動向明顯向下，下跌幅度為 B 點到 D 點（昨日最低與當日最低之差）。忽略最高價。' },
+      { id: '4.3', title: '圖 4.3｜雙向突破（+DM 較大）', dm: '僅取 +DM = C - A', desc: '最高與最低價皆超出前一日區間，因 +DM 大於 -DM，動向不可結合，只計較大之向上增量 +DM。' },
+      { id: '4.4', title: '圖 4.4｜雙向突破（-DM 較大）', dm: '僅取 -DM = B - D', desc: '最高與最低價皆超出前一日區間，因 -DM 大於 +DM，只計較大之向下增量 -DM。' },
+      { id: '4.5', title: '圖 4.5｜內包區間', dm: '動向 = 0', desc: '當日最高與最低價皆落在前一日高低區間內，沒有超出前一日區間，動向為 0。' },
+      { id: '4.6', title: '圖 4.6｜相等區間', dm: '動向 = 0', desc: '當日高低點未超過前一日範圍，動向同樣計為 0。' },
+      { id: '4.7', title: '圖 4.7｜開盤跳空漲停', dm: '+DM = C - A', desc: '開盤即跳空漲停成單一價位 C，+DM 計算方式為漲停價 C 點減去前日最高點 A 點。' },
+      { id: '4.8', title: '圖 4.8｜開盤跳空跌停', dm: '-DM = B - D', desc: '開盤即跳空跌停成單一價位 D，-DM 計算方式為前日最低點 B 點減去跌停價 D 點。' }
+    ];
+
+    // =========================================================================
+    // Application State (persisted via window.notebookAppApi)
+    // =========================================================================
+    let appState = {
+      activeChapterId: 'preface',
+      openAccordions: { 'pref-1': true, 'pref-3': true, 'ch1-1': true, 'ch2-1': true, 'ch3-1': true, 'ch4-1': true, 'ch5-1': true, 'ch7-1': true, 'ch8-1': true, 'app-glossary': true },
+      studiedChapters: {},
+      pinnedItems: {},
+      notes: {},
+      searchQuery: '',
+      glossaryFilter: 'all',
+      diagramModes: {
+        ch1: 'bar',
+        ch2DayIdx: 0,
+        ch3Case: '1',
+        ch4Idx: 0,
+        ch7View: 'geometry',
+        ch8RCase: '1'
+      }
+    };
+
+    let saveTimer = null;
+
+    function persistState() {
+      const statusText = document.getElementById('storage-status-text');
+      if (statusText) statusText.textContent = '正在儲存…';
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async function() {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+            await window.notebookAppApi.setAppState(appState);
+          }
+          if (statusText) statusText.textContent = '進度與筆記已自動儲存';
+        } catch (err) {
+          if (statusText) statusText.textContent = '本地記憶體暫存中';
+        }
+      }, 150);
+    }
+
+    // =========================================================================
+    // Search & Helper Functions
+    // =========================================================================
+    function stripHtml(html) {
+      const tmp = document.createElement('div');
+      tmp.innerHTML = html;
+      return (tmp.textContent || tmp.innerText || '').trim();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightText(plainText, query) {
+      if (!query) return escapeHtml(plainText);
+      const safe = escapeHtml(plainText);
+      const qSafe = escapeRegex(escapeHtml(query));
+      try {
+        return safe.replace(new RegExp('(' + qSafe + ')', 'gi'), '<mark class="search-hl">$1</mark>');
+      } catch (e) {
+        return safe;
+      }
+    }
+
+    function countChapterMatches(ch, q) {
+      if (!q) return 0;
+      const needle = q.toLowerCase();
+      let count = 0;
+      const headText = (ch.title + ' ' + ch.subtitle + ' ' + ch.lead).toLowerCase();
+      if (headText.indexOf(needle) !== -1) count += 1;
+
+      if (ch.metrics) {
+        for (let i = 0; i < ch.metrics.length; i++) {
+          const m = ch.metrics[i];
+          if ((m.label + ' ' + m.value + ' ' + m.note).toLowerCase().indexOf(needle) !== -1) {
+            count += 1;
+          }
+        }
+      }
+
+      for (let i = 0; i < ch.accordions.length; i++) {
+        const acc = ch.accordions[i];
+        if (acc.isGlossary) {
+          for (let g = 0; g < GLOSSARY_TERMS.length; g++) {
+            const gt = GLOSSARY_TERMS[g];
+            if ((gt.term + ' ' + gt.desc).toLowerCase().indexOf(needle) !== -1) {
+              count += 1;
+            }
+          }
+        } else {
+          const txt = (acc.tag + ' ' + acc.title + ' ' + stripHtml(acc.body)).toLowerCase();
+          if (txt.indexOf(needle) !== -1) count += 1;
+        }
+      }
+      return count;
+    }
+
+    // =========================================================================
+    // Pure SVG Renderers (All grounded strictly in source numbers)
+    // =========================================================================
+    function renderDiagramHTML(ch) {
+      if (!ch.diagram) return '';
+      const d = ch.diagram;
+
+      if (d.type === 'bell_curve') {
+        return `
+          <section class="visual-panel" aria-label="${escapeHtml(d.title)}">
+            <div class="visual-panel-head">
+              <h3 class="visual-title">${escapeHtml(d.title)}</h3>
+              <p class="visual-caption">${escapeHtml(d.caption)}</p>
+            </div>
+            <div class="svg-stage">
+              <svg viewBox="0 0 680 240" fill="none" role="img" aria-label="參數範圍鐘形曲線，A點28%至B點32%獲利穩定，20%與40%大幅下滑">
+                <!-- Optimal Band (28% to 32%) -->
+                <rect x="290" y="28" width="100" height="162" fill="var(--primary-container)"/>
+                <line x1="290" y1="28" x2="290" y2="190" stroke="var(--primary)" stroke-width="1.25" stroke-dasharray="4 3"/>
+                <line x1="390" y1="28" x2="390" y2="190" stroke="var(--primary)" stroke-width="1.25" stroke-dasharray="4 3"/>
+                <line x1="340" y1="22" x2="340" y2="190" stroke="var(--tertiary)" stroke-width="1.25" stroke-dasharray="2 2"/>
+
+                <!-- Horizontal baseline & gridlines -->
+                <line x1="56" y1="190" x2="624" y2="190" stroke="var(--outline)" stroke-width="1.25"/>
+                <line x1="56" y1="115" x2="624" y2="115" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="56" y1="55" x2="624" y2="55" stroke="var(--outline-variant)" stroke-width="1"/>
+
+                <!-- Bell Curve Path -->
+                <path d="M 76 184 C 150 182, 210 140, 260 72 C 288 40, 312 32, 340 32 C 368 32, 392 40, 420 72 C 470 140, 530 182, 604 184"
+                      stroke="var(--data-1)" stroke-width="2.25" fill="none"/>
+
+                <!-- Key points -->
+                <circle cx="90" cy="183" r="4" fill="var(--data-2)"/>
+                <circle cx="252" cy="82" r="4" fill="var(--data-4)"/>
+                <circle cx="290" cy="46" r="4.5" fill="var(--primary)"/>
+                <circle cx="340" cy="32" r="5" fill="var(--tertiary)"/>
+                <circle cx="390" cy="46" r="4.5" fill="var(--primary)"/>
+                <circle cx="428" cy="82" r="4" fill="var(--data-4)"/>
+                <circle cx="590" cy="183" r="4" fill="var(--data-2)"/>
+
+                <!-- Labels -->
+                <text x="90" y="210" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">20%</text>
+                <text x="252" y="210" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">27%</text>
+                <text x="290" y="210" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">A點 28%</text>
+                <text x="340" y="210" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">30% (0.30)</text>
+                <text x="390" y="210" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">B點 32%</text>
+                <text x="428" y="210" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">33%</text>
+                <text x="590" y="210" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--data-2)">40%</text>
+
+                <text x="340" y="18" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--primary)">28%–32% 結果幾乎相同</text>
+                <text x="90" y="170" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--data-2)">獲利大幅減少</text>
+                <text x="590" y="170" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--data-2)">獲利大幅減少</text>
+              </svg>
+            </div>
+            <div class="diagram-readout">
+              依前言「無限量系統」說明：若只以 8 次交易測試微調參數會造成績效劇降；經 <code>20 種大宗商品、400 次交易</code>測試後，於 <code>28%–32%</code>（含 <code>28.4%</code> / <code>29%</code> / <code>31%</code> / <code>31.6%</code>）區間選值，長期結果趨於一致。
+            </div>
+          </section>
+        `;
+      }
+
+      if (d.type === 'ch1_bars') {
+        const mode = appState.diagramModes.ch1 || 'bar';
+        let svgContent = '';
+        let readout = '';
+        if (mode === 'bar') {
+          readout = `<strong>單一交易日線段：</strong>頂端為當日最高價，底部為當日最低價；左邊橫槓為開盤價，右邊橫槓為收盤價。`;
+          svgContent = `
+            <line x1="280" y1="36" x2="280" y2="176" stroke="var(--on-surface)" stroke-width="3"/>
+            <line x1="252" y1="128" x2="280" y2="128" stroke="var(--primary)" stroke-width="3"/>
+            <line x1="280" y1="74" x2="308" y2="74" stroke="var(--tertiary)" stroke-width="3"/>
+            <text x="295" y="42" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">頂端：當日最高價 (H)</text>
+            <text x="295" y="176" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">底部：當日最低價 (L)</text>
+            <text x="242" y="132" text-anchor="end" font-family="var(--font-body)" font-size="12" fill="var(--primary)">左橫槓：開盤價 (O)</text>
+            <text x="318" y="78" font-family="var(--font-body)" font-size="12" fill="var(--tertiary)">右橫槓：收盤價 (C)</text>
+          `;
+        } else if (mode === 'lop') {
+          readout = `<strong>LOP（低點）：</strong>一條線段的前後各有一條線段，且前後兩條線段的低點都比 LOP 還要高。`;
+          svgContent = `
+            <line x1="200" y1="44" x2="200" y2="124" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+            <line x1="280" y1="68" x2="280" y2="172" stroke="var(--primary)" stroke-width="3.5"/>
+            <line x1="360" y1="48" x2="360" y2="132" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+            <line x1="170" y1="172" x2="390" y2="172" stroke="var(--primary)" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="280" y="194" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--primary)">LOP（前後線段低點皆高於此點）</text>
+          `;
+        } else if (mode === 'hip') {
+          readout = `<strong>HIP（高點）：</strong>一條線段的前後各有一條線段，且前後兩條線段的高點都比 HIP 還要低。`;
+          svgContent = `
+            <line x1="200" y1="74" x2="200" y2="156" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+            <line x1="280" y1="36" x2="280" y2="138" stroke="var(--tertiary)" stroke-width="3.5"/>
+            <line x1="360" y1="70" x2="360" y2="152" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+            <line x1="170" y1="36" x2="390" y2="36" stroke="var(--tertiary)" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="280" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--tertiary)">HIP（前後線段高點皆低於此點）</text>
+          `;
+        } else {
+          readout = `<strong>SIP 與 SIC / SAR：</strong><code>HI SIP</code> 為做多最高價位，<code>LO SIP</code> 為做空最低價位；<code>SIC</code> 為操作時最有利收盤價（HIGH SIC / LOW SIC）；觸及 <code>SAR</code> 時結束原方向並反手操作。`;
+          svgContent = `
+            <polyline points="80,152 150,126 220,136 300,56 380,82 460,164" stroke="var(--on-surface-variant)" stroke-width="1.5" fill="none"/>
+            <circle cx="300" cy="56" r="5" fill="var(--primary)"/>
+            <circle cx="460" cy="164" r="5" fill="var(--tertiary)"/>
+            <line x1="220" y1="56" x2="380" y2="56" stroke="var(--primary)" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="300" y="42" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" fill="var(--primary)">HI SIP / HIGH SIC（做多最有利價／收盤）</text>
+            <text x="460" y="184" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" fill="var(--tertiary)">LO SIP / LOW SIC（做空最有利價／收盤）</text>
+            <text x="150" y="112" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">SAR：停損反手點</text>
+          `;
+        }
+
+        return `
+          <section class="visual-panel" aria-label="${escapeHtml(d.title)}">
+            <div class="visual-panel-head">
+              <h3 class="visual-title">${escapeHtml(d.title)}</h3>
+              <p class="visual-caption">${escapeHtml(d.caption)}</p>
+            </div>
+            <div class="diagram-controls" role="group" aria-label="切換價格名詞圖示">
+              <button type="button" class="diagram-btn ${mode === 'bar' ? 'is-active' : ''}" onclick="setDiagramMode('ch1','bar')">單日 K 線四價</button>
+              <button type="button" class="diagram-btn ${mode === 'lop' ? 'is-active' : ''}" onclick="setDiagramMode('ch1','lop')">LOP 低點</button>
+              <button type="button" class="diagram-btn ${mode === 'hip' ? 'is-active' : ''}" onclick="setDiagramMode('ch1','hip')">HIP 高點</button>
+              <button type="button" class="diagram-btn ${mode === 'sip' ? 'is-active' : ''}" onclick="setDiagramMode('ch1','sip')">SIP / SIC / SAR</button>
+            </div>
+            <div class="svg-stage">
+              <svg viewBox="0 0 560 205" fill="none">${svgContent}</svg>
+            </div>
+            <div class="diagram-readout">${readout}</div>
+          </section>
+        `;
+      }
+
+      if (d.type === 'ch2_parabolic') {
+        const idx = Math.max(0, Math.min(PARABOLIC_DAYS.length - 1, appState.diagramModes.ch2DayIdx || 0));
+        const cur = PARABOLIC_DAYS[idx];
+        // Map price 49.5..56.5 to Y 185..25, Day 4..12 to X 75..595
+        const ptsH = [];
+        const ptsSar = [];
+        for (let i = 0; i < PARABOLIC_DAYS.length; i++) {
+          const item = PARABOLIC_DAYS[i];
+          const x = 75 + i * 65;
+          const yH = 185 - ((parseFloat(item.high) - 49.5) / 7.0) * 160;
+          const yS = 185 - ((parseFloat(item.sar) - 49.5) / 7.0) * 160;
+          ptsH.push({ x: x, y: yH, day: item.day, val: item.high });
+          ptsSar.push({ x: x, y: yS, day: item.day, val: item.sar });
+        }
+        // Add Day 12 SAR point
+        const x12 = 75 + 8 * 65;
+        const yS12 = 185 - ((52.71 - 49.5) / 7.0) * 160;
+        ptsSar.push({ x: x12, y: yS12, day: 12, val: '52.71' });
+
+        const lineH = ptsH.map(function(p) { return p.x + ',' + p.y.toFixed(1); }).join(' ');
+        const dotsSar = ptsSar.map(function(p, i) {
+          const isSel = i === idx || i === idx + 1;
+          const fill = i === idx + 1 ? 'var(--tertiary)' : (i === idx ? 'var(--primary)' : 'var(--data-1)');
+          const r = isSel ? 5 : 3.5;
+          return '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="' + r + '" fill="' + fill + '"/>' +
+                 '<text x="' + p.x + '" y="205" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">D' + p.day + '</text>';
+        }).join('');
+        const dotsH = ptsH.map(function(p, i) {
+          return '<circle cx="' + p.x + '" cy="' + p.y.toFixed(1) + '" r="' + (i === idx ? 4.5 : 3) + '" fill="var(--on-surface)"/>';
+        }).join('');
+        const sarPath = ptsSar.map(function(p, i) {
+          return (i === 0 ? 'M ' : 'L ') + p.x + ' ' + p.y.toFixed(1);
+        }).join(' ');
+
+        const btns = PARABOLIC_DAYS.map(function(item, i) {
+          return '<button type="button" class="diagram-btn ' + (i === idx ? 'is-active' : '') + '" onclick="setParabolicDay(' + i + ')">第 ' + item.day + ' → ' + (item.day + 1) + ' 天</button>';
+        }).join('');
+
+        return `
+          <section class="visual-panel" aria-label="${escapeHtml(d.title)}">
+            <div class="visual-panel-head">
+              <h3 class="visual-title">${escapeHtml(d.title)}</h3>
+              <p class="visual-caption">${escapeHtml(d.caption)}</p>
+            </div>
+            <div class="diagram-controls" role="group" aria-label="選擇拋物線圖 2.1 演算日">${btns}</div>
+            <div class="svg-stage">
+              <svg viewBox="0 0 650 220" fill="none" role="img" aria-label="圖 2.1 價格與拋物線 SAR 逐日加速曲線">
+                <line x1="55" y1="185" x2="620" y2="185" stroke="var(--outline)" stroke-width="1"/>
+                <line x1="55" y1="105" x2="620" y2="105" stroke="var(--outline-variant)" stroke-width="1"/>
+                <line x1="55" y1="30" x2="620" y2="30" stroke="var(--outline-variant)" stroke-width="1"/>
+                <text x="48" y="188" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">50.0</text>
+                <text x="48" y="108" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">53.0</text>
+                <text x="48" y="34" text-anchor="end" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">56.0</text>
+                <polyline points="${lineH}" stroke="var(--on-surface)" stroke-width="1.5" stroke-dasharray="3 3" fill="none"/>
+                <path d="${sarPath}" stroke="var(--data-1)" stroke-width="2" fill="none"/>
+                ${dotsH}
+                ${dotsSar}
+                <text x="530" y="22" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface)">虛線：當日最高價 (H)</text>
+                <text x="530" y="138" font-family="var(--font-body)" font-size="10.5" fill="var(--primary)">實線：拋物線 SAR 軌跡</text>
+              </svg>
+            </div>
+            <div class="diagram-readout">
+              <strong>第 ${cur.day} 天演算隔日（第 ${cur.day + 1} 天）SAR：</strong>
+              當日最高價 <code>${cur.high}</code>，當日 SAR <code>${cur.sar}</code>，加速因子 AF <code>${cur.af}</code><br>
+              算式：<code>${cur.formula}</code>
+            </div>
+          </section>
+        `;
+      }
+
+      if (d.type === 'ch3_tr') {
+        const c = appState.diagramModes.ch3Case || '1';
+        let highlightSvg = '';
+        let note = '';
+        if (c === '1') {
+          note = `<strong>情境 1：當日最高點到當日最低點</strong> — 一般盤中波動涵蓋前收盤或幅度最大時，以當日高底距離作為 TR1。`;
+          highlightSvg = `
+            <line x1="160" y1="115" x2="160" y2="165" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="160" y1="130" x2="178" y2="130" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="280" y1="45" x2="280" y2="175" stroke="var(--on-surface)" stroke-width="3"/>
+            <line x1="316" y1="45" x2="316" y2="175" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <line x1="308" y1="45" x2="324" y2="45" stroke="var(--tertiary)" stroke-width="2"/>
+            <line x1="308" y1="175" x2="324" y2="175" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="160" y="188" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface-variant)">前一日</text>
+            <text x="280" y="195" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">當日 K 線</text>
+            <text x="336" y="114" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--tertiary)">TR1 = 當日高點至低點</text>
+          `;
+        } else if (c === '2') {
+          note = `<strong>情境 2：前一日收盤價到當日最高點</strong> — 跳空上漲（含漲停鎖死僅單一成交價）時，前日收盤至當日最高點為真正區間。`;
+          highlightSvg = `
+            <line x1="160" y1="110" x2="160" y2="175" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="160" y1="152" x2="180" y2="152" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="280" y1="42" x2="280" y2="96" stroke="var(--on-surface)" stroke-width="3"/>
+            <line x1="180" y1="152" x2="320" y2="152" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="320" y1="42" x2="320" y2="152" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <line x1="312" y1="42" x2="328" y2="42" stroke="var(--tertiary)" stroke-width="2"/>
+            <line x1="312" y1="152" x2="328" y2="152" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="150" y="156" text-anchor="end" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">前日收盤</text>
+            <text x="336" y="100" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--tertiary)">TR1 = 前日收盤至當日高點</text>
+          `;
+        } else {
+          note = `<strong>情境 3：前一日收盤價到當日最低點</strong> — 跳空下跌（含跌停鎖死僅單一成交價）時，前日收盤至當日最低點為真正區間。`;
+          highlightSvg = `
+            <line x1="160" y1="42" x2="160" y2="108" stroke="var(--on-surface-variant)" stroke-width="2"/>
+            <line x1="160" y1="58" x2="180" y2="58" stroke="var(--on-surface)" stroke-width="2.5"/>
+            <line x1="280" y1="122" x2="280" y2="176" stroke="var(--on-surface)" stroke-width="3"/>
+            <line x1="180" y1="58" x2="320" y2="58" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="320" y1="58" x2="320" y2="176" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <line x1="312" y1="58" x2="328" y2="58" stroke="var(--tertiary)" stroke-width="2"/>
+            <line x1="312" y1="176" x2="328" y2="176" stroke="var(--tertiary)" stroke-width="2"/>
+            <text x="150" y="62" text-anchor="end" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">前日收盤</text>
+            <text x="336" y="120" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--tertiary)">TR1 = 前日收盤至當日低點</text>
+          `;
+        }
+
+        return `
+          <section class="visual-panel" aria-label="${escapeHtml(d.title)}">
+            <div class="visual-panel-head">
+              <h3 class="visual-title">${escapeHtml(d.title)}</h3>
+              <p class="visual-caption">${escapeHtml(d.caption)}</p>
+            </div>
+            <div class="diagram-controls" role="group" aria-label="切換真實區間情境">
+              <button type="button" class="diagram-btn ${c === '1' ? 'is-active' : ''}" onclick="setDiagramMode('ch3Case','1')">1. 當日高至低</button>
+              <button type="button" class="diagram-btn ${c === '2' ? 'is-active' : ''}" onclick="setDiagramMode('ch3Case','2')">2. 前收至當日高</button>
+              <button type="button" class="diagram-btn ${c === '3' ? 'is-active' : ''}" onclick="setDiagramMode('ch3Case','3')">3. 前收至當日低</button>
+            </div>
+            <div class="svg-stage">
+              <svg viewBox="0 0 560 210" fill="none">${highlightSvg}</svg>
+            </div>
+            <div class="diagram-readout">${note}</div>
+          </section>
+        `;
+      }
+
+      if (d.type === 'ch4_dm') {
+        const idx = Math.max(0, Math.min(DM_CASES.length - 1, appState.diagramModes.ch4Idx || 0));
+        const dm = DM_CASES[idx];
+        const btns = DM_CASES.map(function(item, i) {
+          return '<button type="button" class="diagram-btn ' + (i === idx ? 'is-active' : '') + '" onclick="setDiagramMode(\'ch4Idx\',' + i + ')">圖 ' + item.id + '</button>';
+        }).join('');
+
+        // Bar geometry for each of the 8 cases (prev bar A-B at x=190, curr bar C-D at x=270)
+        const geometries = [
+          { yA: 80, yB: 150, yC: 46, yD: 120, plus: true, minus: false },  // 4.1 up
+          { yA: 54, yB: 124, yC: 86, yD: 166, plus: false, minus: true },  // 4.2 down
+          { yA: 78, yB: 144, yC: 40, yD: 162, plus: true, minus: false },  // 4.3 outside +DM bigger
+          { yA: 64, yB: 122, yC: 48, yD: 168, plus: false, minus: true },  // 4.4 outside -DM bigger
+          { yA: 46, yB: 164, yC: 72, yD: 138, plus: false, minus: false }, // 4.5 inside
+          { yA: 56, yB: 154, yC: 56, yD: 154, plus: false, minus: false }, // 4.6 equal
+          { yA: 90, yB: 160, yC: 44, yD: 44, plus: true, minus: false },   // 4.7 limit up
+          { yA: 48, yB: 118, yC: 164, yD: 164, plus: false, minus: true }  // 4.8 limit down
+        ];
+        const g = geometries[idx];
+        const currBar = g.yC === g.yD
+          ? `<circle cx="270" cy="${g.yC}" r="4.5" fill="var(--on-surface)"/>`
+          : `<line x1="270" y1="${g.yC}" x2="270" y2="${g.yD}" stroke="var(--on-surface)" stroke-width="3"/>`;
+        let dmHighlight = '';
+        if (g.plus) {
+          dmHighlight = `
+            <line x1="190" y1="${g.yA}" x2="320" y2="${g.yA}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+            <line x1="270" y1="${g.yC}" x2="320" y2="${g.yC}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+            <line x1="316" y1="${g.yC}" x2="316" y2="${g.yA}" stroke="var(--primary)" stroke-width="2.5"/>
+            <text x="330" y="${(g.yC + g.yA) / 2 + 4}" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--primary)">+DM = C - A</text>
+          `;
+        } else if (g.minus) {
+          dmHighlight = `
+            <line x1="190" y1="${g.yB}" x2="320" y2="${g.yB}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+            <line x1="270" y1="${g.yD}" x2="320" y2="${g.yD}" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+            <line x1="316" y1="${g.yB}" x2="316" y2="${g.yD}" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <text x="330" y="${(g.yB + g.yD) / 2 + 4}" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--tertiary)">-DM = B - D</text>
+          `;
+        } else {
+          dmHighlight = `<text x="330" y="108" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface-variant)">動向增量 = 0</text>`;
+        }
+
+        return `
+          <section class="visual-panel" aria-label="${escapeHtml(d.title)}">
+            <div class="visual-panel-head">
+              <h3 class="visual-title">${escapeHtml(d.title)}</h3>
+              <p class="visual-caption">${escapeHtml(d.caption)}</p>
+            </div>
+            <div class="diagram-controls" role="group" aria-label="切換動向圖 4.1 至 4.8">${btns}</div>
+            <div class="svg-stage">
+              <svg viewBox="0 0 600 225" fill="none">
+                <!-- Left: K-bar DM case -->
+                <line x1="190" y1="${g.yA}" x2="190" y2="${g.yB}" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+                <text x="176" y="${g.yA + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">A</text>
+                <text x="176" y="${g.yB + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">B</text>
+                ${currBar}
+                <text x="256" y="${g.yC + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">C</text>
+                <text x="256" y="${g.yD + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">D</text>
+                ${dmHighlight}
+
+                <!-- Bottom: Day 15 Directional Composition Bar (+DI 20% / -DI 36% / Non-directional 44%) -->
+                <text x="60" y="196" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">書中第 15 天範例比例：+DI 20% ／ -DI 36% ／ 無方向 44%</text>
+                <rect x="60" y="204" width="96" height="12" fill="var(--data-1)"/>
+                <rect x="156" y="204" width="172.8" height="12" fill="var(--data-2)"/>
+                <rect x="328.8" y="204" width="211.2" height="12" fill="var(--data-context)"/>
+              </svg>
+            </div>
+            <div class="diagram-readout">
+              <strong>${escapeHtml(dm.title)}（<code>${escapeHtml(dm.dm)}</code>）：</strong>${escapeHtml(dm.desc)}
+            </div>
+          </section>
+        `;
+      }
+
+      if (d.type === 'ch5_momentum') {
+        return `
+          <section class="visual-panel" aria-label="${escapeHtml(d.title)}">
+            <div class="visual-panel-head">
+              <h3 class="visual-title">${escapeHtml(d.title)}</h3>
+              <p class="visual-caption">${escapeHtml(d.caption)}</p>
+            </div>
+            <div class="svg-stage">
+              <svg viewBox="0 0 660 220" fill="none" role="img" aria-label="圖 5.1 收盤價加速、零動量直線與減速曲線">
+                <!-- Zone tints -->
+                <rect x="60" y="26" width="240" height="156" fill="var(--primary-container)"/>
+                <rect x="300" y="26" width="100" height="156" fill="var(--surface-container-low)"/>
+                <rect x="400" y="26" width="200" height="156" fill="var(--surface-container)"/>
+
+                <line x1="60" y1="182" x2="600" y2="182" stroke="var(--outline)" stroke-width="1"/>
+                <line x1="300" y1="26" x2="300" y2="182" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+                <line x1="400" y1="26" x2="400" y2="182" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+
+                <!-- Curve: Day 1-9 accelerating concave up, Day 10-12 straight line, Day 13-20 decelerating concave down -->
+                <path d="M 70 168 Q 200 164 300 112 L 400 72 Q 490 36 590 34"
+                      stroke="var(--data-1)" stroke-width="2.25" fill="none"/>
+
+                <circle cx="70" cy="168" r="3.5" fill="var(--primary)"/>
+                <circle cx="300" cy="112" r="4" fill="var(--on-surface)"/>
+                <circle cx="400" cy="72" r="4" fill="var(--on-surface)"/>
+                <circle cx="590" cy="34" r="3.5" fill="var(--tertiary)"/>
+
+                <text x="180" y="44" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--primary)">第 1–9 天：加速（正動量因子）</text>
+                <text x="350" y="44" text-anchor="middle" font-family="var(--font-body)" font-size="11" fill="var(--on-surface)">第 10–12 天：直線（動量 0）</text>
+                <text x="500" y="168" text-anchor="middle" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--tertiary)">第 13–20 天：減速（負動量因子）</text>
+
+                <text x="70" y="200" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">第 1 天</text>
+                <text x="300" y="200" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">第 9 天</text>
+                <text x="400" y="200" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">第 12 天</text>
+                <text x="590" y="200" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">第 20 天</text>
+              </svg>
+            </div>
+            <div class="diagram-readout">
+              <strong>動量觀察重點：</strong>只使用收盤價計算 <code>MF = 當日收盤 - 兩日前收盤</code>。即使第 13–20 天收盤仍高於前一日，但因漲幅縮小（減速），動量因子已轉為負值。
+            </div>
+          </section>
+        `;
+      }
+
+      if (d.type === 'ch7_reaction') {
+        const v = appState.diagramModes.ch7View || 'geometry';
+        if (v === 'geometry') {
+          return `
+            <section class="visual-panel" aria-label="${escapeHtml(d.title)}">
+              <div class="visual-panel-head">
+                <h3 class="visual-title">${escapeHtml(d.title)}</h3>
+                <p class="visual-caption">${escapeHtml(d.caption)}</p>
+              </div>
+              <div class="diagram-controls">
+                <button type="button" class="diagram-btn is-active" onclick="setDiagramMode('ch7View','geometry')">圖 7.1 四點幾何投射</button>
+                <button type="button" class="diagram-btn" onclick="setDiagramMode('ch7View','cycle')">B-O-S 九天循環</button>
+              </div>
+              <div class="svg-stage">
+                <svg viewBox="0 0 640 245" fill="none">
+                  <!-- Reference Day Bar on Left -->
+                  <line x1="120" y1="86" x2="120" y2="158" stroke="var(--on-surface)" stroke-width="3"/>
+                  <line x1="120" y1="120" x2="540" y2="120" stroke="var(--primary)" stroke-width="1.25" stroke-dasharray="4 3"/>
+                  <text x="106" y="90" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">H</text>
+                  <text x="106" y="124" text-anchor="end" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">X</text>
+                  <text x="106" y="162" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface)">L</text>
+
+                  <!-- D1, D2, D3 brackets -->
+                  <line x1="150" y1="86" x2="150" y2="120" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                  <text x="158" y="106" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">D1 (X到H)</text>
+                  <line x1="150" y1="120" x2="150" y2="158" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+                  <text x="158" y="142" font-family="var(--font-label)" font-size="10.5" fill="var(--on-surface-variant)">D2 (X到L)</text>
+
+                  <!-- Action points on Right (Day + 1) -->
+                  <line x1="330" y1="30" x2="540" y2="30" stroke="var(--tertiary)" stroke-width="2"/>
+                  <text x="322" y="34" text-anchor="end" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--tertiary)">HBOP = 2X - 2L + H (X+D3+D2)</text>
+
+                  <line x1="330" y1="82" x2="540" y2="82" stroke="var(--data-4)" stroke-width="1.75"/>
+                  <text x="322" y="86" text-anchor="end" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--data-4)">S1 賣出點 = 2X - L (D2上旋180°)</text>
+
+                  <line x1="330" y1="154" x2="540" y2="154" stroke="var(--primary)" stroke-width="1.75"/>
+                  <text x="322" y="158" text-anchor="end" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--primary)">B1 買進點 = 2X - H (D1下旋180°)</text>
+
+                  <line x1="330" y1="212" x2="540" y2="212" stroke="var(--tertiary)" stroke-width="2"/>
+                  <text x="322" y="216" text-anchor="end" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--tertiary)">LBOP = 2X - 2H + L (X-D3-D1)</text>
+                </svg>
+              </div>
+              <div class="diagram-readout">
+                <strong>雙模式邊界：</strong>價格於 <code>LBOP</code> 至 <code>HBOP</code> 之間時採「逆勢策略」（B1 買進、S1 賣出）；一旦突破 <code>HBOP</code> 或 <code>LBOP</code>，立即進入「順勢策略」。
+              </div>
+            </section>
+          `;
+        } else {
+          const seq = ['B', 'O', 'S', 'B', 'O', 'S', 'B', 'O', 'S'];
+          const nodes = seq.map(function(letter, i) {
+            const x = 44 + i * 64;
+            const fill = letter === 'B' ? 'var(--primary)' : (letter === 'S' ? 'var(--tertiary)' : 'var(--surface-container-high)');
+            const txt = letter === 'O' ? 'var(--on-surface)' : 'var(--on-primary)';
+            const role = letter === 'B' ? '買進日' : (letter === 'S' ? '賣出日' : '觀察/出場');
+            return `
+              <rect x="${x}" y="58" width="50" height="44" rx="2" fill="${fill}"/>
+              <text x="${x + 25}" y="86" text-anchor="middle" font-family="var(--font-label)" font-size="16" font-weight="600" fill="${txt}">${letter}</text>
+              <text x="${x + 25}" y="122" text-anchor="middle" font-family="var(--font-body)" font-size="10.5" fill="var(--on-surface-variant)">${role}</text>
+              <text x="${x + 25}" y="46" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-surface-variant)">第${i + 1}日</text>
+            `;
+          }).join('');
+          return `
+            <section class="visual-panel" aria-label="${escapeHtml(d.title)}">
+              <div class="visual-panel-head">
+                <h3 class="visual-title">${escapeHtml(d.title)}</h3>
+                <p class="visual-caption">${escapeHtml(d.caption)}</p>
+              </div>
+              <div class="diagram-controls">
+                <button type="button" class="diagram-btn" onclick="setDiagramMode('ch7View','geometry')">圖 7.1 四點幾何投射</button>
+                <button type="button" class="diagram-btn is-active" onclick="setDiagramMode('ch7View','cycle')">B-O-S 九天循環</button>
+              </div>
+              <div class="svg-stage">
+                <svg viewBox="0 0 640 148" fill="none">${nodes}</svg>
+              </div>
+              <div class="diagram-readout">
+                <strong>排序方式：</strong>上升市場由重要低點起設為 <code>B → O → S</code> 連續 9 天順序；下跌市場由重要高點起設為 <code>S → B → O</code>。O 日除非突破突破點，否則不進場。
+              </div>
+            </section>
+          `;
+        }
+      }
+
+      if (d.type === 'ch8_asi') {
+        const rc = appState.diagramModes.ch8RCase || '1';
+        let rFormula = '';
+        if (rc === '1') {
+          rFormula = `<strong>情境 (1) H2 - C1 最大：</strong><code>R = (H2 - C1) - 0.5(L2 - C1) + 0.25(C1 - O1)</code>`;
+        } else if (rc === '2') {
+          rFormula = `<strong>情境 (2) L2 - C1 最大：</strong><code>R = (L2 - C1) - 0.5(H2 - C1) + 0.25(C1 - O1)</code>`;
+        } else {
+          rFormula = `<strong>情境 (3) H2 - L2 最大：</strong><code>R = (H2 - L2) + 0.25(C1 - O1)</code>`;
+        }
+
+        return `
+          <section class="visual-panel" aria-label="${escapeHtml(d.title)}">
+            <div class="visual-panel-head">
+              <h3 class="visual-title">${escapeHtml(d.title)}</h3>
+              <p class="visual-caption">${escapeHtml(d.caption)}</p>
+            </div>
+            <div class="svg-stage">
+              <svg viewBox="0 0 600 185" fill="none" role="img" aria-label="圖 8.4 ASI 數值從 0 累加至 +19、+45 後轉為 38">
+                <line x1="60" y1="145" x2="540" y2="145" stroke="var(--outline)" stroke-width="1"/>
+                <line x1="60" y1="90" x2="540" y2="90" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+                <line x1="60" y1="35" x2="540" y2="35" stroke="var(--outline-variant)" stroke-dasharray="3 3"/>
+
+                <!-- ASI Plot: D1=0(y145), D2=+19(y99), D3=+45(y35), D4=38(y52) -->
+                <polyline points="110,145 240,99 370,35 500,52" stroke="var(--data-1)" stroke-width="2.5" fill="none"/>
+                <circle cx="110" cy="145" r="4.5" fill="var(--on-surface)"/>
+                <circle cx="240" cy="99" r="4.5" fill="var(--primary)"/>
+                <circle cx="370" cy="35" r="5" fill="var(--tertiary)"/>
+                <circle cx="500" cy="52" r="4.5" fill="var(--primary)"/>
+
+                <text x="110" y="168" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">第 1 天｜ASI 0</text>
+                <text x="240" y="168" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">第 2 天｜SI +19</text>
+                <text x="370" y="168" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">第 3 天｜SI +26</text>
+                <text x="500" y="168" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">第 4 天｜SI -7</text>
+
+                <text x="110" y="132" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">0</text>
+                <text x="240" y="86" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--primary)">+19</text>
+                <text x="370" y="22" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--tertiary)">+45 (HSP)</text>
+                <text x="500" y="38" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--primary)">38</text>
+              </svg>
+            </div>
+            <div class="diagram-controls" role="group" aria-label="檢視 R 算式條件分支">
+              <button type="button" class="diagram-btn ${rc === '1' ? 'is-active' : ''}" onclick="setDiagramMode('ch8RCase','1')">R 分支 1：H2-C1 最大</button>
+              <button type="button" class="diagram-btn ${rc === '2' ? 'is-active' : ''}" onclick="setDiagramMode('ch8RCase','2')">R 分支 2：L2-C1 最大</button>
+              <button type="button" class="diagram-btn ${rc === '3' ? 'is-active' : ''}" onclick="setDiagramMode('ch8RCase','3')">R 分支 3：H2-L2 最大</button>
+            </div>
+            <div class="diagram-readout">${rFormula}</div>
+          </section>
+        `;
+      }
+
+      return '';
+    }
+
+    function renderGlossaryBody() {
+      const f = appState.glossaryFilter || 'all';
+      const q = (appState.searchQuery || '').trim().toLowerCase();
+      const filtered = GLOSSARY_TERMS.filter(function(item) {
+        const catOk = f === 'all' || item.cat === f;
+        const qOk = !q || (item.term + ' ' + item.desc).toLowerCase().indexOf(q) !== -1;
+        return catOk && qOk;
+      });
+
+      const cats = [
+        { id: 'all', label: '全部 (44)' },
+        { id: 'price', label: '基礎價位' },
+        { id: 'parabolic', label: '拋物線與反手' },
+        { id: 'vol', label: '波動率與 TR' },
+        { id: 'dm', label: '動向指標' },
+        { id: 'momentum', label: '動量與強弱' },
+        { id: 'reaction', label: '反應趨勢' },
+        { id: 'swing', label: '擺盪指標' },
+        { id: 'math', label: '算式常數' }
+      ];
+
+      const btns = cats.map(function(c) {
+        return '<button type="button" class="diagram-btn ' + (f === c.id ? 'is-active' : '') + '" onclick="setGlossaryFilter(\'' + c.id + '\')">' + escapeHtml(c.label) + '</button>';
+      }).join('');
+
+      let rows = '';
+      if (filtered.length === 0) {
+        rows = '<tr><td colspan="2">沒有符合「' + escapeHtml(appState.searchQuery) + '」的縮寫詞條。</td></tr>';
+      } else {
+        rows = filtered.map(function(item) {
+          return '<tr><td><strong>' + highlightText(item.term, appState.searchQuery) + '</strong></td><td>' + highlightText(item.desc, appState.searchQuery) + '</td></tr>';
+        }).join('');
+      }
+
+      return `
+        <div class="glossary-toolbar" role="group" aria-label="辭彙分類篩選">${btns}</div>
+        <div class="data-table-wrap">
+          <table class="source-table">
+            <thead>
+              <tr><th>縮寫符號</th><th>原書附錄說明</th></tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // Render Pipeline
+    // =========================================================================
+    function renderSidebar() {
+      const navList = document.getElementById('nav-list');
+      const matchSummary = document.getElementById('sidebar-match-summary');
+      const progressText = document.getElementById('progress-text');
+      const progressFill = document.getElementById('progress-fill');
+      if (!navList) return;
+
+      const q = (appState.searchQuery || '').trim();
+      let matchingUnits = 0;
+      let studiedCount = 0;
+
+      const html = CHAPTERS.map(function(ch) {
+        const isActive = ch.id === appState.activeChapterId;
+        const isStudied = Boolean(appState.studiedChapters[ch.id]);
+        if (isStudied) studiedCount += 1;
+
+        const matchCount = q ? countChapterMatches(ch, q) : 0;
+        if (matchCount > 0) matchingUnits += 1;
+        const isDimmed = Boolean(q && matchCount === 0);
+
+        const badgeHtml = q && matchCount > 0
+          ? `<span class="match-badge" title="符合條目數">${matchCount}</span>`
+          : '';
+        const checkHtml = isStudied
+          ? `<span class="studied-dot" title="已標記研讀"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.25"/><path d="M4.5 7.2L6.2 8.9L9.6 5.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`
+          : '';
+
+        return `
+          <button
+            type="button"
+            class="nav-item ${isActive ? 'is-active' : ''} ${isDimmed ? 'is-dimmed' : ''}"
+            aria-current="${isActive ? 'page' : 'false'}"
+            onclick="selectChapter('${ch.id}')"
+          >
+            <span class="nav-code">${ch.code}</span>
+            <span class="nav-text">
+              <span class="nav-title">${escapeHtml(ch.title)}</span>
+              <span class="nav-sub">${escapeHtml(ch.subtitle)}</span>
+            </span>
+            <span class="nav-badges">${badgeHtml}${checkHtml}</span>
+          </button>
+        `;
+      }).join('');
+
+      navList.innerHTML = html;
+
+      if (matchSummary) {
+        matchSummary.textContent = q ? '符合 ' + matchingUnits + ' 單元' : '全 9 單元';
+      }
+      if (progressText) {
+        progressText.textContent = '已研讀 ' + studiedCount + ' / ' + CHAPTERS.length + ' 單元';
+      }
+      if (progressFill) {
+        progressFill.style.width = Math.round((studiedCount / CHAPTERS.length) * 100) + '%';
+      }
+    }
+
+    function renderDetail() {
+      const container = document.getElementById('detail-inner');
+      if (!container) return;
+
+      const ch = CHAPTERS.find(function(item) { return item.id === appState.activeChapterId; }) || CHAPTERS[0];
+      const q = (appState.searchQuery || '').trim();
+      const isStudied = Boolean(appState.studiedChapters[ch.id]);
+
+      // Build cross-chapter search banner if search query is active
+      let searchBannerHtml = '';
+      if (q) {
+        const hits = [];
+        for (let i = 0; i < CHAPTERS.length; i++) {
+          const item = CHAPTERS[i];
+          const c = countChapterMatches(item, q);
+          if (c > 0) hits.push({ id: item.id, code: item.code, title: item.title, count: c });
+        }
+
+        if (hits.length === 0) {
+          searchBannerHtml = `
+            <div class="empty-state" role="status">
+              <p>在來源教材中找不到與「<strong>${escapeHtml(q)}</strong>」相關的條目或縮寫。</p>
+              <button type="button" class="btn-secondary" onclick="clearSearch()">清除搜尋關鍵字</button>
+            </div>
+          `;
+        } else {
+          const chips = hits.map(function(h) {
+            return `
+              <button type="button" class="hit-chip ${h.id === ch.id ? 'is-current' : ''}" onclick="selectChapter('${h.id}')">
+                <span>${h.code} ${escapeHtml(h.title)}</span>
+                <span class="match-badge">${h.count}</span>
+              </button>
+            `;
+          }).join('');
+          searchBannerHtml = `
+            <div class="search-results-banner" role="region" aria-label="即時搜尋結果">
+              <div class="search-banner-head">
+                <h2 class="search-banner-title">即時搜尋「${escapeHtml(q)}」— 共 ${hits.length} 個章節符合</h2>
+                <button type="button" class="btn-secondary" onclick="clearSearch()">清除篩選</button>
+              </div>
+              <div class="search-hit-chips">${chips}</div>
+            </div>
+          `;
+        }
+      }
+
+      // Metrics strip
+      const metricsHtml = ch.metrics.map(function(m) {
+        return `
+          <div class="washi-card">
+            <span class="washi-label">${highlightText(m.label, q)}</span>
+            <span class="washi-value">${highlightText(m.value, q)}</span>
+            <span class="washi-note">${highlightText(m.note, q)}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Diagram
+      const diagramHtml = renderDiagramHTML(ch);
+
+      // Accordions
+      const accordionsHtml = ch.accordions.map(function(acc) {
+        const isGlossary = Boolean(acc.isGlossary);
+        const bodyContent = isGlossary ? renderGlossaryBody() : acc.body;
+        const plainMatch = q && (
+          isGlossary
+            ? countChapterMatches(ch, q) > 0
+            : (acc.tag + ' ' + acc.title + ' ' + stripHtml(acc.body)).toLowerCase().indexOf(q.toLowerCase()) !== -1
+        );
+        const isOpen = plainMatch ? true : Boolean(appState.openAccordions[acc.id]);
+        const isPinned = Boolean(appState.pinnedItems[acc.id]);
+
+        return `
+          <article class="accordion-card ${isOpen ? 'is-open' : ''} ${plainMatch ? 'is-search-match' : ''}" id="acc-${acc.id}">
+            <div class="accordion-header">
+              <button
+                type="button"
+                class="accordion-trigger"
+                aria-expanded="${isOpen ? 'true' : 'false'}"
+                aria-controls="body-${acc.id}"
+                onclick="toggleAccordion('${acc.id}')"
+              >
+                <span class="accordion-title-group">
+                  <span class="accordion-tag">${highlightText(acc.tag, q)}</span>
+                  <span class="accordion-title">${highlightText(acc.title, q)}</span>
+                </span>
+                <svg class="accordion-chevron" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                  <path d="M4.5 6.75L9 11.25L13.5 6.75" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="pin-btn ${isPinned ? 'is-pinned' : ''}"
+                aria-label="${isPinned ? '取消標記重點' : '標記此條文為重點'}"
+                title="${isPinned ? '已標記重點' : '標記重點'}"
+                onclick="togglePin('${acc.id}')"
+              >
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="${isPinned ? 'currentColor' : 'none'}" aria-hidden="true">
+                  <path d="M4 2.5H12V13.5L8 10.75L4 13.5V2.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                </svg>
+              </button>
+            </div>
+            <div class="accordion-body" id="body-${acc.id}">
+              <div class="accordion-content">${bodyContent}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      const noteVal = appState.notes[ch.id] || '';
+
+      container.innerHTML = `
+        ${searchBannerHtml}
+
+        <header class="chapter-head">
+          <div class="chapter-head-top">
+            <div>
+              <p class="chapter-kicker">${escapeHtml(ch.kicker)}</p>
+              <h2 class="chapter-title">${highlightText(ch.title, q)}</h2>
+              <p class="chapter-lead">${highlightText(ch.lead, q)}</p>
+            </div>
+            <div class="chapter-controls">
+              <button type="button" class="btn-primary ${isStudied ? 'is-studied' : ''}" onclick="toggleChapterStudied('${ch.id}')">
+                <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+                  <path d="M3 7.8L6 10.8L12 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>${isStudied ? '已研讀完成' : '標記已研讀'}</span>
+              </button>
+              <button type="button" class="btn-secondary" onclick="setAllAccordions('${ch.id}', true)">全部展開</button>
+              <button type="button" class="btn-secondary" onclick="setAllAccordions('${ch.id}', false)">全部收合</button>
+            </div>
+          </div>
+        </header>
+
+        <div class="metrics-grid">${metricsHtml}</div>
+
+        ${diagramHtml}
+
+        <p class="accordion-section-title">核心條文與工作表細節（點擊折疊卡片檢視，右側可釘選重點）</p>
+        <div class="accordion-list">${accordionsHtml}</div>
+      `;
+
+      const noteLabel = document.getElementById('note-chapter-label');
+      if (noteLabel) noteLabel.textContent = '個人研讀筆記｜' + ch.title;
+      const noteHint = document.getElementById('note-saved-hint');
+      if (noteHint) noteHint.textContent = noteVal ? '已同步至個人進度紀錄' : '輸入筆記將自動儲存';
+      const noteInput = document.getElementById('chapter-note-input');
+      if (noteInput && noteInput.value !== noteVal) {
+        noteInput.value = noteVal;
+      }
+    }
+
+    // =========================================================================
+    // Hoisted Interactive Event Handlers
+    // =========================================================================
+    function selectChapter(chapterId) {
+      appState.activeChapterId = chapterId;
+      renderSidebar();
+      renderDetail();
+      const detailPane = document.getElementById('detail-pane');
+      if (detailPane) detailPane.scrollTop = 0;
+      persistState();
+    }
+
+    function toggleAccordion(accId) {
+      appState.openAccordions[accId] = !appState.openAccordions[accId];
+      renderDetail();
+      persistState();
+    }
+
+    function setAllAccordions(chapterId, expand) {
+      const ch = CHAPTERS.find(function(c) { return c.id === chapterId; });
+      if (!ch) return;
+      for (let i = 0; i < ch.accordions.length; i++) {
+        appState.openAccordions[ch.accordions[i].id] = expand;
+      }
+      renderDetail();
+      persistState();
+    }
+
+    function togglePin(accId) {
+      if (appState.pinnedItems[accId]) {
+        delete appState.pinnedItems[accId];
+      } else {
+        appState.pinnedItems[accId] = true;
+      }
+      renderDetail();
+      persistState();
+    }
+
+    function toggleChapterStudied(chapterId) {
+      if (appState.studiedChapters[chapterId]) {
+        delete appState.studiedChapters[chapterId];
+      } else {
+        appState.studiedChapters[chapterId] = true;
+      }
+      renderSidebar();
+      renderDetail();
+      persistState();
+    }
+
+    function handleNoteInput(val) {
+      const chId = appState.activeChapterId || 'preface';
+      appState.notes[chId] = val;
+      const hint = document.getElementById('note-saved-hint');
+      if (hint) hint.textContent = val ? '已同步至個人進度紀錄' : '輸入筆記將自動儲存';
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      const clearBtn = document.getElementById('search-clear-btn');
+      if (clearBtn) {
+        if (val.trim()) clearBtn.classList.add('is-visible');
+        else clearBtn.classList.remove('is-visible');
+      }
+      renderSidebar();
+      renderDetail();
+    }
+
+    function clearSearch() {
+      appState.searchQuery = '';
+      const input = document.getElementById('global-search');
+      if (input) input.value = '';
+      const clearBtn = document.getElementById('search-clear-btn');
+      if (clearBtn) clearBtn.classList.remove('is-visible');
+      renderSidebar();
+      renderDetail();
+    }
+
+    function setDiagramMode(key, value) {
+      appState.diagramModes[key] = value;
+      renderDetail();
+      persistState();
+    }
+
+    function setParabolicDay(idx) {
+      appState.diagramModes.ch2DayIdx = idx;
+      renderDetail();
+      persistState();
+    }
+
+    function setGlossaryFilter(cat) {
+      appState.glossaryFilter = cat;
+      renderDetail();
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('is-armed');
+        btn.textContent = '再點一次確認清除';
+        setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('is-armed');
+            btn.textContent = '重設紀錄';
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.classList.remove('is-armed');
+      btn.textContent = '重設紀錄';
+
+      appState.studiedChapters = {};
+      appState.pinnedItems = {};
+      appState.notes = {};
+      renderSidebar();
+      renderDetail();
+      persistState();
+    }
+
+    // =========================================================================
+    // Initialization & Gemini Notebook Shim Integration
+    // =========================================================================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.activeChapterId) appState.activeChapterId = saved.activeChapterId;
+            if (saved.openAccordions && typeof saved.openAccordions === 'object') {
+              appState.openAccordions = Object.assign({}, appState.openAccordions, saved.openAccordions);
+            }
+            if (saved.studiedChapters && typeof saved.studiedChapters === 'object') {
+              appState.studiedChapters = saved.studiedChapters;
+            }
+            if (saved.pinnedItems && typeof saved.pinnedItems === 'object') {
+              appState.pinnedItems = saved.pinnedItems;
+            }
+            if (saved.notes && typeof saved.notes === 'object') {
+              appState.notes = saved.notes;
+            }
+            if (saved.diagramModes && typeof saved.diagramModes === 'object') {
+              appState.diagramModes = Object.assign({}, appState.diagramModes, saved.diagramModes);
+            }
+            if (saved.glossaryFilter) {
+              appState.glossaryFilter = saved.glossaryFilter;
+            }
+          }
+        }
+      } catch (e) {
+        const statusText = document.getElementById('storage-status-text');
+        if (statusText) statusText.textContent = '本地暫存模式';
+      }
+
+      renderSidebar();
+      renderDetail();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
