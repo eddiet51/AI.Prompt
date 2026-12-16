@@ -1,1505 +1,402 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="artifact-type" content="dashboard">
-  <meta name="design-style" content="showroom">
-  <title>NoteBookLM 知識庫與專案入口</title>
+  <title>NoteBookLM 專案入口網站</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: light;
-
-      /* Page and surfaces (Showroom + Material Design 3 tonal elevation) */
-      --background: #fbfbfd;
-      --surface-container-low: #f5f5f7;
-      --surface-container: #e8e8ed;
-      --surface-container-high: #dcdce1;
-      --surface-elevated: #ffffff;
-
-      /* Ink */
-      --on-surface: #1d1d1f;
-      --on-surface-variant: #5b5b60;
-
-      /* Rules */
-      --outline: #d2d2d7;
-      --outline-variant: #e5e5ea;
-
-      /* Accents */
-      --primary: #006bd6;
-      --primary-hover: #0055ad;
-      --on-primary: #ffffff;
-      --primary-container: #e8f1fd;
-      --on-primary-container: #0058b0;
-      --secondary: #bf4800;
-      --secondary-container: #fdf0e8;
-      --on-secondary-container: #9a3a00;
-      --tertiary: #1d1d1f;
-      --error: #d70015;
-      --on-error: #ffffff;
-
-      /* Category icon & semantic accents */
-      --data-1: #006bd6;
-      --data-2: #bf4800;
-      --data-3: #1e7a34;
-      --data-3-container: #e9f5ec;
-      --data-4: #763896;
-      --data-4-container: #f4ecf8;
-      --data-context: #aeaeb2;
-
-      /* Semantic */
-      --positive: #1e7a34;
-      --warning: #b25e09;
-      --focus: #006bd6;
-
-      /* Fonts */
-      --font-headline: 'Noto Sans TC', 'Inter Tight', sans-serif;
-      --font-body: 'Noto Sans TC', 'Inter', sans-serif;
-      --font-label: 'Noto Sans TC', 'Inter', sans-serif;
-      --font-mono: 'JetBrains Mono', 'Noto Sans TC', monospace;
-
-      /* Type scale (Dashboard / Explorer) */
-      --display-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.625rem);
-      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
-      --label-size: 0.8125rem;
-      --caption-size: 0.75rem;
-
-      /* Shape */
-      --rounded: 9999px;
-      --rounded-md: 0.75rem;
-      --rounded-lg: 1.25rem;
-      --rounded-full: 9999px;
-
-      /* Spacing scale (4pt base) */
-      --space-xs: 0.25rem;
-      --space-sm: 0.5rem;
-      --space-md: 1rem;
-      --space-lg: 1.5rem;
-      --space-xl: 2.5rem;
-      --space-2xl: 4rem;
-
-      /* Style effects */
-      --headline-tracking: 0;
-      --figure-tracking: 0;
-      --tile-shadow-hover: 0 10px 30px rgb(0 0 0 / 0.08);
-      --search-shadow: 0 2px 10px rgb(0 0 0 / 0.04);
-      --focus-ring: 0 0 0 3px rgb(0 107 214 / 0.25);
-
-      /* Motion */
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-      --dur-micro: 120ms;
-      --dur-short: 220ms;
-      --dur-long: 420ms;
+      --md-sys-color-primary: #1565C0;
+      --md-sys-color-on-primary: #FFFFFF;
+      --md-sys-color-primary-container: #E3F2FD;
+      --md-sys-color-on-primary-container: #0D47A1;
+      --md-sys-color-background: #F8F9FA;
+      --md-sys-color-surface: #FFFFFF;
+      --md-sys-color-on-surface: #1F1F1F;
+      --md-sys-color-outline: #E0E0E0;
+      --md-sys-color-surface-variant: #F1F3F4;
+      --md-sys-color-on-surface-variant: #5F6368;
+      --md-shape-corner-medium: 12px;
+      --md-shape-corner-large: 16px;
+      --md-elevation-1: 0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24);
+      --md-elevation-2: 0 3px 6px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.12);
     }
 
-    /* Base reset */
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
-    }
-
-    html, body {
-      overflow-x: clip;
       margin: 0;
       padding: 0;
-      background-color: var(--background);
-      color: var(--on-surface);
-      font-family: var(--font-body);
-      font-size: var(--body-size);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: var(--md-sys-color-background);
+      color: var(--md-sys-color-on-surface);
+      line-height: 1.5;
+      padding-bottom: 3rem;
     }
 
     header {
-      position: static !important;
+      background-color: var(--md-sys-color-surface);
+      border-bottom: 1px solid var(--md-sys-color-outline);
+      padding: 2rem 1.5rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
     }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--focus);
-      outline-offset: 2px;
-    }
-
-    .page-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-xl);
-      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
-      max-width: 1160px;
+    .header-content {
+      max-width: 1200px;
       margin: 0 auto;
-    }
-
-    .page-grid * {
-      min-width: 0;
-    }
-
-    main {
       display: flex;
       flex-direction: column;
-      gap: var(--space-xl);
+      gap: 1.25rem;
     }
 
-    /* Hero header (Centered Showroom headline stack) */
-    .portal-header {
-      text-align: center;
-      padding-block: var(--space-lg) var(--space-sm);
-    }
-
-    .eyebrow {
-      display: inline-flex;
+    .title-area {
+      display: flex;
       align-items: center;
-      gap: var(--space-xs);
-      color: var(--secondary);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      letter-spacing: 0;
-      margin-bottom: var(--space-sm);
+      gap: 0.75rem;
     }
 
-    .eyebrow svg {
-      width: 16px;
-      height: 16px;
+    .title-area svg {
+      fill: var(--md-sys-color-primary);
+      width: 32px;
+      height: 32px;
     }
 
-    .portal-title {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: var(--display-size);
+    h1 {
+      font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: var(--headline-tracking);
-      line-height: 1.15;
-      color: var(--on-surface);
-    }
-
-    .portal-lede {
-      margin: var(--space-md) auto 0;
-      max-width: 52ch;
-      color: var(--on-surface-variant);
-      font-size: var(--subhead-size);
-      font-weight: 400;
-      line-height: 1.55;
-    }
-
-    /* Summary KPI strip */
-    .kpi-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--space-md);
-      max-width: 680px;
-      margin: var(--space-xl) auto 0;
-    }
-
-    .kpi-tile {
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-md) var(--space-lg);
-      text-align: center;
-    }
-
-    .kpi-label {
-      display: block;
-      font-family: var(--font-label);
-      font-size: var(--caption-size);
-      font-weight: 500;
-      color: var(--on-surface-variant);
-      margin-bottom: var(--space-xs);
-    }
-
-    .kpi-value {
-      display: block;
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
-      font-weight: 700;
-      letter-spacing: var(--figure-tracking);
-      font-variant-numeric: tabular-nums;
-      line-height: 1.2;
-      color: var(--on-surface);
-    }
-
-    /* Search & Filter Control Panel */
-    .controls-section {
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    .controls-top-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto auto;
-      gap: var(--space-md);
-      align-items: end;
-    }
-
-    .field-group {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .field-label {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      color: var(--on-surface-variant);
-      padding-left: var(--space-xs);
+      color: var(--md-sys-color-on-surface);
     }
 
     .search-box {
       position: relative;
-      display: flex;
-      align-items: center;
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.85rem 1rem 0.85rem 3rem;
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: 28px;
+      background-color: var(--md-sys-color-surface-variant);
+      font-size: 0.95rem;
+      color: var(--md-sys-color-on-surface);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-box input:focus {
+      background-color: var(--md-sys-color-surface);
+      border-color: var(--md-sys-color-primary);
+      box-shadow: 0 0 0 2px rgba(21, 101, 192, 0.2);
     }
 
     .search-icon {
       position: absolute;
-      left: var(--space-md);
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
       width: 20px;
       height: 20px;
-      color: var(--on-surface-variant);
+      fill: var(--md-sys-color-on-surface-variant);
       pointer-events: none;
     }
 
-    .search-input {
-      width: 100%;
-      height: 48px;
-      padding: 0 var(--space-2xl) 0 calc(var(--space-md) + 28px);
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--outline);
-      border-radius: var(--rounded);
-      color: var(--on-surface);
-      box-shadow: var(--search-shadow);
-      transition: border-color var(--dur-micro) var(--ease-out),
-                  box-shadow var(--dur-micro) var(--ease-out);
-    }
-
-    .search-input::placeholder {
-      color: var(--on-surface-variant);
-      opacity: 0.85;
-    }
-
-    .search-input:hover {
-      border-color: var(--on-surface-variant);
-    }
-
-    .search-input:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: var(--focus-ring);
-    }
-
-    .search-clear-btn {
-      position: absolute;
-      right: var(--space-sm);
-      width: 36px;
-      height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 0;
-      border-radius: var(--rounded);
-      background-color: transparent;
-      color: var(--on-surface-variant);
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out);
-    }
-
-    .search-clear-btn:hover {
-      background-color: var(--surface-container);
-      color: var(--on-surface);
-    }
-
-    .search-clear-btn[hidden] {
-      display: none;
-    }
-
-    .search-clear-btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .select-wrap {
-      position: relative;
+    .filter-chips {
       display: flex;
-      align-items: center;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      max-width: 1200px;
+      margin: 1rem auto 0;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
     }
 
-    .sort-select {
-      width: 100%;
-      height: 48px;
-      padding: 0 calc(var(--space-xl) + var(--space-xs)) 0 var(--space-md);
-      background-color: var(--surface-elevated);
-      border: 1px solid var(--outline);
-      border-radius: var(--rounded);
-      color: var(--on-surface);
-      cursor: pointer;
-      appearance: none;
-      transition: border-color var(--dur-micro) var(--ease-out),
-                  box-shadow var(--dur-micro) var(--ease-out);
-    }
-
-    .select-chevron {
-      position: absolute;
-      right: var(--space-md);
-      width: 16px;
-      height: 16px;
-      color: var(--on-surface-variant);
-      pointer-events: none;
-    }
-
-    .sort-select:hover {
-      border-color: var(--on-surface-variant);
-    }
-
-    .sort-select:focus {
-      outline: none;
-      border-color: var(--primary);
-      box-shadow: var(--focus-ring);
-    }
-
-    /* View mode segmented control */
-    .view-toggle {
-      display: inline-flex;
-      align-items: center;
-      height: 48px;
-      padding: var(--space-xs);
-      background-color: var(--surface-container);
-      border-radius: var(--rounded);
-      gap: var(--space-xs);
-    }
-
-    .view-btn {
-      height: 40px;
-      min-width: 44px;
-      padding: 0 var(--space-md);
-      border: 0;
-      border-radius: var(--rounded);
-      background-color: transparent;
-      color: var(--on-surface-variant);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-xs);
-      font-size: var(--label-size);
+    .chip {
+      background-color: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: 8px;
+      padding: 0.4rem 0.85rem;
+      font-size: 0.85rem;
       font-weight: 500;
+      color: var(--md-sys-color-on-surface-variant);
       cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out);
-    }
-
-    .view-btn:hover {
-      color: var(--on-surface);
-    }
-
-    .view-btn[aria-pressed="true"] {
-      background-color: var(--surface-elevated);
-      color: var(--on-surface);
-      box-shadow: var(--search-shadow);
-    }
-
-    .view-btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    /* Category Filter Chips Row */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-    }
-
-    .chips-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-sm);
-    }
-
-    .filter-chip {
-      min-height: 40px;
-      padding: var(--space-xs) var(--space-md);
-      border: 0;
-      border-radius: var(--rounded);
-      background-color: var(--surface-elevated);
-      color: var(--on-surface);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-sm);
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out),
-                  color var(--dur-micro) var(--ease-out),
-                  transform var(--dur-micro) var(--ease-out);
-    }
-
-    .filter-chip:hover {
-      background-color: var(--surface-container-high);
-    }
-
-    .filter-chip:active {
-      transform: scale(0.98);
-    }
-
-    .filter-chip[aria-pressed="true"] {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      font-weight: 600;
-    }
-
-    .chip-check {
-      width: 16px;
-      height: 16px;
-      display: none;
-    }
-
-    .filter-chip[aria-pressed="true"] .chip-check {
-      display: inline-block;
-    }
-
-    .chip-count {
-      font-family: var(--font-mono);
-      font-size: var(--caption-size);
-      font-variant-numeric: tabular-nums;
-      opacity: 0.8;
-    }
-
-    .results-meta {
-      display: flex;
-      align-items: center;
-      gap: var(--space-md);
-      font-size: var(--label-size);
-      color: var(--on-surface-variant);
-    }
-
-    .reset-link-btn {
-      min-height: 36px;
-      padding: var(--space-xs) var(--space-sm);
-      border: 0;
-      border-radius: var(--rounded);
-      background-color: transparent;
-      color: var(--primary);
-      font-size: var(--label-size);
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .reset-link-btn:hover {
-      background-color: var(--primary-container);
-    }
-
-    .reset-link-btn[hidden] {
-      display: none;
-    }
-
-    /* Project Cards Grid */
-    .cards-section {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-lg);
-    }
-
-    .card-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-      gap: var(--space-lg);
-    }
-
-    .card-grid.is-list {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-md);
-    }
-
-    .card-wrapper {
-      container-type: inline-size;
-    }
-
-    .project-card {
-      position: relative;
-      height: 100%;
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-lg);
-      border: 0;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-md);
-      transition: transform var(--dur-short) var(--ease-out),
-                  box-shadow var(--dur-short) var(--ease-out),
-                  background-color var(--dur-short) var(--ease-out);
-      animation: cardEnter var(--dur-long) var(--ease-out) both;
-    }
-
-    .project-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--tile-shadow-hover);
-      background-color: var(--surface-elevated);
-    }
-
-    .project-card:focus-within {
-      box-shadow: var(--tile-shadow-hover), var(--focus-ring);
-      background-color: var(--surface-elevated);
-    }
-
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.985);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-    }
-
-    .card-icon-badge {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--rounded-md);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .card-icon-badge svg {
-      width: 22px;
-      height: 22px;
-    }
-
-    .tone-blue {
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-    }
-
-    .tone-orange {
-      background-color: var(--secondary-container);
-      color: var(--on-secondary-container);
-    }
-
-    .tone-green {
-      background-color: var(--data-3-container);
-      color: var(--data-3);
-    }
-
-    .tone-purple {
-      background-color: var(--data-4-container);
-      color: var(--data-4);
-    }
-
-    .category-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: var(--space-xs) var(--space-md);
-      border-radius: var(--rounded);
-      background-color: var(--primary-container);
-      color: var(--on-primary-container);
-      font-family: var(--font-label);
-      font-size: var(--caption-size);
-      font-weight: 600;
-      line-height: 1.4;
       white-space: nowrap;
+      transition: all 0.2s ease;
     }
 
-    .card-body {
+    .chip.active, .chip:hover {
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      border-color: transparent;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1.5rem;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--md-sys-color-surface);
+      border: 1px solid var(--md-sys-color-outline);
+      border-radius: var(--md-shape-corner-large);
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: var(--space-sm);
-      flex: 1;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--md-elevation-2);
+    }
+
+    .card-header {
+      margin-bottom: 1rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--md-sys-color-primary-container);
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.75rem;
     }
 
     .card-title {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
+      font-size: 1.2rem;
       font-weight: 700;
-      letter-spacing: var(--headline-tracking);
-      line-height: 1.25;
-      color: var(--on-surface);
+      margin-bottom: 0.5rem;
+      color: var(--md-sys-color-on-surface);
     }
 
-    .card-link {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .card-link::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: var(--rounded-lg);
-    }
-
-    .card-link:focus-visible {
-      outline: none;
-    }
-
-    .card-desc {
-      margin: 0;
-      color: var(--on-surface-variant);
-      font-size: var(--body-size);
-      line-height: 1.6;
-    }
-
-    .card-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-xs);
-      margin-top: var(--space-xs);
-    }
-
-    .tag-pill {
-      display: inline-flex;
-      align-items: center;
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      background-color: var(--surface-container);
-      color: var(--on-surface);
-      font-size: var(--caption-size);
-      font-weight: 500;
+    .card-description {
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
+      line-height: 1.4;
     }
 
     .card-footer {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--md-sys-color-surface-variant);
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-sm);
-      padding-top: var(--space-md);
-      border-top: 1px solid var(--outline-variant);
-      margin-top: auto;
+      justify-content: flex-end;
     }
 
-    .card-path {
-      font-family: var(--font-mono);
-      font-size: var(--caption-size);
-      color: var(--on-surface-variant);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .card-action {
+    .btn {
       display: inline-flex;
       align-items: center;
-      gap: var(--space-xs);
-      color: var(--primary);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: transform var(--dur-micro) var(--ease-out);
+      gap: 0.5rem;
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      padding: 0.6rem 1.25rem;
+      border-radius: 20px;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: opacity 0.2s ease;
     }
 
-    .project-card:hover .card-action {
-      transform: translateX(3px);
+    .btn:hover {
+      opacity: 0.9;
     }
 
-    .card-action svg {
+    .btn svg {
       width: 16px;
       height: 16px;
+      fill: currentColor;
     }
 
-    /* List View Adaptation via Container Query */
-    .card-grid.is-list .project-card {
-      padding: var(--space-md) var(--space-lg);
-    }
-
-    @container (min-width: 640px) {
-      .card-grid.is-list .project-card {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        grid-template-areas:
-          "top body footer";
-        align-items: center;
-        gap: var(--space-lg);
-      }
-
-      .card-grid.is-list .card-top {
-        grid-area: top;
-        flex-direction: row-reverse;
-      }
-
-      .card-grid.is-list .card-body {
-        grid-area: body;
-      }
-
-      .card-grid.is-list .card-footer {
-        grid-area: footer;
-        border-top: 0;
-        padding-top: 0;
-        margin-top: 0;
-        flex-direction: column;
-        align-items: flex-end;
-      }
-
-      .card-grid.is-list .card-path {
-        max-width: 24ch;
-      }
-    }
-
-    /* Empty State */
-    .empty-state {
-      background-color: var(--surface-container-low);
-      border-radius: var(--rounded-lg);
-      padding: var(--space-2xl) var(--space-lg);
+    /* 訊息提示頁面 */
+    .state-container {
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--space-md);
+      padding: 4rem 1rem;
+      background: var(--md-sys-color-surface);
+      border-radius: var(--md-shape-corner-large);
+      border: 1px solid var(--md-sys-color-outline);
     }
 
-    .empty-state[hidden] {
-      display: none;
+    .state-container svg {
+      width: 48px;
+      height: 48px;
+      fill: var(--md-sys-color-on-surface-variant);
+      margin-bottom: 1rem;
     }
 
-    .empty-icon-wrap {
-      width: 56px;
-      height: 56px;
-      border-radius: var(--rounded-full);
-      background-color: var(--surface-container);
-      color: var(--on-surface-variant);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .empty-icon-wrap svg {
-      width: 26px;
-      height: 26px;
-    }
-
-    .empty-title {
-      margin: 0;
-      font-family: var(--font-headline);
-      font-size: var(--headline-size);
+    .state-title {
+      font-size: 1.1rem;
       font-weight: 700;
-      color: var(--on-surface);
+      margin-bottom: 0.5rem;
     }
 
-    .empty-desc {
-      margin: 0;
-      max-width: 44ch;
-      color: var(--on-surface-variant);
+    .state-desc {
+      font-size: 0.9rem;
+      color: var(--md-sys-color-on-surface-variant);
+      max-width: 500px;
+      margin: 0 auto;
     }
 
-    .btn-primary {
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-lg);
-      border: 0;
-      border-radius: var(--rounded);
-      background-color: var(--primary);
-      color: var(--on-primary);
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out);
-    }
-
-    .btn-primary:hover {
-      background-color: var(--primary-hover);
-    }
-
-    /* Footer */
-    .portal-footer {
-      border-top: 1px solid var(--outline-variant);
-      padding-top: var(--space-lg);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-md);
-      color: var(--on-surface-variant);
-      font-size: var(--caption-size);
-    }
-
-    .footer-note {
-      margin: 0;
-    }
-
-    .footer-code {
-      font-family: var(--font-mono);
-      background-color: var(--surface-container-low);
-      padding: var(--space-xs) var(--space-sm);
-      border-radius: var(--rounded);
-      color: var(--on-surface);
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 640px) {
-      .page-grid {
-        padding: var(--space-md);
-        gap: var(--space-lg);
-      }
-
-      .kpi-strip {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: var(--space-sm);
-      }
-
-      .kpi-tile {
-        padding: var(--space-sm) var(--space-xs);
-      }
-
-      .controls-section {
-        padding: var(--space-md);
-      }
-
-      .controls-top-row {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .view-toggle {
-        justify-self: start;
-      }
-
-      .filter-bar {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: 0.01ms !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-      }
+    .error-notice {
+      text-align: left;
+      background-color: #FFF3E0;
+      border-left: 4px solid #EF6C00;
+      padding: 1rem;
+      margin-top: 1rem;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: #E65100;
     }
   </style>
 </head>
 <body>
-  <div class="page-grid">
-    <header class="portal-header">
-      <div class="eyebrow">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path>
-        </svg>
-        <span id="portal-eyebrow">NoteBookLM 數位研究筆記</span>
+
+  <header>
+    <div class="header-content">
+      <div class="title-area">
+        <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+        <h1>NoteBookLM 專案入口網頁</h1>
       </div>
-      <h1 class="portal-title" id="portal-title">個人知識庫與專題入口</h1>
-      <p class="portal-lede" id="portal-subtitle">
-        彙整研讀指南、旅遊紀錄與投資筆記的互動式靜態頁面索引，支援關鍵字即時檢索與分類篩選。
-      </p>
-
-      <div class="kpi-strip" aria-label="知識庫統計摘要">
-        <div class="kpi-tile">
-          <span class="kpi-label">收錄專案</span>
-          <span class="kpi-value" id="stat-total">0</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">主題分類</span>
-          <span class="kpi-value" id="stat-categories">0</span>
-        </div>
-        <div class="kpi-tile">
-          <span class="kpi-label">目前顯示</span>
-          <span class="kpi-value" id="stat-visible">0</span>
-        </div>
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        <input type="text" id="searchInput" placeholder="搜尋專案名稱、分類或描述..." oninput="handleSearch()">
       </div>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <section class="controls-section" aria-label="搜尋與篩選工具列">
-        <div class="controls-top-row">
-          <div class="field-group">
-            <label class="field-label" for="search-input">搜尋專案關鍵字</label>
-            <div class="search-box">
-              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input
-                type="search"
-                id="search-input"
-                class="search-input"
-                placeholder="輸入標題、分類、說明或路徑關鍵字…"
-                autocomplete="off"
-                oninput="handleSearchInput(this.value)"
-              >
-              <button
-                type="button"
-                id="search-clear-btn"
-                class="search-clear-btn"
-                aria-label="清除搜尋文字"
-                onclick="clearSearch()"
-                hidden
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <label class="field-label" for="sort-select">排列方式</label>
-            <div class="select-wrap">
-              <select id="sort-select" class="sort-select" onchange="handleSortChange(this.value)">
-                <option value="default">預設順序</option>
-                <option value="title">標題排序（A–Z / 筆畫）</option>
-                <option value="category">依分類排列</option>
-              </select>
-              <svg class="select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </div>
-          </div>
-
-          <div class="field-group">
-            <span class="field-label">版面檢視</span>
-            <div class="view-toggle" role="group" aria-label="切換檢視模式">
-              <button
-                type="button"
-                id="view-grid-btn"
-                class="view-btn"
-                aria-pressed="true"
-                aria-label="卡片網格檢視"
-                onclick="setViewMode('grid')"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                  <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                  <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-                </svg>
-                <span>網格</span>
-              </button>
-              <button
-                type="button"
-                id="view-list-btn"
-                class="view-btn"
-                aria-pressed="false"
-                aria-label="條列清單檢視"
-                onclick="setViewMode('list')"
-              >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <line x1="8" y1="6" x2="21" y2="6"></line>
-                  <line x1="8" y1="12" x2="21" y2="12"></line>
-                  <line x1="8" y1="18" x2="21" y2="18"></line>
-                  <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                  <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                  <line x1="3" y1="18" x2="3.01" y2="18"></line>
-                </svg>
-                <span>清單</span>
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="filter-bar">
-          <div class="chips-group" id="category-chips" role="group" aria-label="分類篩選標籤"></div>
-          <div class="results-meta">
-            <span id="results-summary" aria-live="polite">載入中…</span>
-            <button
-              type="button"
-              id="reset-filters-btn"
-              class="reset-link-btn"
-              onclick="resetAllFilters()"
-              hidden
-            >
-              重設篩選
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <section class="cards-section" aria-label="專案卡片列表">
-        <div id="cards-container" class="card-grid"></div>
-
-        <div id="empty-state" class="empty-state" hidden>
-          <div class="empty-icon-wrap">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              <line x1="8" y1="11" x2="14" y2="11"></line>
-            </svg>
-          </div>
-          <h2 class="empty-title">找不到符合條件的專案</h2>
-          <p class="empty-desc" id="empty-desc">
-            目前沒有符合搜尋關鍵字或分類標籤的頁面，請嘗試調整關鍵字或清除篩選條件。
-          </p>
-          <button type="button" class="btn-primary" onclick="resetAllFilters()">
-            顯示全部專案
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <footer class="portal-footer">
-      <p class="footer-note">
-        資料來源設定：<span class="footer-code">const projects = [...]</span>（編輯原始碼中的設定陣列即可動態增減頁面）
-      </p>
-      <p class="footer-note" id="footer-updated">GitHub Pages 靜態入口頁面</p>
-    </footer>
+  <div id="filterChips" class="filter-chips">
+    <button class="chip active" onclick="filterCategory('ALL', this)">全部項目</button>
   </div>
 
+  <main>
+    <div id="projectGrid" class="grid-container">
+      <div class="state-container">
+        <svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+        <div class="state-title">載入專案資料中...</div>
+      </div>
+    </div>
+  </main>
+
   <script>
-    /* ==========================================================================
-       1. 入口頁面基本設定 (Portal Configuration)
-       可依需求修改頁首標語、主標題與副標題文字。
-       ========================================================================== */
-    const portalConfig = {
-      eyebrow: `NoteBookLM 知識庫`,
-      title: `個人知識庫與專題入口`,
-      subtitle: `彙整研讀指南、旅遊紀錄與投資筆記的互動式靜態頁面索引，支援關鍵字即時檢索與分類篩選。`
-    };
+    let allProjects = [];
+    let currentCategory = 'ALL';
 
-    /* ==========================================================================
-       2. 專案資料陣列設定區 (Projects Data Array)
-       --------------------------------------------------------------------------
-       【如何新增、修改或刪除頁面？】
-       只要編輯下方 `projects` 陣列即可，頁面卡片、分類篩選標籤與統計數字皆會自動生成。
+    document.addEventListener('DOMContentLoaded', () => {
+      loadProjects();
+    });
 
-       欄位說明：
-       - title       (必填) 卡片顯示標題
-       - url         (必填) 頁面相對路徑或連結，例如 `NoteBookLM/example.html`
-       - category    (必填) 分類標籤名稱；新增不同分類時，上方篩選列會自動產生新按鈕
-       - description (必填) 卡片簡短說明
-       - icon        (選填) SVG 圖示代號，可選：
-                            `book`     (書本／研讀指南)
-                            `compass`  (羅盤／旅遊紀錄)
-                            `trending` (趨勢線／投資交易)
-                            `code`     (程式碼／技術筆記)
-                            `layers`   (圖層／系統架構)
-                            `file`     (文件／預設圖示)
-       - tags        (選填) 補充標籤陣列，例如 [`文學結構`, `導讀`]
-       - tone        (選填) 圖示底色主題：`blue` | `orange` | `green` | `purple`（省略時自動依分類配色）
-
-       【快速新增範本】（複製以下物件並貼到陣列尾端，記得在前一筆大括號後加逗號）：
-       ,
-       {
-         title: `新專題名稱`,
-         url: `NoteBookLM/new-project.html`,
-         category: `專題筆記`,
-         description: `簡短描述這個 NoteBookLM 頁面的核心內容`,
-         icon: `file`,
-         tags: [`關鍵詞一`, `關鍵詞二`]
-       }
-       ========================================================================== */
-    const projects = [
-      {
-        title: `2027-04-01 冰島旅遊計畫`,
-        url: `NoteBookLM/iceland.html`,
-        category: `旅遊紀錄`,
-        description: `冰島行程與旅遊筆記`,
-        icon: `compass`,
-        tone: `green`,
-        tags: [`行程規劃`, `景點筆記`]
-      },
-      {
-        title: `以交易為生 II`,
-        url: `NoteBookLM/The.New.Sell.and.Sell.Short.html`,
-        category: `投資交易`,
-        description: `交易策略與做空指南`,
-        icon: `trending`,
-        tone: `orange`,
-        tags: [`交易策略`, `風險控管`]
-      },
-      {
-        title: `SOP一次上手技術分析`,
-        url: `NoteBookLM/sop.tech.html`,
-        category: `投資交易`,
-        description: `SOP一次上手技術分析`,
-        icon: `trending`,
-        tone: `orange`,
-        tags: [`交易策略`, `風險控管`]
-      },
-      {
-        title: `財富階梯`,
-        url: `NoteBookLM/Wealth.Ladder.html`,
-        category: `投資交易`,
-        description: `財富階梯`,
-        icon: `trending`,
-        tone: `red`,
-        tags: [`金融觀念`]
-      },
-      {
-        title: `Tesla Model Y 操作教學`,
-        url: `NoteBookLM/Tesla.Model.Y.html`,
-        category: `旅遊`,
-        description: `Tesla Model Y 操作教學與旅遊紀錄`,
-        icon: `travel`,
-        tone: `yellow`,
-        tags: [`特斯拉`]
-      },
-      {
-        title: `聖經使用手冊`,
-        url: `NoteBookLM/Ryken's.Bible.Handbook.html`,
-        category: `研讀指南`,
-        description: `聖經活用與結構研讀指南`,
-        icon: `book`,
-        tone: `blue`,
-        tags: [`文學體裁`, `結構解析`, `救恩脈絡`]
-      },
-    ];
-
-    /* ==========================================================================
-       3. 內建簡潔 SVG 圖示庫 (無 Emoji，符合 Material 風格線條圖示)
-       ========================================================================== */
-    const ICONS = {
-      book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"></path><path d="M8 7h8"></path><path d="M8 11h6"></path></svg>`,
-      compass: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>`,
-      trending: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>`,
-      code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>`,
-      layers: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>`,
-      file: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>`
-    };
-
-    const ARROW_RIGHT_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>`;
-    const CHECK_SVG = `<svg class="chip-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
-
-    const TONE_PALETTE = [`blue`, `green`, `orange`, `purple`];
-
-    /* ==========================================================================
-       4. 應用程式狀態與核心渲染邏輯 (無需修改下方程式碼)
-       ========================================================================== */
-    const state = {
-      query: ``,
-      category: `全部`,
-      sortBy: `default`,
-      viewMode: `grid`
-    };
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, `&amp;`)
-        .replace(/</g, `&lt;`)
-        .replace(/>/g, `&gt;`)
-        .replace(/"/g, `&quot;`)
-        .replace(/'/g, `&#39;`);
-    }
-
-    function getUniqueCategories() {
-      const counts = new Map();
-      projects.forEach((item) => {
-        const cat = (item.category || `未分類`).trim();
-        counts.set(cat, (counts.get(cat) || 0) + 1);
-      });
-      return counts;
-    }
-
-    function getCategoryTone(category, explicitTone, index) {
-      if (explicitTone && TONE_PALETTE.includes(explicitTone)) {
-        return explicitTone;
-      }
-      const categories = Array.from(getUniqueCategories().keys());
-      const catIndex = categories.indexOf(category);
-      const safeIndex = catIndex >= 0 ? catIndex : index;
-      return TONE_PALETTE[safeIndex % TONE_PALETTE.length];
-    }
-
-    function getFilteredProjects() {
-      const normalizedQuery = state.query.trim().toLowerCase();
-
-      const filtered = projects
-        .map((item, originalIndex) => ({ ...item, originalIndex }))
-        .filter((item) => {
-          const itemCategory = (item.category || `未分類`).trim();
-          if (state.category !== `全部` && itemCategory !== state.category) {
-            return false;
-          }
-          if (!normalizedQuery) {
-            return true;
-          }
-          const searchable = [
-            item.title || ``,
-            itemCategory,
-            item.description || ``,
-            item.url || ``,
-            Array.isArray(item.tags) ? item.tags.join(` `) : ``
-          ]
-            .join(` `)
-            .toLowerCase();
-          return searchable.includes(normalizedQuery);
-        });
-
-      if (state.sortBy === `title`) {
-        filtered.sort((a, b) =>
-          (a.title || ``).localeCompare(b.title || ``, `zh-Hant-TW`)
-        );
-      } else if (state.sortBy === `category`) {
-        filtered.sort((a, b) => {
-          const catCmp = (a.category || ``).localeCompare(
-            b.category || ``,
-            `zh-Hant-TW`
-          );
-          if (catCmp !== 0) return catCmp;
-          return (a.title || ``).localeCompare(b.title || ``, `zh-Hant-TW`);
-        });
-      }
-
-      return filtered;
-    }
-
-    function renderCategoryChips() {
-      const container = document.getElementById(`category-chips`);
-      if (!container) return;
-
-      const categoryCounts = getUniqueCategories();
-      const chipsData = [
-        { name: `全部`, count: projects.length }
-      ];
-      categoryCounts.forEach((count, name) => {
-        chipsData.push({ name, count });
-      });
-
-      container.innerHTML = chipsData
-        .map((chip) => {
-          const isActive = state.category === chip.name;
-          const safeName = escapeHtml(chip.name);
-          return `
-            <button
-              type="button"
-              class="filter-chip"
-              data-category="${safeName}"
-              aria-pressed="${isActive ? `true` : `false`}"
-              onclick="selectCategory(this.dataset.category)"
-            >
-              ${CHECK_SVG}
-              <span>${safeName}</span>
-              <span class="chip-count">${chip.count}</span>
-            </button>
-          `;
-        })
-        .join(``);
-    }
-
-    function renderCards() {
-      const container = document.getElementById(`cards-container`);
-      const emptyState = document.getElementById(`empty-state`);
-      const emptyDesc = document.getElementById(`empty-desc`);
-      const resultsSummary = document.getElementById(`results-summary`);
-      const resetBtn = document.getElementById(`reset-filters-btn`);
-      const statTotal = document.getElementById(`stat-total`);
-      const statCategories = document.getElementById(`stat-categories`);
-      const statVisible = document.getElementById(`stat-visible`);
-
-      if (!container) return;
-
-      const filtered = getFilteredProjects();
-      const categoryCounts = getUniqueCategories();
-      const hasActiveFilter =
-        state.query.trim().length > 0 || state.category !== `全部`;
-
-      if (statTotal) statTotal.textContent = String(projects.length);
-      if (statCategories) statCategories.textContent = String(categoryCounts.size);
-      if (statVisible) statVisible.textContent = String(filtered.length);
-
-      if (resultsSummary) {
-        resultsSummary.textContent = `顯示 ${filtered.length} / ${projects.length} 份專案`;
-      }
-      if (resetBtn) {
-        resetBtn.hidden = !hasActiveFilter;
-      }
-
-      if (state.viewMode === `list`) {
-        container.classList.add(`is-list`);
-      } else {
-        container.classList.remove(`is-list`);
-      }
-
-      if (filtered.length === 0) {
-        container.innerHTML = ``;
-        if (emptyState) emptyState.hidden = false;
-        if (emptyDesc) {
-          const queryText = state.query.trim();
-          if (queryText && state.category !== `全部`) {
-            emptyDesc.textContent = `在「${state.category}」分類中，找不到包含「${queryText}」的專案頁面。`;
-          } else if (queryText) {
-            emptyDesc.textContent = `找不到包含「${queryText}」的專案頁面，請嘗試其他關鍵字。`;
-          } else {
-            emptyDesc.textContent = `「${state.category}」分類目前尚未收錄任何頁面。`;
-          }
+    async function loadProjects() {
+      const grid = document.getElementById('projectGrid');
+      try {
+        const response = await fetch('./projects.json');
+        if (!response.ok) {
+          throw new Error(`無法存取 projects.json (HTTP 狀態碼: ${response.status})`);
         }
+        allProjects = await response.json();
+        renderChips();
+        renderGrid(allProjects);
+      } catch (error) {
+        console.error('Data loading error:', error);
+        grid.innerHTML = `
+          <div class="state-container" style="grid-column: 1 / -1;">
+            <svg viewBox="0 0 24 24" style="fill: #D32F2F;"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+            <div class="state-title">無法載入專案資料 (projects.json)</div>
+            <div class="state-desc">
+              請確認 <code>projects.json</code> 檔案與 <code>index.html</code> 位於同一目錄下。
+              <div class="error-notice">
+                <strong>提示：</strong> 若您目前是在本機直接使用瀏覽器雙擊打開網頁（網址列為 <code>file:///...</code>），瀏覽器會因安全性規範（CORS）阻擋讀取本地 JSON。<br>
+                部署至 <strong>GitHub Pages</strong> 後即可正常讀取，或本機測試時請使用 <strong>VS Code Live Server</strong>。
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderChips() {
+      const chipsContainer = document.getElementById('filterChips');
+      const categories = ['ALL', ...new Set(allProjects.map(p => p.category).filter(Boolean))];
+
+      chipsContainer.innerHTML = categories.map(cat => {
+        const label = cat === 'ALL' ? '全部項目' : cat;
+        return `<button class="chip ${cat === 'ALL' ? 'active' : ''}" onclick="filterCategory('${cat}', this)">${label}</button>`;
+      }).join('');
+    }
+
+    function filterCategory(category, element) {
+      currentCategory = category;
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      element.classList.add('active');
+      handleSearch();
+    }
+
+    function handleSearch() {
+      const keyword = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const filtered = allProjects.filter(item => {
+        const matchesCategory = (currentCategory === 'ALL' || item.category === currentCategory);
+        const matchesKeyword = !keyword ||
+          (item.title && item.title.toLowerCase().includes(keyword)) ||
+          (item.category && item.category.toLowerCase().includes(keyword)) ||
+          (item.description && item.description.toLowerCase().includes(keyword));
+
+        return matchesCategory && matchesKeyword;
+      });
+
+      renderGrid(filtered);
+    }
+
+    function renderGrid(projects) {
+      const grid = document.getElementById('projectGrid');
+
+      if (projects.length === 0) {
+        grid.innerHTML = `
+          <div class="state-container" style="grid-column: 1 / -1;">
+            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+            <div class="state-title">未找到符合的專案</div>
+            <div class="state-desc">請嘗試使用其他搜尋關鍵字或切換分類標籤。</div>
+          </div>
+        `;
         return;
       }
 
-      if (emptyState) emptyState.hidden = true;
-
-      container.innerHTML = filtered
-        .map((item, idx) => {
-          const title = escapeHtml(item.title || `未命名專案`);
-          const category = escapeHtml((item.category || `未分類`).trim());
-          const description = escapeHtml(item.description || ``);
-          const rawUrl = item.url || `#`;
-          const safeHref = escapeHtml(encodeURI(rawUrl));
-          const displayPath = escapeHtml(rawUrl);
-          const iconSvg = ICONS[item.icon] || ICONS.file;
-          const tone = getCategoryTone(
-            (item.category || `未分類`).trim(),
-            item.tone,
-            item.originalIndex
-          );
-          const tagsHtml =
-            Array.isArray(item.tags) && item.tags.length > 0
-              ? `<div class="card-tags">${item.tags
-                  .map((t) => `<span class="tag-pill">${escapeHtml(t)}</span>`)
-                  .join(``)}</div>`
-              : ``;
-
-          return `
-            <div class="card-wrapper">
-              <article class="project-card" style="animation-delay: ${Math.min(idx * 45, 280)}ms;">
-                <div class="card-top">
-                  <div class="card-icon-badge tone-${tone}">
-                    ${iconSvg}
-                  </div>
-                  <span class="category-badge">${category}</span>
-                </div>
-                <div class="card-body">
-                  <h2 class="card-title">
-                    <a class="card-link" href="${safeHref}">${title}</a>
-                  </h2>
-                  <p class="card-desc">${description}</p>
-                  ${tagsHtml}
-                </div>
-                <div class="card-footer">
-                  <span class="card-path" title="${displayPath}">${displayPath}</span>
-                  <span class="card-action" aria-hidden="true">
-                    <span>開啟筆記</span>
-                    ${ARROW_RIGHT_SVG}
-                  </span>
-                </div>
-              </article>
-            </div>
-          `;
-        })
-        .join(``);
+      grid.innerHTML = projects.map(item => `
+        <article class="card">
+          <div class="card-header">
+            ${item.category ? `<span class="badge">${item.category}</span>` : ''}
+            <h2 class="card-title">${item.title}</h2>
+            <p class="card-description">${item.description || '點擊下方按鈕以進入完整內容。'}</p>
+          </div>
+          <div class="card-footer">
+            <a href="${item.filename}" class="btn" target="_self">
+              開啟網頁
+              <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.11 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+            </a>
+          </div>
+        </article>
+      `).join('');
     }
-
-    function handleSearchInput(value) {
-      state.query = value;
-      const clearBtn = document.getElementById(`search-clear-btn`);
-      if (clearBtn) {
-        clearBtn.hidden = value.length === 0;
-      }
-      renderCards();
-    }
-
-    function clearSearch() {
-      const input = document.getElementById(`search-input`);
-      const clearBtn = document.getElementById(`search-clear-btn`);
-      state.query = ``;
-      if (input) {
-        input.value = ``;
-        input.focus();
-      }
-      if (clearBtn) {
-        clearBtn.hidden = true;
-      }
-      renderCards();
-    }
-
-    function selectCategory(categoryName) {
-      state.category = categoryName || `全部`;
-      renderCategoryChips();
-      renderCards();
-    }
-
-    function handleSortChange(sortValue) {
-      state.sortBy = sortValue || `default`;
-      renderCards();
-    }
-
-    function setViewMode(mode) {
-      state.viewMode = mode === `list` ? `list` : `grid`;
-      const gridBtn = document.getElementById(`view-grid-btn`);
-      const listBtn = document.getElementById(`view-list-btn`);
-      if (gridBtn) {
-        gridBtn.setAttribute(
-          `aria-pressed`,
-          state.viewMode === `grid` ? `true` : `false`
-        );
-      }
-      if (listBtn) {
-        listBtn.setAttribute(
-          `aria-pressed`,
-          state.viewMode === `list` ? `true` : `false`
-        );
-      }
-      renderCards();
-    }
-
-    function resetAllFilters() {
-      state.query = ``;
-      state.category = `全部`;
-      state.sortBy = `default`;
-
-      const input = document.getElementById(`search-input`);
-      const clearBtn = document.getElementById(`search-clear-btn`);
-      const sortSelect = document.getElementById(`sort-select`);
-      if (input) input.value = ``;
-      if (clearBtn) clearBtn.hidden = true;
-      if (sortSelect) sortSelect.value = `default`;
-
-      renderCategoryChips();
-      renderCards();
-    }
-
-    function initPortal() {
-      const eyebrowEl = document.getElementById(`portal-eyebrow`);
-      const titleEl = document.getElementById(`portal-title`);
-      const subtitleEl = document.getElementById(`portal-subtitle`);
-
-      if (eyebrowEl && portalConfig.eyebrow) {
-        eyebrowEl.textContent = portalConfig.eyebrow;
-      }
-      if (titleEl && portalConfig.title) {
-        titleEl.textContent = portalConfig.title;
-      }
-      if (subtitleEl && portalConfig.subtitle) {
-        subtitleEl.textContent = portalConfig.subtitle;
-      }
-
-      document.addEventListener(`keydown`, function (event) {
-        const searchEl = document.getElementById(`search-input`);
-        if (!searchEl) return;
-        if (
-          event.key === `/` &&
-          document.activeElement !== searchEl &&
-          !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || ``)
-        ) {
-          event.preventDefault();
-          searchEl.focus();
-        } else if (event.key === `Escape` && document.activeElement === searchEl && state.query) {
-          clearSearch();
-        }
-      });
-
-      renderCategoryChips();
-      renderCards();
-    }
-
-    initPortal();
   </script>
 </body>
 </html>

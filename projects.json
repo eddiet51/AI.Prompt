@@ -1,7 +1,14 @@
 [
   {
+    "id": "bible-handbook",
+    "title": "聖經使用手冊",
+    "filename": "NoteBookLM/Ryken's.Bible.Handbook.html",
+    "category": "靈修閱讀",
+    "description": "聖經活用與各卷書架構指南"
+  },
+  {
     "id": "iceland",
-    "title": "2027-04-01 冰島旅遊計畫",
+    "title": "冰島行",
     "filename": "NoteBookLM/iceland.html",
     "category": "旅遊紀錄",
     "description": "冰島行程與景點紀錄"
@@ -12,19 +19,5 @@
     "filename": "NoteBookLM/The.New.Sell.and.Sell.Short.html",
     "category": "金融投資",
     "description": "賣出與做空交易策略指南"
-  },
-  {
-    "id": "wealth-ladder",
-    "title": "財富階梯",
-    "filename": "NoteBookLM/Wealth.Ladder.html",
-    "category": "金融投資",
-    "description": "財富分類"
-  },
-  {
-    "id": "bible-handbook",
-    "title": "聖經使用手冊",
-    "filename": "NoteBookLM/Ryken's.Bible.Handbook.html",
-    "category": "靈修閱讀",
-    "description": "聖經活用與各卷書架構指南"
-  },
+  }
 ]
