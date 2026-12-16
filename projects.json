@@ -1,5 +1,19 @@
 [
   {
+    "id": "iceland",
+    "title": "2027-04-01 冰島旅遊計畫",
+    "filename": "NoteBookLM/iceland.html",
+    "category": "旅遊計畫",
+    "description": "冰島行程與景點規劃"
+  },
+  {
+    "id": "tesla-model-y",
+    "title": "Tesla Model Y 操作教學",
+    "filename": "NoteBookLM/Tesla.Model.Y.html",
+    "category": "旅遊計畫",
+    "description": "Tesla Model Y 車輛操作與使用指南"
+  },
+  {
     "id": "bible-handbook",
     "title": "聖經使用手冊",
     "filename": "NoteBookLM/Ryken's.Bible.Handbook.html",
@@ -7,17 +21,31 @@
     "description": "聖經活用與各卷書架構指南"
   },
   {
-    "id": "iceland",
-    "title": "冰島行",
-    "filename": "NoteBookLM/iceland.html",
-    "category": "旅遊紀錄",
-    "description": "冰島行程與景點紀錄"
-  },
-  {
     "id": "trading-ii",
     "title": "以交易為生 II",
     "filename": "NoteBookLM/The.New.Sell.and.Sell.Short.html",
     "category": "金融投資",
     "description": "賣出與做空交易策略指南"
+  },
+  {
+    "id": "adam-theory",
+    "title": "亞當理論",
+    "filename": "NoteBookLM/亞當理論.html",
+    "category": "金融投資",
+    "description": "亞當理論與交易策略指南"
+  },
+  {
+    "id": "technical-trading",
+    "title": "技術交易系統原理",
+    "filename": "NoteBookLM/技術交易系統原理.html",
+    "category": "金融投資",
+    "description": "技術交易系統原理與策略指南"
+  },
+  {
+    "id": "wealth-ladder",
+    "title": "財富階梯",
+    "filename": "NoteBookLM/Wealth.Ladder.html",
+    "category": "金融投資",
+    "description": "財富階級與投資策略指南"
   }
 ]
