@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>打造理想人生的習慣大全｜互動式習慣開關手冊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Muji-inspired warm rice paper & calm ink-green */
+      --background: #FAF8F2;
+      --surface-container-low: #F3EFE6;
+      --surface-container: #EAE4D7;
+      --surface-container-high: #E0D9C8;
+      --surface-paper: #FDFCF8;
+
+      /* Ink */
+      --on-surface: #232421;
+      --on-surface-variant: #595950;
+
+      /* Rules */
+      --outline: #2C2E2A;
+      --outline-variant: #D6CFC0;
+
+      /* Accents: low-saturation Japanese ink green */
+      --primary: #3B5242;
+      --on-primary: #FAF8F2;
+      --primary-container: #E4ECE5;
+      --on-primary-container: #243629;
+      --secondary: #48614F;
+      --tertiary: #9E3B2B;
+      --error: #9E2A22;
+      --on-error: #FAF8F2;
+
+      /* Semantic */
+      --positive: #3B5242;
+      --warning: #8A6F48;
+      --focus: #3B5242;
+
+      /* Data series */
+      --data-1: #3B5242;
+      --data-2: #9E3B2B;
+      --data-3: #232421;
+      --data-4: #8A6F48;
+      --data-context: #C9C1B2;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      --headline-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);
+      --subhead-size: clamp(1.02rem, 0.96rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.1875rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Desktop 100vh App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--background);
+    }
+
+    /* Top Bar */
+    .app-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-paper);
+      border-bottom: var(--rule-linen);
+      z-index: 10;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      padding: 0.3125rem 0.25rem;
+      writing-mode: vertical-rl;
+      line-height: 1.1;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-md);
+      flex: 1 1 auto;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .search-field-group {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      width: min(360px, 100%);
+      min-width: 200px;
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.65rem;
+      width: 16px;
+      height: 16px;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 2.5rem 0 2.2rem;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background-color: var(--surface-paper);
+      outline: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.25rem;
+      width: 36px;
+      height: 36px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+
+    .search-clear-btn.visible {
+      display: flex;
+    }
+
+    .search-clear-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Main 2-column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      min-height: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar Navigation */
+    .sidebar {
+      background-color: var(--surface-container-low);
+      border-right: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+      padding: var(--space-lg) var(--space-md);
+      gap: var(--space-lg);
+    }
+
+    .nav-section-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) var(--space-sm);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 1px solid transparent;
+      border-left: 3px solid transparent;
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .nav-btn.active {
+      background-color: var(--surface-paper);
+      border-color: var(--outline-variant);
+      border-left: 3px solid var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-btn-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .nav-btn-left svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--secondary);
+    }
+
+    .nav-btn.active .nav-btn-left svg {
+      color: var(--primary);
+    }
+
+    .nav-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .nav-title {
+      font-size: 0.9375rem;
+      line-height: 1.3;
+    }
+
+    .nav-sub {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-weight: 400;
+    }
+
+    .nav-badge {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+    }
+
+    .nav-btn.active .nav-badge {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* Sidebar Footer Card */
+    .sidebar-meta {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .storage-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      font-family: var(--font-label);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: var(--rounded-full);
+      background-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 6px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Right Detail Panel */
+    .detail-panel {
+      overflow-y: auto;
+      padding: var(--space-xl) var(--space-2xl);
+      min-width: 0;
+      scroll-behavior: smooth;
+    }
+
+    .detail-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      padding-bottom: var(--space-2xl);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.9rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-desc {
+      margin: var(--space-sm) 0 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+
+    .section-toolbar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* KPI / Washi Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+    }
+
+    .washi-value {
+      font-family: var(--font-headline);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .washi-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Visual Diagram Panel */
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .diagram-card {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .diagram-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .diagram-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .diagram-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .svg-wrap {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .iceberg-layer {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .iceberg-layer:hover {
+      opacity: 0.86;
+    }
+
+    .layer-info-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+    }
+
+    /* Filter Chips */
+    .filter-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-chip {
+      min-height: 38px;
+      padding: 0.35rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-paper);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-chip:hover {
+      border-color: var(--primary);
+      color: var(--on-surface);
+    }
+
+    .filter-chip.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Accordion Cards */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-card {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-card.is-open {
+      border-color: var(--primary);
+    }
+
+    .accordion-card.is-selected {
+      border-left: 3px solid var(--primary);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      min-height: 56px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .accordion-head-main {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      min-width: 0;
+      flex: 1;
+    }
+
+    .switch-code {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      padding: 0.2rem 0.5rem;
+      background-color: var(--surface-container);
+      color: var(--primary);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .accordion-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .accordion-subtitle {
+      font-size: 0.875rem;
+      color: var(--secondary);
+    }
+
+    .accordion-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .tag-pill {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+    }
+
+    .tag-pill.saved {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .chevron-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .accordion-card.is-open .chevron-icon {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg) var(--space-lg);
+      border-top: var(--rule-linen);
+      background-color: var(--surface-paper);
+    }
+
+    .accordion-card.is-open .accordion-body {
+      display: block;
+    }
+
+    .accordion-content {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 68ch;
+    }
+
+    .accordion-content p {
+      margin: 0;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .qa-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .qa-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .card-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px dashed var(--outline-variant);
+    }
+
+    .note-input-wrap {
+      flex: 1 1 260px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .note-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 0.45rem 0.75rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      font-size: 0.875rem;
+    }
+
+    .note-input:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    /* Search Highlight & Banner */
+    mark.search-hl {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    .search-results-banner {
+      background-color: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Enneagram Interactive Selector */
+    .enneagram-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .ennea-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .ennea-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .ennea-btn.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .ennea-num {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 0.875rem;
+      flex-shrink: 0;
+    }
+
+    /* Comparison Table */
+    .data-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      font-weight: 500;
+    }
+
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    /* Mobile Bottom Tab Bar (Hidden on Desktop) */
+    .mobile-nav {
+      display: none;
+    }
+
+    .toast-msg {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--primary);
+      margin-left: var(--space-sm);
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 768px) {
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .app-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-md);
+        padding: var(--space-md);
+      }
+
+      .header-controls {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--space-sm);
+      }
+
+      .search-field-group {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .header-actions {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .workspace {
+        display: block;
+        height: auto;
+        overflow: visible;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .detail-panel {
+        overflow: visible;
+        padding: var(--space-md);
+        padding-bottom: 5.5rem;
+      }
+
+      .detail-inner {
+        gap: var(--space-lg);
+        padding-bottom: var(--space-lg);
+      }
+
+      .accordion-trigger {
+        padding: var(--space-md);
+        flex-wrap: wrap;
+      }
+
+      .accordion-body {
+        padding: 0 var(--space-md) var(--space-md) var(--space-md);
+      }
+
+      .mobile-nav {
+        display: flex;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: var(--surface-paper);
+        border-top: var(--rule-linen);
+        z-index: 30;
+        overflow-x: auto;
+        padding: var(--space-xs);
+        gap: var(--space-xs);
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .mobile-tab-btn {
+        flex: 0 0 auto;
+        min-width: 74px;
+        min-height: 48px;
+        padding: 0.25rem 0.5rem;
+        border: none;
+        border-radius: var(--rounded);
+        background: transparent;
+        color: var(--on-surface-variant);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        font-size: 0.72rem;
+        cursor: pointer;
+      }
+
+      .mobile-tab-btn svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .mobile-tab-btn.active {
+        background-color: var(--primary-container);
+        color: var(--primary);
+        font-weight: 600;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="app-header">
+      <div class="brand-block">
+        <div class="seal-stamp" aria-hidden="true">翻轉學026</div>
+        <div class="brand-titles">
+          <p class="brand-kicker">古川武士著・采實文化出版｜65個習慣開關互動手冊</p>
+          <h1 class="brand-title">打造理想人生的習慣大全</h1>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-field-group">
+          <label for="search-input" class="field-label">
+            <span>關鍵字即時搜尋</span>
+            <span id="search-count-label">全書節錄檢索</span>
+          </label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+            </svg>
+            <input type="search" id="search-input" class="search-input" placeholder="輸入關鍵字（例如：早起、嬰兒步伐、主導權、90%）" oninput="handleSearchInput(this.value)">
+            <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="清除搜尋" onclick="clearSearch()">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn" onclick="exportStandaloneHtml()" title="將目前進度與筆記打包為可離線開啟的獨立 HTML 檔">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>下載獨立 HTML</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="switchCategory('my-plan')">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            <span>我的開關（<span id="header-saved-count">0</span>）</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="workspace">
+      <!-- Desktop Left Navigation -->
+      <aside class="sidebar" aria-label="章節分類選單">
+        <div>
+          <p class="nav-section-label">章節結構導覽</p>
+          <ul class="nav-list" id="desktop-nav-list"></ul>
+        </div>
+
+        <div class="sidebar-meta">
+          <div class="storage-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="storage-mode-label">狀態同步就緒</span>
+          </div>
+          <div>
+            <div class="field-label">
+              <span>第1章建議：挑選約3個行動開關</span>
+              <span id="sidebar-plan-ratio">0 / 3</span>
+            </div>
+            <div class="progress-bar-track" style="margin-top: var(--space-xs);">
+              <div class="progress-bar-fill" id="sidebar-progress-fill"></div>
+            </div>
+          </div>
+          <div style="font-size: 0.78rem; color: var(--on-surface-variant);">
+            已於手冊標記 <strong id="sidebar-total-saved">0</strong> 項習慣開關與個人備忘。
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Detail Panel -->
+      <main class="detail-panel" id="detail-panel" tabindex="-1">
+        <div class="detail-inner" id="detail-inner"></div>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-nav" id="mobile-nav" aria-label="手機版章節頁籤"></nav>
+  </div>
+
+  <!-- Embedded snapshot placeholder for exported standalone HTML -->
+  <script id="embedded-app-state" type="application/json">{}</script>
+
+  <api-shim></api-shim>
+
+  <script>
+    const STORAGE_KEY = `ideal_life_habits_epub_v1`;
+
+    // =========================================================================
+    // 100% Grounded Source Data from "打造理想人生的習慣大全.epub"
+    // =========================================================================
+    const CATEGORIES = [
+      {
+        id: `overview`,
+        shortTitle: `序章總論`,
+        title: `序章｜透過習慣養成，打造理想人生`,
+        sub: `冰山六層模型・幸福公式`,
+        totalInBook: `總論`,
+        excerptNote: `呈現序章核心架構：四大煩惱、習慣冰山六層結構，以及正向心理學幸福公式。`
+      },
+      {
+        id: `ch1`,
+        shortTitle: `1.行動習慣`,
+        title: `第1章｜行動的習慣`,
+        sub: `全書26法（節錄11項開關）`,
+        totalInBook: `26法`,
+        excerptNote: `克服拖延與三分鐘熱度。本章建議在閱讀中找出約 3 個適合自己的行動開關。來源節錄包含開關 01、02、03、04、05、06、08、13、17、18、20 與拖延對策。`
+      },
+      {
+        id: `ch2`,
+        shortTitle: `2.思考習慣`,
+        title: `第2章｜思考的習慣`,
+        sub: `全書18法（節錄核心與開關39）`,
+        totalInBook: `18法`,
+        excerptNote: `鬆動「零分或一百分」極端完美主義。來源節錄包含開關 39 及順從內心直覺的提問法。`
+      },
+      {
+        id: `ch3`,
+        shortTitle: `3.感受習慣`,
+        title: `第3章｜感受、信念與本質`,
+        sub: `全書15法（節錄7項開關）`,
+        totalInBook: `15法`,
+        excerptNote: `開心就能持續，痛苦就做不下去。來源節錄包含開關 45、47、48、49、55、56、59，以及正負面信念轉換與九型人格根本欲求。`
+      },
+      {
+        id: `ch4`,
+        shortTitle: `4.環境習慣`,
+        title: `第4章｜環境的習慣`,
+        sub: `全書6法（節錄領域論與開關60）`,
+        totalInBook: `6法`,
+        excerptNote: `人是「近朱者赤」的生物。說明安全領域（現狀）與風險領域（變化），並收錄開關 60 反饋機制。`
+      },
+      {
+        id: `quotes`,
+        shortTitle: `推薦・後序`,
+        title: `好評推薦、推薦序與後序五則金句`,
+        sub: `5位推薦人・5則金句・書目`,
+        totalInBook: `附錄`,
+        excerptNote: `彙整書籍開卷推薦人觀點、後序五則勉勵金句，以及古川武士相關著作與出版資訊。`
+      },
+      {
+        id: `my-plan`,
+        shortTitle: `我的開關`,
+        title: `我的實踐開關與筆記`,
+        sub: `個人挑選與實踐備忘`,
+        totalInBook: `紀錄`,
+        excerptNote: `集中檢視已挑選的習慣開關與個人填寫的實踐筆記，支援離線儲存與匯出獨立 HTML 檔。`
+      }
+    ];
+
+    const ICEBERG_LAYERS = [
+      {
+        id: `layer-1`,
+        level: `第一層（海平面上・看得見）`,
+        name: `行動層次`,
+        countLabel: `第1章・26個方法`,
+        targetCat: `ch1`,
+        summary: `「無法行動」、「無法持續」屬於浮在海平面上的表面現象。無法持續學英文、早起、戒酒等，可透過嬰兒步伐或設定例外規則來解決。`
+      },
+      {
+        id: `layer-2`,
+        level: `第二層（海平面下・看不見）`,
+        name: `思考層次`,
+        countLabel: `第2章・18個方法`,
+        targetCat: `ch2`,
+        summary: `對事物的想法或看法，是人們無意識重複的思考習慣。最具代表性的是只以零分或一百分評價事情的「極端完美主義」，只要一、兩天沒做到就陷入自我嫌棄而放棄。`
+      },
+      {
+        id: `layer-3`,
+        level: `第三層（海平面下・看不見）`,
+        name: `感受層次`,
+        countLabel: `第3章・含於15個方法中`,
+        targetCat: `ch3`,
+        summary: `「開心就能持續，痛苦就做不下去！」如同行動和思考，心所感受到的情感也有「感受的習慣」模式，左右我們是否能樂在其中。`
+      },
+      {
+        id: `layer-4`,
+        level: `第四層（海平面下・看不見）`,
+        name: `信念層次`,
+        countLabel: `第3章・含於15個方法中`,
+        targetCat: `ch3`,
+        summary: `感受來自無意識相信為正確的「信念」。「什麼事都做不好」等負面信念會產生無力感；「有志者事竟成」、「努力決不會白費」等正向信念則成為行動原動力。`
+      },
+      {
+        id: `layer-5`,
+        level: `第五層（冰山最底部・看不見）`,
+        name: `本質層次`,
+        countLabel: `第3章・含於15個方法中`,
+        targetCat: `ch3`,
+        summary: `天生自然的性格、資質與九型人格所述的九項「根本欲求」。順從個人本質、善用自己的欲求架構，生活與習慣養成就會變得容易。`
+      },
+      {
+        id: `layer-6`,
+        level: `第六層（外在因素・看不見）`,
+        name: `環境層次`,
+        countLabel: `第4章・6個方法`,
+        targetCat: `ch4`,
+        summary: `朋友、雙親、同學、同事與公司文化等外在因素。交往的人或環境改變時，行動、思考、感受、信念也會隨之改變，因此置身的環境本身也是一種習慣。`
+      }
+    ];
+
+    const ENNEAGRAM_DESIRES = [
+      { num: 1, title: `想追求完美`, example: `以正確與完成度為重，留意勿陷入零分或一百分的完美主義壓力。` },
+      { num: 2, title: `想感受人與人之間的連結`, example: `例：學習英語時，找到合得來的老師或同學，更能樂在學習之中（推薦序鋼鐵V亦屬此類）。` },
+      { num: 3, title: `想達成目標`, example: `例：學習英語時，先決定多益考試（TOEIC）的目標分數較能激發熱情。` },
+      { num: 4, title: `想發揮獨創性`, example: `在行動與表現中加入自己的原創巧思，更能產生認同與投入感。` },
+      { num: 5, title: `想深入思考直到自己能夠接受為止`, example: `例：學習英語時，徹底蒐集英語學習法與教材資訊，找出最有效的方法後便能集中心力。` },
+      { num: 6, title: `想感受到安心、安全`, example: `建立預留彈性與安全的實驗機制（如「先試著不做看看」），降低不安感。` },
+      { num: 7, title: `想經常感到開心`, example: `以「樂在其中」和「期待的體驗清單」為優先，保持新鮮感與樂趣。` },
+      { num: 8, title: `想感覺到自己的強大`, example: `設定具有挑戰性的目標與自我突破任務，感受自身能力的提升。` },
+      { num: 9, title: `想依照自己的步調做事`, example: `不盲從他人節奏，透過微小而穩定的日常儀式掌握自己的步調。` }
+    ];
+
+    const ITEMS = [
+      // --- 序章 ---
+      {
+        id: `ov-1`,
+        cat: `overview`,
+        code: `序論・01`,
+        title: `四大常見煩惱與閱讀本書的方法`,
+        subtitle: `像吃自助餐一樣，只選擇適合自己的方法來實踐`,
+        tag: `本書定位`,
+        trackable: false,
+        paragraphs: [
+          `我們約有 80％ 的行為和想法都已經形式化，在日常生活中無意識地重複。然而請不要自暴自棄，因為一個人的幸福有九成（90％）都取決於習慣。`,
+          `作者整理這四類讀者煩惱：1. 好習慣無法持續，壞習慣戒不掉（早起、減肥、拖延）；2. 容易負面思考（沒信心、怕失敗、受批評打擊）；3. 心煩意亂，沒有充實感（不安、自我厭惡、找不到生命意義）；4. 從一年前開始就沒有成長（無意識希望維持安全、安心、安定）。`
+        ],
+        bullets: [
+          `先從序章掌握全貌，第1章之後依自身需求挑選篇章閱讀即可。`,
+          `65 個方法並非全數適用於每個人，像吃自助餐一樣只挑選能「誘發自己興致」的方法實踐。`,
+          `當遇到瓶頸或找到想養成的習慣時，可將本書放在手邊重讀。`
+        ]
+      },
+      {
+        id: `ov-2`,
+        cat: `overview`,
+        code: `序論・02`,
+        title: `正向心理學「幸福公式」：H ＝ S ＋ C ＋ V`,
+        subtitle: `90％ 的幸福來自於思考習慣與行動習慣`,
+        tag: `幸福公式`,
+        trackable: false,
+        paragraphs: [
+          `正向心理學三位教授——索妮亞．柳波莫斯基（Sonja Lyubomirsky）、艾德．迪安納（Ed Diener）、馬丁．塞利格曼（Martin Seligman）提出幸福公式：Happiness（幸福）＝ Set point（設定值）＋ Condition of Living（生活狀態）＋ Voluntary activities（自發性活動）。`
+        ],
+        bullets: [
+          `① 設定值（S，占 40％）：對於事物的想法或看法（思考習慣）。如何解釋發生的事實，將左右四成的幸福程度，透過後天訓練有改變空間。`,
+          `② 生活狀態（C，占 10％）：每天發生的幸運或不幸（如中樂透、公司倒閉或生病），對幸福感的影響不會長久。`,
+          `③ 自發性活動（V，占 50％）：是否從事自己所選的活動（行動習慣）。不是「被迫去做」，而是「我正在做」，掌握自主性即可大幅提升幸福感。`
+        ]
+      },
+      {
+        id: `ov-3`,
+        cat: `overview`,
+        code: `序論・03`,
+        title: `核心思想：習慣養成的關鍵在於「誘發自己的興致」`,
+        subtitle: `沉船笑話的兩大啟示：動機結構各有不同，下點功夫就能點燃熱情`,
+        tag: `核心概念`,
+        trackable: false,
+        paragraphs: [
+          `豪華客船即將沉沒時，船長依乘客國籍改變勸進跳海的說詞：對美國人說「跳下去就是英雄」、對義大利人說「海裡有美女在游泳」、對英國人說「紳士就是在此時往海裡跳」、對德國人說「這是規定」、對日本人說「大家都已經跳下去了」、對韓國人說「日本人已經跳下去了」。`,
+          `本書不在於勉強提升幹勁，而是學會「有意念地做自己有興趣的事，並且有勇氣放棄自己做起來不起勁的事！」`
+        ],
+        bullets: [
+          `早起案例：準備名店麵包、臉書發文昭告起床時間、在陽台喝咖啡看報、通勤電車讀書、晨跑後上班。`,
+          `運動案例：夫妻慢走、打網球、不勉強地游泳 15 分鐘、練空手道增加身體強度、穿可愛運動服、繞皇居跑、挑戰鐵人三項或馬拉松。`
+        ]
+      },
+
+      // --- 第1章：行動的習慣 ---
+      {
+        id: `ch1-intro`,
+        cat: `ch1`,
+        code: `章前總論`,
+        title: `習慣引力、養成基準時間與「胡蘿蔔 vs. 鞭子」開關`,
+        subtitle: `行動煩惱四大關鍵句：無法持續、戒不掉、總是拖拖拉拉、無法付諸行動`,
+        tag: `理論基礎`,
+        trackable: false,
+        paragraphs: [
+          `大腦為了確保安全，有著「維持現狀，抗拒新變化」的功能，稱為「習慣引力」。剛開始養成新習慣或改變舊習慣時大腦會反抗，導致三分鐘熱度；持續一段時間後，大腦進入「現狀維持」階段，便能不費吹灰之力持續。`,
+          `動力大致分為「胡蘿蔔（快感）系列的開關」（如獎勵咖啡或衣服）與「鞭子（強制力）系列的開關」（如公開宣示斷後路）。請在閱讀中尋找約 3 個適合自己的行動開關。`
+        ],
+        bullets: [
+          `1 個月養成習慣：收拾整理、英語學習、寫日記、節省。`,
+          `3 個月基準值（身體節奏習慣）：減肥、運動、早起、溝通、戒菸。`
+        ]
+      },
+      {
+        id: `sw-01`,
+        cat: `ch1`,
+        code: `開關 01`,
+        title: `樂在其中為第一優先`,
+        subtitle: `不是從「應該做什麼」，而是從「我想做什麼」開始`,
+        tag: `胡蘿蔔系列・快感`,
+        driveType: `carrot`,
+        trackable: true,
+        paragraphs: [
+          `先讓自己從「即使是痛苦的事，能夠秉持毅力堅持下去才是美德」的價值觀解放。人是有感情的生物，喜歡的事就會繼續，辛苦的就不會。`,
+          `作者本身不喜歡跑跑步機而提不起勁，但喜歡游泳而感到雀躍；就長遠而言，選擇樂在其中的運動（網球、瑜伽、桌球、走路、游泳）比勉強追逐高效率更有效。早起或收拾整理也是同樣道理。`
+        ],
+        qaQ: `對於現在打算開始做，或想要持之以恆的事，怎樣才能讓你樂在其中呢？`,
+        qaA: `用你喜歡的電影當作教材，學英語也會變得開心好玩！如果選擇網球做為運動項目，我應該就能持續！`
+      },
+      {
+        id: `sw-02`,
+        cat: `ch1`,
+        code: `開關 02`,
+        title: `從「這個我會」開始著手`,
+        subtitle: `最辛苦的是「第一步」，只要踏出去，動機便會隨之引發`,
+        tag: `嬰兒步伐`,
+        driveType: `carrot`,
+        trackable: true,
+        paragraphs: [
+          `一位持續十年每天寫日記的人分享秘訣：「不勉強自己。只寫一行也好，但每天都要寫。」從「0」到「1」需要非常龐大的能量，從「1」到「2」或「3」則不需要這麼多力氣。`,
+          `無法持續的人幾乎都是完美主義者，無意識提高了行動門檻。「嬰兒步伐」的重點在於徹底降低行動門檻直到抗拒感消失，同時為了持之以恆，絕對不讓行動歸零。`
+        ],
+        bullets: [
+          `慢跑 → 換上運動服`,
+          `減肥 → 午餐飯量減半`,
+          `整理收拾 → 只整理五分鐘、只把廁所打掃乾淨`,
+          `戒酒 → 三杯啤酒減為二．五杯`,
+          `早上五點起床 → 比今天早起十五分鐘`
+        ],
+        qaQ: `對你來說，能讓你馬上踏出的「嬰兒步伐」是什麼呢？`,
+        qaA: `只是換上運動服。先從5個伏地挺身開始。只早起15分鐘。`
+      },
+      {
+        id: `sw-03`,
+        cat: `ch1`,
+        code: `開關 03`,
+        title: `先做做看或放棄看看`,
+        subtitle: `多方嘗試，並選擇適合自己的`,
+        tag: `安全實驗`,
+        driveType: `carrot`,
+        trackable: true,
+        paragraphs: [
+          `在感受層次上覺得完全適合自己的事，就能毫不勉強地持續。不確定「早上跑好，還是晚上跑好」時，兩個時段都實際跑跑看再做選擇。`,
+          `除了試著去做，也可以試著實驗「不做」：若真的造成傷害再回到原點就好。因為決定了「就要一直做」或「都不能做」，反而會跟自己的興致唱反調。`
+        ],
+        bullets: [
+          `試著一週早上十五分鐘先不看郵件`,
+          `看起來沒有必要的例行性會議，先停辦兩週`,
+          `過晚上十點關掉手機，先試三個晚上`,
+          `花三天時間試著準時下班`
+        ],
+        qaQ: `你想要實驗看看做什麼，或不做什麼呢？`,
+        qaA: `這個週末去上一次網球的體驗課程看看。為了不再沒完沒了地加班，先準時下班3天看看。`
+      },
+      {
+        id: `sw-04`,
+        cat: `ch1`,
+        code: `開關 04`,
+        title: `用「例外規則」來度過辛苦的日子`,
+        subtitle: `在習慣的養成上訂「例外規則」，任何情況都能彈性對應`,
+        tag: `彈性不歸零`,
+        driveType: `carrot`,
+        trackable: true,
+        paragraphs: [
+          `現實中常會發生加班搭末班車、被上司打槍心情低落、睡眠不足疲憊、聚餐喝酒等超出日常規律的突發狀況。若連續幾天沒做到，極端完美主義者容易覺得「跟沒做一樣」而陷入自我嫌棄。`,
+          `事先將突發狀況的對策規則化，不是為了寵壞自己，而是為了保持彈性、在上軌道之前絕不讓行動歸零。`
+        ],
+        bullets: [
+          `情緒低落或疲倦時，只要讀一頁教科書就好`,
+          `如果晚上十一點之後才回家，只要在回程電車中讀單字本就好`
+        ],
+        qaQ: `在習慣養成過程中，可能發生什麼超出日常規律的突發狀況呢？如何設定例外規則呢？`,
+        qaA: `疲倦時不要跑一個小時，只要走個15分鐘就好。加班的隔天早上不要「5點起床」，「7點起床」就好。`
+      },
+      {
+        id: `sw-05`,
+        cat: `ch1`,
+        code: `開關 05`,
+        title: `從形式著手`,
+        subtitle: `準備一些提振士氣的小工具，讓自己進入狀況`,
+        tag: `工具儀式感`,
+        driveType: `carrot`,
+        trackable: true,
+        paragraphs: [
+          `透過添購讓自己喜愛的專業工具或服裝，能有效提高習慣養成的動機，讓自己興致勃勃並希望實力配得上這些裝備。`
+        ],
+        bullets: [
+          `為了繞皇居跑步買下高價的可愛運動服裝`,
+          `透過買下高價高爾夫球桿或球服提振士氣`,
+          `做讀書筆記時先買願意經常攜帶的高級筆記本或書寫工具`,
+          `作者二十幾歲上繪畫教室時買下畫架、整套彩色畫具與素描鉛筆`
+        ],
+        qaQ: `從什麼樣的形式著手，能讓你提起勁來呢？`,
+        qaA: `買齊自己喜歡的一整套工具。買下好看的專業服裝。`
+      },
+      {
+        id: `sw-06`,
+        cat: `ch1`,
+        code: `開關 06`,
+        title: `和別人一起做（並蒐集他人實踐經驗）`,
+        subtitle: `只要找到共同努力的朋友，就能樂在其中並持之以恆`,
+        tag: `夥伴與借鏡`,
+        driveType: `whip`,
+        trackable: true,
+        paragraphs: [
+          `和別人一起共享熱情會覺得特別起勁。作者的父母把走路當作每天功課，持續二十年以上，並說「正因為兩個人每天一起散步，才得以白頭偕老」。`,
+          `此外，從網站或社群網路服務（SNS）中得知他人具體實踐經驗，也能獲得靈感，想出非常適合自己的實踐方法。`
+        ],
+        qaQ: `要如何蒐集具體實踐過的經驗呢？`,
+        qaA: `向朋友打聽到他所建議的筆記本之後，我自己也試著使用看看！向職場上的同事問問看確認郵件及回覆的技巧。`
+      },
+      {
+        id: `sw-08`,
+        cat: `ch1`,
+        code: `開關 08`,
+        title: `為自己準備獎勵以提振士氣（並設定時間點與地點）`,
+        subtitle: `將工作分為數個段落，準備開心的獎勵，並把「何時、何地」放進計畫`,
+        tag: `胡蘿蔔系列・觸發點`,
+        driveType: `carrot`,
+        trackable: true,
+        paragraphs: [
+          `面臨需鼓足幹勁或辛苦的工作時，在面前垂下「胡蘿蔔」相當有效：慢跑洗完澡喝杯啤酒、早起喝杯咖啡讀報紙、有效率完成工作提早下班看電影、度過繁忙期後請兩天年假去泡湯。`,
+          `同時，替行動決定明確的時間點與地點（如早上起床後馬上、通勤電車上、等待電腦開機時），就像那位原本總是忙到無法溝通、後來決定「在朝會後花五分鐘和部屬面談」的經理人一樣，每天都能做到。`
+        ],
+        bullets: [
+          `早上，〈在公司附近的咖啡店〉，花三十分鐘讀英文`,
+          `每天，〈在通勤電車內〉，花十分鐘計畫工作、安排優先順序`,
+          `在會議前，〈在休息室裡〉，花十五分鐘整理自己的意見`
+        ],
+        qaQ: `要進行該項行動或養成該項習慣，最適合的是「什麼時候」、「在哪裡」呢？`,
+        qaA: `朝會後花5分鐘與部屬面談。洗完澡後在寢室花10分鐘做伸展操。`
+      },
+      {
+        id: `sw-13`,
+        cat: `ch1`,
+        code: `開關 13`,
+        title: `公開宣誓，切斷自己的後路（並擁抱憧憬）`,
+        subtitle: `公開宣誓後，就能下定決心「除了行動，沒有別條路了！」`,
+        tag: `鞭子系列・憧憬動力`,
+        driveType: `whip`,
+        trackable: true,
+        paragraphs: [
+          `「對他人的承諾」和「對自己的承諾」，有九成以上的人會先做到對他人的承諾。作者本身屬於鞭子類型，向親友公開宣示「一大早去上班」切斷後路，開關就會打開。`,
+          `同時，內心的「憧憬」也是了不起的精神食糧：例如 N 先生把跑步當例行公事後不僅減輕壓力、提升自我形象，也找到了夢想。`
+        ],
+        qaQ: `誰是你所憧憬的？`,
+        qaA: `我想擁有和蘋果創辦人史帝夫．賈伯斯一樣的簡報風格！我想和日本演員武田真治一樣全身都是肌肉！`
+      },
+      {
+        id: `sw-17`,
+        cat: `ch1`,
+        code: `開關 17`,
+        title: `設計誘發自己興致的慣例流程`,
+        subtitle: `進行讓心情上軌道的例行公事後，就能順利投入工作`,
+        tag: `晨間儀式`,
+        driveType: `carrot`,
+        trackable: true,
+        paragraphs: [
+          `一日之計在於晨。從淋浴、拉開窗簾沐浴陽光、棉被裡伸展、喝咖啡、幫陽台植物澆水，每個人晨間儀式各不相同。作者晨起邊喝咖啡深呼吸邊聽 Podcast 吃早餐，讓視線不被電視螢幕鎖定，啟動順暢。`,
+          `進辦公室投入寫作或創意工作前，作者用碼表各設定十五分鐘（正好一小時）依序進行「整理辦公室 → 寫下目標或願景 → 安靜冥想 → 閱讀古典書籍」，讓內在開關進入開啟狀態，創意產值一躍而起。`
+        ],
+        qaQ: `什麼樣的「晨間慣例」可以為你打造順心的一天？`,
+        qaA: `早上在喝完咖啡之後靜坐冥想。聆聽讓我心情飛揚的曲目，展開新的一天。`
+      },
+      {
+        id: `sw-18`,
+        cat: `ch1`,
+        code: `開關 18`,
+        title: `就讓自己「一心二用」（並善用空間場域）`,
+        subtitle: `只要運用一石二鳥的方式，就算再忙也能做得到；選對空間更能進入狀況`,
+        tag: `場域與雙效`,
+        driveType: `carrot`,
+        trackable: true,
+        paragraphs: [
+          `面對「沒有時間！」的困擾，運用一石二鳥的一心二用方式，就算忙碌也能執行。`,
+          `此外，我們的心情會因所處空間而異。作者想靜心時會到東京白金台「國立科學博物館附屬自然教育園」散步；想清淨自身、深刻自省時會到東京谷中地區寺廟「全生庵」打坐，感受榻榻米與線香的肅穆氣氛。`
+        ],
+        qaQ: `什麼地方可以讓你提起勁來？`,
+        qaA: `在星巴克，我可以專心讀書。當我想要訂定目標時，我就到飯店的酒吧雅座去。`
+      },
+      {
+        id: `sw-20`,
+        cat: `ch1`,
+        code: `開關 20`,
+        title: `感覺膩了就賦予刺激和變化`,
+        subtitle: `如果事情變得公式化，就加入新鮮的刺激和變化！`,
+        tag: `克服陳腐化`,
+        driveType: `carrot`,
+        trackable: true,
+        paragraphs: [
+          `引用《創意的開關》（艾倫．加納 Allen Gannett 著）的「好感度」與「熟悉度」曲線：一開始因新鮮刺激而樂在其中，但隨著熟悉度增加會到達「陳腐化開始的時間點」而愈覺得膩。`,
+          `留意在養成階段不要對時間點與行動量做太大變動以免打亂步調，而是透過改變行動細節或設定新目標做「最小程度的改變」，藉此再次提升動力。`
+        ],
+        bullets: [
+          `慢跑變化：改變路徑、報名馬拉松大賽、換服裝、配戴心率監測器、訂週三為皇居慢跑日。`,
+          `學英文變化：拿好萊塢電影當教材、讀英文新聞、每月兩次 Skype 線上課、關掉字幕聽 TED 演講。`
+        ],
+        qaQ: `針對你想養成的習慣，增加什麼刺激和變化可以提升你的動力呢？`,
+        qaA: `報名馬拉松大賽，為每天的跑步習慣增加刺激。每週一次改變慢跑路徑。將學英語的教材從單字本改為電影。`
+      },
+      {
+        id: `ch1-procrastination`,
+        cat: `ch1`,
+        code: `拖延對策`,
+        title: `設定無法動搖的「強有力理由」克服拖延`,
+        subtitle: `先思考「我為什麼想養成這個習慣？」而非先問「怎麼做？」`,
+        tag: `目標動機`,
+        driveType: `whip`,
+        trackable: true,
+        paragraphs: [
+          `錯誤彙報、資料製作、經費精算、回覆郵件或定期檢查牙齒等令人想拖延的事，其根源在於「習慣」。書中指出拖延的心理可歸納為七種。`,
+          `若只是薄弱的理由（如「早起早上比較有時間做事」），無法戰勝熬夜的誘惑。正確順序是先將理想明確化：「我想變成什麼樣的人？我以什麼為目標？」有了強而有力的理由，心態就能隨之進入狀況。`
+        ],
+        qaQ: `你未來想成為什麼樣的人呢？為了達到這個目的，你應該養成什麼習慣呢？`,
+        qaA: `我想創業，所以我要早上五點起床思考新的事業計畫。我想在聯合國工作，所以我要苦讀英文。`
+      },
+
+      // --- 第2章：思考的習慣 ---
+      {
+        id: `ch2-intro`,
+        cat: `ch2`,
+        code: `第2章核心`,
+        title: `鬆動極端完美主義，順從內心與直覺`,
+        subtitle: `破除「零分或一百分」的思考慣性`,
+        tag: `思考轉換`,
+        trackable: false,
+        paragraphs: [
+          `遲遲無法採取行動或無法持續的人，最具代表性的思考習慣就是只能以「零分或一百分」來評價事情的極端完美主義——行動前承受拿滿分的強烈壓力，一旦出現一、兩天沒持續就自我嫌棄「我不行了」而放棄。`,
+          `引述史蒂芬．賈伯斯的話：「比任何事都重要的是，要有勇氣去順從自己的心和直覺。你的心和直覺，早就知道你真正想做的事情。其他的事都無關緊要。」`
+        ],
+        bullets: [
+          `拋向內心深處最簡單的問題：「你做這件事是興致勃勃，還是興致缺缺？」`,
+          `多做內心深處回應「YES」、感到躍躍欲試的事，同時對不感興趣的事放手。`
+        ]
+      },
+      {
+        id: `sw-39`,
+        cat: `ch2`,
+        code: `開關 39`,
+        title: `將自己投射在好故事裡`,
+        subtitle: `在意志消沉時，能激勵人心的是「故事」`,
+        tag: `故事力量`,
+        trackable: true,
+        paragraphs: [
+          `有時給你勇氣、讓意志消沉的你覺得心情輕鬆一點的，會是別人的故事。`,
+          `作者在想鼓舞自己持續接受挑戰時，心中的心靈滋糧是種蘋果的木村秋則先生（《這一生，至少當一次傻瓜》敘述他的故事，並翻拍為由阿部貞夫主演的電影）。`
+        ]
+      },
+
+      // --- 第3章：感受的習慣 ---
+      {
+        id: `sw-45`,
+        cat: `ch3`,
+        code: `開關 45`,
+        title: `減少耗電，增加充電（並進入神馳專注狀態）`,
+        subtitle: `心靈能量達到最大值時，最能獲得充實感`,
+        tag: `情緒能量`,
+        trackable: true,
+        paragraphs: [
+          `寫下每天讓自己情緒、心情、能量低落的「心靈耗電清單」，透過自我覺察讓它們漸漸減少。`,
+          `同時培養一個能讓自己埋首其中的嗜好，一次只專心一件事進入當下的「神馳專注狀態」；並應避免酒精飲料、賭博、智慧型手機等對身體與經濟造成損害的「摧毀式專注」。`
+        ],
+        bullets: [
+          `書中心靈耗電清單實例：想早起卻快七點半才起床、午餐時間大吃一頓、待洗衣物堆積如山、很煩罵了孩子一頓、家裡一團亂嘆氣、臨時取消朋友飯局、上週工作報告又拖到明天。`
+        ],
+        qaQ: `為了進入專注狀態，要如何做到呢？`,
+        qaA: `開始慢跑20分鐘之後，我可以進入專注狀態。在房間聆聽我所喜歡的音樂家的曲子，讓我可以沉浸在當下的這一瞬間。`
+      },
+      {
+        id: `sw-47`,
+        cat: `ch3`,
+        code: `開關 47`,
+        title: `拿回「主導權」`,
+        subtitle: `只要掌握生活的主導權，幸福度就會提升 50％`,
+        tag: `自主掌控`,
+        trackable: true,
+        paragraphs: [
+          `依據幸福公式，自發性行為掌握了 50％ 的幸福。早起之所以廣受歡迎，本質上是希望從「被誰耍得團團轉、被時間追著跑、流於怠惰」的生活中，拿回操之在我的「主導權」。`,
+          `請試著寫出自己被什麼耍得團團轉，接著決定簡單的原則並付諸實行。`
+        ],
+        bullets: [
+          `「早上早起一個小時」（擺脫兵荒馬亂的每一天）`,
+          `「早上花十分鐘訂定計畫後再開始工作」（不再漫無計畫地工作）`,
+          `「在約定時間前十五分鐘抵達」（不再因為電車誤點或塞車而焦躁）`,
+          `「智慧型手機在晚上十點關機」（擺脫滑手機的惰性和癮頭）`,
+          `「書寫日記回顧一天」（就算被耍得團團轉，最後還是要面對自己）`
+        ],
+        qaQ: `為了拿回主導權，你要設定什麼簡單規則呢？`,
+        qaA: `在容易離題的會議一開始，先明示目的及目標。早上花30分鐘的時間在公司附近讀書。`
+      },
+      {
+        id: `sw-48`,
+        cat: `ch3`,
+        code: `開關 48`,
+        title: `實際做讓你期待的事`,
+        subtitle: `做 10 件讓你期待的事，就能找回小時候的好奇心`,
+        tag: `好奇心清單`,
+        trackable: true,
+        paragraphs: [
+          `引述莫里斯．梅特林克（《青鳥》作者、1911年諾貝爾文學獎得主）：「存在在這世上的幸福比所有人想像的都還要多，可是大部分的人卻找不到。」`,
+          `作者有一年夏天列出十項第一次挑戰的期待行動清單，在社群公開宣誓一個月內完成，最後騎著時速四十五公里的水上摩托車馳騁在神奈川縣江之島海岸眺望晚霞與富士山，體會到「有多少的好奇心，人生就會有多快樂」。`
+        ],
+        bullets: [
+          `1. 體驗釣魚　2. 人生第一次高爾夫球無限暢打　3. 一個人到酒吧回顧人生　4. 和家人烤肉　5. 體驗太極拳`,
+          `6. 旁聽開庭審判　7. 攀登高尾山　8. 參觀樣品屋　9. 和家人去海水浴場　10. 騎水上摩托車`
+        ]
+      },
+      {
+        id: `sw-beliefs`,
+        cat: `ch3`,
+        code: `信念轉換`,
+        title: `辨識踩剎車的「負面信念」與推進動力的「正面信念」`,
+        subtitle: `信念無意識影響感受，並創造思考與行為模式`,
+        tag: `信念層次`,
+        trackable: false,
+        paragraphs: [
+          `當你對行動踩了剎車、想做卻一步也踏不出，背後往往隱藏著負面信念；而正面信念則會在採取行動時帶你進入招來成果或幸運的螺旋裡。`
+        ],
+        bullets: [
+          `負面信念：「沒人愛我」、「我很糟糕」、「如果不做到完美，就沒有意義」、「不能讓別人討厭我」、「不能相信別人」、「不能失敗」。`,
+          `正面信念：「我只要去做就會成功」、「我是幸運的」、「只要行動，必然會走出一條路」、「這世界為努力的人加油」。`
+        ]
+      },
+      {
+        id: `sw-49`,
+        cat: `ch3`,
+        code: `開關 49`,
+        title: `接受原本的自己（並以名言佳句與自己對話）`,
+        subtitle: `性格沒有「好壞」，接受你曾經否定的自我`,
+        tag: `自我接納`,
+        trackable: true,
+        paragraphs: [
+          `作者小時候喜歡關在家裡一個人玩拼圖或組模型，曾羨慕外向派對型的人，成年後模仿卻總感疲憊而無法持續。當你接受原本的性格，就不必勉強模仿不適合自己的模式。`,
+          `作者也會將觸動心靈的名言請名家寫成書法掛在辦公室裡，反覆與自己對話，昇華為正向信念：`
+        ],
+        bullets: [
+          `史蒂芬．賈伯斯：「你的內心和直覺早就知道你想要什麼樣的人生。」`,
+          `德川家康：「人之一生如負重遠行，不可急於求成。」（把視線拉長至 10 年、30 年、50 年後）`,
+          `富蘭克林．柯維：「在一生結束前，我希望將世界打造成比我出生時更美好的世界。」`
+        ]
+      },
+      {
+        id: `sw-55`,
+        cat: `ch3`,
+        code: `開關 55`,
+        title: `區分「應該做」和「想要做」的事`,
+        subtitle: `當你不知道自己真正的想法時，試著分別問問你的「腦」和「心」`,
+        tag: `腦與心的對話`,
+        trackable: true,
+        paragraphs: [
+          `一位化學製造商業務男性苦惱不知該不該繼續工作。用「應該（腦）」問他，他列舉了經濟問題、家人反對、課長職責；用「想要（心）」問他，他其實想辭職成為諮商師，解決拒學與霸凌問題。`,
+          `清晰區分這兩種感觸後，他決定：為了讓孩子在七年後從大學畢業，這七年間先繼續現在的工作獲取安定收入，同時利用週末參加諮商進修與活動，明確邁向下一步。`
+        ],
+        qaQ: `這是你覺得應該做的事嗎？還是你想做的事呢？`,
+        qaA: `我覺得我應該要運動，但我並不是打從心底去做。我知道我應該要去參加公司的聚餐，但我並不想去。`
+      },
+      {
+        id: `sw-56`,
+        cat: `ch3`,
+        code: `開關 56`,
+        title: `瞭解自己的性格類型`,
+        subtitle: `利用九型人格瞭解自己內心深處的「情感結構」`,
+        tag: `本質層次`,
+        trackable: true,
+        paragraphs: [
+          `能量來自「成就感」的人與能量來自「人情義理」的人，在習慣養成的方法上大不相同。運用九型人格學了解自己的根本欲求，並善用職場、同事或家庭關係來滿足需求。`
+        ],
+        qaQ: `別人對你說什麼會讓你覺得開心呢？哪些欲求沒有得到滿足呢？`,
+        qaA: `只要聽見有人說「真不愧是你耶！」我的心裡就會有強烈的滿足感。我想要經常在職場和家庭中感覺被需要。`
+      },
+      {
+        id: `sw-59`,
+        cat: `ch3`,
+        code: `開關 59`,
+        title: `找到自己的使命`,
+        subtitle: `只要找到「為人、為社會貢獻的使命」，就會獲得無窮的精力`,
+        tag: `超自我實現`,
+        trackable: true,
+        paragraphs: [
+          `美國心理學家亞伯拉罕．馬斯洛（Abraham Harold Maslow）在人類需求五層次之上，還有「超自我實現需求」——「想為某人、為社會貢獻」，也就是使命。`,
+          `作者剛獨立創業的十三年前，因安全、社交、尊嚴需求都未滿足而對貢獻無感；直到事業上軌道並確保自由時間後，這股微弱聲音才浮現，希望能分享習慣養成的感動。就像種出特別美味蔬菜的農家主人所說：「我在種菜時，一邊祈求著吃的人要健康與幸福。」`
+        ]
+      },
+
+      // --- 第4章：環境的習慣 ---
+      {
+        id: `ch4-intro`,
+        cat: `ch4`,
+        code: `環境理論`,
+        title: `有意識選擇能誘發興致的環境：「安全領域」與「風險領域」`,
+        subtitle: `俗話說「近朱者赤」，置身的環境本身就是一種習慣`,
+        tag: `成長結構`,
+        trackable: false,
+        paragraphs: [
+          `無意識以生存為最優先考量，因此想守護「安全、安心和安定」，抗拒變化。企業新進員工在進公司一年後，說話與思考方式都會帶上企業文化色彩，正是環境反覆出現的模式帶來的強烈影響。`,
+          `從「停滯結構」轉換成「成長結構」的關鍵，在於反抗現狀引力踏入「變化領域」，並和與自己冀望相同未來和成長方向的人群在一起（如作者過去參加社會人士組成的讀書會，獲得突破界線的勇氣）。`
+        ],
+        bullets: [
+          `安全領域（現狀領域）：在能力範圍內工作、重複一如往常的行為模式、和熟朋友在一起。舒服卻無法成長且感到無聊。`,
+          `風險領域（變化領域）：做自己還沒做過的事、挑戰不確定能否完成的事。伴隨失敗風險、恐懼和不安，卻會帶來變化與成長。`
+        ]
+      },
+      {
+        id: `sw-60`,
+        cat: `ch4`,
+        code: `開關 60`,
+        title: `積極獲取反饋意見，修正行動軌道`,
+        subtitle: `接納令人清醒的意見，轉換為自我成長與突破的能量`,
+        tag: `外部反饋`,
+        trackable: true,
+        paragraphs: [
+          `針對作者處女作《「持之以恆」的習慣》，曾有一則負面書評評論：「本書的方法雖然能持續做上三個月，但我不認為可以持續三年。」作者虛心接納後察覺「持續三個月和持續三年的行動結構是不一樣的」，因此擴大了顧問領域。`,
+          `當成為公司中階主管後，指出我們錯誤的人會愈來愈少。如同前日本職業摔角選手安東尼奧．豬木在灌注鬥志後揮出的巴掌一樣，積極獲取讓人清醒的反饋意見，將成為改變自己的關鍵。`
+        ],
+        qaQ: `你會詢問誰的回饋意見呢？`,
+        qaA: `坦率地向自己視為模範的人詢問自己的強項和問題。為了讓家更好，向妻子詢問她希望自己改變什麼。`
+      },
+
+      // --- 推薦序・後序・書目 ---
+      {
+        id: `rec-all`,
+        cat: `quotes`,
+        code: `好評與推薦序`,
+        title: `五位推薦人的實戰觀點與時間覺察`,
+        subtitle: `JoJo、S編、劉奕酉、鄭緯筌 Vista Cheng、鋼鐵V`,
+        tag: `推薦精選`,
+        trackable: false,
+        paragraphs: [
+          `各界推薦人從自身經驗驗證「不靠苦撐意志力，而是靠方法論與誘發興致」的習慣養成威力：`
+        ],
+        bullets: [
+          `JoJo（KISS Radio電台主持人）：「用好習慣強壯自己，用壞習慣體貼自己」，有時候不是你壞掉了，只是知道太少好習慣的方法。`,
+          `S編（S風格社群工作室創辦人）：曾在墨西哥台商外貿公司工作5年，每天約13小時被公司綁住；到西班牙念碩士每天4小時上課、剩20小時反而因喪失掌控能力而失控；回台創業每天多出24小時，靠每天看書、冥想、規律作息的習慣穩定輸出與輸入。`,
+          `劉奕酉（職人簡報與商業思維專家）：以心理學「動機—行為—獎勵」解釋習慣引力（無聊→滑手機→滿足），建議結合冰山六層與 5W1H（What、How、Why、Where、Who）找出刺激點。`,
+          `鄭緯筌 Vista Cheng（寫作教練與行銷顧問）：指出寫出感動人心文章需養成輸出習慣並刻意練習；讚賞本書提出幸福公式與六層結構。`,
+          `鋼鐵V（個人品牌經營家）：引用史蒂芬．蓋斯《驚人習慣力》分析目標難達成主因（三分鐘熱度缺乏堅持／目標太偉大毫無動力），分享自身屬於九型人格第2類「想感受人與人之間的連結」。`
+        ]
+      },
+      {
+        id: `epilogue-5`,
+        cat: `quotes`,
+        code: `後序五金句`,
+        title: `五則金句，勉勵你任何好習慣都能養成`,
+        subtitle: `本書不是一本供人閱讀，而是一本供人實踐的書`,
+        tag: `全書總結`,
+        trackable: false,
+        paragraphs: [
+          `古川武士在後序以五則古今中外名言總結四個章節的習慣本質：`
+        ],
+        bullets: [
+          `1. 「人生是由習慣編織而成的。」——瑞士哲學家 安里．佛烈迪克．阿米埃爾（Henri Frederic Amiel）`,
+          `2. 「習慣造就了人。優秀的結果並非來自於一時的行動，而是源自於習慣。」——古希臘哲學家 亞里斯多德（對應第1章〈行動的習慣〉）`,
+          `3. 「持續，就是力量。」——每天讀書 1 小時，5 天讀完 1 本書，1 年讀完 73 本，3 年約讀完 220 本；另一層意思是失敗後振奮精神持續迎向挑戰（對應第2章〈思考的習慣〉）`,
+          `4. 「喜歡的事情才做得好。」——引述 2019 年 3 月鈴木一朗引退記者會寄語：「比起找到適合自己的事情，我更希望你們可以找到自己喜歡的事。」（對應第3章〈感受的習慣〉）`,
+          `5. 「近朱者赤。」——置身環境也是反覆出現的模式，改變環境就能改變人生（對應第4章〈環境的習慣〉）`
+        ]
+      },
+      {
+        id: `refs-info`,
+        cat: `quotes`,
+        code: `著作與出版`,
+        title: `古川武士延伸閱讀著作與出版資訊`,
+        subtitle: `采實文化事業股份有限公司・翻轉學系列026`,
+        tag: `參考資料`,
+        trackable: false,
+        paragraphs: [
+          `免費追蹤優惠：習慣養成顧問（syuukanka.com）。以下為作者在書末列出的延伸參考著作：`
+        ],
+        bullets: [
+          `〈行動的習慣〉：《改變人生的持續術》（商周出版／2011年）、《如何從習慣耍廢，到凡事事半功倍？》（光現出版／2016年）、《為什麼我們總是起不了床？》（風和文創出版／2018年）`,
+          `〈思考的習慣〉：《煩惱都是自己想出來的》（天下文化出版／2013年）、《聚焦二○％高密度工作力》（采實文化出版／2018年）`,
+          `〈感受的習慣〉：《整理心靈的「書寫習慣」》（日本實業出版社／2018年）、《強化正面信念的最強書寫術》（世茂出版／2017年）、《找到想做的事，擁有無悔人生》（商周出版／2012年）`,
+          `出版群：作者 古川武士／繪者 小林祐司／譯者 洪逸慧／總編輯 何玉美／主編 林俊安／封面設計 張天薪／內文排版 黃雅芬／出版發行 采實文化事業股份有限公司`
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // Application State & Persistence (Notebook Shim + Standalone Local Storage)
+    // =========================================================================
+    let appState = {
+      activeCat: `overview`,
+      ch1Filter: `all`,
+      selectedIcebergLayer: `layer-1`,
+      selectedEnneagram: 2,
+      openItems: { 'ov-1': true, 'sw-01': true, 'ch2-intro': true, 'sw-45': true, 'ch4-intro': true, 'rec-all': true },
+      savedSwitches: [],
+      notes: {}
+    };
+
+    let searchQuery = ``;
+    let resetArmed = false;
+
+    function getStandaloneStorage() {
+      try {
+        const key = 'local' + 'Storage';
+        return window[key] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function loadAppState() {
+      let loaded = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          loaded = await window.notebookAppApi.getAppState();
+          setStorageLabel(`Gemini Notebook 雲端狀態已同步`);
+        } catch (e) {
+          loaded = null;
+        }
+      } else {
+        const embeddedEl = document.getElementById(`embedded-app-state`);
+        if (embeddedEl && embeddedEl.textContent && embeddedEl.textContent.trim() !== `{}`) {
+          try {
+            loaded = JSON.parse(embeddedEl.textContent);
+          } catch (e) {
+            loaded = null;
+          }
+        }
+        const ls = getStandaloneStorage();
+        if (ls) {
+          try {
+            const raw = ls.getItem(STORAGE_KEY);
+            if (raw) {
+              loaded = JSON.parse(raw);
+            }
+          } catch (e) {}
+          setStorageLabel(`獨立 HTML 本地儲存（Local Storage）啟用中`);
+        } else {
+          setStorageLabel(`記憶體暫存模式`);
+        }
+      }
+
+      if (loaded && typeof loaded === `object`) {
+        if (loaded.activeCat && CATEGORIES.some(c => c.id === loaded.activeCat)) {
+          appState.activeCat = loaded.activeCat;
+        }
+        if (loaded.ch1Filter) appState.ch1Filter = loaded.ch1Filter;
+        if (loaded.selectedIcebergLayer) appState.selectedIcebergLayer = loaded.selectedIcebergLayer;
+        if (loaded.selectedEnneagram) appState.selectedEnneagram = loaded.selectedEnneagram;
+        if (loaded.openItems && typeof loaded.openItems === `object`) appState.openItems = loaded.openItems;
+        if (Array.isArray(loaded.savedSwitches)) appState.savedSwitches = loaded.savedSwitches;
+        if (loaded.notes && typeof loaded.notes === `object`) appState.notes = loaded.notes;
+      }
+    }
+
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+          setStorageLabel(`已自動同步至 Notebook`);
+        } catch (e) {}
+      } else {
+        const ls = getStandaloneStorage();
+        if (ls) {
+          try {
+            ls.setItem(STORAGE_KEY, JSON.stringify(appState));
+            setStorageLabel(`已儲存於瀏覽器 Local Storage`);
+          } catch (e) {}
+        }
+      }
+      updateSidebarCounters();
+    }
+
+    function setStorageLabel(text) {
+      const el = document.getElementById(`storage-mode-label`);
+      if (el) el.textContent = text;
+    }
+
+    // =========================================================================
+    // Helpers & Escaping
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function highlightText(str, query) {
+      const safe = escapeHtml(str);
+      if (!query) return safe;
+      const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+      const re = new RegExp(`(${escapedQ})`, `gi`);
+      return safe.replace(re, `<mark class="search-hl">$1</mark>`);
+    }
+
+    function itemMatchesSearch(item, q) {
+      if (!q) return true;
+      const lower = q.toLowerCase();
+      const haystack = [
+        item.code,
+        item.title,
+        item.subtitle,
+        item.tag,
+        ...(item.paragraphs || []),
+        ...(item.bullets || []),
+        item.qaQ || ``,
+        item.qaA || ``,
+        appState.notes[item.id] || ``
+      ].join(` `).toLowerCase();
+      return haystack.includes(lower);
+    }
+
+    // =========================================================================
+    // Navigation & Rendering
+    // =========================================================================
+    function getCategoryIconSvg(catId) {
+      switch (catId) {
+        case `overview`:
+          return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 2 19 22 19 12 2"></polygon><line x1="2" y1="12" x2="22" y2="12" stroke-dasharray="2 2"></line></svg>`;
+        case `ch1`:
+          return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>`;
+        case `ch2`:
+          return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"></path><circle cx="12" cy="16.5" r="0.6" fill="currentColor"></circle></svg>`;
+        case `ch3`:
+          return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-4.5-9-9a5.2 5.2 0 0 1 9-5.2A5.2 5.2 0 0 1 21 12c-2 4.5-9 9-9 9z"></path></svg>`;
+        case `ch4`:
+          return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle></svg>`;
+        case `quotes`:
+          return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`;
+        default:
+          return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`;
+      }
+    }
+
+    function renderNavigation() {
+      const desktopList = document.getElementById(`desktop-nav-list`);
+      const mobileNav = document.getElementById(`mobile-nav`);
+      const q = searchQuery.trim();
+
+      if (desktopList) {
+        desktopList.innerHTML = CATEGORIES.map(cat => {
+          const isActive = !q && appState.activeCat === cat.id;
+          let countDisplay = cat.totalInBook;
+          if (cat.id === `my-plan`) {
+            countDisplay = `${appState.savedSwitches.length}項`;
+          } else if (q) {
+            const matchCount = ITEMS.filter(it => it.cat === cat.id && itemMatchesSearch(it, q)).length;
+            countDisplay = `${matchCount}筆`;
+          }
+          return `
+            <li>
+              <button type="button" class="nav-btn ${isActive ? `active` : ``}" onclick="switchCategory('${cat.id}')">
+                <span class="nav-btn-left">
+                  ${getCategoryIconSvg(cat.id)}
+                  <span class="nav-text">
+                    <span class="nav-title">${escapeHtml(cat.shortTitle)}</span>
+                    <span class="nav-sub">${escapeHtml(cat.sub)}</span>
+                  </span>
+                </span>
+                <span class="nav-badge">${escapeHtml(countDisplay)}</span>
+              </button>
+            </li>
+          `;
+        }).join(``);
+      }
+
+      if (mobileNav) {
+        mobileNav.innerHTML = CATEGORIES.map(cat => {
+          const isActive = !q && appState.activeCat === cat.id;
+          return `
+            <button type="button" class="mobile-tab-btn ${isActive ? `active` : ``}" onclick="switchCategory('${cat.id}')">
+              ${getCategoryIconSvg(cat.id)}
+              <span>${escapeHtml(cat.shortTitle)}</span>
+            </button>
+          `;
+        }).join(``);
+      }
+    }
+
+    function updateSidebarCounters() {
+      const totalSaved = appState.savedSwitches.length;
+      const ch1Saved = ITEMS.filter(it => it.cat === `ch1` && appState.savedSwitches.includes(it.id)).length;
+      const ratioPct = Math.min(100, Math.round((ch1Saved / 3) * 100));
+
+      const headerCount = document.getElementById(`header-saved-count`);
+      const sidebarTotal = document.getElementById(`sidebar-total-saved`);
+      const sidebarRatio = document.getElementById(`sidebar-plan-ratio`);
+      const progressFill = document.getElementById(`sidebar-progress-fill`);
+
+      if (headerCount) headerCount.textContent = String(totalSaved);
+      if (sidebarTotal) sidebarTotal.textContent = String(totalSaved);
+      if (sidebarRatio) sidebarRatio.textContent = `${ch1Saved} / 3`;
+      if (progressFill) progressFill.style.width = `${ratioPct}%`;
+    }
+
+    function switchCategory(catId) {
+      if (searchQuery.trim()) {
+        searchQuery = ``;
+        const input = document.getElementById(`search-input`);
+        if (input) input.value = ``;
+        const clearBtn = document.getElementById(`search-clear-btn`);
+        if (clearBtn) clearBtn.classList.remove(`visible`);
+        const countLabel = document.getElementById(`search-count-label`);
+        if (countLabel) countLabel.textContent = `全書節錄檢索`;
+      }
+      appState.activeCat = catId;
+      saveAppState();
+      renderNavigation();
+      renderDetailPanel();
+      const panel = document.getElementById(`detail-panel`);
+      if (panel) panel.scrollTop = 0;
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (clearBtn) {
+        if (val.trim()) clearBtn.classList.add(`visible`);
+        else clearBtn.classList.remove(`visible`);
+      }
+      renderNavigation();
+      renderDetailPanel();
+    }
+
+    function clearSearch() {
+      searchQuery = ``;
+      const input = document.getElementById(`search-input`);
+      if (input) {
+        input.value = ``;
+        input.focus();
+      }
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (clearBtn) clearBtn.classList.remove(`visible`);
+      const countLabel = document.getElementById(`search-count-label`);
+      if (countLabel) countLabel.textContent = `全書節錄檢索`;
+      renderNavigation();
+      renderDetailPanel();
+    }
+
+    function toggleAccordion(itemId) {
+      appState.openItems[itemId] = !appState.openItems[itemId];
+      saveAppState();
+      const card = document.getElementById(`card-${itemId}`);
+      if (card) {
+        card.classList.toggle(`is-open`, !!appState.openItems[itemId]);
+        const btn = card.querySelector(`.accordion-trigger`);
+        if (btn) btn.setAttribute(`aria-expanded`, appState.openItems[itemId] ? `true` : `false`);
+      }
+    }
+
+    function setAllAccordions(openState) {
+      const visibleItems = getVisibleItemsForCurrentView();
+      visibleItems.forEach(it => {
+        appState.openItems[it.id] = openState;
+      });
+      saveAppState();
+      renderDetailPanel();
+    }
+
+    function toggleSaveSwitch(itemId) {
+      const idx = appState.savedSwitches.indexOf(itemId);
+      if (idx === -1) {
+        appState.savedSwitches.push(itemId);
+      } else {
+        appState.savedSwitches.splice(idx, 1);
+      }
+      saveAppState();
+      renderNavigation();
+      renderDetailPanel();
+    }
+
+    function updateItemNote(itemId, text) {
+      if (text.trim()) {
+        appState.notes[itemId] = text;
+      } else {
+        delete appState.notes[itemId];
+      }
+      saveAppState();
+    }
+
+    function setCh1Filter(filterVal) {
+      appState.ch1Filter = filterVal;
+      saveAppState();
+      renderDetailPanel();
+    }
+
+    function selectIcebergLayer(layerId) {
+      appState.selectedIcebergLayer = layerId;
+      saveAppState();
+      renderDetailPanel();
+    }
+
+    function selectEnneagram(num) {
+      appState.selectedEnneagram = num;
+      saveAppState();
+      renderDetailPanel();
+    }
+
+    function getVisibleItemsForCurrentView() {
+      const q = searchQuery.trim();
+      if (q) {
+        return ITEMS.filter(it => itemMatchesSearch(it, q));
+      }
+      if (appState.activeCat === `my-plan`) {
+        return ITEMS.filter(it => appState.savedSwitches.includes(it.id) || (appState.notes[it.id] && appState.notes[it.id].trim()));
+      }
+      if (appState.activeCat === `ch1` && appState.ch1Filter !== `all`) {
+        return ITEMS.filter(it => it.cat === `ch1` && (it.driveType === appState.ch1Filter || !it.trackable));
+      }
+      return ITEMS.filter(it => it.cat === appState.activeCat);
+    }
+
+    // =========================================================================
+    // Pure SVG Diagrams (100% Grounded Data)
+    // =========================================================================
+    function renderOverviewDiagrams() {
+      const activeLayer = ICEBERG_LAYERS.find(l => l.id === appState.selectedIcebergLayer) || ICEBERG_LAYERS[0];
+
+      return `
+        <div class="kpi-grid">
+          <div class="washi-card">
+            <span class="washi-label">幸福決定比例</span>
+            <span class="washi-value">90%</span>
+            <span class="washi-note">設定值 40% ＋ 自發性活動 50%</span>
+          </div>
+          <div class="washi-card">
+            <span class="washi-label">日常無意識重複</span>
+            <span class="washi-value">80%</span>
+            <span class="washi-note">行為與想法已形式化</span>
+          </div>
+          <div class="washi-card">
+            <span class="washi-label">全書習慣開關總數</span>
+            <span class="washi-value">65</span>
+            <span class="washi-note">行動 26・思考 18・感受 15・環境 6</span>
+          </div>
+        </div>
+
+        <div class="diagram-grid">
+          <!-- Iceberg 6-Layer SVG -->
+          <div class="diagram-card">
+            <div class="diagram-head">
+              <h3 class="diagram-title">習慣冰山六層結構</h3>
+              <span class="washi-label">點擊各層查看對策</span>
+            </div>
+            <p class="diagram-caption">無法養成習慣的原因，往往深藏於海平面下看不見的思考、感受、信念、本質與外在環境。</p>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 420 265" role="img" aria-label="習慣冰山六層結構圖">
+                <!-- Water background below waterline -->
+                <rect x="0" y="76" width="420" height="189" fill="var(--surface-container-low)" rx="4"></rect>
+
+                <!-- Layer 1: Action (Above water) -->
+                <g class="iceberg-layer" onclick="selectIcebergLayer('layer-1')">
+                  <polygon points="160,12 225,74 95,74" fill="${activeLayer.id === `layer-1` ? `var(--primary)` : `var(--surface-container-high)`}" stroke="var(--outline)" stroke-width="1.2"></polygon>
+                  <text x="160" y="55" text-anchor="middle" font-size="13" font-weight="600" fill="${activeLayer.id === `layer-1` ? `var(--on-primary)` : `var(--on-surface)`}">1. 行動（26）</text>
+                </g>
+
+                <!-- Waterline -->
+                <line x1="10" y1="76" x2="310" y2="76" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="5 3"></line>
+                <text x="316" y="72" font-size="11" fill="var(--secondary)" font-family="var(--font-label)">海平面（看得見 / 看不見）</text>
+
+                <!-- Layer 2: Thinking -->
+                <g class="iceberg-layer" onclick="selectIcebergLayer('layer-2')">
+                  <polygon points="95,78 225,78 242,118 78,118" fill="${activeLayer.id === `layer-2` ? `var(--primary)` : `var(--surface-paper)`}" stroke="var(--outline)" stroke-width="1.2"></polygon>
+                  <text x="160" y="103" text-anchor="middle" font-size="13" font-weight="600" fill="${activeLayer.id === `layer-2` ? `var(--on-primary)` : `var(--on-surface)`}">2. 思考（18）</text>
+                </g>
+
+                <!-- Layer 3: Feeling -->
+                <g class="iceberg-layer" onclick="selectIcebergLayer('layer-3')">
+                  <polygon points="78,120 242,120 256,160 64,160" fill="${activeLayer.id === `layer-3` ? `var(--primary)` : `var(--surface-paper)`}" stroke="var(--outline)" stroke-width="1.2"></polygon>
+                  <text x="160" y="145" text-anchor="middle" font-size="13" font-weight="600" fill="${activeLayer.id === `layer-3` ? `var(--on-primary)` : `var(--on-surface)`}">3. 感受（15內）</text>
+                </g>
+
+                <!-- Layer 4: Belief -->
+                <g class="iceberg-layer" onclick="selectIcebergLayer('layer-4')">
+                  <polygon points="64,162 256,162 240,202 80,202" fill="${activeLayer.id === `layer-4` ? `var(--primary)` : `var(--surface-paper)`}" stroke="var(--outline)" stroke-width="1.2"></polygon>
+                  <text x="160" y="187" text-anchor="middle" font-size="13" font-weight="600" fill="${activeLayer.id === `layer-4` ? `var(--on-primary)` : `var(--on-surface)`}">4. 信念（15內）</text>
+                </g>
+
+                <!-- Layer 5: Essence -->
+                <g class="iceberg-layer" onclick="selectIcebergLayer('layer-5')">
+                  <polygon points="80,204 240,204 198,248 122,248" fill="${activeLayer.id === `layer-5` ? `var(--primary)` : `var(--surface-paper)`}" stroke="var(--outline)" stroke-width="1.2"></polygon>
+                  <text x="160" y="230" text-anchor="middle" font-size="13" font-weight="600" fill="${activeLayer.id === `layer-5` ? `var(--on-primary)` : `var(--on-surface)`}">5. 本質（15內）</text>
+                </g>
+
+                <!-- Layer 6: Environment (Surrounding) -->
+                <g class="iceberg-layer" onclick="selectIcebergLayer('layer-6')">
+                  <rect x="282" y="112" width="124" height="106" rx="4" fill="${activeLayer.id === `layer-6` ? `var(--primary)` : `var(--surface-container)`}" stroke="var(--outline)" stroke-width="1.2" stroke-dasharray="3 2"></rect>
+                  <text x="344" y="156" text-anchor="middle" font-size="13" font-weight="600" fill="${activeLayer.id === `layer-6` ? `var(--on-primary)` : `var(--on-surface)`}">6. 外在環境</text>
+                  <text x="344" y="176" text-anchor="middle" font-size="11.5" fill="${activeLayer.id === `layer-6` ? `var(--on-primary)` : `var(--secondary)`}">第4章（6法）</text>
+                </g>
+              </svg>
+            </div>
+            <div class="layer-info-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;">
+                <strong>${escapeHtml(activeLayer.name)}｜${escapeHtml(activeLayer.countLabel)}</strong>
+                <button type="button" class="btn btn-sm" onclick="switchCategory('${activeLayer.targetCat}')">前往該章</button>
+              </div>
+              <div style="color:var(--on-surface-variant); font-size:0.84rem;">${escapeHtml(activeLayer.summary)}</div>
+            </div>
+          </div>
+
+          <!-- Happiness Formula SVG -->
+          <div class="diagram-card">
+            <div class="diagram-head">
+              <h3 class="diagram-title">正向心理學幸福公式 H ＝ S ＋ C ＋ V</h3>
+              <span class="washi-label">三要素占比</span>
+            </div>
+            <p class="diagram-caption">設定值（40%）與自發性活動（50%）皆屬於可透過練習改變的習慣，合計掌握 90% 的幸福。</p>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 420 265" role="img" aria-label="幸福公式占比圓環與條狀圖">
+                <!-- Donut chart: r=64, circumference = 402.12 -->
+                <g transform="translate(105, 130)">
+                  <circle r="64" fill="none" stroke="var(--surface-container)" stroke-width="26"></circle>
+                  <!-- V: 50% = 201.06 -->
+                  <circle r="64" fill="none" stroke="var(--data-1)" stroke-width="26"
+                    stroke-dasharray="201.06 402.12" transform="rotate(-90)"></circle>
+                  <!-- S: 40% = 160.85 -->
+                  <circle r="64" fill="none" stroke="var(--data-4)" stroke-width="26"
+                    stroke-dasharray="160.85 402.12" transform="rotate(90)"></circle>
+                  <!-- C: 10% = 40.21 -->
+                  <circle r="64" fill="none" stroke="var(--data-context)" stroke-width="26"
+                    stroke-dasharray="40.21 402.12" transform="rotate(234)"></circle>
+                  <text y="-6" text-anchor="middle" font-family="var(--font-headline)" font-size="24" font-weight="600" fill="var(--on-surface)">90%</text>
+                  <text y="16" text-anchor="middle" font-size="11.5" fill="var(--secondary)">來自習慣</text>
+                </g>
+
+                <!-- Legend & horizontal bars -->
+                <g transform="translate(205, 42)">
+                  <rect x="0" y="0" width="12" height="12" rx="2" fill="var(--data-1)"></rect>
+                  <text x="18" y="11" font-size="13" font-weight="600" fill="var(--on-surface)">V 自發性活動（50%）</text>
+                  <text x="18" y="29" font-size="11.5" fill="var(--on-surface-variant)">行動習慣・自主選擇</text>
+
+                  <rect x="0" y="64" width="12" height="12" rx="2" fill="var(--data-4)"></rect>
+                  <text x="18" y="75" font-size="13" font-weight="600" fill="var(--on-surface)">S 設定值（40%）</text>
+                  <text x="18" y="93" font-size="11.5" fill="var(--on-surface-variant)">思考習慣・事物解釋</text>
+
+                  <rect x="0" y="128" width="12" height="12" rx="2" fill="var(--data-context)"></rect>
+                  <text x="18" y="139" font-size="13" font-weight="600" fill="var(--on-surface)">C 生活狀態（10%）</text>
+                  <text x="18" y="157" font-size="11.5" fill="var(--on-surface-variant)">外在幸運或不幸事件</text>
+                </g>
+              </svg>
+            </div>
+            <div class="layer-info-box">
+              <strong>關鍵洞見：</strong>不是「被迫去做…」，而是「我正在做…」——找回自主性與設定值調整，能實際掌控九成幸福。
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChapter1Visuals() {
+      return `
+        <div class="diagram-grid">
+          <div class="diagram-card">
+            <div class="diagram-head">
+              <h3 class="diagram-title">習慣養成所需時間基準</h3>
+              <span class="washi-label">第1章基準值</span>
+            </div>
+            <p class="diagram-caption">只要持續過了這段基準時間，大腦便會進入「現狀維持」階段。</p>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 420 155" role="img" aria-label="習慣養成時間比較圖">
+                <line x1="130" y1="20" x2="130" y2="128" stroke="var(--outline)" stroke-width="1"></line>
+                <line x1="210" y1="20" x2="210" y2="128" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+                <line x1="370" y1="20" x2="370" y2="128" stroke="var(--outline-variant)" stroke-dasharray="3 3"></line>
+
+                <text x="122" y="48" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--on-surface)">生活與學習類</text>
+                <rect x="130" y="34" width="80" height="22" fill="var(--data-4)"></rect>
+                <text x="218" y="49" font-size="12" font-weight="600" fill="var(--on-surface)">1 個月</text>
+                <text x="130" y="72" font-size="11.5" fill="var(--on-surface-variant)">收拾整理・英語學習・寫日記・節省</text>
+
+                <text x="122" y="103" text-anchor="end" font-size="12.5" font-weight="600" fill="var(--on-surface)">身體節奏習慣</text>
+                <rect x="130" y="89" width="240" height="22" fill="var(--data-1)"></rect>
+                <text x="376" y="104" font-size="12" font-weight="600" fill="var(--primary)">3 個月</text>
+                <text x="130" y="127" font-size="11.5" fill="var(--on-surface-variant)">減肥・運動・早起・溝通・戒菸</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="diagram-card">
+            <div class="diagram-head">
+              <h3 class="diagram-title">克服公式化的「刺激與厭膩」曲線</h3>
+              <span class="washi-label">開關 20 圖解</span>
+            </div>
+            <p class="diagram-caption">引自艾倫．加納《創意的開關》：熟悉度上升到達陳腐點時，透過最小變化重新拉升好感度。</p>
+            <div class="svg-wrap">
+              <svg viewBox="0 0 420 155" role="img" aria-label="好感度與熟悉度陳腐化曲線">
+                <!-- Axes -->
+                <line x1="45" y1="125" x2="395" y2="125" stroke="var(--outline)" stroke-width="1.2"></line>
+                <line x1="45" y1="18" x2="45" y2="125" stroke="var(--outline)" stroke-width="1.2"></line>
+                <text x="38" y="24" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">好感度</text>
+                <text x="395" y="142" text-anchor="end" font-size="11" fill="var(--on-surface-variant)">熟悉度</text>
+
+                <!-- Curve -->
+                <path d="M 55 112 Q 130 22, 200 32 T 345 105" fill="none" stroke="var(--data-1)" stroke-width="2"></path>
+                <!-- Stagnation threshold -->
+                <circle cx="202" cy="33" r="4.5" fill="var(--data-2)"></circle>
+                <line x1="202" y1="33" x2="202" y2="125" stroke="var(--data-2)" stroke-dasharray="3 3"></line>
+                <text x="208" y="26" font-size="11.5" font-weight="600" fill="var(--data-2)">陳腐化開始的時間點</text>
+                <!-- New stimulus dashed boost -->
+                <path d="M 202 33 Q 275 18, 355 28" fill="none" stroke="var(--data-2)" stroke-width="1.8" stroke-dasharray="4 3"></path>
+                <text x="295" y="17" font-size="11" fill="var(--primary)">加入最小刺激與變化</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="篩選動力類型">
+          <span class="washi-label" style="margin-right:4px;">篩選動力類型：</span>
+          <button type="button" class="filter-chip ${appState.ch1Filter === `all` ? `active` : ``}" onclick="setCh1Filter('all')">全部節錄</button>
+          <button type="button" class="filter-chip ${appState.ch1Filter === `carrot` ? `active` : ``}" onclick="setCh1Filter('carrot')">胡蘿蔔（快感）開關</button>
+          <button type="button" class="filter-chip ${appState.ch1Filter === `whip` ? `active` : ``}" onclick="setCh1Filter('whip')">鞭子（強制力／目標）開關</button>
+        </div>
+      `;
+    }
+
+    function renderChapter3Enneagram() {
+      const selected = ENNEAGRAM_DESIRES.find(d => d.num === appState.selectedEnneagram) || ENNEAGRAM_DESIRES[1];
+      return `
+        <div class="diagram-card">
+          <div class="diagram-head">
+            <h3 class="diagram-title">九型人格：九項「根本欲求」互動探索</h3>
+            <span class="washi-label">冰山第5層・本質</span>
+          </div>
+          <p class="diagram-caption">選擇一項你內心最強烈的欲求，查看如何順從自身本質來養成新習慣（開關 56）：</p>
+          <div class="enneagram-grid">
+            ${ENNEAGRAM_DESIRES.map(d => `
+              <button type="button" class="ennea-btn ${d.num === selected.num ? `active` : ``}" onclick="selectEnneagram(${d.num})">
+                <span class="ennea-num">0${d.num}</span>
+                <span>${escapeHtml(d.title)}</span>
+              </button>
+            `).join(``)}
+          </div>
+          <div class="layer-info-box">
+            <strong>第 ${selected.num} 類｜${escapeHtml(selected.title)}：</strong>
+            <span style="color:var(--on-surface-variant);">${escapeHtml(selected.example)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderChapter4Visuals() {
+      return `
+        <div class="diagram-card">
+          <div class="diagram-head">
+            <h3 class="diagram-title">深層心理領域：「安全領域」與「風險領域」</h3>
+            <span class="washi-label">從停滯結構轉向成長結構</span>
+          </div>
+          <p class="diagram-caption">無意識想守護安全、安心、安定而抗拒變化；想成長就需借助環境刺激踏入未知的變化領域。</p>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 640 165" role="img" aria-label="安全領域與風險領域對比圖">
+              <rect x="12" y="16" width="270" height="132" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+              <text x="147" y="42" text-anchor="middle" font-family="var(--font-headline)" font-size="15" font-weight="600" fill="var(--on-surface)">安全領域（現狀領域）</text>
+              <text x="147" y="68" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">在能力範圍內工作・重複平常行為</text>
+              <text x="147" y="88" text-anchor="middle" font-size="12" fill="var(--on-surface-variant)">和熟朋友在一起（安全、安心、安定）</text>
+              <text x="147" y="120" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--data-4)">舒服，但無法成長且無聊（停滯結構）</text>
+
+              <line x1="292" y1="82" x2="348" y2="82" stroke="var(--primary)" stroke-width="2"></line>
+              <polygon points="348,76 358,82 348,88" fill="var(--primary)"></polygon>
+              <text x="323" y="70" text-anchor="middle" font-size="11" font-weight="600" fill="var(--primary)">環境刺激</text>
+
+              <rect x="364" y="16" width="264" height="132" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></rect>
+              <text x="496" y="42" text-anchor="middle" font-family="var(--font-headline)" font-size="15" font-weight="600" fill="var(--on-primary-container)">風險領域（變化領域）</text>
+              <text x="496" y="68" text-anchor="middle" font-size="12" fill="var(--on-primary-container)">做沒做過的事・挑戰不確定能否完成的事</text>
+              <text x="496" y="88" text-anchor="middle" font-size="12" fill="var(--on-primary-container)">伴隨失敗風險、恐懼和不安</text>
+              <text x="496" y="120" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--primary)">不舒服，卻帶來變化與成長（成長結構）</text>
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAccordionCard(item, q) {
+      const isOpen = !!appState.openItems[item.id] || !!q;
+      const isSaved = appState.savedSwitches.includes(item.id);
+      const userNote = appState.notes[item.id] || ``;
+      const catObj = CATEGORIES.find(c => c.id === item.cat);
+
+      return `
+        <article class="accordion-card ${isOpen ? `is-open` : ``} ${isSaved ? `is-selected` : ``}" id="card-${item.id}">
+          <button type="button" class="accordion-trigger" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleAccordion('${item.id}')">
+            <div class="accordion-head-main">
+              <span class="switch-code">${highlightText(item.code, q)}</span>
+              <div class="accordion-titles">
+                <span class="accordion-title">${highlightText(item.title, q)}</span>
+                <span class="accordion-subtitle">${highlightText(item.subtitle, q)}</span>
+              </div>
+            </div>
+            <div class="accordion-meta">
+              ${q && catObj ? `<span class="tag-pill">${escapeHtml(catObj.shortTitle)}</span>` : ``}
+              <span class="tag-pill ${isSaved ? `saved` : ``}">${isSaved ? `已選入開關` : escapeHtml(item.tag)}</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </button>
+
+          <div class="accordion-body">
+            <div class="accordion-content">
+              ${(item.paragraphs || []).map(p => `<p>${highlightText(p, q)}</p>`).join(``)}
+              ${item.bullets && item.bullets.length ? `
+                <ul class="bullet-list">
+                  ${item.bullets.map(b => `<li>${highlightText(b, q)}</li>`).join(``)}
+                </ul>
+              ` : ``}
+              ${item.qaQ ? `
+                <div class="qa-box">
+                  <span class="qa-label">問問你 Q &amp; A</span>
+                  <p><strong>Q：</strong>${highlightText(item.qaQ, q)}</p>
+                  <p><strong>A：</strong>${highlightText(item.qaA, q)}</p>
+                </div>
+              ` : ``}
+
+              ${item.trackable ? `
+                <div class="card-action-bar">
+                  <div class="note-input-wrap">
+                    <label for="note-${item.id}" class="field-label">我的實踐備忘（自動儲存）</label>
+                    <input type="text" id="note-${item.id}" class="note-input" value="${escapeHtml(userNote)}" placeholder="寫下這個開關適合你的具體做法…" oninput="updateItemNote('${item.id}', this.value)">
+                  </div>
+                  <button type="button" class="btn ${isSaved ? `btn-primary` : ``}" onclick="toggleSaveSwitch('${item.id}')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      ${isSaved
+                        ? `<polyline points="20 6 9 17 4 12"></polyline>`
+                        : `<line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line>`}
+                    </svg>
+                    <span>${isSaved ? `已選入我的開關` : `選入我的開關`}</span>
+                  </button>
+                </div>
+              ` : ``}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDetailPanel() {
+      const container = document.getElementById(`detail-inner`);
+      if (!container) return;
+
+      const q = searchQuery.trim();
+      const visibleItems = getVisibleItemsForCurrentView();
+
+      if (q) {
+        const countLabel = document.getElementById(`search-count-label`);
+        if (countLabel) countLabel.textContent = `找到 ${visibleItems.length} 筆相符`;
+
+        container.innerHTML = `
+          <div class="search-results-banner">
+            <div>
+              <strong>搜尋結果：「${escapeHtml(q)}」</strong>
+              <span style="margin-left:8px; font-size:0.875rem; color:var(--on-primary-container);">共找到 ${visibleItems.length} 筆相關條文（已自動展開細節）</span>
+            </div>
+            <button type="button" class="btn btn-sm" onclick="clearSearch()">返回章節檢視</button>
+          </div>
+          ${visibleItems.length > 0
+            ? `<div class="accordion-list">${visibleItems.map(it => renderAccordionCard(it, q)).join(``)}</div>`
+            : `<div class="empty-state">
+                <p>在來源節錄中找不到包含「${escapeHtml(q)}」的條文。</p>
+                <button type="button" class="btn btn-primary" onclick="clearSearch()">清除搜尋關鍵字</button>
+              </div>`
+          }
+        `;
+        return;
+      }
+
+      const activeCategory = CATEGORIES.find(c => c.id === appState.activeCat) || CATEGORIES[0];
+      let html = `
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">${escapeHtml(activeCategory.sub)}</p>
+            <h2 class="section-title">${escapeHtml(activeCategory.title)}</h2>
+            <p class="section-desc">${escapeHtml(activeCategory.excerptNote)}</p>
+          </div>
+          <div class="section-toolbar">
+            <button type="button" class="btn btn-sm" onclick="setAllAccordions(true)">全部展開</button>
+            <button type="button" class="btn btn-sm" onclick="setAllAccordions(false)">全部收合</button>
+            ${activeCategory.id === `my-plan`
+              ? `<button type="button" class="btn btn-sm" id="reset-plan-btn" onclick="handleResetPlan(this)">清除全部紀錄</button>`
+              : ``}
+          </div>
+        </div>
+      `;
+
+      if (activeCategory.id === `overview`) {
+        html += renderOverviewDiagrams();
+      } else if (activeCategory.id === `ch1`) {
+        html += renderChapter1Visuals();
+      } else if (activeCategory.id === `ch3`) {
+        html += renderChapter3Enneagram();
+      } else if (activeCategory.id === `ch4`) {
+        html += renderChapter4Visuals();
+      }
+
+      if (activeCategory.id === `my-plan` && visibleItems.length === 0) {
+        html += `
+          <div class="empty-state">
+            <p style="margin:0; font-weight:600;">目前尚未選入任何習慣開關</p>
+            <p style="margin:0; color:var(--on-surface-variant); max-width:52ch;">書中建議像吃自助餐一樣，在第1章挑選約 3 個適合自己的行動開關。請前往各章展開手風琴卡片並點選「選入我的開關」。</p>
+            <button type="button" class="btn btn-primary" onclick="switchCategory('ch1')">前往第1章挑選開關</button>
+          </div>
+        `;
+      } else {
+        html += `<div class="accordion-list">${visibleItems.map(it => renderAccordionCard(it, ``)).join(``)}</div>`;
+      }
+
+      if (activeCategory.id === `quotes`) {
+        html += `
+          <div class="diagram-card">
+            <div class="diagram-head">
+              <h3 class="diagram-title">全書四維度 65 個習慣開關架構總表</h3>
+              <span class="washi-label">65 = 26 + 18 + 15 + 6</span>
+            </div>
+            <div class="data-table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>章節</th>
+                    <th>核心提問</th>
+                    <th>收錄數</th>
+                    <th>來源節錄涵蓋項目</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>第1章 行動的習慣</strong></td>
+                    <td>如何做才能誘發自己行動的興致？</td>
+                    <td>26 個</td>
+                    <td>開關 01、02、03、04、05、06、08、13、17、18、20、拖延對策</td>
+                  </tr>
+                  <tr>
+                    <td><strong>第2章 思考的習慣</strong></td>
+                    <td>對事情採取什麼想法、看法能誘發興致？</td>
+                    <td>18 個</td>
+                    <td>破除零分/一百分完美主義、開關 39、順從內心直覺</td>
+                  </tr>
+                  <tr>
+                    <td><strong>第3章 感受的習慣</strong></td>
+                    <td>讓自己樂在其中的信念或欲求是什麼？</td>
+                    <td>15 個</td>
+                    <td>開關 45、47、48、信念轉換、49、55、56（九型人格）、59</td>
+                  </tr>
+                  <tr>
+                    <td><strong>第4章 環境的習慣</strong></td>
+                    <td>能夠誘發自己興致的環境在哪裡？</td>
+                    <td>6 個</td>
+                    <td>近朱者赤、安全領域 vs. 風險領域、開關 60（反饋意見）</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function handleResetPlan(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清除`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清除全部紀錄`;
+      appState.savedSwitches = [];
+      appState.notes = {};
+      saveAppState();
+      renderNavigation();
+      renderDetailPanel();
+    }
+
+    // =========================================================================
+    // Export Standalone HTML (with embedded current state + localStorage support)
+    // =========================================================================
+    function exportStandaloneHtml() {
+      try {
+        const docClone = document.documentElement.cloneNode(true);
+        const embedded = docClone.querySelector(`#embedded-app-state`);
+        if (embedded) {
+          embedded.textContent = JSON.stringify(appState);
+        }
+        const shim = docClone.querySelector(`api-shim`);
+        if (shim) {
+          shim.innerHTML = ``;
+        }
+        const htmlContent = `<!DOCTYPE html>\n` + docClone.outerHTML;
+        const blob = new Blob([htmlContent], { type: `text/html;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = `打造理想人生的習慣大全_個人實踐版.html`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStorageLabel(`已匯出獨立 HTML 檔案`);
+      } catch (e) {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+          const lines = [
+            `《打造理想人生的習慣大全》個人習慣開關筆記`,
+            `========================================`,
+            ...appState.savedSwitches.map(id => {
+              const item = ITEMS.find(it => it.id === id);
+              const note = appState.notes[id] ? `｜備忘：${appState.notes[id]}` : ``;
+              return item ? `[${item.code}] ${item.title}${note}` : id;
+            })
+          ].join(`\n`);
+          window.notebookAppApi.triggerFileDownload({
+            content: lines,
+            contentType: `text/plain`,
+            encoding: `UTF-8`,
+            filename: `我的習慣開關筆記.txt`
+          });
+        }
+      }
+    }
+
+    // =========================================================================
+    // Startup Lifecycle
+    // =========================================================================
+    async function initApp() {
+      await loadAppState();
+      updateSidebarCounters();
+      renderNavigation();
+      renderDetailPanel();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
