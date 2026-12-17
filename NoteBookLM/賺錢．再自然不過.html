@@ -1,0 +1,2861 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>賺錢．再自然不過｜交易心理心智導讀</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette tuned to user's warm rice-white (#FAF8F2) & muted ink green */
+      --background: #FAF8F2;
+      --surface-container-low: #F2EFE6;
+      --surface-container: #EAE4D7;
+      --surface-container-high: #E0D9C8;
+
+      --on-surface: #1C1B18;
+      --on-surface-variant: #5A564D;
+
+      --outline: #2B2A26;
+      --outline-variant: #D5CEBE;
+
+      --primary: #3E5442;
+      --on-primary: #FAF8F2;
+      --primary-container: #E3EAE3;
+      --on-primary-container: #27382A;
+
+      --secondary: #4A5D46;
+      --tertiary: #9E3B2B;
+      --error: #9E2A22;
+      --on-error: #FAF8F2;
+
+      --data-1: #3E5442;
+      --data-2: #9E3B2B;
+      --data-3: #1C1B18;
+      --data-4: #8A6F48;
+      --data-context: #C7BFB0;
+
+      /* 2. Typography */
+      --font-headline: 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --display-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* 3. Shape & Kiln rules */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rule-sumi-left: 2px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --highlight-bg: #EFE5C8;
+
+      /* 4. Semantic & Focus */
+      --positive: #3E5442;
+      --warning: #8A6F48;
+      --focus: #3E5442;
+
+      /* 5. Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* 6. Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Desktop 100vh App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--background);
+    }
+
+    /* Top Bar */
+    .app-header {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 380px) auto;
+      align-items: end;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--background);
+      border-bottom: var(--rule-linen);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .seal-stamp {
+      flex-shrink: 0;
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.6875rem;
+      line-height: 1.2;
+      padding: 0.35rem 0.25rem;
+      writing-mode: vertical-rl;
+      letter-spacing: 0.12em;
+      user-select: none;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0 0 2px 0;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Search Control */
+    .search-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.65rem;
+      width: 16px;
+      height: 16px;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 2.5rem 0.5rem 2.25rem;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:focus {
+      background-color: var(--background);
+      box-shadow: inset 0 0 0 1px var(--primary);
+      outline: none;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.25rem;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 0;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+
+    .search-clear-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .search-clear-btn[hidden] {
+      display: none;
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .progress-pill strong {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 0.85rem;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-container);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 1rem;
+      background-color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-primary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    /* Main Dual-Column Workspace */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    .workspace * {
+      min-width: 0;
+    }
+
+    /* Left Sidebar Navigation */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface-container-low);
+      border-right: var(--rule-linen);
+      overflow-y: auto;
+      padding: var(--space-md);
+      gap: var(--space-sm);
+    }
+
+    .sidebar-section-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      margin: 0;
+      border-bottom: var(--rule-linen);
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .nav-btn {
+      width: 100%;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 0.625rem 0.75rem;
+      background-color: transparent;
+      border: 0;
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .nav-btn.is-active {
+      background-color: var(--primary-container);
+      border-left-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .nav-btn-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .nav-code {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+
+    .nav-btn.is-active .nav-code {
+      color: var(--on-primary-container);
+    }
+
+    .nav-title {
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.35;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-badge {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      padding: 0.15rem 0.4rem;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .nav-btn.is-active .nav-badge {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .nav-badge.is-match {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .storage-status {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Right Detail Panel */
+    .detail-panel {
+      overflow-y: auto;
+      padding: var(--space-xl) var(--space-xl) var(--space-2xl) var(--space-xl);
+      background-color: var(--background);
+    }
+
+    .detail-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadePanel var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Detail Hero */
+    .detail-hero {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+
+    .detail-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .detail-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .detail-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .detail-lede {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Washi Callout Card */
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-card-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .washi-card-quote {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* SVG Diagram Container */
+    .diagram-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .diagram-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .diagram-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .diagram-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .diagram-svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .diagram-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 460px;
+    }
+
+    /* Accordion Cards */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-card.is-open {
+      background-color: var(--background);
+      border-left: var(--rule-sumi-left);
+    }
+
+    .accordion-header {
+      display: flex;
+      align-items: stretch;
+      gap: var(--space-xs);
+    }
+
+    .accordion-trigger {
+      flex: 1;
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: 0.75rem var(--space-md);
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .accordion-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .accordion-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .accordion-chevron {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .accordion-card.is-open .accordion-chevron {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .accordion-read-btn {
+      flex-shrink: 0;
+      min-width: 44px;
+      min-height: 44px;
+      margin: 4px 6px 4px 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0 0.65rem;
+      background-color: transparent;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-read-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .accordion-read-btn.is-done {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .accordion-body {
+      padding: 0 var(--space-md) var(--space-md) var(--space-md);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-body[hidden] {
+      display: none;
+    }
+
+    .accordion-body p {
+      margin: var(--space-sm) 0 0 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    .clause-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+
+    .clause-list li {
+      padding-left: 0.25rem;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .concept-tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    mark.hl {
+      background-color: var(--highlight-bg);
+      color: var(--on-surface);
+      padding: 0 2px;
+      border-radius: var(--rounded);
+    }
+
+    /* Reflection Note inside detail */
+    .note-box {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .note-textarea {
+      width: 100%;
+      min-height: 88px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .note-textarea:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    /* Survey Interactive Styles */
+    .survey-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      gap: var(--space-xs);
+    }
+
+    .mode-btn {
+      min-height: 44px;
+      padding: 0 1rem;
+      background-color: transparent;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .mode-btn.is-active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .survey-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .stat-tile {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.5rem;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .survey-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .survey-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 48px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .survey-item:hover {
+      background-color: var(--surface-container);
+    }
+
+    .survey-item.is-checked {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .survey-checkbox {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .survey-text {
+      flex: 1;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    .survey-diff-tag {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    /* Search Empty State */
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* Mobile Navigation Bar (hidden on desktop) */
+    .mobile-nav-strip {
+      display: none;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .app-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      .search-field-group {
+        grid-column: 1 / -1;
+        order: 3;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+
+      .app-header {
+        padding: var(--space-md);
+        gap: var(--space-sm);
+      }
+
+      .header-actions .progress-pill {
+        display: none;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-nav-strip {
+        display: flex;
+        overflow-x: auto;
+        gap: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+        background-color: var(--surface-container-low);
+        border-bottom: var(--rule-linen);
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .mobile-tab-btn {
+        flex-shrink: 0;
+        min-height: 44px;
+        padding: 0.5rem 0.875rem;
+        background-color: var(--background);
+        border: var(--rule-linen);
+        border-radius: var(--rounded);
+        font-size: 0.875rem;
+        font-weight: 500;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .mobile-tab-btn.is-active {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        color: var(--on-primary);
+      }
+
+      .detail-panel {
+        overflow: visible;
+        padding: var(--space-md) var(--space-md) var(--space-2xl) var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .brand-title {
+        font-size: 1.2rem;
+      }
+      .header-actions .btn-ghost span.btn-text-hide-sm {
+        display: none;
+      }
+      .diagram-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand-block">
+        <div class="seal-stamp" aria-hidden="true">心法錄</div>
+        <div class="brand-titles">
+          <p class="brand-kicker">馬克．道格拉斯原著節錄｜王力群導讀</p>
+          <h1 class="brand-title">賺錢．再自然不過</h1>
+        </div>
+      </div>
+
+      <div class="search-field-group">
+        <label class="field-label" for="global-search">
+          <span>全文關鍵字即時搜尋</span>
+          <span id="search-count-label"></span>
+        </label>
+        <div class="search-input-wrap">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="global-search"
+            class="search-input"
+            placeholder="輸入關鍵字，如：機率、風險、恐懼、順境、責任…"
+            oninput="handleSearchInput(this.value)"
+            autocomplete="off"
+          >
+          <button
+            type="button"
+            id="search-clear-btn"
+            class="search-clear-btn"
+            aria-label="清除搜尋關鍵字"
+            onclick="clearSearch()"
+            hidden
+          >
+            <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="progress-pill" aria-live="polite">
+          <span>已讀條文</span>
+          <strong id="progress-read-count">0 / 0</strong>
+        </div>
+        <button type="button" class="btn-ghost" onclick="exportUserState()" title="匯出閱讀進度、筆記與調查表">
+          <svg width="16" height="16" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-text-hide-sm">匯出紀錄</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Horizontal Category Tabs -->
+    <nav class="mobile-nav-strip" id="mobile-nav-strip" aria-label="章節快速導覽"></nav>
+
+    <!-- Main Dual-Column Workspace -->
+    <div class="workspace">
+      <aside class="sidebar" aria-label="章節分類選單">
+        <p class="sidebar-section-label">章節與實作索引</p>
+        <ul class="nav-list" id="sidebar-nav-list"></ul>
+
+        <div class="sidebar-footer">
+          <div class="storage-status" id="storage-status">
+            <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span id="storage-status-text">已自動儲存進度與筆記</span>
+          </div>
+          <button type="button" id="reset-all-btn" class="btn-ghost" onclick="handleResetClick(this)">
+            重置個人紀錄
+          </button>
+        </div>
+      </aside>
+
+      <main class="detail-panel" id="detail-panel" tabindex="-1">
+        <div class="detail-inner" id="detail-inner"></div>
+      </main>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. Strictly Grounded Data from《賺錢．再自然不過》Excerpts
+    // =========================================================================
+    const BOOK_SECTIONS = [
+      {
+        id: `overview`,
+        code: `導讀`,
+        shortTitle: `一個全新的贏家心智系統`,
+        title: `導讀｜一個全新的贏家心智系統`,
+        lede: `專職交易者王力群於二〇〇八年十月接觸本書後所整理的十項心法大綱與九點核心精要摘錄。`,
+        quote: `本書的主題是「建立一個嶄新的心智系統」，既然要建立起新的，舊有的就一定要有所犧牲！`,
+        diagramType: `mindset_flow`,
+        items: [
+          {
+            id: `ov-1`,
+            meta: `導讀緣起`,
+            title: `為何心法比技術更關鍵`,
+            paragraphs: [
+              `一般的交易者整日陶醉在交易技術中，不太知道心法的重要性；就算知道，也不清楚一個人要同時兼任「技術分析家」與「心理分析家」是多麼困難的事。`,
+              `你愈是忽略心法，心法就愈是找你的麻煩；你愈是排斥它，就愈是被它的氛圍所籠罩；你愈是拒絕面對自己內心的陰暗面，你就愈是被自己的心魔給操控。本書的文字不是空泛的理論，而是一個真正經歷過無數實戰的交易員依據他自己的寶貴經驗所寫成的。`
+            ],
+            tags: [`心法`, `實戰經驗`]
+          },
+          {
+            id: `ov-2`,
+            meta: `重點流程 1–5`,
+            title: `放棄預測，培養見怪不怪的開放心態`,
+            paragraphs: [
+              `導讀將本書前半段的心法轉化流程整理為五個遞進步驟：`
+            ],
+            bullets: [
+              `1. 你必須接受一個事實：因為市場中「任何事情都可能會發生」，所以你不可能每次都預測準確。`,
+              `2. 既然你知道不可能每次都預測準確，所以你等於承認了自己是渺小又無知的，於是你將會放棄嘗試頻繁的預測。`,
+              `3. 既然你放棄了預測，那麼在每一個「當下」，你隨時隨地都準備迎接市場中「各種可能的變化」，也就是說你坦然接受了市場的風險，猶如討海人敬畏大海那樣。`,
+              `4. 既然你知道交易是有風險的，而且真正接受了風險，眼前一切的變化都不會再讓你感到那麼恐懼；磨練出「見怪不怪」的贏家心態，面對盤勢任何極端的變化都能坦然接受。`,
+              `5. 既然清楚「任何稀奇古怪誇張的事」都可能會發生，你將會培養出一種「開放的心態」，願意去接納眼前的一切事物。`
+            ],
+            tags: [`接受風險`, `放棄預測`, `開放心態`]
+          },
+          {
+            id: `ov-3`,
+            meta: `重點流程 6–10`,
+            title: `淨化心靈污染與負面能量的轉化`,
+            paragraphs: [
+              `當心態進入全然開放後，接續面對內在阻礙與能量轉移：`
+            ],
+            bullets: [
+              `6. 「全然開放的心靈」是交易生涯畢生追尋的目標—「沒有成見」、「沒有執著」、「無所拘束」、「客觀超然」，便能看出以前看不出的市場觀點。`,
+              `7. 如果心靈被污染，就沒辦法用「全然開放的心靈」檢閱市場；被蒙蔽的眼睛看不到真理。`,
+              `8. 心靈被蒙蔽是因為心智有污染，被自己的「妄想」扭曲變形。`,
+              `9. 產生妄想是因為潛意識中有偏邪的欲望、對市場抱著不正確的思想（信念），這些負面力量會殺死有益的想法並阻撓正確的獲利行動。`,
+              `10. 不要嘗試全然消滅負面能量，因為能量只能被轉移—學習把「負面的力量」轉化為「新的思想系統的動力」，超脫恐懼與煩惱，進入贏家心靈境界。`
+            ],
+            tags: [`能量轉移`, `客觀超然`, `思想系統`]
+          },
+          {
+            id: `ov-4`,
+            meta: `書中精要摘錄 1–9`,
+            title: `導讀嚴選九則核心精要`,
+            paragraphs: [
+              `為協助讀者快速掌握本書風格，導讀摘錄了書中九項關鍵論點：`
+            ],
+            bullets: [
+              `1. 如果你像贏家一樣接受風險，看任何市場行為時就不會覺得受到威脅；不害怕就不需要勇氣，沒有壓力就不需要鋼鐵般的意志。`,
+              `2. 大部分人認為交易者是高明市場分析師的同義字—這極度背離事實。高明分析扮演支持角色，但不值得賦予錯誤的過度關注。`,
+              `3. 頭腦常在不知不覺中避開、攔阻或合理化認為不可能出現的資訊；若相信什麼事情都可能發生，這種信念會擴大對市場的認知。`,
+              `4. 必須相信每一手牌的結果都是不確定、無法預測，不賦予情感特殊意義，不投入自尊心、不必非對不可；樣本數夠大、持續玩下去，最後一定是贏家。`,
+              `5. 除非花必要的心力「放棄」知道下一步會發生什麼或每一筆交易必須正確無誤的需要，否則不可能正確思考；「認為自己知道」的程度就等於交易時的失敗程度。`,
+              `6. 一般交易者極力想在沒有確定感的地方創造確定感；諷刺的是，完全接受「確定感不存在」時，就創造出絕對確定「確定感不存在」的確定感。`,
+              `7. 一般交易者在交易前不願意事先界定風險，唯一原因是認為「自己知道下一步會有什麼變化」。`,
+              `8. 一般交易者交易前會經歷說服自己是正確的過程，因頭腦善於聯想，任何交易犯錯都容易聯想到生活中犯錯累積的痛苦。`,
+              `9. 只要把交易定義為機率遊戲，對交易結果的情感反應就會像預測投擲錢幣一樣，不會聯想到生活中犯錯累積的痛苦。`
+            ],
+            tags: [`機率遊戲`, `確定感不存在`, `投擲錢幣`]
+          },
+          {
+            id: `ov-5`,
+            meta: `閱讀叮囑`,
+            title: `為何需要長期且持續地閱讀本書`,
+            paragraphs: [
+              `如果你在下單時感到困惑、在虧損時感到痛苦、在抱單時感到煩躁，那麼你的心智系統一定出了問題（絕大多數人誤以為是市場的問題）。必須把病根挖出來，徹底改造思考習慣。`,
+              `你不可能在幾天的時間裡把本書吞下去，這本經典是為「想要成為長期獲利的真正贏家」所寫的；只要還在交易，持續閱讀一定會陸續發現新思想與靈感，幫助持續進步並避免傲慢與墮落。`
+            ],
+            tags: [`長期修習`, `心智改造`]
+          }
+        ]
+      },
+      {
+        id: `preface`,
+        code: `序與前言`,
+        shortTitle: `思考對了，錢賺不完`,
+        title: `序言與前言｜養成贏家心態與五大目標`,
+        lede: `哈特爾（Thom Hartle）序言點出 95% 失敗率背後的世俗技巧盲點；作者馬克．道格拉斯回顧自 1978 年起的實戰與 17 年教學經驗。`,
+        quote: `相信要賺錢不需要知道下一刻會發生什麼事情；相信什麼事情都可能發生；相信每一刻都獨一無二。`,
+        diagramType: null,
+        items: [
+          {
+            id: `pf-1`,
+            meta: `序言｜哈特爾`,
+            title: `為何其他領域的成功者在交易上輸得慘？`,
+            paragraphs: [
+              `新手一旦發現明牌、營業員推薦、各種買賣建議都無效時，會想說自己需要一套可靠的交易策略。然而統計指出，九五％的期貨交易者在交易的第一年裡，把所有資金虧光；大部分股票交易者的投資績效，也遠不如簡單的買進長抱策略。`,
+              `我們過去在學校爭取高分、在事業生涯精進、建立人際關係所學的技巧，在交易上都派不上用場。交易者必須學會從機率的角度思考，放棄在生活中各個層面追求成就所用的技巧。`
+            ],
+            tags: [`九五％虧光`, `機率思考`]
+          },
+          {
+            id: `pf-2`,
+            meta: `前言｜作者經歷`,
+            title: `從底特律到芝加哥：馬克．道格拉斯的轉折`,
+            paragraphs: [
+              `作者從一九七八年開始交易，當時在密西根州底特律市郊區經營商業意外險保險代理機構，事業很成功，卻無法將成就轉移到交易上。一九八一年搬到芝加哥替美林公司在芝加哥期貨交易所交易，不到九個月幾乎賠到脫褲子。`,
+              `從當營業員的經驗中對心理學扮演的角色有深入認識，一九八二年開始寫作第一本書《紀律的交易者》，花了七年半時間，於一九九〇年由培生教育出版公司出版。一九八三年離開美林，創設交易行為潛能顧問公司，至寫作本書時已精研交易背後心理長達十七年。`
+            ],
+            tags: [`紀律的交易者`, `十七年研究`]
+          },
+          {
+            id: `pf-3`,
+            meta: `前言｜三大信念`,
+            title: `消除恐懼後必須學會的三項核心信念`,
+            paragraphs: [
+              `交易者若對交易有信心、毫不遲疑地做該做的事情，就會注意幫助看出獲利機會的資訊，而不是強化心中恐懼的資訊。簡單地說，就是要學會相信下列重點：`
+            ],
+            bullets: [
+              `相信要賺錢不需要知道下一刻會發生什麼事情。`,
+              `相信什麼事情都可能發生。`,
+              `相信每一刻都獨一無二，也就是每一種優勢和結果都是獨一無二的經驗。`
+            ],
+            tags: [`信心`, `優勢`, `獨一無二`]
+          },
+          {
+            id: `pf-4`,
+            meta: `前言｜寫作目標`,
+            title: `作者寫作本書的五大目標`,
+            paragraphs: [
+              `本書沒有提供交易系統，而是假定讀者已擁有交易系統和優勢（優勢意指出現某種結果的機率高於另一種結果），寫作時心裡有下列五大目標：`
+            ],
+            bullets: [
+              `1. 向交易者證明更多、更好的市場分析，並不能保證在市場賺錢。`,
+              `2. 說服交易者，相信態度和「心態」是決定交易成敗的因素。`,
+              `3. 幫助交易者建立贏家心態所需要的特殊信念與態度—也就是教導交易者學習從機率的角度思考。`,
+              `4. 針對自認為已經從機率角度思考，實際上做得並不完善的交易者，處理他們思想中的各項衝突、對立和矛盾。`,
+              `5. 引導交易者，把這種思考策略，整合到心智系統的實用層面上。`
+            ],
+            tags: [`五大目標`, `心態結構`]
+          }
+        ]
+      },
+      {
+        id: `ch1`,
+        code: `第一章`,
+        shortTitle: `基本、技術或心理分析？`,
+        title: `第一章｜成功之道—基本、技術或心理分析？`,
+        lede: `回顧市場分析方法由基本分析轉向技術分析，再轉向自我心理分析的演進，揭露造成 95% 交易錯誤的四大恐懼。`,
+        quote: `交易錯誤會造成鈔票從你眼前蒸發，但是九五％的交易錯誤起源於態度，起源於你對「錯誤」、「虧損」、「錯過機會」和「賺不到錢」的態度。`,
+        diagramType: `analysis_shift`,
+        items: [
+          {
+            id: `c1-1`,
+            meta: `1.1 起初是基本分析`,
+            title: `數學模型與「現實落差」的困境`,
+            paragraphs: [
+              `一九七八年作者開始交易時，只有少數人使用技術分析；華爾街和主要金融機構一度視技術分析為神秘騙術，如今「純粹的」基本分析幾乎只在學術象牙塔存在。`,
+              `基本分析試圖用數學模型評估利率、資產負債表、氣候型態等變數預測未來價格，卻很少把其他交易者當成變數。造成價格波動的是人而非模型；很多場內交易者根本不知道基本供需因素，大部分交易是對情感因素的反應。因此基本分析在「應該如何」和「現狀如何」之間產生了「現實落差」，即使長期預測正確，期間劇烈波動也讓人難以續抱部位。`
+            ],
+            tags: [`基本分析`, `現實落差`]
+          },
+          {
+            id: `c1-2`,
+            meta: `1.2 轉向技術分析`,
+            title: `捕捉集體行為型態與無數機會流程`,
+            paragraphs: [
+              `在一九七〇年代末期或一九八〇年代初期以前，主流交易圈認為技術分析不是有效工具。但個人與團體互動會形成可觀察、可量化、具統計可靠性的集體行為模式。`,
+              `技術分析整理集體行為為可辨識的型態，指示一種情形發生機率高於另一種情形，讓交易者把精神放在和過去相對的市場現況，拉近現實落差，並在片刻、每天、每週、每年等每一種時間架構看見重複出現的行為模式，把市場變成無數機會流程。`
+            ],
+            tags: [`技術分析`, `集體行為型態`]
+          },
+          {
+            id: `c1-3`,
+            meta: `1.3 再轉向心理分析`,
+            title: `「心理落差」與「長期獲利門檻」`,
+            paragraphs: [
+              `一旦學會解讀圖表型態，卻常發現「對市場的了解」與「實際獲利變成穩定上升財產曲線」之間存在驚人的「心理落差」—看著預測會發生的走勢確實發生，卻沒有採取行動。`,
+              `長期贏家與其他交易者的差距好比地球與月球。長期輸家的成員絕大部分是醫師、律師、工程師、科學家、企業執行長、富有退休人士和企業家；最高明的市場分析師大都也是最糟糕的交易者。決定長期贏家的不是智慧或高明分析，而是思想跟大家不同—他們建立了在逆境中維持紀律、專注與信心的心態，突破了「長期獲利門檻」。`
+            ],
+            tags: [`心理落差`, `長期獲利門檻`]
+          },
+          {
+            id: `c1-4`,
+            meta: `1.4 交易的本質：矛盾`,
+            title: `從事風險活動 ≠ 完全接受固有風險`,
+            paragraphs: [
+              `如果用一個詞歸納交易本質，就是「矛盾」：在日常生活中運作順暢的觀點與態度，在交易中會造成相反效果。大部分交易者認為自己從事交易就是冒險家，但這絕不表示他們接受相對的風險。`,
+              `最高明的交易者學會接納與擁抱風險：從事交易時絲毫沒有猶豫或衝突，認賠結束交易在情感上也不會難過。若情感上不能沒有恐懼，代表還沒有學會接受固有風險；不接受風險的程度有多高，規避風險的程度就有多高，反而對交易成功造成極不利的影響。`
+            ],
+            tags: [`矛盾`, `接受風險`, `客觀觀點`]
+          },
+          {
+            id: `c1-5`,
+            meta: `1.5 四大交易恐懼與分析的黑洞`,
+            title: `九五％交易錯誤起源於四大恐懼`,
+            paragraphs: [
+              `太早交易、太晚交易、不認賠導致虧損變大、太早出脫賺錢部位、沒獲利落袋、停損太近被掃出場—這些錯誤都不是市場產生的。從波動與資訊角度看，市場是中立的。`,
+              `九五％的交易錯誤起源於對「錯誤」、「虧損」、「錯過機會」和「賺不到錢」的四大交易恐懼。恐懼會縮小注意力焦點，阻攔其他市場資訊。就像作者第一次打高爾夫球未學技巧也能打好幾球，但十八洞總桿數仍超過一百二十桿；想靠盡量多了解市場變數來消除風險，只會掉進「分析的黑洞」，只有學習以接受風險重新界定交易活動，才能跳脫這個黑洞。`
+            ],
+            tags: [`四大交易恐懼`, `分析的黑洞`, `九五％錯誤`]
+          }
+        ]
+      },
+      {
+        id: `ch2`,
+        code: `第二章`,
+        shortTitle: `交易的誘惑與危險`,
+        title: `第二章｜交易的誘惑與危險`,
+        lede: `解析交易吸引人的「無限自由」如何與缺乏外在結構衝突，並探討不願制定規則、不能負責、沉迷隨機報酬及控制幻覺四大問題。`,
+        quote: `交易環境中所有規則幾乎都由我們自己制定；無限的可能性加上利用這種可能性的無限自由，為個人帶來獨一無二的特殊心理挑戰。`,
+        diagramType: null,
+        items: [
+          {
+            id: `c2-1`,
+            meta: `2.1 吸引力`,
+            title: `超過八十億種組合與無限自我表達自由`,
+            paragraphs: [
+              `一九九四年一月作者在芝加哥《期貨雜誌》研討會與出版公司總編輯討論：交易真正的吸引力在於讓個人獲得表達創意的無限自由。除了取得會員或符合開戶最低財務標準外，幾乎所有規則都由自己制定。`,
+              `曾有人計算，結合債券期貨、債券選擇權和現貨債券市場，可能的價差組合超過八十億種，再加上對市場現狀時機的解讀，交易方式幾乎毫無限制。然而，幾乎沒有人準備好在「限制很少卻可能造成重大傷害」的環境中維持心理平衡。`
+            ],
+            tags: [`無限自由`, `八十億種組合`]
+          },
+          {
+            id: `c2-2`,
+            meta: `2.2 危險與心理真空`,
+            title: `「被拒絕的學習動力」與成長的積累`,
+            paragraphs: [
+              `每個小孩天生都有好奇心與「自然的吸引力」。但當幼兒爬向咖啡桌上的花瓶時，大人尖叫「不行！別碰那樣東西！」，這種內在需要與外在規範的衝突便產生了失衡（心理真空，如史賓諾沙所言「大自然痛恨真空」）。`,
+              `滿十八歲時我們在地球生活約六千五百七十天，就算每天只聽到一兩次「不行」、「現在不行」，成年時已累積數千次「被拒絕的學習動力」。若未透過自然機制（如大哭釋放負電離子）化解，這些未被滿足的情感能量就會變成上癮與強迫性行為，進而干擾交易所需的專注與紀律。`
+            ],
+            tags: [`被拒絕的學習動力`, `六千五百七十天`, `心理真空`]
+          },
+          {
+            id: `c2-3`,
+            meta: `2.3 安全措施`,
+            title: `沒有開始與結束的市場 vs 有結構的賭博`,
+            paragraphs: [
+              `市場與我們參與的其他活動截然不同：市場像河流不斷流動，沒有開始、中段或結束；收盤時價格仍處活動狀態，開盤價也不必等於前日收盤價。`,
+              `連二十一點賭博都有內建結構：必須先決定賭注才能玩，下注後不能改變心意，每把牌都有正式結束，使參與者必須「主動」拿籌碼才能繼續輸。交易沒有正式結束，除非擁有適當的心態結構，否則一旦虧損什麼都不必做就會變成「被動的輸家」，任由市場奪走一切資產。`
+            ],
+            tags: [`被動的輸家`, `缺乏外在結構`]
+          },
+          {
+            id: `c2-4`,
+            meta: `2.4 問題一與二`,
+            title: `不願意制定規則 與 不能負責的隨機交易`,
+            paragraphs: [
+              `問題一：不願意制定規則。一生中別人灌輸的社會結構伴隨了大量遭到否定的負面情感，使我們對所有限制自由的規則產生微妙抗拒，直到經歷很多痛苦才會建立謹慎的交易機制。`,
+              `問題二：不能負責。交易是純粹個人抉擇，若不想為不如意的結果負責，就會採用沒有組織、考慮無數變數的「隨機交易」—賺錢是自己的功勞，賠錢則歸咎於不知道的變數、朋友或經紀商明牌；甚至因為偶爾毫無計畫也能大賺一筆，讓人更愛上不負責任的隨機交易。`
+            ],
+            tags: [`制定規則`, `隨機交易`, `逃避責任`]
+          },
+          {
+            id: `c2-5`,
+            meta: `2.5 問題三與四`,
+            title: `沉迷隨機報酬 與 外在／內在控制衝突`,
+            paragraphs: [
+              `問題三：沉迷於隨機的報酬。猴子實驗顯示，持續一致給獎賞後停止給獎，猴子很快就不再做；但若採用隨機獎賞，失去獎賞後猴子仍會持續做下去。意外驚喜讓腦中釋出欣喜化學物質，使交易者沉迷於隨機報酬而陷入「別無選擇」的上癮狀態。`,
+              `問題四：外在控制與內在控制。在社會中我們學會操縱與控制他人來滿足需要，所以許多在其他領域極成功的人，到了「心理蠻荒地帶」般的市場卻慘敗—因為市場對操縱不會起反應。我們無法控制市場，唯一能控制的是對市場資訊的看法、解讀以及自己的行為。`
+            ],
+            tags: [`隨機報酬`, `內在控制`]
+          }
+        ]
+      },
+      {
+        id: `ch3`,
+        code: `第三章`,
+        shortTitle: `負責`,
+        title: `第三章｜負責`,
+        lede: `闡述自我雕塑心理態度的重要性，分析交易新手對虧損的歸咎反應，並揭示交易者三大分類比例與盛衰循環真相。`,
+        quote: `你追求的一貫獲利存在你心中，不是存在市場上。市場只是鏡子，把鏡子裡的東西向你反映回來。`,
+        diagramType: `trader_tiers`,
+        items: [
+          {
+            id: `c3-1`,
+            meta: `3.1 塑造你的心理`,
+            title: `無憂無慮的新手「順境」與追求勝利態度`,
+            paragraphs: [
+              `要創造新的自我，工具是學習意願與欲望，媒介是自己的信念與態度。最高明的交易者排除了恐懼和魯莽，並培養自制來對抗一連串獲利後的過度自信。`,
+              `有趣的是，交易新手第一次交易時若未察覺危險而獲利，往往會體驗到無憂無慮、類似傑出運動員所說的「順境」心態。但這並非源自積極培養出的「追求勝利的態度」（期望良好成果，並把結果視為反映自身水準與改進之處），因此一旦碰上虧損，很容易演變成慘劇。`
+            ],
+            tags: [`順境`, `追求勝利的態度`, `自制`]
+          },
+          {
+            id: `c3-2`,
+            meta: `3.2 對虧損的反應`,
+            title: `聯想童年被奪走快樂的經驗而怪罪市場`,
+            paragraphs: [
+              `虧損與錯誤是交易無法避免的現實。當沒有接受風險的新手首次遭遇虧損時，期望不能實現造成情感痛苦；頭腦自然把「瞬間從快樂變成痛苦」聯想到兒童時期玩具被權威者拿走、無法抗拒外力的無奈與「遭到背叛」感。`,
+              `但在市場零和遊戲中，每位交易者都想從別人身上拿走金錢，市場對你毫無虧欠，也沒有義務滿足你的期望。若把責任歸咎市場，會形成兩大心理障礙：一、與市場形成敵對關係，脫離機會流程；二、誤以為靠加強市場分析就能避免痛苦，結果卻陷入「了解越多、越覺得虛弱無力」的惡性循環。`
+            ],
+            tags: [`背叛感`, `惡性循環`, `絕對責任`]
+          },
+          {
+            id: `c3-3`,
+            meta: `3.3 避免痛苦的機制`,
+            title: `頭腦如何下意識扭曲或排除資訊`,
+            paragraphs: [
+              `若帶著「為了向市場報仇或不再受傷害」的消極預防心態學習趨勢線、Ｋ線圖、艾略特波浪、費波納奇、ＲＳＩ、ＫＤ隨機指標等技術工具，知識越多反而越不敢執行交易。`,
+              `因為頭腦經過演化會自動避免身心痛苦：意識層面會透過打電話問朋友或找冷門指標來合理化虧損部位；下意識層面更會直接隔離不利資訊—例如在四、五次波動中只緊盯唯一符合自己方向的那一次。一旦陷入預防痛苦模式，排除的資訊越多，就越看不出按最大利益行動的機會。`
+            ],
+            tags: [`避免痛苦機制`, `合理化`]
+          },
+          {
+            id: `c3-4`,
+            meta: `3.4 交易者三大分類`,
+            title: `長期贏家（≤10%）、長期輸家（30–40%）、旺家兼衰家（40–50%）`,
+            paragraphs: [
+              `依據創造的成就，積極交易者可分為三大類：`
+            ],
+            bullets: [
+              `長期賺錢的贏家（比率大概不超過一〇％）：資產曲線穩定上升，偶爾因交易方法正常虧損出現小幅減少；學會賺錢且不受盛衰循環左右。`,
+              `長期輸家（約占三〇％到四〇％）：資產曲線是贏家的反向倒影，偶爾獲利一次；不是誤解交易本質就是沉迷錯覺。`,
+              `旺家兼衰家（約占四〇％到五〇％，人數最多）：學會如何賺錢，卻不知如何保住利潤；資產曲線像雲霄飛車大幅上升後急劇下降。許多經驗豐富的交易者甚至能連續十五到二十筆交易獲利，最後卻總是在欣喜若狂或自我破壞造成嚴重虧損中結束。`
+            ],
+            tags: [`一〇％贏家`, `盛衰循環`, `欣喜若狂`, `自我破壞`]
+          },
+          {
+            id: `c3-5`,
+            meta: `3.5 贏家態度的基石`,
+            title: `不再把市場當對手，轉移責任只會延後問題`,
+            paragraphs: [
+              `處在過度自信或欣喜若狂時會看不出風險、建立過大部位，只要價格背離一檔就陷入「心智凍結」；自我破壞則常源於宗教教育、工作紀律或童年創傷造成的內心衝突，表現為買賣下錯單或分心。`,
+              `把責任歸咎於市場只能暫時逃避嚴厲的自我批評，卻切斷了學習機會，等同在傷口貼上受感染的急救膠帶。承擔百分之百的絕對責任，是從「賺不到錢比認賠還痛苦」的泥淖中解脫、培養贏家態度的基石。`
+            ],
+            tags: [`心智凍結`, `承擔責任`]
+          }
+        ]
+      },
+      {
+        id: `ch4`,
+        code: `第四章`,
+        shortTitle: `持續一貫是一種心態`,
+        title: `第四章｜持續一貫是一種心態`,
+        lede: `說明持續獲利並非靠努力奮鬥換來，而是排除威脅感後的自然流露；並以心智除蟲與恐蛇案例說明如何調整心理。`,
+        quote: `如果你像贏家一樣接受風險，你看任何市場行為時，就不會覺得受到威脅。沒有威脅就沒有恐懼，也不需要勇氣或鋼鐵般的意志。`,
+        diagramType: null,
+        items: [
+          {
+            id: `c4-1`,
+            meta: `4.1 交易信念`,
+            title: `持續一貫不是「努力嘗試」，而是「本身就具有持續性」`,
+            paragraphs: [
+              `勝利與長期獲利跟快樂、有趣和滿足一樣，都是一種心態，是信念與態度的副產品。真正快樂的人不必等外在條件改變，原本就是快樂的人；能創造持續獲利的交易者也不必設法維持持續性，而是本身就具備這種心態。`,
+              `最高明的交易都是不費功夫的輕鬆交易。「努力嘗試」反而暗示內心有抗拒或阻力，代表你企圖從市場得到想要的東西；一旦市場不如預期，防衛機制就會啟動，把你帶離機會流程，落入「可能」、「應該」、「一定」和「要是如果」的後見之明裡。`
+            ],
+            tags: [`持續一貫`, `不費功夫`]
+          },
+          {
+            id: `c4-2`,
+            meta: `4.2 真正了解風險`,
+            title: `為何怕蛇的交易者驚訝三歲女兒不怕蛇`,
+            paragraphs: [
+              `作者曾與一位非常怕蛇的交易者合作。某晚他帶三歲女兒到朋友家，朋友小孩拿出寵物蛇時，客戶跳到房間另一端躲避，女兒卻對蛇著迷不願離開。客戶以為女兒理當也怕蛇，卻沒發現除非刻意教導或有痛苦經驗，孩子不會天生怕蛇。`,
+              `一般交易者就像這位父親，以為頂尖贏家也害怕犯錯與虧損，只是靠「十足勇氣、鋼鐵意志與自我紀律」去對抗恐懼。事實上，需要勇氣與意志代表內心仍有衝突；當贏家真正接受風險，資訊就沒有威脅性，便不再需要用勇氣去壓抑恐懼，也不會因害怕而失去自我節制。`
+            ],
+            tags: [`怕蛇案例`, `無須勇氣`]
+          },
+          {
+            id: `c4-3`,
+            meta: `4.3 調整你的心理`,
+            title: `心智程式碼除蟲、「靈光一閃」與《鐵窗喋血》`,
+            paragraphs: [
+              `心態好比幾千行程式碼，可能只因其中一行的一個符號放錯位置而功能失效。有些人離理想心態只有「一次點擊」的距離，一旦補上缺少的觀念，就會產生「靈光一閃」的頓悟時刻。`,
+              `但「知道」不等於成為「實用階段的信念」。如同怕蛇的客戶即使理智上知道有些蛇不危險，恐懼依然並存。若帶著互相衝突的信念操作，就像一隻腳踩油門、另一隻腳踩煞車；猶如電影《鐵窗喋血》（Cool Hand Luke）裡的魯克，不願真正「想通」，最後只能一再在財務與情感上遭到殺戮。`
+            ],
+            tags: [`心智程式碼`, `頓悟時刻`, `鐵窗喋血`]
+          }
+        ]
+      },
+      {
+        id: `ch5`,
+        code: `第五章`,
+        shortTitle: `認知的動力`,
+        title: `第五章｜認知的動力`,
+        lede: `深入探討記憶、特性與信念如何以「結構性能量」形式存在，並透過「小男孩與狗」解析自動聯想與投射的機制。`,
+        quote: `大家看到他們學會看到的東西，其他的一切都看不到；除非他們學會怎麼對抗阻止他們了解什麼東西有待發現的能量。`,
+        diagramType: `perception_loop`,
+        items: [
+          {
+            id: `c5-1`,
+            meta: `5.1 為心智軟體除蟲`,
+            title: `外在資訊轉化為「結構性能量」`,
+            paragraphs: [
+              `身體之外的一切物質（包含看似靜止的岩石）都透過原子運動主動表達自身性質，經由五官轉為神經系統中的電流脈衝，儲存於心中。`,
+              `科學界解剖腦部到達個別原子程度，卻從未以自然型態觀察到記憶、特性或信念，因為它們並非由原子分子構成，而是以不占據空間的「結構性能量」存在（如同語言思考的聲波、微波、雷射光與不占空間卻具比例層次的夢境）。正因能量不占空間，人類擁有無限的學習能力。`
+            ],
+            tags: [`結構性能量`, `無限學習能力`]
+          },
+          {
+            id: `c5-2`,
+            meta: `5.2 認知與學習`,
+            title: `初次看價格圖表的盲區與觀念封閉循環`,
+            paragraphs: [
+              `內心的能量會利用與外在環境相同的感官機制，限制我們看不見未學過的資訊。回想第一次看價格圖表時，眼前只是一堆毫無意義的線條；學會辨識趨勢、整理、支撐壓力、回檔、成交量與未平倉餘額後，原本早已存在於同一張圖表上的差異才變得清晰可見。`,
+              `除非我們處於完全新奇狀況或保持真正開放的態度，否則看不出沒學過的東西，而要學習又必須先體驗它，這就形成了每個人的「觀念封閉循環」。`
+            ],
+            tags: [`價格圖表`, `封閉循環`]
+          },
+          {
+            id: `c5-3`,
+            meta: `5.3 小男孩與狗`,
+            title: `帶負電的能量記憶如何讓人對一切狗產生恐懼`,
+            paragraphs: [
+              `心智有兩種基本能量：帶正電的能量（愛心、信心、快樂、熱情等）與帶負電的能量（恐懼、不滿、背叛、壓力等情感痛苦）。`,
+              `小男孩初次出於好奇衝向一隻狗，卻被狠狠咬傷，從此儲存了帶負電的創傷記憶。往後就算遇見世界上最友善、想和他玩的第二隻狗，他仍然會感到恐怖。這與交易者因上一次交易虧損，而在面對統計上完全獨立的「當下」新機會時感到害怕猶豫，在心理邏輯上完全一樣。`
+            ],
+            tags: [`正負電能量`, `小男孩與狗`]
+          },
+          {
+            id: `c5-4`,
+            meta: `5.4 聯想與投射`,
+            title: `比眨眼還快的自動聯想與因果關係逆轉`,
+            paragraphs: [
+              `自然聯想如同心跳，是非隨意的無意識心智功能。只要外在的第二隻狗與記憶中的狗有足夠相似之處，頭腦就會自動連結兩者，瞬間釋出負電能量；接著透過「投射」，將內心痛苦當成眼前的狗所造成，使小男孩把友善的狗看成絕對危險，完全封閉了學習新經驗的可能。`,
+              `同樣的過程發生在交易時：若過去兩三次交易虧損，下一個一模一樣的進場信號會讓你覺得風險太高、猶豫癱瘓；若過去連續三次交易獲利，同樣的信號卻會觸發過度樂觀而放大部位。市場資訊本身不帶正負電，是你的自動聯想機制把過去經驗反射回到「當下」。`
+            ],
+            tags: [`自然聯想`, `投射`, `因果逆轉`]
+          }
+        ]
+      },
+      {
+        id: `ch6`,
+        code: `第六章`,
+        shortTitle: `市場觀點`,
+        title: `第六章｜市場觀點`,
+        lede: `建立「不確定原則」與隨時做好準備的心態；以「二百萬英斗黃豆」實例證明只要世界上有一個交易者就能改變走勢。`,
+        quote: `任何時候只要世界上任何地方有一個交易者採取行動，就能抵消你對價格是高是低的信念；因此你只能訓練自己相信「任何事情都可能發生」。`,
+        diagramType: null,
+        items: [
+          {
+            id: `c6-1`,
+            meta: `6.1 不確定原則`,
+            title: `訓練頭腦同步市場的四大前提與兩大障礙`,
+            paragraphs: [
+              `過去十八年來作者合作過的每位交易者，都必須克服兩大障礙：第一是學會專注「當下的機會流動」；第二是調和左腦（根據已知進行理性思考）與右腦（創造性思考、直覺與靈感）的天生衝突。`,
+              `交易本質的秘訣建立在四項前提上：`
+            ],
+            bullets: [
+              `1. 交易時不害怕，也不過度自信。`,
+              `2. 從市場觀點解讀市場提供的資訊。`,
+              `3. 持續全心專注「當下機會流程」。`,
+              `4. 自然地進入「順境」—如同鳥群與魚群同時轉向般與市場集體意識融合。`
+            ],
+            tags: [`不確定原則`, `左右腦衝突`, `隨時做好準備`]
+          },
+          {
+            id: `c6-2`,
+            meta: `6.2 市場最基本的特性`,
+            title: `三種主要力量與「二百萬英斗黃豆」震撼教育`,
+            paragraphs: [
+              `所有價格波動都是交易者對價格高低信念的函數。市場中只有三種主要力量：認為價格低落的交易者、認為價格高昂的交易者，以及在旁觀望準備決定的潛在交易者。`,
+              `作者舉出芝加哥經紀商董事長與明星技術分析師的實例：分析師用杜蘭「點線圖」算準黃豆當天支撐價位，自信滿滿地說行情絕不會再跌。半退休、擁有近四十年穀物交易廳經驗的董事長聽後反駁「鬼話！你看看我」，隨即拿起電話向交易廳下單「市價賣出二百萬英斗黃豆」，三十秒後黃豆每英斗暴跌十美分。他鎮定地對驚恐的分析師說：「如果我可以這樣做，任何人都一樣可以。」`
+            ],
+            tags: [`市場三種力量`, `黃豆案例`, `未知變數`]
+          },
+          {
+            id: `c6-3`,
+            meta: `6.3 三大昂貴錯誤`,
+            title: `為何一般交易者不界定風險、不停損、不按系統獲利了結`,
+            paragraphs: [
+              `只有最高明的交易者能徹底消除「不事先界定風險」、「不停損」、「不能有系統獲利了結」這三種代價最高的錯誤，因為他們把場邊無數未知變數納入系統每一環。`,
+              `一般交易者之所以不遵守這三個基本原則，唯一原因是根據當下情況「認為自己知道下一步會有什麼變化」。而「任何事情都可能發生」這項信念一旦深化，頭腦就不會避開或合理化任何資訊，進而擴大認知並開始學習從機率角度思考。`
+            ],
+            tags: [`三大錯誤`, `任何事情都可能發生`]
+          }
+        ]
+      },
+      {
+        id: `ch7`,
+        code: `第七章`,
+        shortTitle: `從機率角度思考`,
+        title: `第七章｜交易者的優勢—從機率角度思考`,
+        lede: `以賭場二十一點 4.5% 優勢與交易員鮑勃的豬腩交易為例，拆解個體與總體雙層次思考，並提出消除情感風險的五大基本事實。`,
+        quote: `交易者在規則上必須堅持，在期望上必須有彈性。只要完全接受「確定感不存在」，就能創造出絕對確定「確定感不存在」的確定感。`,
+        diagramType: `probability_dual`,
+        items: [
+          {
+            id: `c7-1`,
+            meta: `7.1 隨機的結果、長期的成績`,
+            title: `向賭場學習：個體與總體的雙層次信念`,
+            paragraphs: [
+              `二十一點賭戲中，賭場憑規則比賭客多占約四．五％優勢（每下注一美元淨賺四．五美分；一年若下注總額一億美元，淨賺四百五十萬美元）。`,
+              `根據機率思考之所以困難，是因為必須同時抱持兩種看似衝突的信念層次：`
+            ],
+            bullets: [
+              `個體層次：相信每一手牌（或每一筆交易）與另一手牌在統計上完全獨立，結果不確定、無法預測、呈隨機分布，因此不投入自尊心，也不預測單筆結果。`,
+              `總體層次：相信只要優勢對自己有利且樣本數夠大，一連串很多手牌（或一系列交易）的整體結果相當確定、統計上可靠。`
+            ],
+            tags: [`二十一點`, `四．五％優勢`, `雙層次信念`]
+          },
+          {
+            id: `c7-2`,
+            meta: `7.2 當下的交易`,
+            title: `交易員鮑勃（管理五千萬美元）的豬腩案例`,
+            paragraphs: [
+              `圖表上前後兩次型態看起來可能完全一致，但只要世界上有一位參與者不同，結果就可能完全不同，因此每一刻、每種優勢都獨一無二。`,
+              `一九九五年九月二十八日，管理約五千萬美元投資、擁有近三十年經驗（年報酬率約十二到十八％，自認應達一五〇到二〇〇％）的顧問鮑勃打電話給作者：他做了筆豬腩交易並設定停損，行情離停損約三分之一後回到切入點，他一氣之下平倉出場，隨後行情立刻往他原定方向波動五百點。作者指出，設定停損不代表真正接受風險；鮑勃其實不相信行情會背離自己，所以用平倉去「懲罰」市場。事實上，「認為自己知道下一步」的程度，就等於交易時的失敗程度。`
+            ],
+            tags: [`鮑勃案例`, `豬腩交易`, `每一刻獨一無二`]
+          },
+          {
+            id: `c7-3`,
+            meta: `7.3 確定感與犯錯聯想`,
+            title: `為何界定風險會讓一般交易者陷入癱瘓兩難`,
+            paragraphs: [
+              `一般交易者在交易前必須先說服自己是「正確」的，因為頭腦善於聯想，任何交易犯錯都容易喚起生活中犯錯累積的痛苦，使每筆交易帶有非生即死的壓力。`,
+              `若要他在進場前界定風險（收集證明自己可能錯誤的證據），就會動搖他好不容易建立的「確定感」，產生懷疑而不敢下單。唯有把交易正常定義為如同「投擲錢幣猜正反面」般的機率遊戲，猜錯才不會聯想到生活中的創傷，並徹底消除知道下一步的執念。`
+            ],
+            tags: [`投擲錢幣`, `說服自己正確`]
+          },
+          {
+            id: `c7-4`,
+            meta: `7.4 管理期望`,
+            title: `規則上堅持，期望上保持彈性`,
+            paragraphs: [
+              `期望是投射到未來的信念。若對市場抱著僵化明確的期望，市場不如意時便啟動避開痛苦機制：意識上合理化、找藉口、生氣或說謊；下意識則直接壓制辨識反轉趨勢的能力，直到虧損大到撐不住被迫出場才出現後見之明。`,
+              `要解決這個矛盾，必須在「規則上堅持」（建立自我信任並保護資金），而在「期望上保持彈性」（不對市場走勢設限，維持中立開放，如觀察沒下單的市場般客觀）。`
+            ],
+            tags: [`規則堅持`, `期望彈性`, `管理期望`]
+          },
+          {
+            id: `c7-5`,
+            meta: `7.5 消除情感風險`,
+            title: `機率心態的「五種基本事實」`,
+            paragraphs: [
+              `將以下五種基本事實整合為信念系統核心，使期望永遠與市場現實一致，即可中和情感風險：`
+            ],
+            bullets: [
+              `1. 任何事情都可能發生。`,
+              `2. 要賺錢不必知道下一步會有什麼變化。`,
+              `3. 定義優勢的任何一組變數產生的盈虧，都是隨機分佈的。`,
+              `4. 優勢只不過是顯示一種事情發生的機率高於另一種事情。`,
+              `5. 市場中的每一刻都具有獨一無二的性質。`
+            ],
+            tags: [`五大基本事實`, `中和情感風險`]
+          }
+        ]
+      },
+      {
+        id: `ch8`,
+        code: `第八章`,
+        shortTitle: `發揮信念的優勢`,
+        title: `第八章｜發揮信念的優勢`,
+        lede: `整理全書關鍵名詞的精確定義，並逐一剖析五種基本事實如何直接消除恐懼、猶豫與收集矛盾證據的錯誤。`,
+        quote: `賺錢是學習和精通某種心智技巧的副產品。你對這一點有多了解，就有多少能力不再注意賺錢，而是把交易當成精通技巧的工具。`,
+        diagramType: null,
+        items: [
+          {
+            id: `c8-1`,
+            meta: `8.1 問題總結`,
+            title: `感覺永遠真實，但引發感覺的信念未必正確`,
+            paragraphs: [
+              `我們的心態（信心、欣喜、恐懼、背叛等）在當下永遠是絕對真實的體驗，就像怕狗的小男孩感受到的恐懼是真實的。但問題在於：引發這種感覺的「信念」與市場實際存在的無限可能性並不相符。`,
+              `只要「我知道市場會有什麼變化」的想法延伸到未來的市場行為，我們便會把不符預期的波動看成威脅，而非自主採取行動的機會。`
+            ],
+            tags: [`心態真實性`, `信念邊界`]
+          },
+          {
+            id: `c8-2`,
+            meta: `8.2 核心名詞定義`,
+            title: `目標、技巧、開放、客觀性、準備與當下`,
+            paragraphs: [
+              `本書對六項關鍵概念給出明確的操作定義：`
+            ],
+            bullets: [
+              `目標：創造長期一貫成果並保住成果需要心智技巧；賺錢只是精通技巧的副產品。`,
+              `技巧：「持續一貫」是開放與客觀心態的結果，在任何當下都能依據市場本身觀點認知並行動。`,
+              `開放的心態：意謂自信卻非欣喜若狂；因徹底接受風險而對結果淡然處之，消除把資訊視為威脅的可能。`,
+              `客觀性的意義：刻意利用所學的市場波動知識，且避免痛苦的機制不會阻止或改變任何事物。`,
+              `隨時做好準備：不需證明什麼、不設法對市場報復，沒有預設立場地讓市場自由發展。`,
+              `「當下」的意義：不把眼前的進場、出場、加碼或減碼機會，跟心中過去的經驗聯想在一起。`
+            ],
+            tags: [`操作定義`, `客觀性`, `隨時做好準備`]
+          },
+          {
+            id: `c8-3`,
+            meta: `8.3 基本事實與技巧關係`,
+            title: `為何不需要收集「其他」支持或反對證據`,
+            paragraphs: [
+              `以二十筆交易中十二筆賺錢、八筆虧損的優勢為例，事前你不知道哪一筆會賺或賺多少，盈虧分配是隨機的。你只需要知道：一、機率對你有利；二、確認結果要花多少成本；三、賺錢不需知道下一步；四、任何事情都可能發生。`,
+              `若真正相信每一筆虧損都讓自己更接近下一次獲利，且優勢只是機率較高，你便不會像連續投擲錢幣十次反面後還想收集「額外證據」來猜下次正反面一樣—在優勢變數以外增加其他資訊，只會往系統裡摻入隨機變數，反而動搖信心、製造恐懼。相信每一刻獨一無二，才能形成與自動聯想抗衡的反作用力，真正走向「順境」。`
+            ],
+            tags: [`隨機分配`, `20筆12勝8負`, `拒絕額外雜訊`]
+          }
+        ]
+      },
+      {
+        id: `ch9_11`,
+        code: `第九／十一章`,
+        shortTitle: `信念本質與三階段訓練`,
+        title: `第九與十一章｜信念的本質、三階段與七大原則`,
+        lede: `說明信念如何由純粹記憶與語言結合而成，並介紹機械、主觀、直覺三大發展階段及長期獲利原則。（註：原書第十章及部分章節段落未包含於本次節錄來源中）`,
+        quote: `你其實沒有改變信念，只是把能量從一種觀念中，移到另一種觀念中；能量增加的信念會變成影響你心態、認知與行為的力量。`,
+        diagramType: `three_stages`,
+        items: [
+          {
+            id: `c9-1`,
+            meta: `第九章｜信念的起源`,
+            title: `純粹記憶 ＋ 語言觀念 ＝ 結構性能量`,
+            paragraphs: [
+              `作者依據超過一千位交易者的合作經驗指出，單純在理智上「了解」機率觀念（如鮑勃的案例）並不會自動取代過去花費大量時間金錢強化的舊信念。`,
+              `嬰兒時期看到、聽到、感覺到的記憶以未經組織的「純粹意識資訊」存在；當它與抽象的「語言符號系統」（如「生命很美好」或「世界很糟糕」）連結時，抽象句子便注入了正負能量，變成跟現實本質有關的信念（結構性能量）。許多最困擾我們的信念，正是年輕不懂事時在無意識下被灌輸的。`
+            ],
+            tags: [`結構性能量`, `一千位交易者`]
+          },
+          {
+            id: `c9-2`,
+            meta: `第九章｜信念對人生的影響`,
+            title: `信念塑造生活的兩項作用方式`,
+            paragraphs: [
+              `從節錄內容可見，不管信念正面或負面，其運作方式完全相同：`
+            ],
+            bullets: [
+              `1. 信念管理我們的認知，以符合我們所相信的事物的方式，解讀環境資訊。`,
+              `2. 信念會產生期望。期望是投射在未來某一時刻的信念；因為我們不能期望不知道的東西，期望就是把所知投射到未來。`
+            ],
+            tags: [`認知管理`, `投射期望`]
+          },
+          {
+            id: `c11-1`,
+            meta: `第十一章｜三個發展階段`,
+            title: `機械階段 → 主觀階段 → 直覺階段`,
+            paragraphs: [
+              `交易是辨認型態的數字遊戲。為將五大基本事實整合進實用心智層面，訓練分為三個階段：`
+            ],
+            bullets: [
+              `第一階段「機械階段」：在任何環境建立自信、學習完美執行交易系統、訓練頭腦以機率思考（五大基本事實），並建立「我就是能夠創造長期獲利交易者」的主導信念。此階段唯一的目的是改變自己，直到原則成為自然身分，便不再需要自律。`,
+              `第二階段「主觀階段」：利用所學跟市場波動有關的一切自由發揮，並必須學習監督因自我評價問題未解決而容易犯交易錯誤的傾向。`,
+              `第三階段「直覺階段」：如同武術贏得黑帶，是最進步的階段；但不能靠強迫或理智達成，只能培養最便於接受直覺衝動並據以行動的心態。`
+            ],
+            tags: [`機械階段`, `主觀階段`, `直覺階段`]
+          },
+          {
+            id: `c11-2`,
+            meta: `第十一章｜檢視與能量轉移`,
+            title: `不帶批判地客觀檢視自己，轉移信念能量`,
+            paragraphs: [
+              `創造長期獲利的第一步，是開始注意自己的思考、談論與行為。第一道防線是抓住自己正在思考的交易錯誤，最後一道防線是抓住正在採取的犯錯行為；檢視時不做批判與嚴厲批評，才不會因逃避痛苦而拖延承認錯誤。`,
+              `信念可以改變—兩個對立信念能同時存在心中，只要把能量從舊信念抽走並全部加在長期獲利原則的新觀念上，新信念就會主導你的認知、資訊解讀與行為。`
+            ],
+            tags: [`客觀檢視`, `信念能量轉移`]
+          },
+          {
+            id: `c11-3`,
+            meta: `第十一章｜長期獲利原則`,
+            title: `建立核心身分信念（依原文節錄收錄）`,
+            paragraphs: [
+              `文中提出長期獲利的七大原則，須透過刻意創造符合原則的經驗（如同小男孩練習親近狗或作者養成跑步習慣）來整合至實用層次。原文節錄中保留之原則條文如下（第 2 點於原文節錄處省略）：`
+            ],
+            bullets: [
+              `1. 我可以客觀看出自己的優勢。（客觀表示不從痛苦或欣喜角度解讀，總是考慮「每一刻都是真正獨一無二的時刻」與未知力量。）`,
+              `3. 我完全接受風險，我願意放棄交易。`,
+              `4. 我根據自己的優勢行動，毫無保留或猶豫。`,
+              `5. 市場讓我賺錢時，我會酬謝自己。`,
+              `6. 我不斷檢視自己犯錯的可能性。`,
+              `7. 我了解這些長期成功原則絕對必要，因此從來沒有違反過。`
+            ],
+            tags: [`七大原則`, `客觀優勢`]
+          }
+        ]
+      },
+      {
+        id: `survey`,
+        code: `附錄實作`,
+        shortTitle: `交易態度調查表（30題）`,
+        title: `前言實作｜交易態度調查表（閱讀前後對照）`,
+        lede: `在閱讀本書之前先勾選同意的項目；讀完全書後再切換至「讀後複測」重新勾選一次，觀察心態結構的轉變差異。所有作答會自動保存。`,
+        quote: `答案沒有對錯可言，卻可以顯示你的心態結構，與交易賺大錢所需要的思考方式有多大差距。`,
+        diagramType: null,
+        isSurvey: true,
+        items: []
+      }
+    ];
+
+    const SURVEY_QUESTIONS = [
+      { num: 1, text: `從事交易要獲利，你必須知道市場的下一步走勢。` },
+      { num: 2, text: `有時候，我認為一定有一種方法可以進行交易，卻不必認賠。` },
+      { num: 3, text: `從事交易賺錢，是分析的主要功能。` },
+      { num: 4, text: `虧損是交易中無可避免的一環。` },
+      { num: 5, text: `我進行交易前，風險總是確定。` },
+      { num: 6, text: `我認為要看出市場下一步的可能走勢，總是需要成本。` },
+      { num: 7, text: `如果我不確定下一次交易會不會賺錢，我甚至不會開始交易。` },
+      { num: 8, text: `交易者越了解市場和市場行為，交易起來越輕鬆。` },
+      { num: 9, text: `我的方法正確地告訴我，在什麼市場狀況下應該進行交易或結束交易。` },
+      { num: 10, text: `即使我看到應該反向操作的明確信號，實際做起來還是極為困難。` },
+      { num: 11, text: `我的資金曲線總是有一段時間能保持持續上漲，然後就會急劇下跌。` },
+      { num: 12, text: `我會說自己最早開始交易時，採用隨意的方法，意思是經歷很多痛苦後偶爾會成功。` },
+      { num: 13, text: `我經常覺得市場跟我作對。` },
+      { num: 14, text: `我雖然努力「忘記」，卻發現自己很難忘掉過去的情感傷口。` },
+      { num: 15, text: `我的資金控管哲學基本原則是在市況容許時，總是把一部分的資金從市場中抽出來。` },
+      { num: 16, text: `交易者的任務是看出代表機會的市場行為型態，再了解這種型態會不會像過去一樣發展，據以判斷風險的高低。` },
+      { num: 17, text: `我有時候就是忍不住覺得自己受到市場傷害。` },
+      { num: 18, text: `我交易時，通常會設法專注一種時間架構。` },
+      { num: 19, text: `交易要成功，需要的心理彈性遠超過大部分人的能力範圍。` },
+      { num: 20, text: `有時候，我可以明確覺得市場的流動狀況。然而，我經常很難根據這種感覺採取行動。` },
+      { num: 21, text: `我經常在交易處於獲利狀態時，知道波動基本上已經結束，卻仍然不願意獲利了結。` },
+      { num: 22, text: `不管我一次交易賺多少錢，卻很少覺得滿足，認為自己應該可以賺更多錢。` },
+      { num: 23, text: `以我進行交易時，覺得自己抱著積極的態度，也積極地預期會從交易中賺到很多錢。` },
+      { num: 24, text: `交易者長期賺錢的能力中，最重要的因素是相信自己的持續能力。` },
+      { num: 25, text: `如果賜給你一個願望，讓你能夠立刻學會一種交易技巧，你會選擇什麼技巧？` },
+      { num: 26, text: `我經常因為擔心市場狀況而失眠。` },
+      { num: 27, text: `你是否曾經覺得自己因為擔心錯過機會，被迫進行交易？` },
+      { num: 28, text: `我的確希望自己的交易完美無缺，只是這種情形不常發生。我做出完美的交易時，感覺非常好，彌補了所有不完美交易的缺憾。` },
+      { num: 29, text: `你是否發現自己曾經規劃過一些交易，卻從來沒有進行；你是否也發現自己進行根本沒有規劃過的交易？` }
+    ];
+
+    // =========================================================================
+    // 2. Application State & Persistence
+    // =========================================================================
+    const DEFAULT_STATE = {
+      activeSectionId: `overview`,
+      searchQuery: ``,
+      openAccordions: [`ov-1`, `ov-2`],
+      readItems: [],
+      sectionNotes: {},
+      surveyMode: `before`,
+      surveyBefore: [],
+      surveyAfter: [],
+      surveyQ25Note: ``,
+      surveyQ30Note: ``
+    };
+
+    let appState = cloneDefaultState();
+    let saveTimer = null;
+
+    function cloneDefaultState() {
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function getTotalAccordionCount() {
+      let total = 0;
+      for (let i = 0; i < BOOK_SECTIONS.length; i++) {
+        total += BOOK_SECTIONS[i].items.length;
+      }
+      return total;
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(cloneDefaultState(), saved);
+          }
+        } catch (err) {
+          updateStorageStatus(`讀取紀錄時發生錯誤，已使用預設狀態`);
+        }
+      }
+    }
+
+    function scheduleSaveState() {
+      updateStorageStatus(`正在儲存變更…`);
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async function () {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try {
+            await window.notebookAppApi.setAppState(appState);
+            updateStorageStatus(`已自動儲存進度與筆記`);
+          } catch (err) {
+            updateStorageStatus(`儲存未完成，請匯出備份`);
+          }
+        } else {
+          updateStorageStatus(`本機工作階段運行中（可匯出備份）`);
+        }
+      }, 180);
+    }
+
+    function updateStorageStatus(text) {
+      const el = document.getElementById(`storage-status-text`);
+      if (el) el.textContent = text;
+    }
+
+    // =========================================================================
+    // 3. Pure SVG Diagrams (100% Grounded in Excerpt Concepts & Numbers)
+    // =========================================================================
+    function renderDiagramHTML(diagramType) {
+      if (!diagramType) return ``;
+
+      if (diagramType === `mindset_flow`) {
+        return `
+          <section class="diagram-card" aria-label="贏家心智系統轉換流程圖">
+            <div class="diagram-header">
+              <h2 class="diagram-title">贏家心智轉換流程（導讀十項心法架構）</h2>
+              <span class="diagram-source">來源：導讀重點流程 1–10</span>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" role="img" aria-label="從接受任何事情都可能發生到能量轉移的五階段心法圖">
+                <defs>
+                  <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                  </marker>
+                </defs>
+                <!-- Step 1 -->
+                <rect x="8" y="24" width="132" height="106" rx="2" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <rect x="8" y="24" width="132" height="4" fill="var(--primary)"></rect>
+                <text x="20" y="48" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">STEP 1–2</text>
+                <text x="20" y="72" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">放棄頻繁預測</text>
+                <text x="20" y="94" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">接受任何事情</text>
+                <text x="20" y="111" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">都可能會發生</text>
+
+                <line x1="142" y1="77" x2="158" y2="77" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arrow-ink)"></line>
+
+                <!-- Step 2 -->
+                <rect x="162" y="24" width="132" height="106" rx="2" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <rect x="162" y="24" width="132" height="4" fill="var(--primary)"></rect>
+                <text x="174" y="48" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">STEP 3–4</text>
+                <text x="174" y="72" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">坦然接受風險</text>
+                <text x="174" y="94" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">磨練見怪不怪</text>
+                <text x="174" y="111" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">不再感到恐懼</text>
+
+                <line x1="296" y1="77" x2="312" y2="77" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arrow-ink)"></line>
+
+                <!-- Step 3 -->
+                <rect x="316" y="24" width="132" height="106" rx="2" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <rect x="316" y="24" width="132" height="4" fill="var(--primary)"></rect>
+                <text x="328" y="48" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">STEP 5–6</text>
+                <text x="328" y="72" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">全然開放心靈</text>
+                <text x="328" y="94" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">無成見無執著</text>
+                <text x="328" y="111" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">看見有價值觀點</text>
+
+                <line x1="450" y1="77" x2="466" y2="77" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arrow-ink)"></line>
+
+                <!-- Step 4 -->
+                <rect x="470" y="24" width="132" height="106" rx="2" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <rect x="470" y="24" width="132" height="4" fill="var(--tertiary)"></rect>
+                <text x="482" y="48" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">STEP 7–9</text>
+                <text x="482" y="72" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">覺察心智污染</text>
+                <text x="482" y="94" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">辨識潛意識妄想</text>
+                <text x="482" y="111" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">與錯誤信念阻礙</text>
+
+                <line x1="604" y1="77" x2="620" y2="77" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arrow-ink)"></line>
+
+                <!-- Step 5 -->
+                <rect x="624" y="24" width="128" height="106" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.25"></rect>
+                <text x="636" y="48" font-family="var(--font-label)" font-size="11" fill="var(--on-primary-container)">STEP 10</text>
+                <text x="636" y="72" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-primary-container)">轉移負面能量</text>
+                <text x="636" y="94" font-family="var(--font-body)" font-size="11.5" fill="var(--on-primary-container)">化為新思想系統</text>
+                <text x="636" y="111" font-family="var(--font-body)" font-size="11.5" fill="var(--on-primary-container)">超脫恐懼入贏家</text>
+
+                <text x="8" y="154" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">註：能量無法被完全消滅，只能學習將負面力量轉化為新思想系統的動力。</text>
+              </svg>
+            </div>
+          </section>
+        `;
+      }
+
+      if (diagramType === `analysis_shift`) {
+        return `
+          <section class="diagram-card" aria-label="三大分析工具演進與四大恐懼結構圖">
+            <div class="diagram-header">
+              <h2 class="diagram-title">分析方法演進與「九五％交易錯誤」根源</h2>
+              <span class="diagram-source">來源：第一章</span>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 200" role="img" aria-label="基本分析、技術分析到心理分析的轉向，及四大交易恐懼占95%交易錯誤">
+                <!-- Left: 3 Paradigms -->
+                <rect x="8" y="14" width="380" height="48" rx="2" fill="var(--background)" stroke="var(--outline-variant)"></rect>
+                <text x="20" y="34" font-family="var(--font-headline)" font-size="13.5" font-weight="600" fill="var(--on-surface)">基本分析</text>
+                <text x="96" y="34" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">數學模型未納入人類情感反應</text>
+                <text x="20" y="52" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">產生「現實落差」</text>
+
+                <line x1="198" y1="62" x2="198" y2="76" stroke="var(--outline)" stroke-width="1.25"></line>
+
+                <rect x="8" y="76" width="380" height="48" rx="2" fill="var(--background)" stroke="var(--outline-variant)"></rect>
+                <text x="20" y="96" font-family="var(--font-headline)" font-size="13.5" font-weight="600" fill="var(--on-surface)">技術分析</text>
+                <text x="96" y="96" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">辨識重複出現的集體行為型態</text>
+                <text x="20" y="114" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">看出機會，但存在「心理落差」</text>
+
+                <line x1="198" y1="124" x2="198" y2="138" stroke="var(--outline)" stroke-width="1.25"></line>
+
+                <rect x="8" y="138" width="380" height="48" rx="2" fill="var(--primary-container)" stroke="var(--primary)"></rect>
+                <text x="20" y="158" font-family="var(--font-headline)" font-size="13.5" font-weight="600" fill="var(--on-primary-container)">心理分析</text>
+                <text x="96" y="158" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">調整信念態度、徹底接受風險</text>
+                <text x="20" y="176" font-family="var(--font-label)" font-size="11" fill="var(--on-primary-container)">突破「長期獲利門檻」</text>
+
+                <!-- Right: 95% Error Box -->
+                <rect x="414" y="14" width="338" height="172" rx="2" fill="var(--background)" stroke="var(--outline-variant)"></rect>
+                <text x="430" y="40" font-family="var(--font-headline)" font-size="15" font-weight="600" fill="var(--on-surface)">95% 的交易錯誤起源於態度</text>
+                <text x="430" y="60" font-family="var(--font-label)" font-size="11.5" fill="var(--secondary)">四大交易恐懼（非市場本身造成）：</text>
+
+                <rect x="430" y="74" width="144" height="42" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+                <text x="444" y="99" font-family="var(--font-body)" font-size="13" font-weight="500" fill="var(--on-surface)">1. 害怕「錯誤」</text>
+
+                <rect x="590" y="74" width="144" height="42" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+                <text x="604" y="99" font-family="var(--font-body)" font-size="13" font-weight="500" fill="var(--on-surface)">2. 害怕「虧損」</text>
+
+                <rect x="430" y="126" width="144" height="42" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+                <text x="444" y="151" font-family="var(--font-body)" font-size="13" font-weight="500" fill="var(--on-surface)">3. 害怕「錯過機會」</text>
+
+                <rect x="590" y="126" width="144" height="42" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)"></rect>
+                <text x="604" y="151" font-family="var(--font-body)" font-size="13" font-weight="500" fill="var(--on-surface)">4. 害怕「賺不到錢」</text>
+              </svg>
+            </div>
+          </section>
+        `;
+      }
+
+      if (diagramType === `trader_tiers`) {
+        return `
+          <section class="diagram-card" aria-label="積極交易者三大分類比率與資產曲線型態圖">
+            <div class="diagram-header">
+              <h2 class="diagram-title">積極交易者三大分類比率與資產曲線特徵</h2>
+              <span class="diagram-source">來源：第三章〈贏家、輸家、旺家、衰家〉</span>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 215" role="img" aria-label="長期贏家不超過10%、旺家兼衰家40%到50%、長期輸家30%到40%">
+                <!-- Row 1: Winners <= 10% -->
+                <text x="10" y="34" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--primary)">長期賺錢的贏家</text>
+                <text x="10" y="52" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">穩定上升、偶有小幅正常回檔</text>
+                <rect x="230" y="22" width="320" height="24" fill="var(--surface-container)" rx="2"></rect>
+                <rect x="230" y="22" width="32" height="24" fill="var(--data-1)" rx="2"></rect>
+                <text x="270" y="39" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--primary)">不超過 10%</text>
+                <!-- Mini sparkline: steady up -->
+                <polyline points="575,46 610,40 635,43 675,30 700,33 742,18" fill="none" stroke="var(--data-1)" stroke-width="2"></polyline>
+
+                <line x1="10" y1="68" x2="750" y2="68" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+                <!-- Row 2: Boom & Bust 40%-50% -->
+                <text x="10" y="98" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--on-surface)">旺家兼衰家（人數最多）</text>
+                <text x="10" y="116" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">會賺錢卻受欣喜若狂／自我破壞影響</text>
+                <rect x="230" y="86" width="320" height="24" fill="var(--surface-container)" rx="2"></rect>
+                <rect x="230" y="86" width="144" height="24" fill="var(--data-4)" rx="2"></rect>
+                <text x="382" y="103" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--on-surface)">約 40% – 50%</text>
+                <!-- Mini sparkline: rollercoaster -->
+                <polyline points="575,112 612,82 632,118 672,78 692,120 730,84 745,110" fill="none" stroke="var(--data-4)" stroke-width="2"></polyline>
+
+                <line x1="10" y1="134" x2="750" y2="134" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+                <!-- Row 3: Consistent Losers 30%-40% -->
+                <text x="10" y="164" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--tertiary)">長期輸家</text>
+                <text x="10" y="182" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">贏家曲線的反向倒影，偶爾才獲利</text>
+                <rect x="230" y="152" width="320" height="24" fill="var(--surface-container)" rx="2"></rect>
+                <rect x="230" y="152" width="112" height="24" fill="var(--data-2)" rx="2"></rect>
+                <text x="350" y="169" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--tertiary)">約 30% – 40%</text>
+                <!-- Mini sparkline: steady down -->
+                <polyline points="575,148 612,158 632,154 672,168 695,165 742,182" fill="none" stroke="var(--data-2)" stroke-width="2"></polyline>
+
+                <text x="10" y="206" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">註：右側折線為書中所描述「穩定上升／雲霄飛車／反向倒影」曲線特徵示意。</text>
+              </svg>
+            </div>
+          </section>
+        `;
+      }
+
+      if (diagramType === `perception_loop`) {
+        return `
+          <section class="diagram-card" aria-label="自然聯想與投射認知機制圖">
+            <div class="diagram-header">
+              <h2 class="diagram-title">自然聯想與投射：為何中立資訊會變成威脅</h2>
+              <span class="diagram-source">來源：第五章〈聯想的力量〉</span>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 165" role="img" aria-label="外在中立資訊經自動聯想喚起內在負電記憶並投射回外在環境">
+                <defs>
+                  <marker id="arrow-loop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"></path>
+                  </marker>
+                </defs>
+                <rect x="10" y="26" width="166" height="90" rx="2" fill="var(--background)" stroke="var(--outline-variant)"></rect>
+                <text x="22" y="48" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">1. 外在當下資訊</text>
+                <text x="22" y="72" font-family="var(--font-headline)" font-size="13.5" font-weight="600" fill="var(--on-surface)">中立漲跌或友善的狗</text>
+                <text x="22" y="94" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">本身不具正負電能量</text>
+
+                <line x1="178" y1="71" x2="202" y2="71" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-loop)"></line>
+
+                <rect x="206" y="26" width="172" height="90" rx="2" fill="var(--background)" stroke="var(--outline-variant)"></rect>
+                <text x="218" y="48" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">2. 無意識自動聯想</text>
+                <text x="218" y="72" font-family="var(--font-headline)" font-size="13.5" font-weight="600" fill="var(--on-surface)">比對相似度並連結</text>
+                <text x="218" y="94" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">釋出負電創傷／虧損記憶</text>
+
+                <line x1="380" y1="71" x2="404" y2="71" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-loop)"></line>
+
+                <rect x="408" y="26" width="166" height="90" rx="2" fill="var(--background)" stroke="var(--outline-variant)"></rect>
+                <text x="420" y="48" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">3. 投射與反射</text>
+                <text x="420" y="72" font-family="var(--font-headline)" font-size="13.5" font-weight="600" fill="var(--on-surface)">認定痛苦來自外在</text>
+                <text x="420" y="94" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">資訊轉為危險／高風險</text>
+
+                <line x1="576" y1="71" x2="600" y2="71" stroke="var(--outline)" stroke-width="1.5" marker-end="url(#arrow-loop)"></line>
+
+                <rect x="604" y="26" width="146" height="90" rx="2" fill="var(--primary-container)" stroke="var(--primary)"></rect>
+                <text x="616" y="48" font-family="var(--font-label)" font-size="11" fill="var(--on-primary-container)">4. 破解之道</text>
+                <text x="616" y="72" font-family="var(--font-headline)" font-size="13.5" font-weight="600" fill="var(--on-primary-container)">控制聯想過程</text>
+                <text x="616" y="94" font-family="var(--font-body)" font-size="11.5" fill="var(--on-primary-container)">將當下與過去脫鉤</text>
+
+                <text x="10" y="144" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">對照：若近期連續三次獲利，相同機制則會投射出「過度樂觀」而忽略風險。</text>
+              </svg>
+            </div>
+          </section>
+        `;
+      }
+
+      if (diagramType === `probability_dual`) {
+        return `
+          <section class="diagram-card" aria-label="機率思維雙層次對照圖">
+            <div class="diagram-header">
+              <h2 class="diagram-title">賭場二十一點思維：個體隨機 vs 總體一致</h2>
+              <span class="diagram-source">來源：第七章〈矛盾：隨機的結果、長期的成績〉</span>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 175" role="img" aria-label="個體層次單筆結果隨機分布，總體層次憑4.5%優勢與大樣本數獲利450萬美元">
+                <!-- Left Card: Micro -->
+                <rect x="10" y="16" width="355" height="142" rx="2" fill="var(--background)" stroke="var(--outline-variant)"></rect>
+                <rect x="10" y="16" width="3" height="142" fill="var(--data-2)"></rect>
+                <text x="26" y="42" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">個體層次（單筆交易／單手牌）</text>
+                <text x="26" y="68" font-family="var(--font-headline)" font-size="16" font-weight="600" fill="var(--on-surface)">結果不確定、統計上完全獨立</text>
+                <text x="26" y="92" font-family="var(--font-body)" font-size="12.5" fill="var(--on-surface-variant)">• 存在無數未知的市場參與者變數</text>
+                <text x="26" y="114" font-family="var(--font-body)" font-size="12.5" fill="var(--on-surface-variant)">• 盈虧在各筆之間呈現隨機分布</text>
+                <text x="26" y="136" font-family="var(--font-body)" font-size="12.5" fill="var(--on-surface-variant)">• 不預測單筆勝負，也不投入自尊心</text>
+
+                <!-- Right Card: Macro -->
+                <rect x="395" y="16" width="355" height="142" rx="2" fill="var(--primary-container)" stroke="var(--primary)"></rect>
+                <text x="411" y="42" font-family="var(--font-label)" font-size="11" fill="var(--on-primary-container)">總體層次（大樣本數／一連串交易）</text>
+                <text x="411" y="68" font-family="var(--font-headline)" font-size="16" font-weight="600" fill="var(--on-primary-container)">優勢約 4.5% → 呈現可靠一致結果</text>
+                <text x="411" y="92" font-family="var(--font-body)" font-size="12.5" fill="var(--on-primary-container)">• 每 1 美元賭注平均淨利 4.5 美分</text>
+                <text x="411" y="114" font-family="var(--font-body)" font-size="12.5" fill="var(--on-primary-container)">• 一年下注 1 億美元 → 淨賺 450 萬美元</text>
+                <text x="411" y="136" font-family="var(--font-body)" font-size="12.5" fill="var(--on-primary-container)">• 完美執行每一次符合定義的優勢</text>
+              </svg>
+            </div>
+          </section>
+        `;
+      }
+
+      if (diagramType === `three_stages`) {
+        return `
+          <section class="diagram-card" aria-label="交易者發展的三個階段">
+            <div class="diagram-header">
+              <h2 class="diagram-title">像交易者一樣思考：三個發展階段</h2>
+              <span class="diagram-source">來源：第十一章〈像交易者一樣思考〉</span>
+            </div>
+            <div class="diagram-svg-wrap">
+              <svg class="diagram-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 160" role="img" aria-label="第一階段機械階段、第二階段主觀階段、第三階段直覺階段">
+                <defs>
+                  <marker id="arrow-stage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                  </marker>
+                </defs>
+                <rect x="10" y="20" width="222" height="118" rx="2" fill="var(--background)" stroke="var(--primary)" stroke-width="1.5"></rect>
+                <text x="24" y="44" font-family="var(--font-label)" font-size="11" fill="var(--primary)">STAGE 01</text>
+                <text x="24" y="68" font-family="var(--font-headline)" font-size="15" font-weight="600" fill="var(--on-surface)">機械階段</text>
+                <text x="24" y="92" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">建立自信、完美執行系統</text>
+                <text x="24" y="112" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">將五大基本事實整合進心智</text>
+
+                <line x1="236" y1="79" x2="262" y2="79" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arrow-stage)"></line>
+
+                <rect x="268" y="20" width="222" height="118" rx="2" fill="var(--background)" stroke="var(--outline-variant)"></rect>
+                <text x="282" y="44" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">STAGE 02</text>
+                <text x="282" y="68" font-family="var(--font-headline)" font-size="15" font-weight="600" fill="var(--on-surface)">主觀階段</text>
+                <text x="282" y="92" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">運用所學自由做想做的交易</text>
+                <text x="282" y="112" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">監督未解決的自我評價問題</text>
+
+                <line x1="494" y1="79" x2="520" y2="79" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#arrow-stage)"></line>
+
+                <rect x="526" y="20" width="222" height="118" rx="2" fill="var(--primary-container)" stroke="var(--primary)"></rect>
+                <text x="540" y="44" font-family="var(--font-label)" font-size="11" fill="var(--on-primary-container)">STAGE 03</text>
+                <text x="540" y="68" font-family="var(--font-headline)" font-size="15" font-weight="600" fill="var(--on-primary-container)">直覺階段</text>
+                <text x="540" y="92" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">如同武術黑帶，自動自發</text>
+                <text x="540" y="112" font-family="var(--font-body)" font-size="12" fill="var(--on-primary-container)">培養便於依直覺行動的心態</text>
+              </svg>
+            </div>
+          </section>
+        `;
+      }
+
+      return ``;
+    }
+
+    // =========================================================================
+    // 4. Search & Text Highlight Helpers
+    // =========================================================================
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHTML(text);
+      if (!query) return safe;
+      const re = new RegExp(`(` + escapeRegExp(escapeHTML(query)) + `)`, `gi`);
+      return safe.replace(re, `<mark class="hl">$1</mark>`);
+    }
+
+    function itemMatchesQuery(item, qLower) {
+      if (!qLower) return true;
+      const haystacks = [item.meta, item.title]
+        .concat(item.paragraphs || [])
+        .concat(item.bullets || [])
+        .concat(item.tags || []);
+      for (let i = 0; i < haystacks.length; i++) {
+        if (String(haystacks[i]).toLowerCase().indexOf(qLower) !== -1) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function getMatchingCountForSection(section, qLower) {
+      if (!qLower) return 0;
+      if (section.isSurvey) {
+        let count = 0;
+        for (let i = 0; i < SURVEY_QUESTIONS.length; i++) {
+          if (SURVEY_QUESTIONS[i].text.toLowerCase().indexOf(qLower) !== -1) count++;
+        }
+        if (`請用幾句話說明，為什麼大部分交易者不是賺不到錢，就是不能保住自己賺到的錢。`.toLowerCase().indexOf(qLower) !== -1) {
+          count++;
+        }
+        return count;
+      }
+      let count = 0;
+      for (let i = 0; i < section.items.length; i++) {
+        if (itemMatchesQuery(section.items[i], qLower)) count++;
+      }
+      return count;
+    }
+
+    // =========================================================================
+    // 5. Render Navigation & Detail Content
+    // =========================================================================
+    function renderAll() {
+      renderProgress();
+      renderNavigation();
+      renderDetailPanel();
+    }
+
+    function renderProgress() {
+      const el = document.getElementById(`progress-read-count`);
+      if (!el) return;
+      const total = getTotalAccordionCount();
+      const done = appState.readItems.length;
+      el.textContent = done + ` / ` + total;
+    }
+
+    function renderNavigation() {
+      const sidebarList = document.getElementById(`sidebar-nav-list`);
+      const mobileStrip = document.getElementById(`mobile-nav-strip`);
+      const qLower = appState.searchQuery.trim().toLowerCase();
+
+      if (sidebarList) {
+        let html = ``;
+        for (let i = 0; i < BOOK_SECTIONS.length; i++) {
+          const sec = BOOK_SECTIONS[i];
+          const isActive = !qLower && appState.activeSectionId === sec.id;
+          const matchCount = qLower ? getMatchingCountForSection(sec, qLower) : 0;
+          const itemTotal = sec.isSurvey ? 30 : sec.items.length;
+          let readInSec = 0;
+          if (!sec.isSurvey) {
+            for (let j = 0; j < sec.items.length; j++) {
+              if (appState.readItems.indexOf(sec.items[j].id) !== -1) readInSec++;
+            }
+          }
+          const badgeText = qLower
+            ? (matchCount + ` 筆`)
+            : (sec.isSurvey ? (appState.surveyMode === `before` ? appState.surveyBefore.length : appState.surveyAfter.length) + `/29` : readInSec + `/` + itemTotal);
+          const badgeClass = qLower && matchCount > 0 ? `nav-badge is-match` : `nav-badge`;
+
+          html += `
+            <li>
+              <button
+                type="button"
+                class="nav-btn` + (isActive ? ` is-active` : ``) + `"
+                onclick="selectSection('` + sec.id + `')"
+                aria-current="` + (isActive ? `page` : `false`) + `"
+              >
+                <span class="nav-btn-main">
+                  <span class="nav-code">` + escapeHTML(sec.code) + `</span>
+                  <span class="nav-title">` + escapeHTML(sec.shortTitle) + `</span>
+                </span>
+                <span class="` + badgeClass + `">` + escapeHTML(badgeText) + `</span>
+              </button>
+            </li>
+          `;
+        }
+        sidebarList.innerHTML = html;
+      }
+
+      if (mobileStrip) {
+        let mHtml = ``;
+        for (let i = 0; i < BOOK_SECTIONS.length; i++) {
+          const sec = BOOK_SECTIONS[i];
+          const isActive = !qLower && appState.activeSectionId === sec.id;
+          mHtml += `
+            <button
+              type="button"
+              class="mobile-tab-btn` + (isActive ? ` is-active` : ``) + `"
+              onclick="selectSection('` + sec.id + `')"
+            >` + escapeHTML(sec.code + `｜` + sec.shortTitle) + `</button>
+          `;
+        }
+        mobileStrip.innerHTML = mHtml;
+      }
+
+      const searchCountLabel = document.getElementById(`search-count-label`);
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (clearBtn) {
+        clearBtn.hidden = !qLower;
+      }
+      if (searchCountLabel) {
+        if (!qLower) {
+          searchCountLabel.textContent = ``;
+        } else {
+          let totalHits = 0;
+          for (let i = 0; i < BOOK_SECTIONS.length; i++) {
+            totalHits += getMatchingCountForSection(BOOK_SECTIONS[i], qLower);
+          }
+          searchCountLabel.textContent = `找到 ` + totalHits + ` 項相符內容`;
+        }
+      }
+    }
+
+    function renderDetailPanel() {
+      const container = document.getElementById(`detail-inner`);
+      if (!container) return;
+
+      const query = appState.searchQuery.trim();
+      const qLower = query.toLowerCase();
+
+      if (qLower) {
+        container.innerHTML = renderSearchResultsHTML(query, qLower);
+        return;
+      }
+
+      let sec = BOOK_SECTIONS[0];
+      for (let i = 0; i < BOOK_SECTIONS.length; i++) {
+        if (BOOK_SECTIONS[i].id === appState.activeSectionId) {
+          sec = BOOK_SECTIONS[i];
+          break;
+        }
+      }
+
+      if (sec.isSurvey) {
+        container.innerHTML = renderSurveyHTML(sec);
+        return;
+      }
+
+      let allOpen = true;
+      for (let i = 0; i < sec.items.length; i++) {
+        if (appState.openAccordions.indexOf(sec.items[i].id) === -1) {
+          allOpen = false;
+          break;
+        }
+      }
+
+      const noteVal = appState.sectionNotes[sec.id] || ``;
+      let accordionsHTML = ``;
+      for (let i = 0; i < sec.items.length; i++) {
+        accordionsHTML += renderAccordionCardHTML(sec.items[i], ``, false);
+      }
+
+      container.innerHTML = `
+        <div class="detail-hero">
+          <div class="detail-hero-top">
+            <p class="detail-kicker">` + escapeHTML(sec.code) + `</p>
+            <div class="toolbar-actions">
+              <button type="button" class="btn-ghost" onclick="toggleAllInSection('` + sec.id + `', ` + (!allOpen) + `)">
+                ` + (allOpen ? `全部收合` : `全部展開`) + `
+              </button>
+            </div>
+          </div>
+          <h2 class="detail-title">` + escapeHTML(sec.title) + `</h2>
+          <p class="detail-lede">` + escapeHTML(sec.lede) + `</p>
+        </div>
+
+        <aside class="washi-card" aria-label="本章核心金句">
+          <span class="washi-card-label">原文核心摘句</span>
+          <p class="washi-card-quote">「` + escapeHTML(sec.quote) + `」</p>
+        </aside>
+
+        ` + renderDiagramHTML(sec.diagramType) + `
+
+        <section aria-label="章節細節條文">
+          <div class="accordion-list">
+            ` + accordionsHTML + `
+          </div>
+        </section>
+
+        <section class="note-box" aria-label="本章閱讀反思筆記">
+          <label class="field-label" for="section-note-input">
+            <span>本章閱讀反思筆記（自動保存）</span>
+            <span id="note-char-count">` + noteVal.length + ` 字</span>
+          </label>
+          <textarea
+            id="section-note-input"
+            class="note-textarea"
+            placeholder="記錄你對本章觀念的自我覺察或實戰反思…"
+            oninput="updateSectionNote('` + sec.id + `', this.value)"
+          >` + escapeHTML(noteVal) + `</textarea>
+        </section>
+      `;
+    }
+
+    function renderAccordionCardHTML(item, query, forceOpen) {
+      const isOpen = forceOpen || appState.openAccordions.indexOf(item.id) !== -1;
+      const isDone = appState.readItems.indexOf(item.id) !== -1;
+
+      let bodyContent = ``;
+      if (item.paragraphs && item.paragraphs.length) {
+        for (let i = 0; i < item.paragraphs.length; i++) {
+          bodyContent += `<p>` + highlightText(item.paragraphs[i], query) + `</p>`;
+        }
+      }
+      if (item.bullets && item.bullets.length) {
+        bodyContent += `<ul class="clause-list">`;
+        for (let i = 0; i < item.bullets.length; i++) {
+          bodyContent += `<li>` + highlightText(item.bullets[i], query) + `</li>`;
+        }
+        bodyContent += `</ul>`;
+      }
+      if (item.tags && item.tags.length) {
+        bodyContent += `<div class="tag-row">`;
+        for (let i = 0; i < item.tags.length; i++) {
+          bodyContent += `<span class="concept-tag">` + highlightText(item.tags[i], query) + `</span>`;
+        }
+        bodyContent += `</div>`;
+      }
+
+      return `
+        <article class="accordion-card` + (isOpen ? ` is-open` : ``) + `" id="card-` + item.id + `">
+          <div class="accordion-header">
+            <button
+              type="button"
+              class="accordion-trigger"
+              aria-expanded="` + (isOpen ? `true` : `false`) + `"
+              aria-controls="body-` + item.id + `"
+              onclick="toggleAccordion('` + item.id + `')"
+            >
+              <span class="accordion-title-wrap">
+                <span class="accordion-meta">` + highlightText(item.meta, query) + `</span>
+                <span class="accordion-title">` + highlightText(item.title, query) + `</span>
+              </span>
+              <svg class="accordion-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="accordion-read-btn` + (isDone ? ` is-done` : ``) + `"
+              aria-pressed="` + (isDone ? `true` : `false`) + `"
+              onclick="toggleReadItem('` + item.id + `')"
+              title="` + (isDone ? `取消已讀標記` : `標記為已讀`) + `"
+            >
+              <svg width="14" height="14" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span>` + (isDone ? `已讀` : `標記`) + `</span>
+            </button>
+          </div>
+          <div class="accordion-body" id="body-` + item.id + `"` + (isOpen ? `` : ` hidden`) + `>
+            ` + bodyContent + `
+          </div>
+        </article>
+      `;
+    }
+
+    function renderSearchResultsHTML(query, qLower) {
+      let cardsHTML = ``;
+      let totalMatches = 0;
+
+      for (let i = 0; i < BOOK_SECTIONS.length; i++) {
+        const sec = BOOK_SECTIONS[i];
+        if (sec.isSurvey) {
+          for (let j = 0; j < SURVEY_QUESTIONS.length; j++) {
+            const q = SURVEY_QUESTIONS[j];
+            if (q.text.toLowerCase().indexOf(qLower) !== -1) {
+              totalMatches++;
+              cardsHTML += `
+                <article class="accordion-card is-open">
+                  <div class="accordion-header">
+                    <button type="button" class="accordion-trigger" onclick="jumpToSection('survey')">
+                      <span class="accordion-title-wrap">
+                        <span class="accordion-meta">交易態度調查表｜第 ` + q.num + ` 題（點擊前往勾選）</span>
+                        <span class="accordion-title">` + highlightText(q.text, query) + `</span>
+                      </span>
+                    </button>
+                  </div>
+                </article>
+              `;
+            }
+          }
+          continue;
+        }
+
+        for (let j = 0; j < sec.items.length; j++) {
+          const item = sec.items[j];
+          if (itemMatchesQuery(item, qLower)) {
+            totalMatches++;
+            const patchedItem = {
+              id: item.id,
+              meta: sec.code + `｜` + item.meta,
+              title: item.title,
+              paragraphs: item.paragraphs,
+              bullets: item.bullets,
+              tags: item.tags
+            };
+            cardsHTML += renderAccordionCardHTML(patchedItem, query, true);
+          }
+        }
+      }
+
+      if (totalMatches === 0) {
+        return `
+          <div class="empty-state">
+            <svg width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <div>
+              <h2 class="detail-title">找不到與「` + escapeHTML(query) + `」相符的內容</h2>
+              <p class="detail-lede">請嘗試搜尋本書核心詞彙，例如：機率、風險、恐懼、順境、責任、聯想、優勢。</p>
+            </div>
+            <button type="button" class="btn-primary" onclick="clearSearch()">清除搜尋條件</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="detail-hero">
+          <div class="detail-hero-top">
+            <p class="detail-kicker">關鍵字即時搜尋結果</p>
+            <button type="button" class="btn-ghost" onclick="clearSearch()">返回章節檢視</button>
+          </div>
+          <h2 class="detail-title">「` + escapeHTML(query) + `」共找到 ` + totalMatches + ` 項相符條文</h2>
+          <p class="detail-lede">所有相符條文已自動展開並標示關鍵字，您仍可直接標記已讀狀態。</p>
+        </div>
+        <div class="accordion-list">
+          ` + cardsHTML + `
+        </div>
+      `;
+    }
+
+    function renderSurveyHTML(sec) {
+      const activeList = appState.surveyMode === `before` ? appState.surveyBefore : appState.surveyAfter;
+      let diffCount = 0;
+      for (let i = 0; i < SURVEY_QUESTIONS.length; i++) {
+        const num = SURVEY_QUESTIONS[i].num;
+        const inBefore = appState.surveyBefore.indexOf(num) !== -1;
+        const inAfter = appState.surveyAfter.indexOf(num) !== -1;
+        if (inBefore !== inAfter) diffCount++;
+      }
+
+      let itemsHTML = ``;
+      for (let i = 0; i < SURVEY_QUESTIONS.length; i++) {
+        const q = SURVEY_QUESTIONS[i];
+        const checked = activeList.indexOf(q.num) !== -1;
+        const inBefore = appState.surveyBefore.indexOf(q.num) !== -1;
+        const inAfter = appState.surveyAfter.indexOf(q.num) !== -1;
+        const hasDiff = (appState.surveyBefore.length > 0 || appState.surveyAfter.length > 0) && (inBefore !== inAfter);
+
+        itemsHTML += `
+          <label class="survey-item` + (checked ? ` is-checked` : ``) + `" for="survey-q-` + q.num + `">
+            <input
+              type="checkbox"
+              id="survey-q-` + q.num + `"
+              class="survey-checkbox"
+              ` + (checked ? `checked` : ``) + `
+              onchange="toggleSurveyQuestion(` + q.num + `, this.checked)"
+            >
+            <span class="survey-text"><strong>` + q.num + `.</strong> ` + escapeHTML(q.text) + `</span>
+            ` + (hasDiff ? `<span class="survey-diff-tag">前後看法不同</span>` : ``) + `
+          </label>
+        `;
+
+        if (q.num === 25) {
+          itemsHTML += `
+            <div class="note-box">
+              <label class="field-label" for="survey-q25-note">第 25 題願望作答（希望立刻學會的交易技巧）</label>
+              <textarea
+                id="survey-q25-note"
+                class="note-textarea"
+                placeholder="寫下你最想立刻學會的一種交易技巧…"
+                oninput="updateSurveyText('q25', this.value)"
+              >` + escapeHTML(appState.surveyQ25Note || ``) + `</textarea>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="detail-hero">
+          <div class="detail-hero-top">
+            <p class="detail-kicker">` + escapeHTML(sec.code) + `</p>
+          </div>
+          <h2 class="detail-title">` + escapeHTML(sec.title) + `</h2>
+          <p class="detail-lede">` + escapeHTML(sec.lede) + `</p>
+        </div>
+
+        <aside class="washi-card" aria-label="調查表說明">
+          <span class="washi-card-label">前言說明</span>
+          <p class="washi-card-quote">「` + escapeHTML(sec.quote) + `」</p>
+        </aside>
+
+        <div class="survey-stats-grid">
+          <div class="stat-tile">
+            <span class="stat-label">閱讀前已勾選（1–29題）</span>
+            <span class="stat-value">` + appState.surveyBefore.length + ` / 29</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">閱讀後已勾選（1–29題）</span>
+            <span class="stat-value">` + appState.surveyAfter.length + ` / 29</span>
+          </div>
+          <div class="stat-tile">
+            <span class="stat-label">讀前與讀後差異項目</span>
+            <span class="stat-value">` + diffCount + ` 題</span>
+          </div>
+        </div>
+
+        <div class="survey-tabs">
+          <div class="mode-switch" role="tablist" aria-label="作答階段切換">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="` + (appState.surveyMode === `before` ? `true` : `false`) + `"
+              class="mode-btn` + (appState.surveyMode === `before` ? ` is-active` : ``) + `"
+              onclick="setSurveyMode('before')"
+            >閱讀前初測</button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="` + (appState.surveyMode === `after` ? `true` : `false`) + `"
+              class="mode-btn` + (appState.surveyMode === `after` ? ` is-active` : ``) + `"
+              onclick="setSurveyMode('after')"
+            >閱讀後複測</button>
+          </div>
+          <span class="inline-feedback">目前編輯：` + (appState.surveyMode === `before` ? `閱讀前初測` : `閱讀後複測`) + `</span>
+        </div>
+
+        <div class="survey-list">
+          ` + itemsHTML + `
+        </div>
+
+        <div class="note-box">
+          <label class="field-label" for="survey-q30-note">
+            <span>30. 請用幾句話說明，為什麼大部分交易者不是賺不到錢，就是不能保住自己賺到的錢。</span>
+          </label>
+          <textarea
+            id="survey-q30-note"
+            class="note-textarea"
+            placeholder="寫下你的觀察與思考…"
+            oninput="updateSurveyText('q30', this.value)"
+          >` + escapeHTML(appState.surveyQ30Note || ``) + `</textarea>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. Hoisted Event Handlers
+    // =========================================================================
+    function selectSection(sectionId) {
+      appState.activeSectionId = sectionId;
+      appState.searchQuery = ``;
+      const searchEl = document.getElementById(`global-search`);
+      if (searchEl) searchEl.value = ``;
+      const panel = document.getElementById(`detail-panel`);
+      if (panel) panel.scrollTop = 0;
+      renderAll();
+      scheduleSaveState();
+    }
+
+    function jumpToSection(sectionId) {
+      selectSection(sectionId);
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      renderNavigation();
+      renderDetailPanel();
+    }
+
+    function clearSearch() {
+      appState.searchQuery = ``;
+      const searchEl = document.getElementById(`global-search`);
+      if (searchEl) {
+        searchEl.value = ``;
+        searchEl.focus();
+      }
+      renderAll();
+    }
+
+    function toggleAccordion(itemId) {
+      const idx = appState.openAccordions.indexOf(itemId);
+      if (idx === -1) {
+        appState.openAccordions.push(itemId);
+      } else {
+        appState.openAccordions.splice(idx, 1);
+      }
+
+      const card = document.getElementById(`card-` + itemId);
+      const body = document.getElementById(`body-` + itemId);
+      if (card && body) {
+        const trigger = card.querySelector(`.accordion-trigger`);
+        const isNowOpen = idx === -1;
+        card.classList.toggle(`is-open`, isNowOpen);
+        body.hidden = !isNowOpen;
+        if (trigger) trigger.setAttribute(`aria-expanded`, isNowOpen ? `true` : `false`);
+      } else {
+        renderDetailPanel();
+      }
+      scheduleSaveState();
+    }
+
+    function toggleAllInSection(sectionId, shouldOpen) {
+      let sec = null;
+      for (let i = 0; i < BOOK_SECTIONS.length; i++) {
+        if (BOOK_SECTIONS[i].id === sectionId) {
+          sec = BOOK_SECTIONS[i];
+          break;
+        }
+      }
+      if (!sec) return;
+      for (let i = 0; i < sec.items.length; i++) {
+        const id = sec.items[i].id;
+        const idx = appState.openAccordions.indexOf(id);
+        if (shouldOpen && idx === -1) {
+          appState.openAccordions.push(id);
+        } else if (!shouldOpen && idx !== -1) {
+          appState.openAccordions.splice(idx, 1);
+        }
+      }
+      renderDetailPanel();
+      scheduleSaveState();
+    }
+
+    function toggleReadItem(itemId) {
+      const idx = appState.readItems.indexOf(itemId);
+      if (idx === -1) {
+        appState.readItems.push(itemId);
+      } else {
+        appState.readItems.splice(idx, 1);
+      }
+      renderProgress();
+      renderNavigation();
+      renderDetailPanel();
+      scheduleSaveState();
+    }
+
+    function updateSectionNote(sectionId, value) {
+      appState.sectionNotes[sectionId] = value;
+      const countEl = document.getElementById(`note-char-count`);
+      if (countEl) countEl.textContent = value.length + ` 字`;
+      scheduleSaveState();
+    }
+
+    function setSurveyMode(mode) {
+      appState.surveyMode = mode;
+      renderNavigation();
+      renderDetailPanel();
+      scheduleSaveState();
+    }
+
+    function toggleSurveyQuestion(num, isChecked) {
+      const targetList = appState.surveyMode === `before` ? appState.surveyBefore : appState.surveyAfter;
+      const idx = targetList.indexOf(num);
+      if (isChecked && idx === -1) {
+        targetList.push(num);
+      } else if (!isChecked && idx !== -1) {
+        targetList.splice(idx, 1);
+      }
+      renderNavigation();
+      renderDetailPanel();
+      scheduleSaveState();
+    }
+
+    function updateSurveyText(fieldKey, value) {
+      if (fieldKey === `q25`) appState.surveyQ25Note = value;
+      if (fieldKey === `q30`) appState.surveyQ30Note = value;
+      scheduleSaveState();
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認重置`;
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重置個人紀錄`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重置個人紀錄`;
+      appState = cloneDefaultState();
+      renderAll();
+      scheduleSaveState();
+      updateStorageStatus(`已重置所有個人紀錄`);
+    }
+
+    function exportUserState() {
+      const payload = JSON.stringify({
+        book: `賺錢．再自然不過`,
+        exportedAt: new Date().toISOString(),
+        data: appState
+      }, null, 2);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: payload,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `trading-mindset-notes.json`
+        });
+        updateStorageStatus(`已匯出紀錄檔案`);
+      } else {
+        const blob = new Blob([payload], { type: `application/json` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `trading-mindset-notes.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        updateStorageStatus(`已下載紀錄檔案`);
+      }
+    }
+
+    // =========================================================================
+    // 7. Initialization
+    // =========================================================================
+    async function initApp() {
+      await loadPersistedState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
