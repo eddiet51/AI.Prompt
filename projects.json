@@ -49,6 +49,13 @@
     "description": "財富階級與投資策略指南"
   },
   {
+    "id": "how-to-read-a-book",
+    "title": "如何閱讀一本書",
+    "filename": "NoteBookLM/如何閱讀一本書.html",
+    "category": "技巧",
+    "description": "如何閱讀一本書"
+  },
+  {
     "id": "not-hungry-but-i-just-want-to-eat",
     "title": "我不餓，但我就是想吃",
     "filename": "NoteBookLM/我不餓-但我就是想吃.html",
