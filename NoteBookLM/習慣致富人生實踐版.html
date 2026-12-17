@@ -1,0 +1,3393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>習慣致富人生實踐版｜互動理財探索指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Muji-Kiln Palette: Warm Rice-White + Low-Saturation Moss Green */
+      --background: #FAF8F2;
+      --surface-paper: #FDFCF8;
+      --surface-container-low: #F3EFE4;
+      --surface-container: #EAE4D5;
+      --surface-container-high: #E0D9C8;
+
+      /* Ink */
+      --on-surface: #23221E;
+      --on-surface-variant: #5E5B52;
+
+      /* Rules & Borders */
+      --outline: #8D8779;
+      --outline-variant: #DCD5C5;
+
+      /* Accents: Low-Saturation Dark Moss Green & Muted Cinnabar */
+      --primary: #3B5241;
+      --on-primary: #FAF8F2;
+      --primary-container: #E4ECE5;
+      --on-primary-container: #26362A;
+      --secondary: #4D6452;
+      --tertiary: #9A4837;
+      --tertiary-container: #F5EAE7;
+      --error: #9A3329;
+      --on-error: #FAF8F2;
+
+      /* Semantic & Focus */
+      --positive: #3B5241;
+      --warning: #8A6B37;
+      --focus: #3B5241;
+      --highlight-mark: #E8DFBE;
+
+      /* Data Visualization Series */
+      --data-1: #3B5241;       /* 湯姆 / 富習慣 — 低飽和墨綠 */
+      --data-2: #9A4837;       /* 約翰 / 窮習慣 — 內斂赭紅 */
+      --data-3: #23221E;       /* 墨炭 */
+      --data-4: #8A714B;       /* 竹茶褐 */
+      --data-context: #D5CEBE; /* 背景基準線 */
+
+      /* Typography */
+      --font-headline: 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type Scale (Dashboard / Explorer) */
+      --display-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape & Rules */
+      --rounded: 0.1875rem;
+      --rounded-lg: 0.25rem;
+      --rule-spine: 2px solid var(--primary);
+      --rule-spine-cinnabar: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--on-surface);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Desktop 100vh App Shell */
+    .app-shell {
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      overflow: hidden;
+      background: var(--background);
+    }
+
+    /* Header (static position per design_foundation) */
+    .app-header {
+      position: static !important;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-xl);
+      background: var(--surface-paper);
+      border-bottom: var(--rule-linen);
+      flex-wrap: wrap;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      padding: 0.35rem 0.25rem;
+      writing-mode: vertical-rl;
+      line-height: 1;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .app-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      letter-spacing: 0.01em;
+    }
+
+    .app-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-md);
+      flex: 1 1 380px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .search-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 260px;
+      max-width: 400px;
+      min-width: 210px;
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .search-count {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.7rem;
+      width: 16px;
+      height: 16px;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 4.2rem 0 2.2rem;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:focus {
+      background: var(--surface-paper);
+      border-color: var(--primary);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.35rem;
+      height: 28px;
+      padding: 0 var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .search-clear-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--on-surface-variant);
+      border-color: var(--outline-variant);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .status-toast {
+      font-size: 0.75rem;
+      color: var(--primary);
+      min-height: 1.2em;
+    }
+
+    /* Two-column Split Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .workspace * {
+      min-width: 0;
+    }
+
+    /* Left Sidebar Navigation */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface-container-low);
+      border-right: var(--rule-linen);
+      padding: var(--space-lg) var(--space-md);
+      overflow-y: auto;
+      gap: var(--space-lg);
+    }
+
+    .nav-section-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      margin: 0 0 var(--space-sm) var(--space-xs);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.7rem 0.75rem;
+      min-height: 44px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .nav-btn.active {
+      background: var(--surface-paper);
+      border-color: var(--outline-variant);
+      border-left: var(--rule-spine);
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: var(--on-surface-variant);
+    }
+
+    .nav-btn.active .nav-icon {
+      color: var(--primary);
+    }
+
+    .nav-text {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .nav-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .nav-meta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .sidebar-progress-box {
+      background: var(--surface-paper);
+      border: var(--rule-linen);
+      border-left: var(--rule-spine);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    .progress-num {
+      font-family: var(--font-label);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .progress-hint {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .reset-btn {
+      width: 100%;
+      min-height: 36px;
+      font-size: 0.75rem;
+    }
+
+    /* Right Detail Panel */
+    .detail-panel {
+      overflow-y: auto;
+      padding: var(--space-lg) var(--space-xl) var(--space-2xl);
+      background: var(--background);
+    }
+
+    .detail-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      margin: 0 0 var(--space-xs) 0;
+      display: block;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .section-desc {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 65ch;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* KPI Washi Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-spine);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-card.cinnabar {
+      border-left: var(--rule-spine-cinnabar);
+    }
+
+    .washi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .washi-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+      line-height: 1.2;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .washi-value.moss { color: var(--primary); }
+    .washi-value.cinnabar { color: var(--tertiary); }
+
+    .washi-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Chart & Data Panels */
+    .paper-panel {
+      background: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .panel-sub {
+      margin: 2px 0 0 0;
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-row {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 1px;
+      display: inline-block;
+    }
+
+    .svg-container {
+      width: 100%;
+      min-height: 220px;
+      overflow: hidden;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .svg-bar-interactive {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .svg-bar-interactive:hover {
+      opacity: 0.82;
+    }
+
+    .stage-preview-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-spine-cinnabar);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+    }
+
+    /* Filter Chips */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .chip-btn {
+      min-height: 36px;
+      padding: 0.35rem 0.85rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .chip-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Accordion Cards */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .acc-card {
+      background: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .acc-card.is-open {
+      border-color: var(--outline);
+    }
+
+    .acc-card.is-checked {
+      border-left: var(--rule-spine);
+    }
+
+    .acc-header-row {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .acc-trigger {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      min-height: 52px;
+      background: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+
+    .acc-trigger:hover {
+      background: var(--surface-container-low);
+    }
+
+    .acc-head-main {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .acc-badges {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.12rem 0.45rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+    }
+
+    .tag.cinnabar {
+      color: var(--tertiary);
+      background: var(--tertiary-container);
+      border-color: var(--outline-variant);
+    }
+
+    .tag.moss {
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      border-color: var(--outline-variant);
+    }
+
+    .acc-title {
+      font-family: var(--font-headline);
+      font-size: 1.03125rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    .acc-summary {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .acc-chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--on-surface-variant);
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .acc-card.is-open .acc-chevron {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .acc-check-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0 var(--space-md);
+      background: transparent;
+      border: none;
+      border-left: var(--rule-linen);
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+      cursor: pointer;
+      min-width: 94px;
+      justify-content: center;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .acc-check-btn:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .acc-check-btn.checked {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .acc-body {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+
+    .acc-card.is-open .acc-body {
+      display: block;
+    }
+
+    .acc-content {
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      max-width: 72ch;
+    }
+
+    .acc-content p {
+      margin: 0;
+      line-height: 1.7;
+    }
+
+    .acc-content ul, .acc-content ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .acc-content li {
+      line-height: 1.6;
+    }
+
+    .quote-block {
+      margin: 0;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-spine);
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.65;
+    }
+
+    /* Two-family side-by-side comparison inside accordion/panel */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .compare-col {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .compare-col.tom {
+      border-top: 2px solid var(--data-1);
+    }
+
+    .compare-col.john {
+      border-top: 2px solid var(--data-2);
+    }
+
+    .compare-col-title {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      margin: 0 0 var(--space-xs) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .compare-col.tom .compare-col-title { color: var(--data-1); }
+    .compare-col.john .compare-col-title { color: var(--data-2); }
+
+    /* Clean Monograph Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    table.data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+
+    table.data-table th.num,
+    table.data-table td.num {
+      text-align: right;
+    }
+
+    table.data-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+
+    table.data-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+
+    table.data-table tfoot td {
+      font-weight: 700;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background: var(--surface-container-low);
+    }
+
+    /* Budget Calculator Form */
+    .calc-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-input, .field-select {
+      height: 42px;
+      padding: 0 0.75rem;
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+
+    .field-select {
+      padding-right: 2rem;
+    }
+
+    mark {
+      background: var(--highlight-mark);
+      color: var(--on-surface);
+      padding: 0 2px;
+      border-radius: 1px;
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-spine);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    .source-footer {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 768px) {
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        grid-template-rows: auto auto 1fr;
+        overflow: visible;
+      }
+
+      .app-header {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+
+      .header-controls {
+        flex: 1 1 100%;
+        justify-content: stretch;
+      }
+
+      .search-group {
+        max-width: none;
+        flex: 1 1 100%;
+      }
+
+      .workspace {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+
+      .sidebar {
+        border-right: none;
+        border-bottom: var(--rule-linen);
+        padding: var(--space-sm) var(--space-md);
+        overflow-x: auto;
+        overflow-y: visible;
+        flex-direction: column;
+        gap: var(--space-sm);
+      }
+
+      .nav-section-label,
+      .sidebar-progress-box {
+        display: none;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        gap: var(--space-sm);
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .nav-btn {
+        width: auto;
+        flex: 0 0 auto;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--outline-variant);
+        border-left: 1px solid var(--outline-variant);
+        background: var(--surface-paper);
+      }
+
+      .nav-btn.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: var(--on-primary);
+      }
+
+      .nav-btn.active .nav-icon,
+      .nav-btn.active .nav-meta {
+        color: var(--on-primary);
+      }
+
+      .detail-panel {
+        overflow-y: visible;
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+      }
+
+      .acc-header-row {
+        flex-direction: column;
+      }
+
+      .acc-check-btn {
+        border-left: none;
+        border-top: var(--rule-linen);
+        min-height: 44px;
+        justify-content: flex-start;
+        padding: var(--space-sm) var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .app-header {
+        padding: var(--space-sm) var(--space-md);
+      }
+      .seal-stamp {
+        display: none;
+      }
+      .paper-panel {
+        padding: var(--space-md);
+      }
+      .acc-trigger {
+        padding: var(--space-md);
+      }
+      .acc-body {
+        padding: 0 var(--space-md) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Real-time Search -->
+    <header class="app-header">
+      <div class="brand-block">
+        <div class="seal-stamp" aria-hidden="true">富習慣實踐</div>
+        <div class="brand-titles">
+          <h1 class="app-title">習慣致富人生實踐版</h1>
+          <p class="app-subtitle">湯姆．柯利（Tom Corley）｜雙家庭財務對比與聰明理財法則互動指南</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-group">
+          <label class="control-label" for="search-input">
+            <span>關鍵字即時搜尋</span>
+            <span class="search-count" id="search-count"></span>
+          </label>
+          <div class="search-input-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="搜尋章節、金額、法則或推薦人…"
+              oninput="handleSearchInput(this.value)"
+            >
+            <button
+              type="button"
+              id="search-clear-btn"
+              class="search-clear-btn"
+              onclick="clearSearch()"
+              aria-label="清除搜尋關鍵字"
+            >清除</button>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-secondary" onclick="exportStandaloneHtml()" title="匯出包含目前實踐進度的獨立 HTML 檔案">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>匯出獨立 HTML</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="workspace">
+      <aside class="sidebar" aria-label="內容分類導覽">
+        <div>
+          <p class="nav-section-label">BOOK INDEX / 分類導覽</p>
+          <ul class="nav-list" id="nav-list">
+            <li>
+              <button type="button" class="nav-btn active" data-cat="overview" onclick="selectCategory('overview')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="9"></rect>
+                  <rect x="14" y="3" width="7" height="5"></rect>
+                  <rect x="14" y="12" width="7" height="9"></rect>
+                  <rect x="3" y="16" width="7" height="5"></rect>
+                </svg>
+                <span class="nav-text">
+                  <span class="nav-title">總覽與 $312,295 差距</span>
+                  <span class="nav-meta">研究數據與雙家庭總表</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" data-cat="paths" onclick="selectCategory('paths')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="6" r="3"></circle>
+                  <path d="M8.5 16.5L15.5 7.5"></path>
+                  <path d="M6 15V6h6"></path>
+                </svg>
+                <span class="nav-text">
+                  <span class="nav-title">累積財富的四種途徑</span>
+                  <span class="nav-meta">前言核心路徑與代價</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" data-cat="stages" onclick="selectCategory('stages')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M3 17l4-4 4 4 5-6 5 4"></path>
+                  <line x1="3" y1="21" x2="21" y2="21"></line>
+                </svg>
+                <span class="nav-text">
+                  <span class="nav-title">澤西海岸人生關鍵決策</span>
+                  <span class="nav-meta">第 1–14 章實錄對照</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" data-cat="budget" onclick="selectCategory('budget')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M12 3v9l6.5 3.5"></path>
+                </svg>
+                <span class="nav-text">
+                  <span class="nav-title">節儉支出比例與儲蓄</span>
+                  <span class="nav-meta">淨收入比例上限與通膨</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" data-cat="rules" onclick="selectCategory('rules')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M9 11l3 3L22 4"></path>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                </svg>
+                <span class="nav-text">
+                  <span class="nav-title">聰明理財法則資料夾</span>
+                  <span class="nav-meta">第 14 章條文與行動勾選</span>
+                </span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-btn" data-cat="endorsements" onclick="selectCategory('endorsements')">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span class="nav-text">
+                  <span class="nav-title">六位名家推薦精要</span>
+                  <span class="nav-meta">投資與教育觀察筆記</span>
+                </span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="sidebar-progress-box">
+          <div class="progress-header">
+            <span>理財法則實踐進度</span>
+            <span class="progress-num" id="sidebar-progress-text">0 / 20</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" id="sidebar-progress-bar">
+            <div class="progress-fill" id="sidebar-progress-fill"></div>
+          </div>
+          <p class="progress-hint" id="storage-mode-hint">進度自動儲存於本筆記環境；匯出獨立 HTML 檔後亦可於瀏覽器本地保存。</p>
+          <div class="status-toast" id="status-toast" aria-live="polite"></div>
+          <button type="button" class="btn btn-ghost reset-btn" id="reset-progress-btn" onclick="handleResetProgress(this)">重設實踐紀錄</button>
+        </div>
+      </aside>
+
+      <main class="detail-panel" id="detail-panel" tabindex="-1">
+        <div class="detail-inner" id="detail-inner">
+          <!-- Rendered dynamically -->
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script id="embedded-app-state" type="application/json">{}</script>
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. STRICT SOURCE DATA (100% grounded in 《習慣致富人生實踐版》)
+    // =========================================================================
+
+    const SUMMARY_TABLE_ROWS = [
+      { id: 'st-ring', stage: '訂婚戒指', tom: 1000, john: 5960, diff: 4960, tomNote: '紐約鑽石區現金議價', johnNote: '蒂芬妮 $5,000＋3年8%貸款利息 $960', cumDiff: 4960 },
+      { id: 'st-wedding', stage: '婚禮', tom: 2625, john: 12000, diff: 9375, tomNote: '125位賓客、退伍軍人俱樂部與以物易物', johnNote: '200位賓客、訂製婚紗與高級免費酒吧', cumDiff: 14335 },
+      { id: 'st-honeymoon', stage: '蜜月旅行', tom: 500, john: 4000, diff: 3500, tomNote: '歐遜格洛福曼徹斯特旅館一週', johnNote: '澳洲黃金海岸＋10%延遲付款手續費 $400', cumDiff: 17835 },
+      { id: 'st-apt', stage: '租公寓（6年）', tom: 12240, john: 21600, diff: 9360, tomNote: '霍勃肯月租 $150＋通勤 $20（72個月）', johnNote: '曼哈頓中城小套房月租 $300（72個月）', cumDiff: 27195 },
+      { id: 'st-saving', stage: '存款（少存差額）', tom: 21600, john: 5000, diff: 16600, tomNote: '每月存 $300，6 年累積 $21,600（相當1985年 $72,000）', johnNote: '紐約公寓期間僅存約 $5,000', cumDiff: 43795 },
+      { id: 'st-equity', stage: '房屋淨值（少獲差額）', tom: 45000, john: 7500, diff: 37500, tomNote: '聯排別墅自售 $50,000 扣餘貸與費用', johnNote: '單層公寓售 $30,000 扣餘貸、房仲與成交費', cumDiff: 81295 },
+      { id: 'st-mortgage', stage: '馬納斯寬房貸', tom: 40000, john: 99000, diff: 59000, tomNote: '頭期款 $60,000，借 $40,000（2.5%，15年）', johnNote: '升級加 $10,000，只付10%頭期借 $99,000（5.5%，30年）', cumDiff: 140295 },
+      { id: 'st-interest', stage: '房貸利息', tom: 8000, john: 103000, diff: 95000, tomNote: '低貸額、15年期且每月超額償還 $300', johnNote: '30年總付給銀行利息', cumDiff: 235295 },
+      { id: 'st-renovate', stage: '房屋整修', tom: 6500, john: 53500, diff: 47000, tomNote: '前廊陽台 $4,000＋地下室 $2,500（約87坪）', johnNote: '擴建至約183坪與泳池平台（重貸增債 $30,000）', cumDiff: 282295 },
+      { id: 'st-edu', stage: '孩子的教育計畫', tom: 0, john: 30000, diff: 30000, tomNote: '馬納斯寬公立學校（兩家房屋稅互相抵消）', johnNote: '三子讀私立學校（每人每年 $1,000，約1985年 $80,000）', cumDiff: 312295 }
+    ];
+
+    const OVERVIEW_CARDS = [
+      {
+        id: 'ov-research',
+        category: 'overview',
+        badge: '前言｜富習慣研究',
+        badgeType: 'moss',
+        title: '五年實證研究與三個神奇問題',
+        summary: '訪問 233 位百萬富翁（177 位白手起家）與 128 位貧困者，揭示學校未曾教導的致富方法。',
+        paragraphs: [
+          '作者湯姆．柯利（Tom Corley）是認證合格會計師（CPA）、理財規畫顧問（CFP）與紐澤西州賽瑞懷斯公司總裁。他花了五年時間研究 233 位百萬富翁的生活習慣（其中 177 位為白手起家），並觀察 128 位在貧困中掙扎的人，試圖找出富人做對了什麼、窮人做錯了什麼（第 2 章傑西故事中提及花了將近四年、以 144 個問題詢問受訪者）。',
+          '巡迴全美對高中生與大學生演講時，作者總是問三個問題：「有多少人想要成功致富？」（幾乎每隻手都舉高）、「有多少人認為自己將會成功致富？」（幾乎每隻手都舉高）、「有多少人曾在學校上過如何成功致富的課？」（從來沒有人舉手）。',
+          '透過學習每個人生階段特有的聰明理財習慣，讀者目標是躋身金字塔頂端的 5% 人口——永遠不用為錢操心的 5% 富有族群。'
+        ],
+        quote: '「你現在花的每一塊錢，都是在大大縮減你未來的財富。」'
+      },
+      {
+        id: 'ov-jesse',
+        category: 'overview',
+        badge: '第 1–2 章｜故事起點',
+        badgeType: 'default',
+        title: '富爺爺傑西．賈柏斯的澤西海岸壯遊',
+        summary: '1957 年痛失愛妻後開啟研究，1985 年帶三位孫子沿紐澤西十二處海灘講述鄰居故事。',
+        paragraphs: [
+          '69 歲的傑西．賈柏斯（JC Jobs）因 1965 年出版《富習慣》暢銷全球。1985 年七月，他帶著三位孫子——15 歲的布蘭登（擔任書記官記錄總表）、13 歲的克絲汀與 12 歲的凱希——駕駛休旅車展開為期一個月的澤西海岸（The Jersey Shore，從桑狄胡克到五月岬綿延約 210 公里）壯遊。',
+          '傑西分享他為何投入研究：1957 年時他經營小型 CPA 事務所收入不多，妻子罹癌卻得等到報稅季忙完才有錢動手術，最終在愛子僅五歲時病逝。低潮中妻子在夢裡告訴他：「你需要做的事，就是問正確的問題。」於是他改採「富習慣」，每天慢跑 5 到 8 公里、隔日舉重，逐漸累積財富並住進馬納斯寬海灘（Manasquan Beach）。',
+          '1967 年前後，兩戶律師家庭分別搬到傑西左右兩邊：右邊是湯姆．歐尼爾與瑪格麗特，左邊是約翰．維柏林與瓊恩。兩位先生起跑點同樣優異，卻走向截然不同的人生結局。'
+        ],
+        quote: '「造成貧困與富裕的原因，竟然和你的日常生活習慣一樣簡單。」'
+      },
+      {
+        id: 'ov-outcomes',
+        category: 'overview',
+        badge: '第 13–14 章｜人生結局',
+        badgeType: 'cinnabar',
+        title: '起跑點相同，五十五歲前的天壤之別',
+        summary: '湯姆 52 歲以百萬富翁退休並送三子進常春藤盟校；約翰 50 多歲中風失能被迫賣房輟學。',
+        paragraphs: [
+          '歐尼爾夫婦（湯姆與瑪格麗特）皆為大學半工半讀出身，湯姆具 CPA 與律師資格。他們堅持把收入的 40% 自動儲蓄轉投資，在 45 歲左右即成為數百萬美元家產富翁。湯姆轉職普林斯頓大型上市製藥公司後每天早起慢跑 5 公里，後來公司被收購，獲得豐厚退休金與價值 100 萬美元的非限制性股票，52 歲（法則 14 提及 55 歲前）退休，並運用「五二九大學儲蓄計畫」讓三個孩子（麥可、尚恩、馬修）全數就讀達特茅斯學院，名下擁有 6 棟付清貸款的出租房與股票投資組合。',
+          '維柏林夫婦（約翰與瓊恩）雖然約翰後來成為知名律師事務所合夥人、收入可觀，卻花光賺來的每一分錢。約翰長期早出晚歸沒有運動，體重暴漲、高血壓且血糖升高。50 多歲時突然中風導致永久失能，沒有存款也無其他收入來源，豪華住宅反而成為申請經濟援助的絆腳石，被迫讓兒子從聖母大學輟學並賣掉馬納斯寬房子。'
+        ],
+        quote: '「有錢人想的跟你不一樣；微小的財務習慣累積起來，最終形成數十萬美元與選擇自由的巨大鴻溝。」'
+      }
+    ];
+
+    const PATHS_DATA = [
+      {
+        id: 'path-dreamer',
+        category: 'paths',
+        rank: '困難度第一名',
+        name: '夢想家／創業者途徑',
+        netWorth: 740,
+        netWorthLabel: '740 萬美元',
+        durationLabel: '連續工作 12 年（平均週工時 61 小時）',
+        badgeType: 'cinnabar',
+        summary: '平均資產淨額最高，但工時極長、財務壓力巨大且伴隨 27% 的失敗風險。',
+        details: [
+          '研究統計：白手起家型百萬富翁中，夢想家／創業者擁有高達 740 萬美元的平均資產淨額，遠超過其他組別。',
+          '代價一（工時長）：平均一週工作 61 個小時，連續工作 12 年，幾乎沒有週末與休假，伴侶常宛如單親家庭般獨力照顧小孩，朋友也漸行漸遠。',
+          '代價二（財務壓力）：在收支平衡前壓力令人喘不過氣，創業初期難以擁有穩定收入，脆弱婚姻可能瀕臨破裂。',
+          '代價三（高風險）：必須投入房子、退休金、存款甚至舉債或依賴信用卡。研究中有 27% 的人曾至少經歷過一次失敗，失敗可能意味著破產或離婚。'
+        ]
+      },
+      {
+        id: 'path-climber',
+        category: 'paths',
+        rank: '困難度第二名',
+        name: '大公司攀爬者途徑',
+        netWorth: 340,
+        netWorthLabel: '340 萬美元',
+        durationLabel: '花費約 22 年',
+        badgeType: 'default',
+        summary: '在大型企業努力晉升至資深經理人，靠員工配股分紅或合夥人利潤分配累積財富。',
+        details: [
+          '研究統計：攀爬者平均花費約 22 年，累積 340 萬美元的平均資產淨額。',
+          '代價一（工時長）：長時間工作，經常出差（機場、旅館、計程車成日常），週末與假期多需加班。',
+          '代價二（專精辦公室政治）：須應付內部競爭者與挖牆角。',
+          '代價三（有力的人脈）：需花費大量時間、精力與金錢經營公司內部及產業人際關係。',
+          '代價四（風險）：若公司發生財務困難，投入的時間可能無法獲得相對報酬。'
+        ]
+      },
+      {
+        id: 'path-expert',
+        category: 'paths',
+        rank: '困難度第三名',
+        name: '頂尖專家途徑',
+        netWorth: null,
+        netWorthLabel: '高報酬專業收入',
+        durationLabel: '數年研究與數千小時刻意練習',
+        badgeType: 'default',
+        summary: '分為知識型或技術型專家，憑藉稀缺專業比同領域非專家同儕賺取更高報酬。',
+        details: [
+          '類型區分：知識型專家需長期研究與正規高等教育學位（如博士、醫藥、法律學位）；技術型專家需投注多年光陰於「刻意練習」（數千小時琢磨技術）與「分析練習」（付費教練、導師或專家即時反饋）。',
+          '代價一（可觀投資成本）：必須投入大量時間與金錢成本。',
+          '代價二（工時長）：因頂尖專家稀少而供不應求，須花上許多時間維持技術不退步並滿足他人請託。'
+        ]
+      },
+      {
+        id: 'path-saver',
+        category: 'paths',
+        rank: '輕鬆度第一名',
+        name: '儲蓄投資者途徑（本書核心）',
+        netWorth: 330,
+        netWorthLabel: '330 萬美元',
+        durationLabel: '平均維持 32 年以上',
+        badgeType: 'moss',
+        summary: '不需特殊技術或承擔創業高工時風險，是最簡單且保證能累積財富的途徑。',
+        details: [
+          '研究統計：儲蓄投資者平均累積 330 萬美元財富，是歐尼爾夫婦選擇的路徑。',
+          '四大必備前提：1. 中產階級收入（並降低生活開銷）；2. 自律心（將收入 20% 或更多存起來，用剩下的錢過活）；3. 持續性（持續將存款轉投資）；4. 時間（平均維持 32 年以上，一踏入成人社會即啟動）。',
+          '延遲啟動補償法則（每晚一個 10 年，多存 10%）：若 35 歲左右才開始，年度儲蓄額度須為淨收入的 30% 並工作到 65 歲左右；若 40 多歲開始，年度儲蓄比例須達 40% 並工作到 70 多歲才退休。'
+        ]
+      }
+    ];
+
+    const LIFE_STAGES = [
+      {
+        id: 'stage-ch3',
+        chapter: '第 3 章',
+        stop: '桑狄胡克（Sandy Hook）',
+        topic: '訂婚階段的規畫與決定',
+        tomVal: '$1,000',
+        johnVal: '$5,960',
+        diffVal: '+$4,960',
+        summary: '不借貸買昂貴名牌鑽戒，在紐約鑽石區以現金議價，省下本金與三年利息。',
+        tomText: '湯姆拒絕最低要價 $5,000 的蒂芬妮戒指，不想背上債務。他帶著僅有的 $1,000 現金前往紐約鑽石區（第47街）找朋友介紹的珠寶商議價購得戒指。',
+        johnText: '約翰手上同樣只有 $1,000，卻決定借 $4,000 買蒂芬妮 $5,000 戒指。銀行綁定 3 年還款與年利率 8%（每年利息 $320 × 3 年 = $960），總計花費 $5,960。',
+        lesson: '第一筆看似無害的消費性貸款，已為兩人拉開 $4,960 美元差距。'
+      },
+      {
+        id: 'stage-ch4',
+        chapter: '第 4 章',
+        stop: '希布萊特海灘（Sea Bright）',
+        topic: '婚禮階段的規畫與決定',
+        tomVal: '$2,625',
+        johnVal: '$12,000',
+        diffVal: '+$9,375',
+        summary: '訂立預算與親友共識，甚至以會計師專業以物易物；vs 無預算豪華婚宴。',
+        tomText: '兩家父母皆貧困無援。歐尼爾訂定 $2,500 預算，只邀 125 位賓客：利用祖父一戰退伍軍人身分以每人 $10 租用蒙默思軍官俱樂部（$1,250）、酒吧限 2 小時（$750）、鄰居樂團 $100、湯姆用一年免費 CPA 服務換取花藝布置、禮車 $200、現成婚紗 $150、二手修改無尾禮服 $75。總計 $2,625（禮金收 $3,625，結餘 $1,000 中 $500 蜜月、$500 存銀行）。',
+        johnText: '維柏林未設預算，賓客從 306 人縮減至 200 人。每人 $40 場地餐費（$8,000）、訂製婚紗 $300、每人 $15 高級免費酒吧（$3,000），總花費高達 $12,000（僅存 $6,000，靠 $8,000 禮金補齊餘額後剩 $2,000 度蜜月）。',
+        lesson: '傑西以 1949 年 $25 腳踏車到了 1985 年漲至 $60 說明通貨膨脹（每年存 $25 共 36 年計 $900，以 3% 通膨換算 1985 年值 $1,326）：「你現在花的每一塊錢，都是在大大縮減你未來的財富。」'
+      },
+      {
+        id: 'stage-ch5',
+        chapter: '第 5 章',
+        stop: '朗布蘭奇海灘（Long Branch）',
+        topic: '蜜月旅行的規畫與決定',
+        tomVal: '$500',
+        johnVal: '$4,000',
+        diffVal: '+$3,500',
+        summary: '伴侶擁有相同的節儉價值觀，選擇車程 90 分鐘的在地旅宿，拒絕昂貴遠行借貸。',
+        tomText: '湯姆與瑪格麗特一致婉拒同事建議的夏威夷，開車 90 分鐘到紐澤西歐遜格洛福入住曼徹斯特旅館一週（$400 含早晚餐）＋外食酒水 $100，總計 $500。',
+        johnText: '約翰答應異國蜜月，飛往澳洲布里斯本黃金海岸（單程飛行 26 小時）。旅費 $3,600 加上旅行社對無法預付全額者收取 10% 延遲付款手續費 $400，合計 $4,000。',
+        lesson: '「簡樸的生活其實就是一種習慣。我們所選擇作為人生伴侶的對象，對於我們的金錢生活有著巨大影響。」'
+      },
+      {
+        id: 'stage-ch6',
+        chapter: '第 6 章',
+        stop: '亞斯伯利帕克（Asbury Park）',
+        topic: '新家庭的第一間公寓（1949–1955）',
+        tomVal: '$12,240',
+        johnVal: '$21,600',
+        diffVal: '+$9,360',
+        summary: '願意多花一點通勤時間住在紐澤西霍勃肯，六年租金開銷比住曼哈頓省下近半。',
+        tomText: '在霍勃肯（Hoboken）租公寓月租 $150，經荷蘭隧道通勤紐約交通費每月 $20，合計每月 $170，住滿六年（72 個月）共花費 $12,240。',
+        johnText: '想走路去上班而選擇曼哈頓中城狹窄小套房，月租 $300，六年（72 個月）共花費 $21,600。',
+        lesson: '居住地點的選擇直接決定固定生活成本，六年累積租金差額達 $9,360。'
+      },
+      {
+        id: 'stage-ch7',
+        chapter: '第 7 章',
+        stop: '歐遜格洛福（Ocean Grove）',
+        topic: '存錢與儲蓄的規畫（1949–1955）',
+        tomVal: '存 $21,600',
+        johnVal: '存 $5,000',
+        diffVal: '少存 $16,600',
+        summary: '建立薪資入帳即先儲蓄的系統，並與節儉的朋友聚會；習慣會像病毒般傳染。',
+        tomText: '湯姆領薪後交給瑪格麗特存入，結清後提領 $200，將 $150 存入共同儲蓄帳戶、僅留 $50 作生活費（每月兩次共存 $300），帶午餐、找折扣店、剪優惠券，週五六與節儉好友聚會。六年間存下 $21,600（相當於 1985 年的 $72,000）。',
+        johnText: '在紐約租公寓期間不大會存錢，六年僅存下約 $5,000。',
+        lesson: '「習慣是有傳染力的。如果你想開始培養一個好習慣，就跟同樣擁有那個好習慣的人相處。」'
+      },
+      {
+        id: 'stage-ch8',
+        chapter: '第 8 章',
+        stop: '第一棟房產出售（住了 5 年）',
+        topic: '買下第一棟房子與房屋淨值',
+        tomVal: '淨值 $45,000',
+        johnVal: '淨值 $7,500',
+        diffVal: '少獲 $37,500',
+        summary: '高頭期款、15 年期低利貸款、每月多還 $200 本金與自行登報賣房創造高額淨值。',
+        tomText: '用存款 $10,000 當頭期款買 $30,000 聯排別墅，向銀行借 $20,000（年利 3%、15 年期），每月額外多償還 $200。五年後瑪格麗特自行登報售出 $50,000（省下 5% 房仲費 $2,500），扣剩餘貸款 $4,000 與其他成交費 $1,000，實拿房屋淨值 $45,000。',
+        johnText: '存款僅 $5,000，拿 $3,000 當頭期款買 $25,000 單層公寓（$2,000 買家具），借 $22,000（年利 5%、30 年期）。因頭期款低於房價 20%，每月須多付 $50 私人貸款保險費（PMI）。五年後透過房仲以 $30,000 售出，扣剩餘貸款 $20,000、房仲費 $1,500 與其他成交費 $1,000，僅剩淨值 $7,500。',
+        lesson: '過低的頭期款引發高利率、長還款期、PMI 保險費與微薄房屋淨值的連鎖負面效應。'
+      },
+      {
+        id: 'stage-ch9',
+        chapter: '第 9 章',
+        stop: '馬納斯寬獨棟宅（Manasquan）',
+        topic: '新添家庭成員階段：房貸與總利息',
+        tomVal: '貸 $40,000 / 息 $8,000',
+        johnVal: '貸 $99,000 / 息 $103,000',
+        diffVal: '+$59,000 / +$95,000',
+        summary: '同一建商 $100,000 新房，克制升級衝動與高頭期款，讓總利息差距高達 $95,000。',
+        tomText: '買 $100,000 房子時直接投入 $60,000 頭期款，僅貸款 $40,000（利率 2.5%、15 年期），每月再多還 $300 本金並另存 $300。總利息僅約 $8,000。',
+        johnText: '被建商說服加購 $10,000 升級方案（總價 $110,000），只付 10% 頭期款向銀行借款 $99,000（利率 5.5%、30 年期），三十年共須支付 $103,000 利息。',
+        lesson: '早年不良用錢習慣產生骨牌效應，在重大購屋決策中被放大並鎖死未來三十年現金流。'
+      },
+      {
+        id: 'stage-ch10',
+        chapter: '第 10 章',
+        stop: '史普林雷克（Spring Lake）',
+        topic: '房屋裝修階段與生活方式升級心理',
+        tomVal: '$6,500',
+        johnVal: '$53,500',
+        diffVal: '+$47,000',
+        summary: '維持 87 坪簡樸原貌；vs 擴建至 183 坪豪宅並加蓋泳池，重新背負 30 年房貸。',
+        tomText: '複製傑西的藍圖，只花 $4,000 擴增前廊陽台與 $2,500 整理地下室（兩臥一衛），維持約 87 坪住宅原貌。',
+        johnText: '不聽傑西勸告，陷入「生活方式升級心理（lifestyle creep）」：原地下室 $6,000（擴建時拆掉浪費）、擴建房子至近 183 坪與 10 間臥室（$30,000）、家具 $4,000、游泳池 $6,500、泳池戶外家具 $2,500、石作泳畔平台 $4,500，總計 $53,500，並拿房子重新貸款增加 $30,000 債務且重新起算 30 年還款期。',
+        lesson: '房子愈大，地價稅、維修費、瓦斯與電費愈高，會永久拉高每月必須維持的生活水準成本。'
+      },
+      {
+        id: 'stage-ch11',
+        chapter: '第 11 章',
+        stop: '波因特普萊森（Point Pleasant）',
+        topic: '儲蓄與投資的思維（40% 自動化）',
+        tomVal: '45 歲成百萬富翁',
+        johnVal: '三只勞力士與買船開銷',
+        diffVal: '資產與負債分化',
+        summary: '40% 收入自動儲蓄、股利再投資與 6 棟出租屋；vs 伴隨加薪不斷揮霍。',
+        tomText: '執行「收入 40% 儲蓄自動化，用 60% 過活」。仔細研究數月後買進股票與共同基金並執行「股利投資」。1970 年代末至 1980 年代初以 25% 頭期款、15 年期貸款買下 6 棟馬納斯寬夏季出租房，目標 10 年內超額還清並真的做到。開十年以上舊車、自己割草、穿修改的高品質二手衣，淡季住自家出租屋度假。',
+        johnText: '成為事務所合夥人後花光每一分錢：小孩多次去迪士尼、全家搭遊輪、瓊恩買高級珠寶、約翰有 3 只勞力士錶、每 3 年換新車、豪宅派對、每週多次上餐廳，1970 年代末迷上買船（碼頭停靠費與維修費）。',
+        lesson: '遵守儲蓄投資途徑兩條規則：1. 先存 20% 以上；2. 持續謹慎將儲蓄轉為生產力投資。'
+      },
+      {
+        id: 'stage-ch12',
+        chapter: '第 12 章',
+        stop: '希賽德（Seaside）',
+        topic: '孩子的教育計畫',
+        tomVal: '公立學校＋529計畫',
+        johnVal: '私校 $30,000（相當1985年 $80,000）',
+        diffVal: '+$30,000',
+        summary: '善用馬納斯寬優質公立學校省下高額學費投入投資；vs 偏見導致的高額私校開銷。',
+        tomText: '看好馬納斯寬公立學校品質（紐澤西透過較高不動產稅支撐優質地方公立學校），將省下的私校費拿去投資，並利用「五二九大學儲蓄計畫（529 College Savings Plans）」讓三個孩子日後全部進入達特茅斯學院。',
+        johnText: '瓊恩因自身在布朗克斯的經歷對公立學校抱持偏見，堅持送三個孩子讀私立學校，每人每年 $1,000，累積花費約 $30,000（相當於當時 1985 年的 $80,000）。',
+        lesson: '此時總表差額由 $282,295 正式擴大至 $312,295 美元。'
+      },
+      {
+        id: 'stage-ch13-14',
+        chapter: '第 13–14 章',
+        stop: '長灘島畢曲哈芬（LBI）',
+        topic: '職涯發展與生命無法預期的狀況題',
+        tomVal: '52 歲自由退休',
+        johnVal: '50 多歲中風永久失能',
+        diffVal: '自由 vs 財務危機',
+        summary: '存款換取選擇自由與健康；單一收入依賴者在突發失能時毫無防禦力。',
+        tomText: '憑藉儲蓄投資基礎，湯姆辭去高壓事務所，轉任普林斯頓大型上市製藥公司專利律師（含股票配股與選擇權）。每日通勤從 4 小時減為 90 分鐘、週工時從 50 小時降至 40 小時。天天早起慢跑 5 公里、200 下伏地挺身與仰臥起坐，減重十多公斤。後來公司被收購獲豐厚退休金與 $100 萬非限制性股票，52 歲退休。',
+        johnText: '因無存款且仰賴單一薪資，約翰每天早 6 點出門、晚 9 點回家，沒有時間運動，體重暴漲並需每日服藥控制高血壓與血糖。50 多歲中風永久失能後無法工作，昂貴豪宅反而阻礙申請經濟援助，兒子被迫從聖母大學輟學並賣掉房子。',
+        lesson: '儲蓄與投資不是為了數字本身，而是為了在工作、健康與突發風險面前擁有選擇的自由。'
+      }
+    ];
+
+    const BUDGET_RATIOS = [
+      { id: 'b-housing', label: '住屋花費上限', maxPct: 25, desc: '房貸利息、房租、房屋稅、修繕費、水電雜支與保險費總和，努力控制在淨收入 25% 以下。', type: 'expense' },
+      { id: 'b-food', label: '食物預算上限', maxPct: 15, desc: '日常採買食材與食物支出，不超過淨收入 15%（30% 的研究富人會使用折價券買食物）。', type: 'expense' },
+      { id: 'b-ent', label: '娛樂預算上限', maxPct: 10, desc: '包含酒吧、餐廳外食、購買現成食物、電影、音樂、書籍與禮物，低於淨收入 10%。', type: 'expense' },
+      { id: 'b-vac', label: '度假費用上限', maxPct: 5, desc: '花在度假的費用不超過淨收入 5%；白手起家富翁傾向樸實平價的國內全家旅行。', type: 'expense' },
+      { id: 'b-car', label: '車子相關費用上限', maxPct: 5, desc: '含每月車貸、車險、加油費、停車費、牌照稅與維修費，控制在淨收入 5% 之內。', type: 'expense' },
+      { id: 'b-clothes', label: '治裝費上限', maxPct: 5, desc: '僅用低於淨收入 5% 的金額購衣，可善用高品質二手商店再修改合身。', type: 'expense' }
+    ];
+
+    const BUDGET_CARDS = [
+      {
+        id: 'bg-elements',
+        category: 'budget',
+        badge: '節儉三要素',
+        badgeType: 'moss',
+        title: '節儉的本質：覺知、品質、購物精打細算',
+        summary: '節儉不等於買廉價品，而是有意識地掌控金錢並把存款轉為投資機會。',
+        paragraphs: [
+          '書中指出要做到節儉有三個要素：一、覺知（意識到自己的花錢方式）；二、品質（把錢花在品質好的產品或服務上，因為「廉價型消費成本是非富人付的一種稅金」）；三、購物精打細算（尋找最低價商品、使用折價券、只在折扣商店購買特價品）。',
+          '作者研究的有錢人當中，有 30% 會使用折價券買食物。同時提醒讀者：單靠節儉生活不會富有，節儉只是為了增加儲蓄資金，有存款才能隨時抓住投資機會。',
+          '行動方法：針對各類消費維持預算計畫，並「連續三十天記下每一筆花費」，實際數字往往與想像差距極大，一旦養成習慣便能遠離貧窮。'
+        ],
+        quote: '「如果你花的比賺的多，你永遠都無法擁有富裕人生。」'
+      },
+      {
+        id: 'bg-extra',
+        category: 'budget',
+        badge: '其他生活原則',
+        badgeType: 'default',
+        title: '住小一點、自帶酒水與永遠不賭博',
+        summary: '降低固定居住成本與餐廳酒水加價，並徹底杜絕「窮人稅」賭博行為。',
+        paragraphs: [
+          '住比較小的房子或公寓：居住通常是支出預算最高項目，住小一點能同步減少房貸利息、房租、房屋稅、修繕費、水電雜支與保險費。',
+          '去能自己帶酒的餐廳：許多餐廳酒類加價幅度可高達一倍，自行帶酒（BYOB）可省下一筆可觀開銷。',
+          '永遠不賭博：賭博是高風險的投機行為，書中明確稱之為「窮人稅」。'
+        ],
+        quote: '「廉價型消費成本是非富人付的一種稅金，而富人則沒有這樣的支出。」'
+      },
+      {
+        id: 'bg-inflation',
+        category: 'budget',
+        badge: '第 4 章通膨計算',
+        badgeType: 'cinnabar',
+        title: '通貨膨脹與現在每一塊錢的未來機會成本',
+        summary: '1949 年 $25 的腳踏車到 1985 年需 $60；36 年複利與通膨會放大今天的花費代價。',
+        paragraphs: [
+          '傑西在希布萊特海灘向孫子示範通貨膨脹：一輛腳踏車在 1949 年賣 $25，在 1985 年賣 $60；若 1985 年通膨為 3%，1986 年就會漲到約 $62、1987 年 $64、1988 年 $66。因此 1949 年維柏林為每位賓客花的 $40，相當於 1985 年的 $100。',
+          '反之，如果每年存下 $25 連續存 36 年（本金 $900），假設每年 3% 幅度累積至 1985 年，相當於 $1,326 美元的價值。花掉當下的一塊錢，實際上是在縮減未來的複利財富。'
+        ],
+        quote: '「重點是，你現在花的每一塊錢，都是在大大縮減你未來的財富。」'
+      }
+    ];
+
+    const RULES_DATA = [
+      {
+        id: 'rule-01',
+        num: '法則 01',
+        group: 'habit',
+        groupLabel: '習慣與消費控制',
+        title: '擁有好習慣，人生是彩色的；擁有壞習慣，人生是黑白的',
+        summary: '習慣結合例行行為、思考、情感與決定；善用「拱頂石習慣」引發連鎖正向改變。',
+        paragraphs: [
+          '習慣能減少大腦運作並節省能量，分為「普通習慣」（如每天沐浴、上班路線）與「拱頂石習慣（Keystone Habit）」。拱頂石習慣能催生附加好習慣並消弭壞習慣。',
+          '凱莉的案例：體重逾 90 公斤且抽菸的她，從每天走路 1.6 公里連續 7 天開始，每週遞增至慢跑、10 公里馬拉松到半程馬拉松，一年內減重逾 30 公斤並完全戒菸——有氧運動正是帶動健康飲食與戒菸的拱頂石習慣。',
+          '書中同步列舉三大日常核心習慣群：1. 快樂習慣（每天運動、每天閱讀學習觸發 BDNF 神經生長因子與多巴胺／血清素、強化具建設性人際關係提升催產素、練習靜坐／肯定句／感恩的正向思考）；2. 儲蓄習慣（愈早培養愈好、設定買房／教育／退休目標、儲蓄自動化）；3. 健康習慣（每日運動與攝取魚類／蔬菜／健康肉類、少吃加工紅肉與垃圾食物、每日熱量低於 2,000 大卡）；4. 增長智識習慣（利用大腦「神經可塑性」與海馬迴「神經新生」終生學習，啟動好基因、關上壞基因）。'
+        ],
+        quote: '「你每天的習慣，看起來儘管很無聊，卻是導致你成功、失敗或表現中庸的祕密武器。」'
+      },
+      {
+        id: 'rule-02-04',
+        num: '法則 02–04 摘錄',
+        group: 'habit',
+        groupLabel: '習慣與消費控制',
+        title: '節儉三要素與節儉的聰明理財習慣（原書摘錄內容）',
+        summary: '覺知、品質與精打細算；控制住屋 ≤25%、食物 ≤15%、娛樂 ≤10%、度假／車子／治裝各 ≤5%。',
+        paragraphs: [
+          '註：來源摘錄中法則 02 至 04 之原標題未完整收錄，僅保留其節儉原則正文。',
+          '要做到節儉有三個要素：覺知（意識到自己的花錢方式）、品質（把錢花在品質好的產品或服務上）、購物精打細算（尋找最低價商品）。',
+          '核心預算規範：住屋花費 ≤ 淨收入 25%、食物 ≤ 15%、娛樂 ≤ 10%、度假 ≤ 5%、車子相關費用 ≤ 5%、治裝費 ≤ 5%、使用折價券、在折扣商店消費、去能自己帶酒的餐廳、永遠不賭博，並連續 30 天記下每一筆花費。'
+        ],
+        quote: '「節儉型消費讓你增加能夠存下來的錢。你存的愈多，你就有愈多資金可以投資。」'
+      },
+      {
+        id: 'rule-05',
+        num: '法則 05',
+        group: 'habit',
+        groupLabel: '習慣與消費控制',
+        title: '避免隨意購物',
+        summary: '辨識情緒波動、決策疲乏（意志力約 3 小時）、親友圈與身體狀態四大衝動消費陷阱。',
+        paragraphs: [
+          '隨意購物的四個原因與對策：',
+          '一、情緒：過度樂觀（誤以為未來收入只會增加）或傷心憂鬱尋求安慰。對策是向《星艦迷航記》的史波克學習控制情緒，讓前額葉皮質主導大腦。',
+          '二、決策疲乏：每個人一天約只有 3 小時維持高意志力（睡飽後最強），耗盡後容易受結帳區商品誘惑。對策是選在睡飽早上、小睡後或吃完輕食後購物。',
+          '三、摯交親友圈：若身邊都是愛花錢的人，會不自覺仿效。對策是加入有儲蓄習慣的圈子。',
+          '四、身體狀況不佳：毒品與酒精會損傷判斷力，避免在狀態不佳時消費。'
+        ],
+        quote: '「對你的情緒起伏時常保持警戒……讓你的前額葉皮質能夠持續控制你的大腦。」'
+      },
+      {
+        id: 'rule-06',
+        num: '法則 06',
+        group: 'saving',
+        groupLabel: '儲蓄與多重收入',
+        title: '成為自己的人生設計師——建構藍圖或計畫',
+        summary: '透過「夢想設定」四步驟將 5 到 20 年後的理想生活轉化為每日目標習慣。',
+        paragraphs: [
+          '歐尼爾夫婦對一切皆有藍圖計畫，維柏林夫婦則毫無計畫。「夢想設定」共有四個步驟：',
+          '一、寫給未來的信：想像 5 年、10 年甚至 20 年後的理想生活，精準寫下收入、工作、房子、車子、朋友、財富與旅行細節。',
+          '二、詳列每個夢想：從信中萃取出重點清單（如「我的收入」、「我住的房子」）。',
+          '三、為每個夢想制定目標：拆解實現每個夢想所需完成的具體目標。',
+          '四、建立目標習慣：執行並完成每日習慣，讓自己一天天靠近目標。歐尼爾夫婦正是靠此藍圖在 50 出頭歲攻頂。'
+        ],
+        quote: '「每一個夢想的實現，就像朝你的未來人生往上爬了一階階梯。」'
+      },
+      {
+        id: 'rule-07',
+        num: '法則 07',
+        group: 'saving',
+        groupLabel: '儲蓄與多重收入',
+        title: '持續投資你的儲蓄存款',
+        summary: '先存下淨收入 20% 以上，再轉投資 8 類能產生額外現金流的生產力資產。',
+        paragraphs: [
+          '僅靠單一工作收入往往卡在中產階級或貧困。富習慣研究中的白手起家百萬富翁都從單一收入起步，再逐步建立第二、第三個收入來源，以應對經濟低潮或失能風險。',
+          '創造多重收入的兩步驟：1. 每年存下淨收入 20% 或更多，量入為出；2. 謹慎轉投資以下生產力資產：出租一般或商業房產（租金）、季節性出租房產如海灘／滑雪／湖畔小屋、股票（股利與資本利得）、債券（利息）、共同基金、年金（未來退休收入）、終身壽險（退保解約金或生前給付）、木材／原油與天然氣（權利金）。'
+        ],
+        quote: '「先存錢會逼著你降低生活標準，用剩餘的部分養活自己。」'
+      },
+      {
+        id: 'rule-08',
+        num: '法則 08',
+        group: 'saving',
+        groupLabel: '儲蓄與多重收入',
+        title: '謹慎投資',
+        summary: '勤於做數個月的功課進行風險管理，遠離快速致富的投機心態。',
+        paragraphs: [
+          '湯姆與瑪格麗特會請財務顧問寄送特定公司或共同基金的詳細財務資料，花好幾個月自行研讀後才下單，房地產也只買自己最熟悉的馬納斯寬社區。',
+          '有錢人透過做功課降低風險，避開投機或狂熱型投資；非富者則抱持不勞而獲的快速致富想法，不做功課、不設目標也不願每天自我磨練。'
+        ],
+        quote: '「他們只投資在他們熟悉的事物上。在做下任何投資決定前，他們一定會做功課。」'
+      },
+      {
+        id: 'rule-09',
+        num: '法則 09',
+        group: 'saving',
+        groupLabel: '儲蓄與多重收入',
+        title: '讓你的錢各自歸位',
+        summary: '每次薪水入帳立即自動轉入儲蓄帳戶，強迫自己僅用支票帳戶餘額支付生活費。',
+        paragraphs: [
+          '瑪格麗特在每次湯姆領薪時，就先把固定比例轉入儲蓄帳戶，再把存款投入股票與出租小屋。',
+          '現今透過網路銀行設定自動扣款，每筆收入都能在入帳瞬間自動歸位至儲蓄與投資帳戶，徹底克服人性惰性。'
+        ],
+        quote: '「當你的儲蓄可以自動化進行，你就等於往財富累積的方向自動導航。」'
+      },
+      {
+        id: 'rule-10',
+        num: '法則 10',
+        group: 'habit',
+        groupLabel: '習慣與消費控制',
+        title: '避免陷入「生活方式升級心理」，勿將你的生活加大升級',
+        summary: '抗拒加薪後就換大房、換豪車的衝動；謹記「不換房、不換老婆、不換車」。',
+        paragraphs: [
+          '「生活方式升級心理（lifestyle creep）」指提高生活水準來符合增加的收入，源於遠古人類食物充沛時立即飽餐的生理本能。',
+          '富習慣是主動延後滿足感，當獲得加薪、紅利或升職時，仍依比例把錢存起來並投資，不購買不需要的東西。一旦失業或失能，變賣折舊物品往往只能拿回極少現金。',
+          '書中一位白手起家富翁分享的簡單原則：「不換房、不換老婆、不換車」——無論發財多少次，都不隨意擴張生活規模。'
+        ],
+        quote: '「一旦你花錢，錢就是沒了……為了將來，你要好好過著節約生活、存錢，以及投資。」'
+      },
+      {
+        id: 'rule-11',
+        num: '法則 11',
+        group: 'values',
+        groupLabel: '價值觀、健康與人際',
+        title: '保持心胸開放，別讓偏見影響你的財務決定',
+        summary: '破除意識型態、無知愚昧、自大、低自尊與憤怒憎恨五道心智高牆。',
+        paragraphs: [
+          '瓊恩對公立學校抱持成見，未深入了解馬納斯寬學區就堅持送孩子讀私校，造成 $30,000 額外支出。',
+          '偏狹想法的五個來源：意識型態（不受質疑的既有信念）、無知愚昧（看不見機會）、自大（認為自己總是對的）、低自尊（自我設限剎車）、憤怒或憎恨（關閉大腦拒聽他人建議）。保持開放心胸並非天生，而是需要刻意鍛鍊的富習慣。'
+        ],
+        quote: '「開明的人才會成長，心胸狹窄的人不但沒有長進，還會卡在人生裡走不出來。」'
+      },
+      {
+        id: 'rule-12',
+        num: '法則 12',
+        group: 'values',
+        groupLabel: '價值觀、健康與人際',
+        title: '結交有儲蓄習慣的朋友',
+        summary: '建立「富裕人際網絡」，遠離把困難怪罪外界的「有毒社交性格」。',
+        paragraphs: [
+          '前耶魯大學研究員尼古拉斯．克里斯塔基斯指出，習慣會像病毒一樣在社交圈蔓延。',
+          '富裕社交型十大特質：天下無難事的態度、快樂（看重好的一面）、感恩之心、禮讓之心（先為別人雪中送炭）、耐心、努力不懈的堅持、著眼於未來、尋求他人的反饋、真實做自己、放眼未來（投資自己）。',
+          '有毒社交性格特徵：受害者心態（怪罪父母、華爾街、銀行、政府或社會，很少責怪自己）、生活充滿戲劇性衝突、偽裝自己、短暫注意力（只求立即滿足）。'
+        ],
+        quote: '「富裕社交型的人會助你一臂之力……他們將是你最大的資產。」'
+      },
+      {
+        id: 'rule-13',
+        num: '法則 13',
+        group: 'values',
+        groupLabel: '價值觀、健康與人際',
+        title: '為你心中最重要的東西儲蓄',
+        summary: '價值觀是生命地基的柱群，將價值觀化為每日重複行動即成為習慣。',
+        paragraphs: [
+          '歐尼爾夫婦將買房清償貸款、投資多重收入與子女大學基金視為最高價值；維柏林夫婦則重視奢華排場與立即滿足。',
+          '作者自身價值觀排序：直系親屬家人、健康的身體、友誼、富裕社交型人際關係、學習、財富自由、啟發他人、家族。因此他養成常打電話關心親友、每日運動吃大量蔬菜、每日閱讀與寫書的習慣。'
+        ],
+        quote: '「擁有什麼不會讓你快樂，只有財富自由才會讓你快樂。」'
+      },
+      {
+        id: 'rule-14',
+        num: '法則 14',
+        group: 'values',
+        groupLabel: '價值觀、健康與人際',
+        title: '金錢等於自由',
+        summary: '儲蓄與投資換得職涯選擇權與提早退休；窮習慣的代價就是失去人生主導權。',
+        paragraphs: [
+          '正是因為持續儲蓄與投資，湯姆才有底氣辭去高壓律師事務所工作陪伴家人，並在 55 歲之前退休。',
+          '當約翰失能時，維柏林一家被迫賣房搬家並仰賴他人接濟，徹底喪失為自己生活做打算的能力。'
+        ],
+        quote: '「事實上，他們的窮習慣，代價就是失去自由。」'
+      },
+      {
+        id: 'rule-15',
+        num: '法則 15',
+        group: 'values',
+        groupLabel: '價值觀、健康與人際',
+        title: '財富自由的首要條件是身體健康',
+        summary: '人無法在病床上賺錢；有氧運動具備 9 項核心生理益處並延長高生產力壽命。',
+        paragraphs: [
+          '有氧運動的九大好處：1. 增加大腦含氧血流量；2. 強化心臟；3. 擴張毛細血管送氧並帶走自由基與乳酸；4. 分泌天然止痛劑腦內啡；5. 降低過重、心臟病、高血壓、第二型糖尿病、中風與部分癌症風險；6. 走路慢跑等負重有氧降低骨質疏鬆風險；7. 降低血糖；8. 提升好的膽固醇（HDL）並降低壞的膽固醇（LDL）；9. 延長壽命並放大一生總生產力與收入總額。'
+        ],
+        quote: '「你沒辦法在醫院病床上賺錢，建立財富的前提是維持健康的體魄。」'
+      },
+      {
+        id: 'rule-16',
+        num: '法則 16',
+        group: 'saving',
+        groupLabel: '儲蓄與多重收入',
+        title: '創造多種收入來源',
+        summary: '擺脫「一個釣魚洞、一根釣竿」的單一薪資脆弱性，打造富人的十種收入金流。',
+        paragraphs: [
+          '單一收入來源在經濟衰退或失能時毫無防禦力；富人擁有「很多釣魚洞、很多釣竿」。',
+          '富習慣研究中常見的多元收入來源：房地產租金、不動產投資信託基金（REITs）、分權共用（tenants-in-common）不動產投資、純粹淨利租賃（triple net leases，承租客負擔稅保與保養，出租方收純淨利）、股票與共同基金、年金、季節性不動產租賃、私募股權基金、副業合夥股東、權利金（專利、書、原油、木材）。'
+        ],
+        quote: '「富人則是有『很多釣魚洞、很多釣竿』，如果其中一個來源暫時出狀況，他們就能從其他地方獲得收入。」'
+      },
+      {
+        id: 'rule-17',
+        num: '法則 17',
+        group: 'values',
+        groupLabel: '價值觀、健康與人際',
+        title: '富裕不只在金錢——七種富裕類型',
+        summary: '真正富足涵蓋經濟、健康、人際、時間、智識、天賦與平靜心靈七個維度。',
+        paragraphs: [
+          '七種富裕類型：一、經濟富裕（財富多於理想生活所需）；二、健康富裕（精實勻稱、無慢性病）；三、人際關係富裕（被積極樂觀且關愛支持你的人圍繞）；四、時間富裕（擁有足夠自由與親友相處）；五、智識富裕（擁有專業知識能助人與換取收入）；六、天賦富裕（擁有特殊才能）；七、平靜心靈的富裕（很少或無壓力，平靜放鬆）。'
+        ],
+        quote: '「富裕不總是與金錢畫上等號，你可以讓自己在很多層面都感到富足。」'
+      },
+      {
+        id: 'rule-18',
+        num: '法則 18',
+        group: 'saving',
+        groupLabel: '儲蓄與多重收入',
+        title: '變有錢並非單一事件',
+        summary: '致富是一連串長期累積與資產多元化的過程，絕非把所有蛋放在同一個退休金籃子裡。',
+        paragraphs: [
+          '儲蓄投資型路徑需要時間醞釀。歐尼爾夫婦先存薪資、做出生活犧牲，再逐步將財富分散到股票、共同基金、自住宅淨值與馬納斯寬出租不動產。',
+          '維柏林夫婦沒有步驟計畫，只把希望全部押注在約翰工作到退休領取公司退休金這單一籃子裡。'
+        ],
+        quote: '「成為有錢人並非一次性的事，而是一連串的過程步驟。」'
+      },
+      {
+        id: 'rule-19',
+        num: '法則 19',
+        group: 'values',
+        groupLabel: '價值觀、健康與人際',
+        title: '好目標 vs. 壞目標',
+        summary: '好目標延遲立即滿足、滋養未來成長；壞目標只聚焦物質佔有與感官即時滿足。',
+        paragraphs: [
+          '好目標需要長時間耕耘，追求財富自由、健康、優質人際關係、更多陪伴家人時間與個人成長；就連「賺更多錢」，若目標是聰明投資於副業、股票或房地產，也能轉化為好目標。',
+          '壞目標（如昂貴婚戒、豪宅、闊綽度假、買船）建立在物質炫耀與即時滿足感上，是一種浪費的投資。'
+        ],
+        quote: '「好的目標會滋養未來的你，敦促你成長、變得更好。」'
+      },
+      {
+        id: 'rule-20',
+        num: '法則 20',
+        group: 'values',
+        groupLabel: '價值觀、健康與人際',
+        title: '好習慣帶來好運，壞習慣帶來厄運',
+        summary: '「機遇運氣」垂青有準備的選擇自由者；「有害運氣」則是壞習慣累積的反噬。',
+        paragraphs: [
+          '機遇運氣（Opportunity Luck）：因為有儲蓄好習慣，湯姆才能轉職薪水較低但含配股的製藥公司，進而在公司被收購時收穫 100 萬美元非限制性股票與提前退休方案。',
+          '有害運氣（Detrimental Luck）：因為毫無存款與健康習慣，約翰必須長期超時工作承受高壓，最終中風倒下並連累全家財務崩潰。'
+        ],
+        quote: '「歐尼爾夫妻因為擁有好習慣，得以讓他們擁有選擇的自由，使自己在好運來臨時穩穩地接收。」'
+      },
+      {
+        id: 'rule-21',
+        num: '法則 21',
+        group: 'values',
+        groupLabel: '價值觀、健康與人際',
+        title: '財富消除 58% 的人生問題（與壓力）',
+        summary: '財富能免除多數日常財務煩惱；僅死亡失能、時間管理與天氣三類問題無法用錢消除。',
+        paragraphs: [
+          '當你成為富人，便能消除一般日常財務問題及其帶來的長期不快，因此無須盲信「金錢不能購買快樂」或將追求財富視為邪惡。',
+          '財富無法消除的問題包括（第 10–12 項）：十、死亡或失能問題（任何人都可能遇到）；十一、時間管理問題（研究中 65% 富人擁有至少三種以上收入來源、91% 富人在工作上握有決定權，度假時仍伴隨責任）；十二、天氣問題。'
+        ],
+        quote: '「財富是好的，因為它能減少人生的日常問題。」'
+      },
+      {
+        id: 'rule-22',
+        num: '法則 22',
+        group: 'gameplan',
+        groupLabel: '財富 vs 貧窮遊戲計畫',
+        title: '財富遊戲計畫 vs. 貧窮遊戲計畫（完整對照清單）',
+        summary: '財富與貧困是兩套截然不同的日常系統，遵守哪一套計畫便決定人生終點。',
+        isGamePlan: true,
+        wealthPlan: [
+          '為你的經濟狀況負起責任。',
+          '每天都變得更好——致力於長期每日自我鍛鍊；閱讀是為了學習，不是為了娛樂。',
+          '追求自己的夢想與目標——別把梯子搭建在別人的夢想之牆上。',
+          '制定好目標，遠離壞目標；永遠不要背棄夢想與目標。',
+          '鍛鍊好習慣，避免壞習慣；與同樣擁有聰明理財習慣的人往來。',
+          '永遠不要賭博。',
+          '先儲蓄收入的 20% 或更多，然後才開始花錢。',
+          '控制思緒與情緒；不想到什麼說什麼；不談論是非八卦；不批評、譴責或抱怨。',
+          '積極尋求比你先達成目標的人生導師；尋求他人的反饋。',
+          '每天進行有氧或無氧運動、每天健康飲食、節制壞習慣（垃圾食物、看電視、上網、喝酒等）、每日睡眠至少 7 小時以上。',
+          '為明天而活——延遲獎勵；為理想未來創造清晰願景。',
+          '永遠不說謊、詐騙或偷竊；誠實對待伴侶、朋友、同事、客戶與導師；善待遇見的每個人。',
+          '達成或超過別人對你的期待；做到風險控管；盡可能嘗試找到天賦並致力練習。',
+          '喜歡或愛上賴以為生的工作；提供頂級加值服務；成為給別人鼓勵的人；成為工作領域專家。',
+          '創造多元收入來源，永遠不要單靠唯一收入。',
+          '擁有正面、樂觀、必會成功的人生觀；欣然接受錯誤或失敗作為老師。',
+          '節儉用錢；避免隨意購物、情緒性購物與欲望型購物；絕不將生活規模「加大升級」。',
+          '在事情中獲得快樂，而非在物質生活中追求快樂。',
+          '一次專注做一件事，別讓同時多工成為習慣。',
+          '將財富視為好事，貧困視為壞事；探求想要的人事物；不因恐懼做決定。',
+          '服從法律、遵守規則——成功沒有捷徑；減少或避免「懶惰」習慣；耐心醞釀夢想與目標。'
+        ],
+        poorPlan: [
+          '不為自己的生活狀況負起責任，怪東怪西就是不怪自己。',
+          '不是為了學習或自我修練而閱讀，只為了娛樂而閱讀。',
+          '追求立即滿足感；賭博；擁有壞習慣與「懶惰」習慣。',
+          '把收入花光或透支；打腫臉充胖子式的生活（買或租無法負擔的房車）。',
+          '批評、譴責及抱怨；因為恐懼而做出決定。',
+          '不向別人請教；不敢要求想要的人事物；避免或忽視別人的反饋。',
+          '不敢挑戰自己，一直待在舒適圈。',
+          '無法控制思考與情緒；說話不經大腦。',
+          '往來對象同樣抱持貧窮金錢習慣；愛講八卦；不相信任何人。',
+          '對未來缺乏具體想法；不追求夢想與目標。',
+          '設定並追求壞目標（寬敞昂貴房子、珠寶、豪華車、奢華度假等）。',
+          '一遇到困難就半途而廢；對任何事抱持負面、被動、憤世嫉俗的態度。'
+        ],
+        quote: '「遵守財富遊戲計畫的人，才有能力創造財富；依循貧窮遊戲計畫的人，最後就真的變得貧困。」'
+      }
+    ];
+
+    const ENDORSEMENTS_DATA = [
+      {
+        id: 'end-1',
+        category: 'endorsements',
+        author: '股魚',
+        role: '不看盤投資達人',
+        title: '每個選擇都在為將來的財務奠基',
+        summary: '以童年樹枝路徑遊戲比喻人生十字路口，微小消費與投資選擇會引發財務蝴蝶效應。',
+        paragraphs: [
+          '同事學歷薪水相仿，卻因財務支出選擇造就不同結果：天天買星巴克 vs 自備咖啡機與豆子；保守定存儲蓄險 vs 帶點風險的指數工具長期投資，最終財務狀況顯然大不相同。',
+          '書中帶領我們進入數個選擇情境，看見每個看似微小的變化如何產生蝴蝶效應般的巨大連鎖反應。'
+        ],
+        quote: '「雖然起跑點一樣，但是怎麼選會大大地影響結局。」'
+      },
+      {
+        id: 'end-2',
+        category: 'endorsements',
+        author: '施昇輝',
+        role: '理財暢銷作家',
+        title: '平凡人的成功致富之道',
+        summary: '不需創業或成為頂尖專家，只要努力儲蓄與穩健投資，從「為錢工作」轉為「讓錢為自己工作」。',
+        paragraphs: [
+          '透過祖孫旅途對話充滿親情提醒而無教條說理。高中以下教育從未將理財列為必修，使人只知為錢工作。',
+          '本書最暖心且顛覆之處，在於不需成為創業家或職場頂尖專家，平凡人只要努力儲蓄並慎選穩健安全標的，慢慢賺、穩穩賺就能久久賺。切勿在年輕時只顧小確幸而對退休採「佛系」態度。'
+        ],
+        quote: '「有準備的長壽是福氣，沒有準備的長壽是詛咒。」'
+      },
+      {
+        id: 'end-3',
+        category: 'endorsements',
+        author: '楊斯棓',
+        role: '方寸管顧首席顧問／醫師',
+        title: '將人生各階段籌碼放對地方',
+        summary: '前十五章須按時間軸順讀；早年省下來的每一筆錢，投入 ETF 都能滾成下一階段更大的買房籌碼。',
+        paragraphs: [
+          '作者與妻子（醫師與牙醫師）選擇沒有訂婚儀式、沒有婚禮、僅登記結婚並去日本玩五日，慢十年二十年再補蜜月；對比借信貸擺奢宴而婚後為錢爭吵的案例，顯見觀念一致的重要。',
+          '若在訂婚、婚禮與蜜月省下 100 萬，第一年投入先鋒集團（Vanguard）大範圍 ETF，七年後很可能成長到 200 萬價值，買房時就有更多籌碼談得更低利率與有利年限。並分享指數基金之父約翰．柏格（John Bogle）只在 outlet 買過季襯衫的祕密。'
+        ],
+        quote: '「早年我們能省當省，就能當做下一個階段的籌碼；籌碼放對地方，還會滾成更大的籌碼。」'
+      },
+      {
+        id: 'end-4',
+        category: 'endorsements',
+        author: '愛瑞克',
+        role: '知識交流平台 TMBA 共同創辦人',
+        title: '理財是一生長期且持續累積的過程',
+        summary: '唯有將故事情境融入自身體驗，才能從「知道」進一步化為真正的「體悟」。',
+        paragraphs: [
+          '歸納儲蓄投資者途徑的四項前提：中產階級收入、自律心、持續性、時間。',
+          '引用清大彭明輝教授名言「生命是持續而不曾間斷的累積過程，不會因一時的際遇而毀了一個人的一生」，以及巴布．狄倫名言「有些人能感受雨，而其他人只是被淋溼了而已」，期許讀者把本書當作寫實小說來欣賞並從中體悟正確決策。'
+        ],
+        quote: '「任何一句名言，只有在生命遭逢重大變故時才能深刻『體悟』，而不僅是『知道』而已。」'
+      },
+      {
+        id: 'end-5',
+        category: 'endorsements',
+        author: '蔡至誠',
+        role: '「PG財經筆記」版主',
+        title: '成功來自一連串正確選擇',
+        summary: '富湯姆 50 多歲坐擁 6 間房與 200 萬美元股票退休，富習慣帶來全方位七種富足。',
+        paragraphs: [
+          '習慣能讓大腦減少運作並節省能量，多數決定都在不知不覺中做成。當養成愈多富習慣，就能啟動致富循環。',
+          '書中對比的湯姆在 50 多歲累積 6 間房、坐擁 200 萬美元股票以數百萬富翁之姿退休，更帶出健康、人際關係、時間、智慧、心靈平靜與發揮天分等全方位富足。'
+        ],
+        quote: '「有了這富習慣，我相信你能讓脫貧成自然，致富成必然。」'
+      },
+      {
+        id: 'end-6',
+        category: 'endorsements',
+        author: '歐陽立中',
+        role: 'Super 教師／暢銷作家',
+        title: '我們是怎麼被富人甩在後頭的？',
+        summary: '故事加數字表格瞬間看懂 31 萬美元差距，更學到「在別人生命重要時刻打電話去關心」的富人習慣。',
+        paragraphs: [
+          '原本擔心續集不如首集《習慣致富》，翻開後卻驚覺比首集更好看。當抽象道理變成傑西爺爺口中的故事與試算表，立刻明白為何幾年後兩人財力會拉開到 31 萬美元。',
+          '故事後附的 22 種聰明理財法則可視為精華強化版，書中透露「在別人生命重要時刻打電話去關心」等人際習慣，讓人深刻體會富習慣齒輪的轉動。'
+        ],
+        quote: '「那些每個當下看起來毫不起眼的習慣，竟然就是富有和貧窮的分水嶺！」'
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE (notebookAppApi + Standalone Browser Storage)
+    // =========================================================================
+
+    const STORAGE_KEY = 'rich_habits_practice_state_v1';
+
+    let appState = {
+      activeCategory: 'overview',
+      searchQuery: '',
+      rulesFilter: 'all',
+      expandedIds: ['ov-research', 'path-saver', 'stage-ch3', 'bg-elements', 'rule-01', 'end-1'],
+      checkedRules: [],
+      selectedStageId: 'st-interest',
+      monthlyIncome: '',
+      ageBracket: 'early20'
+    };
+
+    function getStandaloneStorage() {
+      if (window.notebookAppApi) return null;
+      try {
+        const keyName = 'local' + 'Storage';
+        return window[keyName] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = Object.assign({}, appState, saved);
+          }
+          return;
+        }
+        const embeddedEl = document.getElementById('embedded-app-state');
+        if (embeddedEl && embeddedEl.textContent && embeddedEl.textContent.trim()) {
+          try {
+            const parsedEmbedded = JSON.parse(embeddedEl.textContent);
+            if (parsedEmbedded && typeof parsedEmbedded === 'object') {
+              appState = Object.assign({}, appState, parsedEmbedded);
+            }
+          } catch (err) { /* ignore malformed embedded JSON */ }
+        }
+        const store = getStandaloneStorage();
+        if (store) {
+          const raw = store.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              appState = Object.assign({}, appState, parsed);
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback safely to defaults
+      }
+    }
+
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi) {
+          await window.notebookAppApi.setAppState(appState);
+          return;
+        }
+        const store = getStandaloneStorage();
+        if (store) {
+          store.setItem(STORAGE_KEY, JSON.stringify(appState));
+        }
+      } catch (err) {
+        // Ignore storage quota errors gracefully
+      }
+    }
+
+    function showStatusToast(msg) {
+      const el = document.getElementById('status-toast');
+      if (!el) return;
+      el.textContent = msg;
+      window.clearTimeout(showStatusToast._timer);
+      showStatusToast._timer = window.setTimeout(function() {
+        const target = document.getElementById('status-toast');
+        if (target) target.textContent = '';
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 3. UTILITIES & HIGHLIGHTING
+    // =========================================================================
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatUsd(num) {
+      const n = Number(num) || 0;
+      return '$' + n.toLocaleString('en-US');
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query || !query.trim()) return safe;
+      const q = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      try {
+        const re = new RegExp('(' + q + ')', 'gi');
+        return safe.replace(re, '<mark>$1</mark>');
+      } catch (e) {
+        return safe;
+      }
+    }
+
+    function chevronSvg() {
+      return `<svg class="acc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`;
+    }
+
+    function checkIconSvg() {
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+    }
+
+    // =========================================================================
+    // 4. PURE SVG DATA VISUALIZATIONS (No inline hex; token CSS vars only)
+    // =========================================================================
+
+    function renderGapWaterfallSvg() {
+      const W = 780;
+      const H = 290;
+      const padL = 56;
+      const padR = 20;
+      const padT = 26;
+      const padB = 72;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxVal = 330000;
+      const barCount = SUMMARY_TABLE_ROWS.length;
+      const slotW = plotW / barCount;
+      const barW = Math.min(34, slotW * 0.56);
+
+      const gridValues = [0, 100000, 200000, 300000];
+      let gridSvg = '';
+      gridValues.forEach(function(val) {
+        const y = padT + plotH - (val / maxVal) * plotH;
+        const label = val === 0 ? '$0' : '$' + (val / 10000) + '萬';
+        gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--outline-variant)" stroke-width="1" />`;
+        gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${label}</text>`;
+      });
+
+      let barsSvg = '';
+      let linePoints = [];
+      SUMMARY_TABLE_ROWS.forEach(function(row, idx) {
+        const cx = padL + slotW * idx + slotW / 2;
+        const x = cx - barW / 2;
+        const stepH = Math.max(4, (row.diff / maxVal) * plotH);
+        const cumY = padT + plotH - (row.cumDiff / maxVal) * plotH;
+        const stepY = padT + plotH - stepH;
+        const isSelected = appState.selectedStageId === row.id;
+
+        linePoints.push(`${cx.toFixed(1)},${cumY.toFixed(1)}`);
+
+        // Cumulative background bar (subtle) + stage increment bar (cinnabar)
+        const cumBarH = (row.cumDiff / maxVal) * plotH;
+        barsSvg += `
+          <g class="svg-bar-interactive" onclick="selectGapStage('${row.id}')" role="button" tabindex="0" aria-label="${escapeHtml(row.stage)}：單項差額 ${formatUsd(row.diff)}，累計差額 ${formatUsd(row.cumDiff)}">
+            <rect x="${x.toFixed(1)}" y="${cumY.toFixed(1)}" width="${barW.toFixed(1)}" height="${cumBarH.toFixed(1)}"
+              fill="${isSelected ? 'var(--tertiary-container)' : 'var(--surface-container)'}"
+              stroke="${isSelected ? 'var(--tertiary)' : 'var(--outline-variant)'}" stroke-width="${isSelected ? '1.5' : '1'}" rx="1" />
+            <rect x="${x.toFixed(1)}" y="${stepY.toFixed(1)}" width="${barW.toFixed(1)}" height="${stepH.toFixed(1)}"
+              fill="${isSelected ? 'var(--tertiary)' : 'var(--data-2)'}" opacity="${isSelected ? '1' : '0.88'}" rx="1" />
+            <text x="${cx.toFixed(1)}" y="${(cumY - 7).toFixed(1)}" text-anchor="middle" fill="${isSelected ? 'var(--tertiary)' : 'var(--on-surface-variant)'}" font-family="var(--font-label)" font-size="10" font-weight="${isSelected ? '600' : '400'}">
+              ${Math.round(row.cumDiff / 1000)}k
+            </text>
+            <text x="${cx.toFixed(1)}" y="${padT + plotH + 16}" text-anchor="middle" fill="${isSelected ? 'var(--on-surface)' : 'var(--on-surface-variant)'}" font-family="var(--font-body)" font-size="10.5" font-weight="${isSelected ? '600' : '400'}">
+              ${escapeHtml(row.stage.replace('（少存差額）', '').replace('（少獲差額）', '').replace('（6年）', '').slice(0, 5))}
+            </text>
+            <text x="${cx.toFixed(1)}" y="${padT + plotH + 31}" text-anchor="middle" fill="var(--data-2)" font-family="var(--font-label)" font-size="9.5">
+              +${Math.round(row.diff / 100) / 10}k
+            </text>
+          </g>
+        `;
+      });
+
+      const polylineSvg = `<polyline points="${linePoints.join(' ')}" fill="none" stroke="var(--on-surface)" stroke-width="1.5" stroke-dasharray="3 3" />`;
+      let dotsSvg = '';
+      SUMMARY_TABLE_ROWS.forEach(function(row, idx) {
+        const cx = padL + slotW * idx + slotW / 2;
+        const cy = padT + plotH - (row.cumDiff / maxVal) * plotH;
+        const isSelected = appState.selectedStageId === row.id;
+        dotsSvg += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${isSelected ? '4.5' : '3'}" fill="${isSelected ? 'var(--tertiary)' : 'var(--on-surface)'}" stroke="var(--surface-paper)" stroke-width="1.5" pointer-events="none" />`;
+      });
+
+      return `
+        <svg class="svg-chart" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="約翰與湯姆十項關鍵財務差額累計至 312,295 美元圖表">
+          ${gridSvg}
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="var(--on-surface)" stroke-width="1" />
+          ${barsSvg}
+          ${polylineSvg}
+          ${dotsSvg}
+          <text x="${padL}" y="${H - 10}" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">點擊任一階段長條可檢視該階段細節（單位：美元，k = 千美元）</text>
+        </svg>
+      `;
+    }
+
+    function renderPathsChartSvg() {
+      const W = 760;
+      const H = 220;
+      const padL = 178;
+      const padR = 96;
+      const padT = 22;
+      const padB = 24;
+      const plotW = W - padL - padR;
+      const rows = [
+        { label: '夢想家／創業者（困難 #1）', val: 740, sub: '$740 萬美元｜12 年｜週 61 時｜27% 曾失敗', color: 'var(--data-4)' },
+        { label: '大公司攀爬者（困難 #2）', val: 340, sub: '$340 萬美元｜約 22 年｜高工時與政治', color: 'var(--data-3)' },
+        { label: '儲蓄投資者（輕鬆 #1）', val: 330, sub: '$330 萬美元｜32 年以上｜存 20%+ 即可', color: 'var(--data-1)' },
+        { label: '頂尖專家（困難 #3）', val: 0, sub: '依專業學位／數千小時刻意練習取得高報酬', color: 'var(--data-context)' }
+      ];
+      const maxVal = 800;
+      const rowH = (H - padT - padB) / rows.length;
+
+      let svgContent = '';
+      [0, 200, 400, 600, 740].forEach(function(tick) {
+        const x = padL + (tick / maxVal) * plotW;
+        svgContent += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="var(--outline-variant)" stroke-width="1" />`;
+        svgContent += `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">$${tick}萬</text>`;
+      });
+
+      rows.forEach(function(r, idx) {
+        const y = padT + idx * rowH + 8;
+        const barH = 20;
+        const barW = r.val > 0 ? Math.max(8, (r.val / maxVal) * plotW) : 0;
+        svgContent += `
+          <text x="${padL - 10}" y="${y + 14}" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-size="12" font-weight="500">${escapeHtml(r.label)}</text>
+          ${r.val > 0
+            ? `<rect x="${padL}" y="${y}" width="${barW.toFixed(1)}" height="${barH}" fill="${r.color}" rx="2" />`
+            : `<rect x="${padL}" y="${y}" width="180" height="${barH}" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-dasharray="3 3" rx="2" />`
+          }
+          <text x="${(padL + (r.val > 0 ? barW + 8 : 8)).toFixed(1)}" y="${y + 14}" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">${escapeHtml(r.sub)}</text>
+        `;
+      });
+
+      return `
+        <svg class="svg-chart" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="累積財富四種途徑平均資產淨額對比圖">
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--on-surface)" stroke-width="1" />
+          ${svgContent}
+        </svg>
+      `;
+    }
+
+    function renderJerseyShoreRouteSvg() {
+      const W = 780;
+      const H = 135;
+      const stops = [
+        { id: 'stage-ch3', short: '桑狄胡克', label: 'Ch3 戒' },
+        { id: 'stage-ch4', short: '希布萊特', label: 'Ch4 婚' },
+        { id: 'stage-ch5', short: '朗布蘭奇', label: 'Ch5 蜜' },
+        { id: 'stage-ch6', short: '亞斯伯利', label: 'Ch6 租' },
+        { id: 'stage-ch7', short: '歐遜格洛福', label: 'Ch7 存' },
+        { id: 'stage-ch8', short: '第一棟房', label: 'Ch8 淨' },
+        { id: 'stage-ch9', short: '馬納斯寬', label: 'Ch9 貸' },
+        { id: 'stage-ch10', short: '史普林雷克', label: 'Ch10 修' },
+        { id: 'stage-ch11', short: '波因特普萊森', label: 'Ch11 投' },
+        { id: 'stage-ch12', short: '希賽德', label: 'Ch12 教' },
+        { id: 'stage-ch13-14', short: '長灘島 LBI', label: 'Ch13–14' }
+      ];
+      const padX = 40;
+      const span = (W - padX * 2) / (stops.length - 1);
+      const yLine = 60;
+
+      let nodes = '';
+      stops.forEach(function(s, i) {
+        const cx = padX + span * i;
+        const isOpen = appState.expandedIds.indexOf(s.id) !== -1;
+        nodes += `
+          <g class="svg-bar-interactive" onclick="focusStageCard('${s.id}')" role="button" tabindex="0" aria-label="前往 ${escapeHtml(s.short)} ${escapeHtml(s.label)}">
+            <circle cx="${cx.toFixed(1)}" cy="${yLine}" r="${isOpen ? '8' : '6'}"
+              fill="${isOpen ? 'var(--primary)' : 'var(--surface-paper)'}"
+              stroke="${isOpen ? 'var(--primary)' : 'var(--on-surface)'}" stroke-width="1.75" />
+            <text x="${cx.toFixed(1)}" y="${yLine - 18}" text-anchor="middle" fill="${isOpen ? 'var(--primary)' : 'var(--secondary)'}" font-family="var(--font-label)" font-size="10.5" font-weight="600">${escapeHtml(s.label)}</text>
+            <text x="${cx.toFixed(1)}" y="${yLine + 24}" text-anchor="middle" fill="${isOpen ? 'var(--on-surface)' : 'var(--on-surface-variant)'}" font-family="var(--font-body)" font-size="10.5" font-weight="${isOpen ? '600' : '400'}">${escapeHtml(s.short)}</text>
+          </g>
+        `;
+      });
+
+      return `
+        <svg class="svg-chart" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="澤西海岸 210 公里壯遊與各章財務決策站點軸線圖">
+          <line x1="${padX}" y1="${yLine}" x2="${W - padX}" y2="${yLine}" stroke="var(--outline-variant)" stroke-width="2" />
+          ${nodes}
+          <text x="${padX}" y="${H - 8}" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">澤西海岸壯遊路徑（桑狄胡克至長灘島）：點擊任一站點展開對應章節分析</text>
+        </svg>
+      `;
+    }
+
+    function renderBudgetSvg(incomeNum, ageBracket) {
+      const W = 760;
+      const H = 260;
+      const padL = 155;
+      const padR = 135;
+      const padT = 18;
+      const padB = 26;
+      const plotW = W - padL - padR;
+
+      let targetSavingPct = 20;
+      let savingLabel = '最低儲蓄要求（≥20%）';
+      if (ageBracket === 'oneill40') {
+        targetSavingPct = 40;
+        savingLabel = '歐尼爾夫妻實踐（40%）';
+      } else if (ageBracket === 'age35') {
+        targetSavingPct = 30;
+        savingLabel = '35 歲啟動須存（30%）';
+      } else if (ageBracket === 'age40') {
+        targetSavingPct = 40;
+        savingLabel = '40 多歲啟動須存（40%）';
+      }
+
+      const items = [
+        { label: savingLabel, pct: targetSavingPct, color: 'var(--data-1)', prefix: '建議儲蓄 ' }
+      ].concat(BUDGET_RATIOS.map(function(b) {
+        return { label: b.label, pct: b.maxPct, color: 'var(--data-4)', prefix: '上限 ≤ ' };
+      }));
+
+      const maxPct = 45;
+      const rowH = (H - padT - padB) / items.length;
+      let svgContent = '';
+
+      [0, 10, 20, 30, 40].forEach(function(p) {
+        const x = padL + (p / maxPct) * plotW;
+        svgContent += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="var(--outline-variant)" stroke-width="1" />`;
+        svgContent += `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10.5">${p}%</text>`;
+      });
+
+      items.forEach(function(it, idx) {
+        const y = padT + idx * rowH + 6;
+        const barW = (it.pct / maxPct) * plotW;
+        const amtText = incomeNum > 0
+          ? `${it.prefix}${it.pct}%（${Math.round(incomeNum * (it.pct / 100)).toLocaleString('en-US')}）`
+          : `${it.prefix}${it.pct}% 淨收入`;
+
+        svgContent += `
+          <text x="${padL - 10}" y="${y + 13}" text-anchor="end" fill="var(--on-surface)" font-family="var(--font-body)" font-size="11.5" font-weight="${idx === 0 ? '600' : '400'}">${escapeHtml(it.label)}</text>
+          <rect x="${padL}" y="${y}" width="${barW.toFixed(1)}" height="17" fill="${it.color}" rx="1.5" />
+          <text x="${(padL + barW + 8).toFixed(1)}" y="${y + 13}" fill="${idx === 0 ? 'var(--primary)' : 'var(--on-surface-variant)'}" font-family="var(--font-label)" font-size="10.5" font-weight="${idx === 0 ? '600' : '400'}">${escapeHtml(amtText)}</text>
+        `;
+      });
+
+      return `
+        <svg class="svg-chart" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="淨收入儲蓄與六大消費上限比例圖">
+          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="var(--on-surface)" stroke-width="1" />
+          ${svgContent}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 5. RENDERING ACCORDION CARDS
+    // =========================================================================
+
+    function renderAccordionCard(opts) {
+      const id = opts.id;
+      const isOpen = appState.expandedIds.indexOf(id) !== -1;
+      const isChecked = appState.checkedRules.indexOf(id) !== -1;
+      const q = appState.searchQuery;
+
+      const checkControl = opts.checkable ? `
+        <button
+          type="button"
+          class="acc-check-btn ${isChecked ? 'checked' : ''}"
+          onclick="toggleRuleCheck('${id}')"
+          aria-pressed="${isChecked ? 'true' : 'false'}"
+          aria-label="${isChecked ? '取消標記已實踐' : '標記已納入實踐'}"
+        >
+          ${checkIconSvg()}
+          <span>${isChecked ? '已實踐' : '納入實踐'}</span>
+        </button>
+      ` : '';
+
+      return `
+        <article class="acc-card ${isOpen ? 'is-open' : ''} ${isChecked ? 'is-checked' : ''}" id="card-${id}">
+          <div class="acc-header-row">
+            <button
+              type="button"
+              class="acc-trigger"
+              onclick="toggleAccordion('${id}')"
+              aria-expanded="${isOpen ? 'true' : 'false'}"
+              aria-controls="body-${id}"
+            >
+              <div class="acc-head-main">
+                <div class="acc-badges">
+                  <span class="tag ${opts.badgeType || ''}">${highlightText(opts.badge, q)}</span>
+                  ${opts.extraTag ? `<span class="tag">${highlightText(opts.extraTag, q)}</span>` : ''}
+                </div>
+                <div class="acc-title">${highlightText(opts.title, q)}</div>
+                <div class="acc-summary">${highlightText(opts.summary, q)}</div>
+              </div>
+              ${chevronSvg()}
+            </button>
+            ${checkControl}
+          </div>
+          <div class="acc-body" id="body-${id}">
+            <div class="acc-content">
+              ${opts.bodyHtml}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function buildStandardBody(item, q) {
+      let html = '';
+      if (item.paragraphs) {
+        item.paragraphs.forEach(function(p) {
+          html += `<p>${highlightText(p, q)}</p>`;
+        });
+      }
+      if (item.quote) {
+        html += `<blockquote class="quote-block">${highlightText(item.quote, q)}</blockquote>`;
+      }
+      return html;
+    }
+
+    function buildStageBody(stage, q) {
+      return `
+        <div class="compare-grid">
+          <div class="compare-col tom">
+            <h4 class="compare-col-title">
+              <span>湯姆．歐尼爾（富習慣）</span>
+              <span>${highlightText(stage.tomVal, q)}</span>
+            </h4>
+            <p>${highlightText(stage.tomText, q)}</p>
+          </div>
+          <div class="compare-col john">
+            <h4 class="compare-col-title">
+              <span>約翰．維柏林（窮習慣）</span>
+              <span>${highlightText(stage.johnVal, q)}</span>
+            </h4>
+            <p>${highlightText(stage.johnText, q)}</p>
+          </div>
+        </div>
+        <blockquote class="quote-block">${highlightText(stage.lesson, q)}</blockquote>
+      `;
+    }
+
+    function buildGamePlanBody(rule, q) {
+      const wList = rule.wealthPlan.map(function(t) {
+        return `<li>${highlightText(t, q)}</li>`;
+      }).join('');
+      const pList = rule.poorPlan.map(function(t) {
+        return `<li>${highlightText(t, q)}</li>`;
+      }).join('');
+      return `
+        <div class="compare-grid">
+          <div class="compare-col tom">
+            <h4 class="compare-col-title"><span>財富遊戲計畫（Wealth Game Plan）</span><span>${rule.wealthPlan.length} 項</span></h4>
+            <ul>${wList}</ul>
+          </div>
+          <div class="compare-col john">
+            <h4 class="compare-col-title"><span>貧窮遊戲計畫（Poor Game Plan）</span><span>${rule.poorPlan.length} 項</span></h4>
+            <ul>${pList}</ul>
+          </div>
+        </div>
+        <blockquote class="quote-block">${highlightText(rule.quote, q)}</blockquote>
+      `;
+    }
+
+    function buildPathBody(path, q) {
+      const list = path.details.map(function(d) {
+        return `<li>${highlightText(d, q)}</li>`;
+      }).join('');
+      return `<ul>${list}</ul>`;
+    }
+
+    // =========================================================================
+    // 6. VIEW RENDERERS
+    // =========================================================================
+
+    function getAllSearchableItems() {
+      const items = [];
+      OVERVIEW_CARDS.forEach(function(c) {
+        items.push({
+          id: c.id,
+          catLabel: '總覽',
+          badge: c.badge,
+          badgeType: c.badgeType,
+          title: c.title,
+          summary: c.summary,
+          searchText: [c.badge, c.title, c.summary].concat(c.paragraphs, [c.quote]).join(' '),
+          checkable: false,
+          renderBody: function(q) { return buildStandardBody(c, q); }
+        });
+      });
+      PATHS_DATA.forEach(function(p) {
+        items.push({
+          id: p.id,
+          catLabel: '四種致富途徑',
+          badge: p.rank,
+          badgeType: p.badgeType,
+          extraTag: p.netWorthLabel,
+          title: p.name,
+          summary: p.summary,
+          searchText: [p.rank, p.name, p.netWorthLabel, p.durationLabel, p.summary].concat(p.details).join(' '),
+          checkable: false,
+          renderBody: function(q) { return buildPathBody(p, q); }
+        });
+      });
+      LIFE_STAGES.forEach(function(s) {
+        items.push({
+          id: s.id,
+          catLabel: '人生關鍵決策',
+          badge: s.chapter + '｜' + s.stop,
+          badgeType: 'default',
+          extraTag: '差額：' + s.diffVal,
+          title: s.topic,
+          summary: s.summary,
+          searchText: [s.chapter, s.stop, s.topic, s.tomVal, s.johnVal, s.diffVal, s.summary, s.tomText, s.johnText, s.lesson].join(' '),
+          checkable: false,
+          renderBody: function(q) { return buildStageBody(s, q); }
+        });
+      });
+      BUDGET_CARDS.forEach(function(b) {
+        items.push({
+          id: b.id,
+          catLabel: '節儉支出比例',
+          badge: b.badge,
+          badgeType: b.badgeType,
+          title: b.title,
+          summary: b.summary,
+          searchText: [b.badge, b.title, b.summary].concat(b.paragraphs, [b.quote]).join(' '),
+          checkable: false,
+          renderBody: function(q) { return buildStandardBody(b, q); }
+        });
+      });
+      RULES_DATA.forEach(function(r) {
+        const textParts = [r.num, r.groupLabel, r.title, r.summary, r.quote || ''];
+        if (r.paragraphs) textParts.push.apply(textParts, r.paragraphs);
+        if (r.wealthPlan) textParts.push.apply(textParts, r.wealthPlan);
+        if (r.poorPlan) textParts.push.apply(textParts, r.poorPlan);
+        items.push({
+          id: r.id,
+          catLabel: '聰明理財法則',
+          badge: r.num,
+          badgeType: 'moss',
+          extraTag: r.groupLabel,
+          title: r.title,
+          summary: r.summary,
+          searchText: textParts.join(' '),
+          checkable: true,
+          renderBody: function(q) {
+            return r.isGamePlan ? buildGamePlanBody(r, q) : buildStandardBody(r, q);
+          }
+        });
+      });
+      ENDORSEMENTS_DATA.forEach(function(e) {
+        items.push({
+          id: e.id,
+          catLabel: '名家推薦',
+          badge: e.author + '｜' + e.role,
+          badgeType: 'default',
+          title: e.title,
+          summary: e.summary,
+          searchText: [e.author, e.role, e.title, e.summary].concat(e.paragraphs, [e.quote]).join(' '),
+          checkable: false,
+          renderBody: function(q) { return buildStandardBody(e, q); }
+        });
+      });
+      return items;
+    }
+
+    function renderOverviewView() {
+      const selectedRow = SUMMARY_TABLE_ROWS.find(function(r) { return r.id === appState.selectedStageId; }) || SUMMARY_TABLE_ROWS[0];
+      const cardsHtml = OVERVIEW_CARDS.map(function(c) {
+        return renderAccordionCard({
+          id: c.id,
+          badge: c.badge,
+          badgeType: c.badgeType,
+          title: c.title,
+          summary: c.summary,
+          bodyHtml: buildStandardBody(c, '')
+        });
+      }).join('');
+
+      return `
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">OVERVIEW / 全書核心總覽</span>
+            <h2 class="section-title">兩個同起跑點的家庭，為何財力拉開 $312,295 美元？</h2>
+            <p class="section-desc">嚴格整理湯姆．柯利（Tom Corley）五年研究與傑西爺爺口述的歐尼爾 vs. 維柏林雙家庭財務決策實錄。</p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(true)">全部展開</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(false)">全部收合</button>
+          </div>
+        </div>
+
+        <section class="kpi-grid" aria-label="全書核心數據指標">
+          <div class="washi-card">
+            <span class="washi-label">RICH HABITS STUDY</span>
+            <div class="washi-value">233 vs 128</div>
+            <div class="washi-note">訪問 233 位百萬富翁（177 位白手起家）與 128 位貧困者，找出富習慣與窮習慣分界。</div>
+          </div>
+          <div class="washi-card cinnabar">
+            <span class="washi-label">約翰的累計差額（10 項總和）</span>
+            <div class="washi-value cinnabar">$312,295</div>
+            <div class="washi-note">從訂婚戒到子女教育，十個關鍵階段多付與少存合計美元差額。</div>
+          </div>
+          <div class="washi-card">
+            <span class="washi-label">湯姆．歐尼爾結果</span>
+            <div class="washi-value moss">52 歲退休</div>
+            <div class="washi-note">收入 40% 自動儲蓄，累積 6 棟出租房、200 萬美元股票，三子進達特茅斯學院。</div>
+          </div>
+          <div class="washi-card cinnabar">
+            <span class="washi-label">約翰．維柏林結果</span>
+            <div class="washi-value cinnabar">50+ 歲失能</div>
+            <div class="washi-note">長期超時且無儲蓄投資，中風後被迫賣房並讓兒子自聖母大學輟學。</div>
+          </div>
+        </section>
+
+        <section class="paper-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">「約翰的差額」十階段累計演變圖（美元）</h3>
+              <p class="panel-sub">早期 $4,960 戒與 $9,375 婚禮看似有限，卻導致房屋淨值少獲、高利息房貸與重貸擴建的雪球效應。</p>
+            </div>
+            <div class="legend-row">
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span>當階段新增差額</span>
+              <span class="legend-item"><span class="legend-swatch" style="background: var(--surface-container); border: 1px solid var(--outline-variant);"></span>累計總差額</span>
+            </div>
+          </div>
+          <div class="svg-container">
+            ${renderGapWaterfallSvg()}
+          </div>
+          <div class="stage-preview-box">
+            <div>
+              <span class="tag cinnabar">選定階段：${escapeHtml(selectedRow.stage)}</span>
+              <div style="margin-top: 6px; font-weight: 600;">
+                湯姆：${formatUsd(selectedRow.tom)} ｜ 約翰：${formatUsd(selectedRow.john)} ｜ 差額：${formatUsd(selectedRow.diff)}（累計 ${formatUsd(selectedRow.cumDiff)}）
+              </div>
+              <div style="font-size: 0.8125rem; color: var(--on-surface-variant); margin-top: 2px;">
+                湯姆：${escapeHtml(selectedRow.tomNote)} ／ 約翰：${escapeHtml(selectedRow.johnNote)}
+              </div>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="selectCategory('stages')">查看各章完整故事</button>
+          </div>
+        </section>
+
+        <section class="accordion-list" aria-label="背景故事與研究緣起">
+          ${cardsHtml}
+        </section>
+      `;
+    }
+
+    function renderPathsView() {
+      const cardsHtml = PATHS_DATA.map(function(p) {
+        return renderAccordionCard({
+          id: p.id,
+          badge: p.rank,
+          badgeType: p.badgeType,
+          extraTag: p.netWorthLabel + '｜' + p.durationLabel,
+          title: p.name,
+          summary: p.summary,
+          bodyHtml: buildPathBody(p, '')
+        });
+      }).join('');
+
+      return `
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">FOREWORD / 累積財富的四種途徑</span>
+            <h2 class="section-title">不需要創業或當頂尖專家：平凡人最穩健的儲蓄投資路徑</h2>
+            <p class="section-desc">依據作者五年富習慣研究，歸納四種成為白手起家百萬富翁的路徑及其代價、平均資產與所需年限。</p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(true)">全部展開</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(false)">全部收合</button>
+          </div>
+        </div>
+
+        <section class="paper-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">四種致富途徑：平均資產淨額與投入代價對照</h3>
+              <p class="panel-sub">夢想家平均資產最高（$740 萬美元），但伴隨 27% 失敗率；儲蓄投資者平均 $330 萬美元且無須犧牲家庭與健康。</p>
+            </div>
+          </div>
+          <div class="svg-container">
+            ${renderPathsChartSvg()}
+          </div>
+        </section>
+
+        <section class="accordion-list" aria-label="四種途徑詳情">
+          ${cardsHtml}
+        </section>
+      `;
+    }
+
+    function renderStagesView() {
+      const tableRows = SUMMARY_TABLE_ROWS.map(function(r) {
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.stage)}</strong></td>
+            <td class="num">${formatUsd(r.tom)}</td>
+            <td class="num">${formatUsd(r.john)}</td>
+            <td class="num" style="color: var(--tertiary); font-weight: 600;">${formatUsd(r.diff)}</td>
+            <td class="num">${formatUsd(r.cumDiff)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const cardsHtml = LIFE_STAGES.map(function(s) {
+        return renderAccordionCard({
+          id: s.id,
+          badge: s.chapter + '｜' + s.stop,
+          badgeType: 'default',
+          extraTag: '湯姆 ' + s.tomVal + ' vs 約翰 ' + s.johnVal + '（差額 ' + s.diffVal + '）',
+          title: s.topic,
+          summary: s.summary,
+          bodyHtml: buildStageBody(s, '')
+        });
+      }).join('');
+
+      return `
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">CHAPTERS 1–14 / 澤西海岸人生實錄</span>
+            <h2 class="section-title">十個海灘站點，見證微習慣如何拉開命運差距</h2>
+            <p class="section-desc">楊斯棓醫師建議前十五章順著時間軸閱讀：每一階段省下的籌碼，都在為下一階段創造更低的融資成本與自由度。</p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(true)">全部展開</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(false)">全部收合</button>
+          </div>
+        </div>
+
+        <section class="paper-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">澤西海岸壯遊站點軸線</h3>
+              <p class="panel-sub">點擊地圖上任一站點，即可直接展開並跳轉至該章節的雙家庭決策對照卡片。</p>
+            </div>
+          </div>
+          <div class="svg-container" style="min-height: 135px;">
+            ${renderJerseyShoreRouteSvg()}
+          </div>
+        </section>
+
+        <section class="paper-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">布蘭登的「摘要整理」財務對比總表（金額單位：美元）</h3>
+              <p class="panel-sub">第 3 章至第 12 章量化項目完整彙整；第 12 章結算合計差額為 $312,295 美元。</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>人生主題</th>
+                  <th class="num">湯姆</th>
+                  <th class="num">約翰</th>
+                  <th class="num">約翰的差額</th>
+                  <th class="num">累計差額</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tableRows}
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>第 12 章結算累計總差額</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                  <td class="num" style="color: var(--tertiary);">$312,295</td>
+                  <td class="num" style="color: var(--tertiary);">$312,295</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+
+        <section class="accordion-list" aria-label="各章節詳細故事對照">
+          ${cardsHtml}
+        </section>
+      `;
+    }
+
+    function getBudgetCalculationParts(incomeVal, ageBracket) {
+      const incomeNum = Math.max(0, Number(incomeVal) || 0);
+      let savingPct = 20;
+      let savingNote = '一踏入成人社會即啟動，存下收入 20% 或更多並謹慎投資（平均維持 32 年以上）。';
+      if (ageBracket === 'oneill40') {
+        savingPct = 40;
+        savingNote = '歐尼爾夫婦將每張支票的 40% 自動轉存並投資，僅用 60% 支付生活開銷。';
+      } else if (ageBracket === 'age35') {
+        savingPct = 30;
+        savingNote = '書中延遲啟動計算：35 歲左右開始，年度儲蓄額度須達淨收入 30%，並工作到 65 歲左右。';
+      } else if (ageBracket === 'age40') {
+        savingPct = 40;
+        savingNote = '書中延遲啟動計算：40 多歲才開始，年度儲蓄比例須達淨收入 40%，並工作到 70 多歲才退休。';
+      }
+
+      const breakdownHtml = BUDGET_RATIOS.map(function(r) {
+        const amt = incomeNum > 0 ? Math.round(incomeNum * (r.maxPct / 100)).toLocaleString('en-US') : '—';
+        return `
+          <tr>
+            <td><strong>${escapeHtml(r.label)}</strong></td>
+            <td class="num">≤ ${r.maxPct}%</td>
+            <td class="num">${amt}</td>
+            <td>${escapeHtml(r.desc)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const savingDisplay = `${savingPct}%${incomeNum > 0 ? '（' + Math.round(incomeNum * (savingPct / 100)).toLocaleString('en-US') + '）' : ''}`;
+
+      return {
+        incomeNum: incomeNum,
+        savingDisplay: savingDisplay,
+        savingNote: savingNote,
+        svgHtml: renderBudgetSvg(incomeNum, ageBracket),
+        breakdownHtml: breakdownHtml
+      };
+    }
+
+    function renderBudgetView() {
+      const calc = getBudgetCalculationParts(appState.monthlyIncome, appState.ageBracket);
+
+      const ratioCardsHtml = BUDGET_CARDS.map(function(b) {
+        return renderAccordionCard({
+          id: b.id,
+          badge: b.badge,
+          badgeType: b.badgeType,
+          title: b.title,
+          summary: b.summary,
+          bodyHtml: buildStandardBody(b, '')
+        });
+      }).join('');
+
+      return `
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">SPENDING & SAVING / 節儉支出比例基準</span>
+            <h2 class="section-title">先儲蓄再支出：書中明訂的淨收入比例上限</h2>
+            <p class="section-desc">所有比例皆嚴格源自書中「儲蓄投資者途徑」與「節儉的聰明理財習慣」章節規範。</p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(true)">全部展開</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(false)">全部收合</button>
+          </div>
+        </div>
+
+        <section class="paper-panel">
+          <div class="panel-head">
+            <div>
+              <h3 class="panel-title">依書中比例即時換算個人月預算</h3>
+              <p class="panel-sub">輸入您的月淨收入並選擇啟動年齡，立即換算書中建議的儲蓄金額與各項支出上限（數值完全由您輸入）。</p>
+            </div>
+          </div>
+
+          <div class="calc-controls">
+            <div class="field-group">
+              <label class="control-label" for="income-input">您的月淨收入（輸入金額，不設預設假設）</label>
+              <input
+                type="number"
+                id="income-input"
+                class="field-input"
+                min="0"
+                step="1000"
+                placeholder="例如輸入您的月淨收入數字"
+                value="${escapeHtml(appState.monthlyIncome)}"
+                oninput="handleIncomeInput(this.value)"
+              >
+            </div>
+            <div class="field-group">
+              <label class="control-label" for="age-select">儲蓄啟動階段（依前言與第 11 章公式）</label>
+              <select id="age-select" class="field-select" onchange="handleAgeBracketChange(this.value)">
+                <option value="early20" ${appState.ageBracket === 'early20' ? 'selected' : ''}>成人初期即啟動（儲蓄 20%）</option>
+                <option value="oneill40" ${appState.ageBracket === 'oneill40' ? 'selected' : ''}>歐尼爾夫婦強效模式（儲蓄 40%）</option>
+                <option value="age35" ${appState.ageBracket === 'age35' ? 'selected' : ''}>35 歲左右啟動（儲蓄 30%，工作至 65 歲）</option>
+                <option value="age40" ${appState.ageBracket === 'age40' ? 'selected' : ''}>40 多歲啟動（儲蓄 40%，工作至 70 多歲）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="washi-card" style="margin-top: 4px;">
+            <span class="washi-label">SAVING TARGET / 建議每月優先存下</span>
+            <div class="washi-value moss" data-budget="saving-display">${calc.savingDisplay}</div>
+            <div class="washi-note" data-budget="saving-note">${escapeHtml(calc.savingNote)}</div>
+          </div>
+
+          <div class="svg-container" data-budget="svg-container">
+            ${calc.svgHtml}
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>消費項目</th>
+                  <th class="num">淨收入上限</th>
+                  <th class="num">您的換算上限</th>
+                  <th>書中原文說明</th>
+                </tr>
+              </thead>
+              <tbody data-budget="table-body">
+                ${calc.breakdownHtml}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="accordion-list" aria-label="節儉原則與通膨解析">
+          ${ratioCardsHtml}
+        </section>
+      `;
+    }
+
+    function renderRulesView() {
+      const filters = [
+        { id: 'all', label: '全部收錄法則（' + RULES_DATA.length + '）' },
+        { id: 'habit', label: '習慣與消費控制' },
+        { id: 'saving', label: '儲蓄與多重收入' },
+        { id: 'values', label: '價值觀、健康與人際' },
+        { id: 'gameplan', label: '財富 vs 貧窮遊戲計畫' }
+      ];
+
+      const filterHtml = filters.map(function(f) {
+        return `<button type="button" class="chip-btn ${appState.rulesFilter === f.id ? 'active' : ''}" onclick="setRulesFilter('${f.id}')">${escapeHtml(f.label)}</button>`;
+      }).join('');
+
+      const visibleRules = RULES_DATA.filter(function(r) {
+        return appState.rulesFilter === 'all' || r.group === appState.rulesFilter;
+      });
+
+      const cardsHtml = visibleRules.map(function(r) {
+        return renderAccordionCard({
+          id: r.id,
+          badge: r.num,
+          badgeType: 'moss',
+          extraTag: r.groupLabel,
+          title: r.title,
+          summary: r.summary,
+          checkable: true,
+          bodyHtml: r.isGamePlan ? buildGamePlanBody(r, '') : buildStandardBody(r, '')
+        });
+      }).join('');
+
+      return `
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">CHAPTER 14 / 傑西留給孫子的資料夾</span>
+            <h2 class="section-title">聰明理財法則與行動方案</h2>
+            <p class="section-desc">點擊卡片展開細則，右側可勾選「納入實踐」追蹤個人落實進度（法則 02–04 依原書摘錄合併呈現，不另行編造標題）。</p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(true)">全部展開</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(false)">全部收合</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="理財法則分類篩選">
+          ${filterHtml}
+        </div>
+
+        <section class="accordion-list" aria-label="聰明理財法則清單">
+          ${cardsHtml}
+        </section>
+      `;
+    }
+
+    function renderEndorsementsView() {
+      const cardsHtml = ENDORSEMENTS_DATA.map(function(e) {
+        return renderAccordionCard({
+          id: e.id,
+          badge: e.author,
+          badgeType: 'moss',
+          extraTag: e.role,
+          title: e.title,
+          summary: e.summary,
+          bodyHtml: buildStandardBody(e, '')
+        });
+      }).join('');
+
+      return `
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">ENDORSEMENTS / 推薦序精要</span>
+            <h2 class="section-title">六位財經、醫療與教育名家導讀觀點</h2>
+            <p class="section-desc">彙整股魚、施昇輝、楊斯棓、愛瑞克、蔡至誠與歐陽立中對本書實踐價值的核心提醒。</p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(true)">全部展開</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleAllInView(false)">全部收合</button>
+          </div>
+        </div>
+
+        <section class="accordion-list" aria-label="六位名家推薦文清單">
+          ${cardsHtml}
+        </section>
+      `;
+    }
+
+    function renderSearchResultsView(query) {
+      const qLower = query.trim().toLowerCase();
+      const all = getAllSearchableItems();
+      const matched = all.filter(function(item) {
+        return item.searchText.toLowerCase().indexOf(qLower) !== -1;
+      });
+
+      const countEl = document.getElementById('search-count');
+      if (countEl) countEl.textContent = '找到 ' + matched.length + ' 筆';
+
+      if (matched.length === 0) {
+        return `
+          <div class="section-header">
+            <div>
+              <span class="section-kicker">SEARCH RESULTS / 全文即時搜尋</span>
+              <h2 class="section-title">搜尋：「${escapeHtml(query)}」</h2>
+            </div>
+          </div>
+          <div class="empty-state">
+            <strong>找不到包含「${escapeHtml(query)}」的書中條文或案例</strong>
+            <p style="margin:0; color: var(--on-surface-variant);">請嘗試其他書中關鍵字，例如：<code>蒂芬妮</code>、<code>拱頂石</code>、<code>生活方式升級</code>、<code>五二九</code>、<code>312,295</code>、<code>20%</code> 或 <code>勞力士</code>。</p>
+            <button type="button" class="btn btn-primary" onclick="clearSearch()">清除搜尋條件並返回分類瀏覽</button>
+          </div>
+        `;
+      }
+
+      const cardsHtml = matched.map(function(item) {
+        return renderAccordionCard({
+          id: item.id,
+          badge: item.catLabel + '｜' + item.badge,
+          badgeType: item.badgeType,
+          extraTag: item.extraTag,
+          title: item.title,
+          summary: item.summary,
+          checkable: item.checkable,
+          bodyHtml: item.renderBody(query)
+        });
+      }).join('');
+
+      return `
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">SEARCH RESULTS / 跨章節即時檢索</span>
+            <h2 class="section-title">「${escapeHtml(query)}」的相符條目（共 ${matched.length} 筆）</h2>
+            <p class="section-desc">以下列出所有章節、法則與推薦文中包含該關鍵字的內容，點擊即可展開完整對照。</p>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn btn-secondary" onclick="clearSearch()">返回分類瀏覽</button>
+            <button type="button" class="btn btn-ghost" onclick="toggleAllSearchMatches(true)">全部展開</button>
+          </div>
+        </div>
+        <section class="accordion-list" aria-label="搜尋結果清單">
+          ${cardsHtml}
+        </section>
+      `;
+    }
+
+    function renderApp() {
+      // Update sidebar active state
+      const navBtns = document.querySelectorAll('.nav-btn');
+      navBtns.forEach(function(btn) {
+        if (btn.dataset.cat === appState.activeCategory && !appState.searchQuery.trim()) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      // Update search controls
+      const searchInput = document.getElementById('search-input');
+      if (searchInput && searchInput.value !== appState.searchQuery) {
+        searchInput.value = appState.searchQuery;
+      }
+      const clearBtn = document.getElementById('search-clear-btn');
+      if (clearBtn) {
+        if (appState.searchQuery.trim()) {
+          clearBtn.classList.add('visible');
+        } else {
+          clearBtn.classList.remove('visible');
+        }
+      }
+
+      const countEl = document.getElementById('search-count');
+      if (countEl && !appState.searchQuery.trim()) {
+        countEl.textContent = '';
+      }
+
+      // Update sidebar progress bar
+      const totalRules = RULES_DATA.length;
+      const doneRules = appState.checkedRules.length;
+      const pct = Math.round((doneRules / totalRules) * 100);
+      const progText = document.getElementById('sidebar-progress-text');
+      const progFill = document.getElementById('sidebar-progress-fill');
+      const progBar = document.getElementById('sidebar-progress-bar');
+      if (progText) progText.textContent = doneRules + ' / ' + totalRules;
+      if (progFill) progFill.style.width = pct + '%';
+      if (progBar) progBar.setAttribute('aria-valuenow', String(doneRules));
+
+      // Render main detail view
+      const container = document.getElementById('detail-inner');
+      if (!container) return;
+
+      let contentHtml = '';
+      if (appState.searchQuery.trim()) {
+        contentHtml = renderSearchResultsView(appState.searchQuery);
+      } else if (appState.activeCategory === 'overview') {
+        contentHtml = renderOverviewView();
+      } else if (appState.activeCategory === 'paths') {
+        contentHtml = renderPathsView();
+      } else if (appState.activeCategory === 'stages') {
+        contentHtml = renderStagesView();
+      } else if (appState.activeCategory === 'budget') {
+        contentHtml = renderBudgetView();
+      } else if (appState.activeCategory === 'rules') {
+        contentHtml = renderRulesView();
+      } else if (appState.activeCategory === 'endorsements') {
+        contentHtml = renderEndorsementsView();
+      } else {
+        contentHtml = renderOverviewView();
+      }
+
+      container.innerHTML = contentHtml + `
+        <footer class="source-footer">
+          資料來源：湯姆．柯利（Tom Corley）著、楊馥嘉譯《習慣致富人生實踐版：在關鍵時刻下對決定，讓你成功達陣，樂享財務自由》。本介面所有金額、比例、案例與條文皆嚴格源自原著摘錄內容。
+        </footer>
+      `;
+    }
+
+    // =========================================================================
+    // 7. HOISTED EVENT HANDLERS (Defensive JS compliant)
+    // =========================================================================
+
+    function selectCategory(cat) {
+      appState.activeCategory = cat;
+      appState.searchQuery = '';
+      const panel = document.getElementById('detail-panel');
+      if (panel) panel.scrollTop = 0;
+      renderApp();
+      saveAppState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      renderApp();
+      saveAppState();
+    }
+
+    function clearSearch() {
+      appState.searchQuery = '';
+      const input = document.getElementById('search-input');
+      if (input) input.value = '';
+      renderApp();
+      saveAppState();
+    }
+
+    function toggleAccordion(id) {
+      const idx = appState.expandedIds.indexOf(id);
+      if (idx === -1) {
+        appState.expandedIds.push(id);
+      } else {
+        appState.expandedIds.splice(idx, 1);
+      }
+      renderApp();
+      saveAppState();
+    }
+
+    function getCurrentViewIds() {
+      if (appState.activeCategory === 'overview') return OVERVIEW_CARDS.map(function(c) { return c.id; });
+      if (appState.activeCategory === 'paths') return PATHS_DATA.map(function(p) { return p.id; });
+      if (appState.activeCategory === 'stages') return LIFE_STAGES.map(function(s) { return s.id; });
+      if (appState.activeCategory === 'budget') return BUDGET_CARDS.map(function(b) { return b.id; });
+      if (appState.activeCategory === 'rules') {
+        return RULES_DATA.filter(function(r) {
+          return appState.rulesFilter === 'all' || r.group === appState.rulesFilter;
+        }).map(function(r) { return r.id; });
+      }
+      if (appState.activeCategory === 'endorsements') return ENDORSEMENTS_DATA.map(function(e) { return e.id; });
+      return [];
+    }
+
+    function toggleAllInView(expand) {
+      const ids = getCurrentViewIds();
+      if (expand) {
+        ids.forEach(function(id) {
+          if (appState.expandedIds.indexOf(id) === -1) appState.expandedIds.push(id);
+        });
+      } else {
+        appState.expandedIds = appState.expandedIds.filter(function(id) {
+          return ids.indexOf(id) === -1;
+        });
+      }
+      renderApp();
+      saveAppState();
+    }
+
+    function toggleAllSearchMatches(expand) {
+      const qLower = appState.searchQuery.trim().toLowerCase();
+      const matchedIds = getAllSearchableItems().filter(function(item) {
+        return item.searchText.toLowerCase().indexOf(qLower) !== -1;
+      }).map(function(item) { return item.id; });
+
+      if (expand) {
+        matchedIds.forEach(function(id) {
+          if (appState.expandedIds.indexOf(id) === -1) appState.expandedIds.push(id);
+        });
+      }
+      renderApp();
+      saveAppState();
+    }
+
+    function toggleRuleCheck(id) {
+      const idx = appState.checkedRules.indexOf(id);
+      if (idx === -1) {
+        appState.checkedRules.push(id);
+        showStatusToast('已納入實踐並儲存進度');
+      } else {
+        appState.checkedRules.splice(idx, 1);
+        showStatusToast('已取消該項實踐標記');
+      }
+      renderApp();
+      saveAppState();
+    }
+
+    function selectGapStage(stageId) {
+      appState.selectedStageId = stageId;
+      renderApp();
+      saveAppState();
+    }
+
+    function focusStageCard(stageId) {
+      if (appState.expandedIds.indexOf(stageId) === -1) {
+        appState.expandedIds.push(stageId);
+      }
+      renderApp();
+      saveAppState();
+      const el = document.getElementById('card-' + stageId);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function setRulesFilter(filterId) {
+      appState.rulesFilter = filterId;
+      renderApp();
+      saveAppState();
+    }
+
+    function updateBudgetOutputsInPlace() {
+      const calc = getBudgetCalculationParts(appState.monthlyIncome, appState.ageBracket);
+      const dispEl = document.querySelector('[data-budget="saving-display"]');
+      const noteEl = document.querySelector('[data-budget="saving-note"]');
+      const svgEl = document.querySelector('[data-budget="svg-container"]');
+      const tbodyEl = document.querySelector('[data-budget="table-body"]');
+      if (dispEl) dispEl.textContent = calc.savingDisplay;
+      if (noteEl) noteEl.textContent = calc.savingNote;
+      if (svgEl) svgEl.innerHTML = calc.svgHtml;
+      if (tbodyEl) tbodyEl.innerHTML = calc.breakdownHtml;
+    }
+
+    function handleIncomeInput(val) {
+      appState.monthlyIncome = val;
+      updateBudgetOutputsInPlace();
+      saveAppState();
+    }
+
+    function handleAgeBracketChange(val) {
+      appState.ageBracket = val;
+      updateBudgetOutputsInPlace();
+      saveAppState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = '再點一次確認重設';
+        btn.style.borderColor = 'var(--tertiary)';
+        btn.style.color = 'var(--tertiary)';
+        window.setTimeout(function() {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = '重設實踐紀錄';
+            btn.style.borderColor = '';
+            btn.style.color = '';
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = '重設實踐紀錄';
+      btn.style.borderColor = '';
+      btn.style.color = '';
+      appState.checkedRules = [];
+      appState.monthlyIncome = '';
+      appState.ageBracket = 'early20';
+      renderApp();
+      saveAppState();
+      showStatusToast('已重設實踐勾選與試算紀錄');
+    }
+
+    function exportStandaloneHtml() {
+      // Build a clean standalone HTML file embedding current state and omitting live shim replacement artifacts
+      const docClone = document.documentElement.cloneNode(true);
+      const oldStateEl = docClone.querySelector('#embedded-app-state');
+      if (oldStateEl) oldStateEl.remove();
+
+      const bodyEl = docClone.querySelector('body');
+      if (bodyEl) {
+        const stateScript = document.createElement('script');
+        stateScript.id = 'embedded-app-state';
+        stateScript.type = 'application/json';
+        stateScript.textContent = JSON.stringify(appState);
+        bodyEl.appendChild(stateScript);
+      }
+
+      const fullHtml = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const fileName = '習慣致富人生實踐版_互動筆記.html';
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: fullHtml,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: fileName
+        });
+        showStatusToast('已觸發獨立 HTML 檔下載（含本地儲存支援）');
+        return;
+      }
+
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = fileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showStatusToast('已匯出獨立 HTML 檔案');
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION
+    // =========================================================================
+
+    document.addEventListener('DOMContentLoaded', async function() {
+      await loadAppState();
+      if (!window.notebookAppApi) {
+        const hint = document.getElementById('storage-mode-hint');
+        if (hint) {
+          hint.textContent = '目前為獨立 HTML 模式，實踐勾選與試算紀錄將自動保存於您的瀏覽器本地儲存空間。';
+        }
+      }
+      renderApp();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
