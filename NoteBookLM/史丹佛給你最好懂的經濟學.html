@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>史丹佛給你最好懂的經濟學｜總體經濟學互動筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Kiln base + Muji warm cream & muted ink-green palette */
+      --background: #FAF8F2;
+      --surface-container-low: #F2EFE6;
+      --surface-container: #EAE5D9;
+      --surface-container-high: #E0DACB;
+      --surface-paper: #FDFCF8;
+
+      --on-surface: #1C1B18;
+      --on-surface-variant: #5E5A51;
+
+      --outline: #3B5244;
+      --outline-variant: #D6CFC0;
+
+      /* Muted ink-green primary accent */
+      --primary: #3B5244;
+      --on-primary: #FAF8F2;
+      --primary-container: #E5ECE7;
+      --on-primary-container: #27382E;
+      --secondary: #4A5D46;
+      --tertiary: #9E3B2B;
+      --error: #9E2A22;
+      --on-error: #FAF8F2;
+
+      --positive: #3B5244;
+      --warning: #8A6F48;
+      --focus: #3B5244;
+
+      /* Data visualization series */
+      --data-1: #3B5244;
+      --data-2: #9E3B2B;
+      --data-3: #1C1B18;
+      --data-4: #8A6F48;
+      --data-context: #C7BFB0;
+      --backdrop: rgba(28, 27, 24, 0.35);
+
+      /* Typography */
+      --font-headline: 'Shippori Mincho', 'Noto Sans TC', serif;
+      --font-body: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      --display-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      --headline-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape & rules */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rule-sumi-left: 2px solid var(--primary);
+      --rule-sumi: 1px solid var(--on-surface);
+      --rule-linen: 1px solid var(--outline-variant);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 140ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Desktop 100vh App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      max-height: 100vh;
+      overflow: hidden;
+      background-color: var(--background);
+    }
+
+    /* Top Bar with Live Search & Progress */
+    .top-bar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-lg);
+      background-color: var(--surface-paper);
+      border-bottom: var(--rule-linen);
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      background: transparent;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .mobile-menu-btn:hover { background-color: var(--surface-container-low); }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      background-color: var(--primary-container);
+      flex-shrink: 0;
+    }
+
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      letter-spacing: 0.01em;
+    }
+    .brand-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Search Field */
+    .search-wrap {
+      display: flex;
+      flex-direction: column;
+      max-width: 460px;
+      width: 100%;
+      justify-self: center;
+    }
+    .search-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+      display: flex;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 40px;
+      padding: var(--space-xs) 2.5rem var(--space-xs) 2.25rem;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .search-input:focus {
+      background-color: var(--surface-paper);
+      border-color: var(--primary);
+    }
+    .search-clear {
+      position: absolute;
+      right: 0.35rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+    .search-clear:hover { background-color: var(--surface-container); color: var(--on-surface); }
+    .search-clear.visible { display: inline-flex; }
+
+    /* Top Status & Actions */
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.35rem 0.65rem;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      background-color: transparent;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .action-btn:hover { background-color: var(--surface-container-low); }
+    .action-btn.armed {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Main Workspace Split Grid (Desktop 100vh Dual-Pane) */
+    .workspace {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .workspace * { min-width: 0; }
+
+    /* Left Sidebar Navigation */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface-container-low);
+      border-right: var(--rule-linen);
+      height: 100%;
+      overflow: hidden;
+    }
+    .sidebar-header {
+      padding: var(--space-md) var(--space-md) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .sidebar-kicker {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .filter-tabs {
+      display: flex;
+      gap: var(--space-xs);
+    }
+    .filter-tab {
+      flex: 1;
+      min-height: 34px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      background-color: var(--background);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .filter-tab:hover { background-color: var(--surface-container); }
+    .filter-tab.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .chapter-list {
+      flex: 1 1 auto;
+      overflow-y: auto;
+      padding: var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .chapter-item {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: start;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.75rem;
+      text-align: left;
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-item:hover {
+      background-color: var(--surface-container);
+    }
+    .chapter-item.active {
+      background-color: var(--surface-paper);
+      border-color: var(--outline-variant);
+      border-left: 2px solid var(--primary);
+    }
+    .chapter-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding-top: 2px;
+    }
+    .chapter-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .chapter-name {
+      font-weight: 500;
+      font-size: 0.9rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .chapter-match-badge {
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      color: var(--secondary);
+    }
+    .chapter-status {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--primary);
+      padding-top: 3px;
+    }
+
+    .sidebar-footer {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      background-color: var(--surface-container-low);
+    }
+
+    /* Right Detail Pane */
+    .detail-pane {
+      height: 100%;
+      overflow-y: auto;
+      padding: var(--space-xl) var(--space-2xl);
+      background-color: var(--background);
+    }
+    .detail-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+    }
+
+    /* Search Banner */
+    .search-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--primary-container);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-primary-container);
+    }
+    .search-banner.visible { display: flex; }
+
+    /* Hero Header inside Detail Pane */
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-linen);
+    }
+    .detail-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .detail-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .detail-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .detail-lead {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+    }
+    .detail-right-controls {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+      padding: 0.35rem 0.28rem;
+      writing-mode: vertical-rl;
+      user-select: none;
+    }
+
+    /* Chapter Controls Row */
+    .chapter-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .pill-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 40px;
+      padding: 0 var(--space-md);
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .pill-toggle:hover { background-color: var(--surface-container-low); }
+    .pill-toggle.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Key Figures Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .washi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .washi-value {
+      font-family: var(--font-headline);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.25;
+    }
+    .washi-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
+    /* Visual Chart Panel */
+    .chart-panel {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .chart-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .chart-svg-wrap {
+      width: 100%;
+      min-height: 220px;
+      overflow-x: auto;
+    }
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .rate-btn {
+      min-height: 36px;
+      padding: 0 0.75rem;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+    .rate-btn:hover { background-color: var(--surface-container); }
+    .rate-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Accordion Cards */
+    .accordion-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .section-heading-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .section-heading {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .accordion-card {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-card.is-open {
+      border-color: var(--primary);
+    }
+    .accordion-trigger {
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--space-sm);
+      width: 100%;
+      min-height: 54px;
+      padding: var(--space-md) var(--space-lg);
+      background-color: transparent;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .accordion-trigger:hover {
+      background-color: var(--surface-container-low);
+    }
+    .acc-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+    }
+    .acc-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .acc-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .acc-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .acc-chevron {
+      display: inline-flex;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .accordion-card.is-open .acc-chevron {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg) calc(var(--space-lg) + 36px);
+      border-top: var(--rule-linen);
+      background-color: var(--surface-paper);
+    }
+    .accordion-card.is-open .accordion-body {
+      display: block;
+    }
+    .accordion-body p {
+      margin: var(--space-md) 0 0;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .accordion-body ul {
+      margin: var(--space-sm) 0 0;
+      padding-left: 1.25rem;
+      color: var(--on-surface);
+      max-width: 65ch;
+    }
+    .accordion-body li + li {
+      margin-top: var(--space-xs);
+    }
+    .highlight-mark {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 3px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
+    /* Personal Study Note Box */
+    .note-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .note-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .note-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+    .note-textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .note-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Empty search state */
+    .empty-state {
+      display: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-xl);
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+    .empty-state.visible { display: flex; }
+
+    /* Footer nav between chapters */
+    .chapter-pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+
+    .status-toast {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* Mobile Drawer Backdrop */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: var(--backdrop);
+      z-index: 40;
+    }
+    .drawer-backdrop.visible { display: block; }
+
+    /* Responsive Mobile Layout */
+    @media (max-width: 860px) {
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        max-height: none;
+        overflow: visible;
+      }
+      .top-bar {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
+        padding: var(--space-sm) var(--space-md);
+      }
+      .mobile-menu-btn { display: inline-flex; }
+      .search-wrap {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        max-width: none;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+        overflow: visible;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(320px, 86vw);
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform var(--dur-short) var(--ease-out);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .detail-pane {
+        height: auto;
+        overflow: visible;
+        padding: var(--space-lg) var(--space-md);
+      }
+      .accordion-body {
+        padding: 0 var(--space-md) var(--space-md) var(--space-md);
+      }
+      .detail-header {
+        flex-direction: column;
+      }
+      .seal-stamp { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .progress-pill { display: none; }
+      .action-btn span.btn-label { display: none; }
+      .action-btn { padding: 0 var(--space-sm); min-width: 44px; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <div class="top-bar">
+      <div class="brand-group">
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleDrawer()" aria-label="開啟章節目錄">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <span class="brand-title">史丹佛給你最好懂的經濟學</span>
+          <span class="brand-sub">總體經濟篇｜Timothy Taylor 著</span>
+        </div>
+      </div>
+
+      <div class="search-wrap">
+        <label for="searchInput" class="search-label">搜尋全書關鍵字</label>
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="searchInput" type="search" class="search-input" placeholder="即時搜尋：GDP、菲力普曲線、量化寬鬆、貿易逆差…" oninput="handleSearch(this.value)">
+          <button type="button" id="searchClearBtn" class="search-clear" onclick="clearSearch()" aria-label="清除搜尋">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="progress-pill" id="progressPill">已讀 0 / 14 單元</div>
+        <button type="button" class="action-btn" onclick="exportNotes()" title="匯出學習筆記">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="btn-label">匯出筆記</span>
+        </button>
+        <button type="button" class="action-btn" id="resetBtn" onclick="resetProgress(this)" title="重設閱讀進度與筆記">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span class="btn-label">重設紀錄</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+
+    <!-- Main Dual-Pane Workspace -->
+    <div class="workspace">
+      <!-- Left Menu -->
+      <aside class="sidebar" id="sidebar" aria-label="章節導覽選單">
+        <div class="sidebar-header">
+          <div class="sidebar-kicker">
+            <span>單元目錄</span>
+            <span id="sidebarCount">14 單元</span>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="篩選單元">
+            <button type="button" class="filter-tab active" id="tabAll" onclick="setListFilter('all')">全部</button>
+            <button type="button" class="filter-tab" id="tabBookmarked" onclick="setListFilter('bookmarked')">已收藏</button>
+            <button type="button" class="filter-tab" id="tabUnread" onclick="setListFilter('unread')">未讀完</button>
+          </div>
+        </div>
+        <nav class="chapter-list" id="chapterList"></nav>
+        <div class="sidebar-footer">
+          商業周刊修訂初版（2019 年 6 月）｜僅收錄原書資料
+        </div>
+      </aside>
+
+      <!-- Right Detail Pane -->
+      <main class="detail-pane" id="detailPane">
+        <div class="detail-inner">
+          <div class="search-banner" id="searchBanner">
+            <span id="searchBannerText"></span>
+            <button type="button" class="rate-btn" onclick="clearSearch()">顯示全部內容</button>
+          </div>
+
+          <div class="empty-state" id="emptyState">
+            <strong>找不到符合關鍵字的單元或卡片</strong>
+            <p style="margin:0;color:var(--on-surface-variant);">請嘗試其他書中名詞（例如：GDP、複利、菲力普曲線、李嘉圖、量化寬鬆、匯率），或清除目前搜尋與篩選條件。</p>
+            <button type="button" class="pill-toggle active" onclick="resetFilters()">清除搜尋與篩選</button>
+          </div>
+
+          <div id="detailContent">
+            <div class="detail-header">
+              <div class="detail-title-wrap">
+                <span class="detail-kicker" id="detailKicker"></span>
+                <h1 class="detail-title" id="detailTitle"></h1>
+                <p class="detail-lead" id="detailLead"></p>
+              </div>
+              <div class="detail-right-controls">
+                <div class="seal-stamp" aria-hidden="true">總體經濟篇</div>
+              </div>
+            </div>
+
+            <div class="chapter-toolbar">
+              <div class="toolbar-left">
+                <button type="button" class="pill-toggle" id="btnToggleRead" onclick="toggleCurrentRead()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span id="btnReadLabel">標記已讀</span>
+                </button>
+                <button type="button" class="pill-toggle" id="btnToggleBookmark" onclick="toggleCurrentBookmark()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span id="btnBookmarkLabel">收藏單元</span>
+                </button>
+              </div>
+              <div class="toolbar-right">
+                <button type="button" class="rate-btn" onclick="expandAllAccordions(true)">展開全部卡片</button>
+                <button type="button" class="rate-btn" onclick="expandAllAccordions(false)">收合全部卡片</button>
+              </div>
+            </div>
+
+            <!-- Key Figures -->
+            <section class="kpi-grid" id="kpiGrid" aria-label="本章關鍵數據"></section>
+
+            <!-- Optional SVG Chart Panel -->
+            <section class="chart-panel" id="chartPanel" style="display:none;" aria-label="視覺圖表解析">
+              <div class="chart-head">
+                <h2 class="chart-title" id="chartTitle"></h2>
+                <span class="chart-subtitle" id="chartSubtitle"></span>
+              </div>
+              <div class="chart-controls" id="chartControls" style="display:none;"></div>
+              <div class="chart-svg-wrap" id="chartSvgWrap"></div>
+            </section>
+
+            <!-- Accordion Cards -->
+            <section class="accordion-section" aria-label="核心概念折疊卡片">
+              <div class="section-heading-row">
+                <h2 class="section-heading">核心觀念與書中論點</h2>
+                <span class="chart-subtitle" id="cardCountLabel"></span>
+              </div>
+              <div id="accordionContainer" style="display:flex;flex-direction:column;gap:var(--space-sm);"></div>
+            </section>
+
+            <!-- Local Note Persistence -->
+            <section class="note-card" aria-label="個人學習筆記">
+              <div class="note-label">
+                <label for="chapterNoteInput">本單元學習筆記（自動儲存）</label>
+                <span class="note-status" id="noteStatus">尚未編輯</span>
+              </div>
+              <textarea id="chapterNoteInput" class="note-textarea" placeholder="記錄您對本單元經濟觀念的心得或待釐清之處…" oninput="handleNoteInput(this.value)"></textarea>
+            </section>
+
+            <!-- Pager -->
+            <div class="chapter-pager">
+              <button type="button" class="action-btn" id="prevChapterBtn" onclick="stepChapter(-1)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <span>上一單元</span>
+              </button>
+              <span class="status-toast" id="saveToast"></span>
+              <button type="button" class="action-btn" id="nextChapterBtn" onclick="stepChapter(1)">
+                <span>下一單元</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // Pure SVG Icon Library (zero emoji)
+    const SVG_ICONS = {
+      book: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>`,
+      scale: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"></line><path d="M5 7h14"></path><path d="M3 14l2-7 2 7a2 2 0 0 1-4 0z"></path><path d="M17 14l2-7 2 7a2 2 0 0 1-4 0z"></path></svg>`,
+      trend: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>`,
+      layers: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 12 12 17 22 12"></polyline><polyline points="2 17 12 22 22 17"></polyline></svg>`,
+      compass: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon></svg>`,
+      bank: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 22 7 12 2"></polygon><line x1="6" y1="11" x2="6" y2="17"></line><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line><line x1="18" y1="11" x2="18" y2="17"></line><line x1="3" y1="21" x2="21" y2="21"></line></svg>`,
+      globe: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>`,
+      alert: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`,
+      chevron: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>`,
+      checkSmall: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`,
+      bookmarkSmall: `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>`
+    };
+
+    // Strict Grounded Book Data
+    const CHAPTERS = [
+      {
+        id: `intro`,
+        num: `00`,
+        kicker: `導讀・推薦序・前言`,
+        title: `從森林與樹木理解經濟學`,
+        lead: `本書改版自《史丹佛給你讀得懂的經濟學》，原書名《The Instant Economist》，由史丹佛大學經濟熱門課程講義編寫而成，帶領讀者建立追尋答案的思考架構。`,
+        kpis: [
+          { label: `貫穿核心觀念`, value: `權衡取捨`, note: `trade-offs 與投資三要素：風險、流動性、稅負` },
+          { label: `聯準會寬鬆紀錄`, value: `3 次 QE / 9 次升息`, note: `三度實施量化寬鬆；2015 年 12 月起共九次升息` },
+          { label: `最低工資討論案例`, value: `+20% 工資 / -4% 工作`, note: `96% 低階工作可加薪，作者呈現正反觀點引導思考` }
+        ],
+        chartType: null,
+        cards: [
+          {
+            icon: `book`,
+            tag: `導讀｜王培煜`,
+            title: `成為「即學即用」的經濟人`,
+            paragraphs: [
+              `《個體經濟篇》第一章〈經濟學家如何思考〉提出貫穿全書的「權衡取捨」（trade-offs）；個人投資應考慮風險、流動性以及稅負三要素。個體經濟學以菸癮與毒癮說明「彈性」，並延伸到退休金與油電混合車的購買誘因。`,
+              `《總體經濟篇》探討經濟成長、國際貿易收支餘額、失業與通貨膨脹四大目標，並強調融合凱因斯派與新古典學派的「混合模型」。政策工具包含財政政策（租稅與財政支出）與貨幣政策（升息／降息）。面對金融風暴，流動性是穩定金融市場局面的救命金丹。`
+            ]
+          },
+          {
+            icon: `compass`,
+            tag: `推薦序｜楊少強`,
+            title: `大道至簡：經濟規律是趨利避害`,
+            paragraphs: [
+              `德國物理學家普朗克曾想選經濟學卻覺得太難改選物理；英國數學家羅素卻覺得太簡單改讀哲學與數學。作者以簡潔文字解釋經濟規律：例如「隨機漫步」（股價漲跌不可預測）、「道德風險」（擁有保險使人較不會採取預防措施），以及「李嘉圖均等定理」（政府預算赤字偏高時，人們預期未來增稅而增加儲蓄）。`,
+              `書中不直接給標準答案，例如討論最低工資提高 20% 時，雖假設使低階工人工作減少 4%，但也代表 96% 的低階工作可以加薪。作者對「外部性」雖提及財產權但著墨較少，並未深入寇斯、阿爾欽、張五常關於產權界定成本的論點，但不失為建立基礎概念的優良讀物。`
+            ]
+          },
+          {
+            icon: `scale`,
+            tag: `推薦序｜小賈`,
+            title: `讀懂經濟學前後的生活視角`,
+            paragraphs: [
+              `將生活經驗連結書中章節：柏油路與捷運屬於公共財（個經篇第十四章）；「一帶一路」、「中國製造2025」、美國關稅政策與西歐民粹主義牽動出口貿易（總經篇第十五章）；玩鬥陣特攻選擇機會成本最低的角色（個經篇第一章）。`,
+              `不花錢會被每年通貨膨脹吃光（總經篇第七章）；理財商品面對「不可能三角」：收益率、流動性、低風險不可兼得（個經篇第八章）；關注市政經濟政策與財政預算編列（總經篇第八章）。`
+            ]
+          },
+          {
+            icon: `layers`,
+            tag: `作者前言｜Timothy Taylor`,
+            title: `看森林也看個別樹木的思考架構`,
+            paragraphs: [
+              `本書不偏向自由派、保守派或任何政黨，因為經濟學不是一套答案，而是追尋答案的架構。個體經濟學看「個別樹木」（商品市場、勞動市場、資本市場、獨占、汙染與環境、創新、貧窮與所得不均、保險失衡與政府失靈）；總體經濟學看「整片森林」（經濟成長、失業、通貨膨脹、國際貿易、貨幣政策與財政政策）。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch01`,
+        num: `01`,
+        kicker: `第一章`,
+        title: `總體經濟學和國內生產毛額（GDP）`,
+        lead: `總體經濟學是由上而下的觀點，把整個經濟視為大型有機體。個體理性加總後未必帶來較佳的總體結果（如體育場全體站立觀賞的例子）。`,
+        kpis: [
+          { label: `2009 美國 GDP`, value: `14.2 兆美元`, note: `人口 3.07 億，人均 GDP 約 46,000 美元` },
+          { label: `1950–2010 年均成長`, value: `3%`, note: `2000 年代中期實質 GDP 約為 1950 年的 5.5 倍` },
+          { label: `1900–2010 衰退次數`, value: `23 次`, note: `平均每 5 年一次，由 NBER 定義起訖點` }
+        ],
+        chartType: `gdp_breakdown`,
+        cards: [
+          {
+            icon: `compass`,
+            tag: `四大目標與工具`,
+            title: `總體經濟政策的四個目標與分析架構`,
+            paragraphs: [
+              `四大目標為：（一）經濟成長；（二）低失業率；（三）低通貨膨脹率；（四）可支應成長的貿易餘額。`,
+              `討論架構為「總合供給與總合需求模型」；兩組主要政策工具為財政政策（稅收、政府支出、預算與赤字）及貨幣政策（中央銀行影響利率、信用與借貸數量）。`
+            ]
+          },
+          {
+            icon: `layers`,
+            tag: `GDP 計算公式`,
+            title: `GDP ＝ C ＋ I ＋ G ＋ X － M`,
+            paragraphs: [
+              `GDP 衡量一個經濟體一年內所生產的最終商品和服務總價值，美國由商務部經濟分析局（BEA）計算並每五年回顧修正。`,
+              `2009 年美國 GDP 為 14.2 兆美元。從生產面來看：耐久財 13.4%、非耐久財 13.4%、服務 66.2%、公共建設基礎設施 7.7%（另有約 1.1% 為未售出存貨）。從需求面來看：家庭消費約占 70%、企業投資約 11%、政府支出（僅計直接採購）約 21%，加上出口扣除進口。`
+            ]
+          },
+          {
+            icon: `scale`,
+            tag: `實質 GDP 與限制`,
+            title: `排除通膨與 GDP 的衡量局限`,
+            paragraphs: [
+              `實質 GDP 是經過通膨調整的 GDP：例如某年名目增加 5%，其中 3% 源自通貨膨脹，剩下 2% 才是實質產出增加。人均 GDP 可用於跨國或跨期比較（2009 年美國為 46,000 美元）。`,
+              `GDP 的局限：未買賣的家庭生產（1960 年代晚期至 70 年代初女性進入職場使原家庭勞務納入 GDP）、每週減少 10 小時工時或增加 2 週假期未計入幸福感、汙染與交通擁擠、天然災害重建在短期顯得正面、實際犯罪損失不計入、壽命延長僅反映在醫療支出、無關道德或價值判斷。此外只計成品，不含鋼材與木材等中間產品，也不含二手車、舊屋與股票買賣本身（僅計經紀人手續費）。`
+            ]
+          },
+          {
+            icon: `trend`,
+            tag: `景氣衰退定義`,
+            title: `長期向上趨勢與短期經濟衰退`,
+            paragraphs: [
+              `諾貝爾獎得主羅伯特．梭羅（Robert Solow）曾言：「如果你必須追求某個東西，那實質國民所得最大化是一個不錯的選擇。」`,
+              `當 GDP 明顯且持續下滑時稱為經濟衰退，部分經濟學家以六個月（兩季）作為參考，但官方起點與終點由非營利機構國家經濟研究局（NBER）判定。1900～2010 年美國共經歷 23 次衰退，1990–91 與 2001 年較溫和，但 2007–09 年既長且深。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch02`,
+        num: `02`,
+        kicker: `第二章`,
+        title: `經濟成長`,
+        lead: `比較「1925 年賺 6 萬美元（相當 2010 年 80 萬美元）」與「現代賺 6 萬美元」，人們約以 2 比 1 選擇現代生活，顯示長期經濟成長對生活水準的關鍵意義。`,
+        kpis: [
+          { label: `複利成長公式`, value: `PV(1+r)^t = FV`, note: `與個人退休儲蓄複利計算方式完全相同` },
+          { label: `生產力三大來源`, value: `資本・人力・技術`, note: `美國成長約 1/4 實體資本、1/4 人力資本、1/2 新技術` },
+          { label: `1996–2010 生產力`, value: `年均 2.6%`, note: `較 1970 年代起維持 25 年的 1.5%～2.0% 回升` }
+        ],
+        chartType: `compound_growth`,
+        cards: [
+          {
+            icon: `trend`,
+            tag: `複利計算實例`,
+            title: `年成長率微小差異的 40 年複利效果`,
+            paragraphs: [
+              `假設初始 GDP 為 100，不同年成長率在 10 年、25 年、40 年後的規模差距極大：`,
+              `1%：10 年 110 → 25 年 128 → 40 年 149。3%（美國平均）：10 年 134 → 25 年 209 → 40 年 326（逾 3 倍）。5%（如巴西、墨西哥景氣佳時期）：10 年 163 → 25 年 339 → 40 年 704（逾 7 倍）。8%（1960–70 年代日本、近數十年中國）：10 年 216 → 25 年 685 → 40 年 2,172（約 22 倍）。`
+            ]
+          },
+          {
+            icon: `globe`,
+            tag: `追趕式成長`,
+            title: `窮國能追上富國嗎？`,
+            paragraphs: [
+              `低生產力國家可複製運用既有技術實現「追趕式成長」（catch-up growth）。全球化與貿易幫助日本、中國、印度脫貧；二十世紀貧富差距擴大（最富與最窮國人均 GDP 比從 1870 年 9 倍擴大到 1960 年 38 倍、1990 年 45 倍），主因低所得國與世界脫節而非全球化。`,
+              `即使在最樂觀條件下追趕仍需漫長時間：若 A 國實質 GDP 500 美元以 8% 成長 40 年達 10,862 美元，B 國 30,000 美元以 2% 成長 40 年將超過 66,000 美元，差距從 60 倍縮減為 6～7 倍。`
+            ]
+          },
+          {
+            icon: `layers`,
+            tag: `生產力驅動因子`,
+            title: `實體資本、人力資本與新技術`,
+            paragraphs: [
+              `長期成長根本原因在於每工時或每位員工產出的提升。美國長期經濟成長約四分之一來自實體資本（機器與工廠）、四分之一來自人力資本（教育訓練與經驗）、約二分之一歸因於新技術。低收入國家則主要來自實體與人力資本快速更新。`,
+              `1950–60 年代美國生產力年增約 3%；1970 年代起降至約 1.5%～2.0% 長達 25 年（若 30 年每年少 1.5%，不計複利實質 GDP 便少近 45%）；1990 年代後期受資訊技術「新經濟」帶動回升，1996～2010 年平均達 2.6%。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch03`,
+        num: `03`,
+        kicker: `第三章`,
+        title: `失業`,
+        lead: `官方失業率每月調查「沒有工作且正在找工作」的人口；約三分之一美國成年人屬於「非勞動力」，而工資的向下僵固性是經濟衰退時出現失業的關鍵。`,
+        kpis: [
+          { label: `非勞動力比例`, value: `約 1/3 成年人`, note: `未找工作者不計入失業率（台灣由主計總處統計）` },
+          { label: `美國自然失業率`, value: `5%～6%`, note: `長期勞動市場動態更替的必然水準` },
+          { label: `2010 失業產出損失`, value: `1% = 1,460 億美元`, note: `當年 GDP 約 14.6 兆美元，失業率約 10%` }
+        ],
+        chartType: null,
+        cards: [
+          {
+            icon: `alert`,
+            tag: `統計定義與盲點`,
+            title: `誰被算作失業人口？`,
+            paragraphs: [
+              `美國勞動統計局將沒工作且正在找工作的人計為失業；找不到工作而放棄覓職者、打零工卻期待全職者不會被計為失業，而自稱找工作但實際沒有者卻會被列入。`,
+              `經濟學家的觀點：當某人願意以符合其技能與經驗的工資行情工作卻找不到工作時，才算失業，意即工資僵固在均衡點上方，使勞動供給超過需求。`
+            ]
+          },
+          {
+            icon: `scale`,
+            tag: `工資僵固性`,
+            title: `為什麼衰退時不直接降薪而是裁員？`,
+            paragraphs: [
+              `除了最低薪資法規與勞動合約外，多數員工與雇主間存在「隱性合約」（implicit contract）：生意好時不立即加薪，生意差時也不立即降薪。`,
+              `企業不願全面降薪是怕打擊士氣，且頂尖績優員工容易在別處找到工作，因此面對需求下降時，公司通常選擇停止招募或資遣員工。`
+            ]
+          },
+          {
+            icon: `layers`,
+            tag: `自然失業率 vs 循環性失業`,
+            title: `兩類失業的成因與歐美歷史比較`,
+            paragraphs: [
+              `自然失業率源於動態經濟中轉職、新進、退休與法規誘因（如土地分區管制、福利規定、失業保險給付），需透過職業訓練、協助轉職與法規調整改善；循環性失業則隨景氣谷底與峰頂波動，常以擴張性財政或貨幣政策刺激需求，但在重大衝擊下只能減緩而難以根治。`,
+              `美國歷史失業率：1950–70 年代初約 4%～6%；70–80 年代景氣好約 6%、差約 8%（1982 年近 10%）；1990 年代回到 4%～5%；2001 年衰退後達 6%；2006–08 年初約 5%；2009 年末衝至 9%～10% 至 2011 年初。歐洲因高最低工資、強大工會與雇用限制使自然失業率長期偏高，英國與荷蘭曾透過改革大幅降低失業率。長期提高工資仍須仰賴教育、實體資本與新技術提升平均生產力。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch04`,
+        num: `04`,
+        kicker: `第四章`,
+        title: `通貨膨脹`,
+        lead: `通貨膨脹是商品與服務價格全面上升，反映過多金錢追逐過少商品；低度溫和的通膨與高張失控的惡性通膨，對經濟的影響截然不同。`,
+        kpis: [
+          { label: `波斯金報告誤差`, value: `高估約 1% / 年`, note: `1996 年史丹佛學者指出未計入替代品與新技術` },
+          { label: `惡性通膨定義`, value: `單月 20%～40%+`, note: `曾發生於德國、阿根廷、以色列、玻利維亞與辛巴威` },
+          { label: `已開發國常見目標`, value: `約 2%`, note: `保留緩衝空間，同時防範通貨緊縮風險` }
+        ],
+        chartType: null,
+        cards: [
+          {
+            icon: `layers`,
+            tag: `衡量工具`,
+            title: `一籃子商品與四大物價指數`,
+            paragraphs: [
+              `早在美國獨立戰爭期間，麻薩諸塞州即以一籃子實物（5 蒲式耳玉米、68 又 7/4 磅牛肉、10 磅木材、16 磅皮革）支付返鄉士兵薪資以對抗新貨幣貶值。`,
+              `四大常用指標：消費者物價指數（CPI）、生產者物價指數（PPI）、躉售物價指數（WPI）以及涵蓋所有項目的 GDP 平減指數。`
+            ]
+          },
+          {
+            icon: `alert`,
+            tag: `衡量偏差`,
+            title: `替代效果與新技術：波斯金報告`,
+            paragraphs: [
+              `固定一籃子商品會忽略兩大變化：咖啡或汽油漲價時消費者會尋找替代品，以及固網電話演進為行動電話與智慧手機的技術進步。`,
+              `1996 年史丹佛教授麥可．波斯金（Michael Boskin）團隊估計 CPI 每年高估約 1 個百分點。若名目成長 5%、表定通膨 3%，實質成長看似 2%，但扣除高估後實際成長應為 3%。此報告促使美國勞動統計局調整統計方法。`
+            ]
+          },
+          {
+            icon: `scale`,
+            tag: `贏家輸家與指數連動`,
+            title: `貨幣精靈故事與不均勻通膨的衝擊`,
+            paragraphs: [
+              `1900–65 年美國年均通膨約 1%（戰後兩位數、1929–33 年大蕭條物價跌約 1/3）；1971 年達 4.4% 促成尼克森管制工資價格，1974 年取消管制後跳升至 11%；1980 年代回穩至 2%～5%、1990 年代 1%～4%、2000 年代多為 2%～3%，2007–09 年谷底近零。`,
+              `若一夜之間所有錢與價格同時倍增則無人受損，但現實通膨無法均勻預知：薪資未同步調升者購買力受損；以固定 5% 利率借房貸若遇通膨升至 10% 則債務人獲利（美國政府正是最大固定利率債務人），若通膨降至 1%～2% 則銀行獲利。「物價指數連動」（indexing，如生活成本調整 COLA 與指數連動債券）可協助避險。`
+            ]
+          },
+          {
+            icon: `trend`,
+            tag: `惡性通膨與鷹鴿之爭`,
+            title: `失控案例與 2%～5% 的政策辯論`,
+            paragraphs: [
+              `惡性通膨實例：1923–24 年德國面額由 5 萬馬克暴增至 100 兆馬克（4.5 兆馬克＝1 美元）；阿根廷、玻利維亞；以色列由 1971 年 13% 飆至 1984 年 445%；辛巴威 2004 年 624% 飆至 2008 年 5 月 220 萬%，發行 100 兆元面額僅值 25 美元。約翰．泰勒指出 1970 年代通膨失控與當時生產力成長驟降有關。`,
+              `鷹派主張及早以增稅、減支與升息壓低通膨；鴿派認為 2%～5% 低通膨有利調整僵固工資（如通膨 4% 加薪 2% 形同變相減薪卻不傷士氣）且優於通貨緊縮，實證顯示 3%～5% 影響不大，但達 40% 確有嚴重問題。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch05`,
+        num: `05`,
+        kicker: `第五章`,
+        title: `貿易餘額`,
+        lead: `貿易順差與逆差不只是貨船上的商品流向，對經濟學家而言，它真正反映的是資金流向與一國向國外借錢或借錢給國外的淨額。`,
+        kpis: [
+          { label: `2009 美國經常帳逆差`, value: `4,190 億美元`, note: `商品逆差 5,160 億，服務順差 1,380 億` },
+          { label: `2008 美國淨外債部位`, value: `-3.4 兆美元`, note: `擁外國資產 19.9 兆 vs 外國持美國資產 23.3 兆` },
+          { label: `各國出口占 GDP 比`, value: `美 10–12% / 日 8–10%`, note: `世界平均約 25%，出口占比低卻有截然不同順逆差` }
+        ],
+        chartType: `current_account`,
+        cards: [
+          {
+            icon: `globe`,
+            tag: `經常帳四大類別`,
+            title: `2009 年美國經常帳完整剖面`,
+            paragraphs: [
+              `經常帳餘額比單純的商品貿易餘額更全面，包含四類（2009 年 BEA 數據）：`,
+              `（1）商品：出口 1 兆 460 億、進口 1 兆 5,620 億（逆差 5,160 億）；（2）服務：出口 5,090 億、進口 3,710 億（順差 1,380 億）；（3）國際投資收入：支付 4,720 億、收取 5,610 億（順差 890 億）；（4）單邊移轉：如對外援助與匯款（逆差 1,300 億）。總計經常帳逆差 4,190 億美元。`
+            ]
+          },
+          {
+            icon: `scale`,
+            tag: `國民儲蓄與投資恆等式`,
+            title: `資金供給 ＝ 資金需求的恆等結構`,
+            paragraphs: [
+              `當外國出口商將收到的美元換回本國貨幣後，這些美元最終會以股票、債券、房地產或存款形式回流美國。因此貿易逆差意謂從國外借入資金，貿易順差則是借錢給國外。`,
+              `國民儲蓄與投資恆等式：`
+            ],
+            bullets: [
+              `財務資本總供給（國內儲蓄 ＋ 國外資金流入）＝ 財務資本總需求（國內實體資本投資 ＋ 政府借款）。`,
+              `若政府借款增加，必伴隨以下三者之一或其組合：排擠民間投資資金、私人增加儲蓄、或擴大外資流入（貿易逆差）。`
+            ]
+          },
+          {
+            icon: `alert`,
+            tag: `破除貿易迷思`,
+            title: `未來償債能力、保護主義與雙邊逆差`,
+            paragraphs: [
+              `對外借款並非絕對壞事：19 世紀美國借外資興建鐵路工業、1960–70 年代韓國仰賴外資快速成長均屬正向案例；但 1990–2000 年代阿根廷與俄羅斯卻因成長不足無力償還。美國 1980 年代高逆差多與聯邦預算赤字有關，1990 年代末預算出現盈餘但因網路投資熱潮與民間低儲蓄而持續逆差。提高國內儲蓄才能同時支應成長與降低逆差。`,
+              `不公平貿易慣例或保護主義並未處理「儲蓄與投資失衡」的根本總經問題，無法解決貿易逆差；高出口比重（如全球平均 25%）也不等於順差（美國出口約 GDP 10%～12% 卻大逆差，日本 8%～10% 卻因高儲蓄而大順差）；此外，雙邊貿易逆差在總經上並不重要。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch06`,
+        num: `06`,
+        kicker: `第六章`,
+        title: `總合供給與總合需求（AS–AD）`,
+        lead: `要在經濟成長、低失業、低通膨與貿易餘額四大目標之間釐清取捨，需要透過「總合供給與總合需求模型」這個組織架構。`,
+        kpis: [
+          { label: `總合供給長期上限`, value: `潛在 GDP`, note: `又稱充分就業 GDP，此時循環性失業為零` },
+          { label: `1933–35 蕭條失業`, value: `逾 20%`, note: `1929 年 24,000 家銀行至 1933 年僅剩約 14,400 家` },
+          { label: `當代主流折衷`, value: `短期凱因斯 / 長期新古典`, note: `短期管理總合需求，長期仰賴供給面生產力` }
+        ],
+        chartType: null,
+        cards: [
+          {
+            icon: `layers`,
+            tag: `賽伊法則 vs 凱因斯法則`,
+            title: `供給創造需求？還是需求創造供給？`,
+            paragraphs: [
+              `十九世紀初法國經濟學家賽伊（Jean-Baptiste Say）提出「供給創造其自身的需求」，強調生產必定在社會某處創造等值收入與需求，支持者為新古典學派；但該法則難以解釋經濟衰退為何會持續發生。`,
+              `二十世紀英國經濟學家凱因斯（John Maynard Keynes）在《就業、利息與貨幣的一般理論》主張「需求創造其自身的供給」。他指出大蕭條期間合格工人、機器與技術並未消失，衰退主因是缺乏總合需求。但單靠政府擴大需求也受限於社會實質生產能力。`
+            ]
+          },
+          {
+            icon: `compass`,
+            tag: `價格與工資僵固`,
+            title: `菜單成本與短期需求波動`,
+            paragraphs: [
+              `總合供給受技術成長與生產條件變動影響（如 1970 年代油價飆升帶來負面衝擊）；總合需求（C+I+G+X-M）短期容易因企業悲觀延後投資或銀行倒閉信用緊縮而劇烈波動。`,
+              `由於工資向下僵固性，以及企業每年僅印製一兩次產品型錄、調整價格需分析市場且避免激怒客戶的「菜單成本」（menu cost），物價與工資無法即時調整，因而導致短期生產過剩或短缺與失業。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch07`,
+        num: `07`,
+        kicker: `第七章`,
+        title: `失業與通貨膨脹之取捨（菲力普曲線）`,
+        lead: `當總合需求低於潛在 GDP 時出現衰退與失業；超過潛在 GDP 時則出現低失業與高通膨；兩者恰當配合時稱為「金髮女孩經濟」。`,
+        kpis: [
+          { label: `菲力普實證樣本`, value: `英國 60 年資料`, note: `1958 年發表，描繪失業率與工資通膨的負向傾斜曲線` },
+          { label: `傅利曼預測年份`, value: `1968 年`, note: `準確預言菲力普曲線在長期會失效` },
+          { label: `美國歷史通膨波動`, value: `2.5% → 11%`, note: `通膨劇烈波動後，失業率仍反覆回歸 5%～6% 自然水準` }
+        ],
+        chartType: `phillips_curve`,
+        cards: [
+          {
+            icon: `trend`,
+            tag: `短期取捨與長期失效`,
+            title: `從 1950–60 年代完美曲線到 1970 年代停滯性通膨`,
+            paragraphs: [
+              `1950 年代紐西蘭經濟學家菲力普研究英國 60 年數據，發現失業率與通膨呈左上至右下的取捨關係；美國 1950–60 年代資料亦高度吻合。`,
+              `然而米爾頓．傅利曼（Milton Friedman）於 1968 年大膽預言該取捨在長期不成立，長期經濟必回歸潛在 GDP 與自然失業率。1970 年代停滯性通膨印證了此點：失業與通膨同時升至近兩位數，1980–90 年代兩者又同步下滑。這證明菲力普曲線屬於短期現象。`
+            ]
+          },
+          {
+            icon: `scale`,
+            tag: `學派交鋒與融合`,
+            title: `凱因斯派、新古典學派與梭羅混合模型`,
+            paragraphs: [
+              `凱因斯派重視投資者的「動物本能」（animal spirits）與消費情緒波動，引用名言「長期而言，我們都死了」，主張政府應積極干預、協助就業訓練與縮短衰退痛苦。`,
+              `新古典學派主張經濟長期會穩定回復 5%～6% 自然失業率，反對過度裁量干預，偏好明確可預測的施政準則與鬆綁雇用限制法規。諾貝爾獎得主羅伯特．梭羅提出折衷觀點：短期採凱因斯、極長期用新古典，而 5～10 年維度則須整合為可行的「混合模型」。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch08`,
+        num: `08`,
+        kicker: `第八章`,
+        title: `財政政策和預算赤字`,
+        lead: `財政政策是指政府的租稅與支出決策。理解政府錢從哪裡來、花到哪裡去，才能看清預算如何影響四大總經目標。`,
+        kpis: [
+          { label: `2009 美國聯邦支出`, value: `3.5 兆美元`, note: `占美國 GDP 約 20%、全球 GDP 約 5%` },
+          { label: `美國稅收占 GDP`, value: `17%～19%`, note: `2000 年高點 20.9%，2009–10 年降至約 15%` },
+          { label: `台灣政府收支比`, value: `歲出 15.9% / 稅收 12–14%`, note: `2017 年歲出占 GDP 15.9%；2010 年稅收 12.0%` }
+        ],
+        chartType: `fiscal_budget`,
+        cards: [
+          {
+            icon: `bank`,
+            tag: `美國歲出與歲入結構`,
+            title: `2009 年聯邦預算流向與長期趨勢`,
+            paragraphs: [
+              `2009 年美國聯邦歲出 3.5 兆美元：醫療支出 21.7%、社會安全退休金 19.4%、國防支出 18.8%、借款利息 5.3%、其他項目約 35%。對老年人相關福利幾乎占總預算一半；相較之下，國家藝術基金會約 1.6 億美元、對外援助不到 1%，削減空間有限。歷史上聯邦支出長期穩定在 GDP 的 19%～22%（2009–10 年因衰退升至 25%）。`,
+              `2009 年聯邦稅收來源：個人所得稅 43.5%、社安與健保薪資稅 42.3%、公司所得稅 6.6%、貨物稅 3%、遺產贈與稅 1%。逾半數美國家庭繳納的薪資稅超過所得稅。`
+            ]
+          },
+          {
+            icon: `layers`,
+            tag: `地方財政與台灣數據`,
+            title: `州與地方政府預算及赤字融通`,
+            paragraphs: [
+              `美國州與地方政府支出合計約占 GDP 13%～14%（著重教育、刑事司法與基礎建設），且多依預算平衡原則運作，缺乏總經調控能力；聯邦與地方合計約占 GDP 三分之一。`,
+              `美國聯邦赤字在 1960 年代多低於 1%、1970 年代 3%～4%、1980 年代中期逾 5%、1998–2001 年轉為盈餘、2009–10 年暴增至 GDP 的 10%，需透過發行公債籌資。台灣中央政府赤字在 2011 年為 3,067 億元（GDP 2.2%）、2012 年為 3,567 億元（GDP 2.5%）。`
+            ]
+          },
+          {
+            icon: `compass`,
+            tag: `連結四大目標`,
+            title: `預算如何影響成長、失業、通膨與貿易`,
+            paragraphs: [
+              `（1）經濟成長：政府舉債可能排擠私人投資或擴大貿易逆差，但教育與研發支出可累積人力資本與技術；（2）失業：改善雇用稅負與職訓可降自然失業率，增支或減稅可拉升總合需求抑止循環失業；（3）通膨：透過減支或增稅抽離過多購買力；（4）貿易餘額：提高國民儲蓄或減少政府舉債可降低對外資的依賴。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch09`,
+        num: `09`,
+        kicker: `第九章`,
+        title: `反景氣循環的財政政策`,
+        lead: `短期內可透過「擴張性」（寬鬆：減稅或增支）與「收縮性」（緊縮：增稅或減支）財政政策移動總合需求，但執行方式分為自發性與權衡性兩種。`,
+        kpis: [
+          { label: `泰勒自動穩定研究`, value: `GDP -2% → 拉回 1%`, note: `1960–2000 年實證顯示稅制與福利具自動補償效果` },
+          { label: `2000 年預算驚奇`, value: `盈餘 2,360 億美元`, note: `1998 年亦由原估赤字 1,200 億轉盈餘 690 億` },
+          { label: `2009 稅收自動下降`, value: `18% → 14.8%`, note: `景氣惡化使實徵稅收占 GDP 比率低於原預算預期` }
+        ],
+        chartType: null,
+        cards: [
+          {
+            icon: `scale`,
+            tag: `自發性穩定機制`,
+            title: `無須修法即可即時反應的自動緩衝器`,
+            paragraphs: [
+              `在租稅面，由於所得稅採累進級距課稅，景氣過熱時稅收自動增加、抑制購買力（如 1990 年代末網路繁榮使 2000 年稅收升至 GDP 的 20.9%）；景氣衰退時應納稅額自動減少。`,
+              `在支出面，景氣佳時社會福利、醫療補助與失業給付支出自動減少；景氣差時這類救助支出自動增加，形成反景氣循環的自動穩定機制。`
+            ]
+          },
+          {
+            icon: `alert`,
+            tag: `權衡性財政政策的四大難題`,
+            title: `為何許多經濟學家對額外立法刺激抱持懷疑？`,
+            bullets: [
+              `時機落後問題：從發現問題到國會起草、辯論與預算表決至少耗時一年。例如歐巴馬振興方案於 2009 年 2 月通過，但 NBER 認定衰退於 2009 年 6 月便已結束。`,
+              `不良副作用：擴大赤字可能吸走民間投資資金，或使新增購買力流向進口品而擴大貿易逆差。`,
+              `政治本質阻礙：景氣大好時要求政治人物增稅減支累積盈餘極為困難；景氣蕭條時民眾亦常要求政府比照家庭勒緊褲帶。`,
+              `治標不治本：如同感冒服用阿斯匹靈緩解疼痛，卻未直接解決油價衝擊、科技與房市泡沫或脆弱金融體系等根本問題。`
+            ],
+            paragraphs: [
+              `此外，中央銀行調整利率幾乎可立即執行，反應比國會預算更快；至於減稅或增支的選擇，往往反映保守派與自由派的政治優先次序，經濟學只釐清取捨而非替你決定政治立場。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch10`,
+        num: `10`,
+        kicker: `第十章`,
+        title: `預算赤字與國民儲蓄`,
+        lead: `短期衰退期間的預算赤字並非壞事，但若預算赤字連續十年以上維持高檔，累積的國債將會消耗未來資金與成長動能。`,
+        kpis: [
+          { label: `2010 美國國債 / GDP`, value: `63%`, note: `1946 年二戰後曾達 108%，1970 年代降至 25%` },
+          { label: `CBO 2035 年預測`, value: `185%`, note: `聯邦支出預估升至 GDP 35%，醫療成本為最大推手` },
+          { label: `台灣政府負債比`, value: `38.3%（2017）`, note: `2019 年 4 月國人每人負擔中央債務約 24 萬元` }
+        ],
+        chartType: `debt_trajectory`,
+        cards: [
+          {
+            icon: `scale`,
+            tag: `三大長期效應理論`,
+            title: `李嘉圖均等、排擠效果與擠入效果`,
+            paragraphs: [
+              `（1）李嘉圖均等定理：大衛．李嘉圖提出，人們看到赤字擴大便預期未來增稅而增加私人儲蓄。世界銀行發現全球約有一半政府借款被私人儲蓄彌補，但美國實證並不成立（1980 與 2000 年代中期赤字高但儲蓄未升）。`,
+              `（2）排擠效果（crowding out）：政府大舉借貸降低民間投資資金。美國 1998–2001 年轉盈餘期間，私人投資占 GDP 比重從 1993 年 14% 升至 2000 年 17.2%；2003 年再出現赤字後投資占比跌回 14.8%。`,
+              `（3）擠入效果（crowding in）與雙赤字：政府大量借貸吸引外資流入並推升貿易逆差（1980 與 2000 年代中期呈現「雙赤字」，但 1990 年代末預算盈餘仍因民間投資熱潮維持貿易逆差）。`
+            ]
+          },
+          {
+            icon: `trend`,
+            tag: `國債長期展望`,
+            title: `美國 CBO 預測與高齡化醫療壓力`,
+            paragraphs: [
+              `國會預算辦公室（CBO）2010 年 6 月預測：美國政府負債占 GDP 比率將由 2010 年 63% 升至 2020 年 87%、2035 年達 185%。稅收預估僅緩升至 GDP 的 19.3%，但支出將跳升至 35%（主因為醫療支出多 5.4 個百分點、社安退休金多 1.4 個百分點及累積利息）。`,
+              `胡佛總統名言：「年輕人有福了，因為他們必承受國債。」台灣資料顯示 2017 年政府負債占 GDP 比率 38.3%，優於鄰近日本、韓國與中國；截至 2019 年 4 月長期未償餘額 5 兆 3,901 億、短期 2,800 億，每人負擔 24 萬元。`
+            ]
+          },
+          {
+            icon: `compass`,
+            tag: `提升儲蓄政策方案`,
+            title: `強制提撥與自由派家長作風`,
+            paragraphs: [
+              `除了現有的個人退休帳戶與 401(k) 遞延課稅誘因外，兩派皆有人倡議更強力的儲蓄機制：保守派主張將社安薪資稅的 1.5% 搭配員工薪資 1.5% 移入私人退休帳戶；自由派則提出「自由派家長作風」，預設將薪資 5%～10% 自動存入退休帳戶（員工可選擇拒絕退出）。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch11`,
+        num: `11`,
+        kicker: `第十一章`,
+        title: `貨幣銀行學`,
+        lead: `雅浦島沉入海底的石錢與諾克斯堡未曾移動的黃金說明：貨幣不在於實體形貌，而在於記帳追蹤與銀行體系的放款創造網絡。`,
+        kpis: [
+          { label: `2009 美國 M1 貨幣`, value: `1.7 兆美元`, note: `通貨（鈔票硬幣）與支票帳戶各占約一半` },
+          { label: `2009 美國 M2 貨幣`, value: `8.5 兆美元`, note: `通貨僅占 M2 約十分之一，其餘多為銀行帳戶` },
+          { label: `2009 美國銀行營收`, value: `逾 8,000 億美元`, note: `利息收入約 6,000 億（3/4），手續費約占 1/4` }
+        ],
+        chartType: null,
+        cards: [
+          {
+            icon: `layers`,
+            tag: `貨幣的三大功能`,
+            title: `交易媒介、價值儲存與計價單位`,
+            paragraphs: [
+              `貨幣必須同時滿足三項功能：（1）交易媒介；（2）價值儲存；（3）計價單位。房屋可儲存價值但不能作為交易媒介與計價單位，因此不是貨幣；賭場籌碼只在賭場內具備貨幣功能；惡性通膨期間貨幣喪失價值儲存功能。`,
+              `貨幣最大的貢獻在於避免「以物易物」所需的「欲望的一致性」（double coincidence of wants），作為經濟運轉的潤滑劑，促進專業分工與交易量擴張。`
+            ]
+          },
+          {
+            icon: `bank`,
+            tag: `M1 與 M2 定義`,
+            title: `信用卡是貨幣嗎？銀行如何創造貨幣？`,
+            paragraphs: [
+              `M1 包含通貨、旅行支票與個人支票帳戶；M2 則在 M1 之外加上儲蓄帳戶、貨幣市場基金與低於 10 萬美元的定期存款（CD）。信用卡只是短期借款方式，金融簽帳卡僅連結既有的 M1 支票帳戶，兩者皆不是貨幣。`,
+              `銀行作為金融中介機構，在保留法定準備金後將存款貸出，借款人花費後款項又存入另一家銀行成為下一筆放款基礎。透過放款與存款的網絡循環，銀行體系實際上創造了貨幣。當經濟衰退時，銀行擔憂壞帳或遇固定利率放款撞上利率飆升而緊縮放款，就會連帶抑制總合需求。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch12`,
+        num: `12`,
+        kicker: `第十二章`,
+        title: `聯邦準備理事會的權力`,
+        lead: `美國國會於 1913 年創立聯邦準備銀行（Fed），透過兼具民間銀行所有權與政府任命的準政府架構，掌握貨幣供給與穩定金融體系的重任。`,
+        kpis: [
+          { label: `理事會與 FOMC`, value: `7 位理事 / 12 位委員`, note: `理事任期 14 年確保獨立性；FOMC 含 5 位銀行代表` },
+          { label: `2003 法定準備率`, value: `3% / 10%`, note: `4,130 萬美元內保留 3%，超出部分保留 10%` },
+          { label: `FDIC 存款保險上限`, value: `25 萬美元`, note: `涵蓋約 8,000 家銀行；2009 安全銀行每百元保費 0.07–0.24 美元` }
+        ],
+        chartType: null,
+        cards: [
+          {
+            icon: `bank`,
+            tag: `四大貨幣政策工具`,
+            title: `傳統三工具與 2008 年啟用的量化寬鬆`,
+            bullets: [
+              `法定準備金：規定銀行須存於央行的不可貸放比率（不常大幅變動）。`,
+              `重貼現率：銀行資金短缺向央行進行隔夜借款的利率（實務上銀行多先向同業借款）。`,
+              `公開市場操作：由 FOMC 決定向銀行買賣政府債券，藉此增減銀行現金與放款能力，並鎖定銀行同業隔夜拆款利率「聯邦基金利率」，進而影響車貸、房貸等市場利率。`,
+              `量化寬鬆（QE）：2008 年後首次於美國實行，包含提供短期貸款給市場參與者，以及在 2009–10 年買進美國國庫券與超過 1 兆美元的房屋抵押貸款證券。`
+            ],
+            paragraphs: []
+          },
+          {
+            icon: `compass`,
+            tag: `央行的其他關鍵職責`,
+            title: `通貨供應、銀行監理與最後放款者`,
+            paragraphs: [
+              `確保足夠通貨流通（例如每年耶誕購物季增發，以及 2000 年千禧蟲前備妥 2,000 億美元現金，實際需求增加約 200 億並於 1 月底回流銀行）、擔任銀行間支票清算中繼角色。`,
+              `透過聯邦金融機構檢查委員會（FFICE）協調聯準會、FDIC（2009 年依風險收取每百美元 0.07～0.24 或 0.40～0.77 美元保費）、貨幣監理署 OCC（駐點審查 1,500 家大型銀行與儲貸機構）及 NCUA（審查信用合作社）共同監管。此外在 1987 年 10 月股市單日崩跌 25% 時，央行扮演「最後放款者」承諾無上限提供短期貸款以防止金融體系停擺。`
+            ]
+          }
+        ]
+      },
+      {
+        id: `ch13`,
+        num: `13`,
+        kicker: `第十三章・總體經濟篇總結`,
+        title: `貨幣政策、通縮、匯率與全球合作`,
+        lead: `央行是對抗衰退的第一道防線，但在通貨緊縮、金融泡沫與匯率波動下仍存在操作限制；面向未來，全球經濟是一場合作創業而非零和遊戲。`,
+        kpis: [
+          { label: `兩波緊急降息`, value: `11 次 / 10 次`, note: `2001 年 6.2%→1.7%；2007–08 年 5.25%→0–0.25%` },
+          { label: `實質利率公式`, value: `名目利率 − 通膨率`, note: `通縮會推高實質利率（如 1930 年代初通縮率 6.7%）` },
+          { label: `歷史通縮與成長`, value: `日 -1% / 美 -1.1%`, note: `日本 1998 年來成長約 1%；美 1876–1990 年代實質 GDP 年增約 4%` }
+        ],
+        chartType: null,
+        cards: [
+          {
+            icon: `trend`,
+            tag: `實戰紀錄與實質利率陷阱`,
+            title: `保羅．沃爾克打擊通膨與零利率下的通縮危機`,
+            paragraphs: [
+              `擴張性貨幣政策可減緩循環性失業，卻無法降低自然失業率；緊縮性政策則可抑制通膨，例如 1970 年代末至 80 年代初聯準會主席保羅．沃爾克將利率推升至兩位數，雖引發 1980–82 年連續三年嚴重衰退，但成功制伏通膨怪獸。`,
+              `實質利率等於名目利率減去通膨率：若名目利率 7%、通膨 3%，實質利率為 4%；但若出現 2% 通縮，實質利率反升為 9%。即使央行將名目利率降至 0%，面對 5% 通縮時實質利率仍高達 5%，導致借款人違約與銀行緊縮（此即 1930 年代大蕭條與 2008 年啟動 QE 的原因）。不過溫和通縮未必導致災難，日本自 1998 年與美國 1876–1990 年代末均曾在溫和通縮下維持正成長；央行仍常將通膨目標定於 2% 作為緩衝。`
+            ]
+          },
+          {
+            icon: `globe`,
+            tag: `匯率迷思`,
+            title: `強勢與弱勢貨幣沒有絕對的好壞`,
+            paragraphs: [
+              `匯率只是兩種貨幣互換的價格，強弱好壞取決於站在交易的哪一方：美元走強（換得更多外幣）有利美國海外遊客、外國出口商與購買進口品的美國消費者，但會傷害美國出口商、提高貿易逆差；美元走弱則助長美國出口、抑制進口並縮減逆差。`,
+              `外匯市場的美元供給者為美國海外遊客、在美銷售的外國公司與美國對外投資人；美元需求者則為赴美外國遊客、美國出口商與購買美國資產的外國投資人。`
+            ]
+          },
+          {
+            icon: `book`,
+            tag: `全書總結`,
+            title: `建立理性的公民經濟思考架構`,
+            paragraphs: [
+              `世界經濟並非固定成長的零和遊戲，而是各國在貿易、生產、技術與知識網絡中的「合作創業」。一國能否成長仍取決於教育（小學、中學及大學）、克服個人與政府過度舉債文化、實體資本與技術投資誘因，以及因應人口老化與醫療成本上升。`,
+              `美國第三任總統傑佛遜曾言：「有知識的公民，是一個共和國正常運作所不可或缺的要素。」經濟學雖不提供單一標準答案，卻能給予我們看清權衡取捨與政策利弊的語言和架構。`
+            ]
+          }
+        ]
+      }
+    ];
+
+    // App State (persisted via window.notebookAppApi)
+    let appState = {
+      activeChapterId: `intro`,
+      readIds: [],
+      bookmarkedIds: [],
+      notes: {},
+      selectedGrowthRate: 3
+    };
+
+    let listFilter = `all`;
+    let searchQuery = ``;
+    let openCardsMap = {}; // track expanded accordion indices per chapter
+    let saveTimer = null;
+
+    // Persist state cleanly using notebookAppApi
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (err) {
+        // Ignore host storage error in standalone preview
+      }
+    }
+
+    function showSaveToast(msg) {
+      const el = document.getElementById(`saveToast`);
+      if (!el) return;
+      el.textContent = msg;
+    }
+
+    // Search & Highlight Utilities
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQ = query.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+      const regex = new RegExp(`(${escapedQ})`, `gi`);
+      return safe.replace(regex, `<span class="highlight-mark">$1</span>`);
+    }
+
+    function getChapterSearchText(ch) {
+      const parts = [ch.num, ch.kicker, ch.title, ch.lead];
+      ch.kpis.forEach(k => parts.push(k.label, k.value, k.note));
+      ch.cards.forEach(c => {
+        parts.push(c.tag, c.title);
+        if (c.paragraphs) parts.push(...c.paragraphs);
+        if (c.bullets) parts.push(...c.bullets);
+      });
+      if (appState.notes[ch.id]) parts.push(appState.notes[ch.id]);
+      return parts.join(` `).toLowerCase();
+    }
+
+    function countCardMatches(ch, q) {
+      if (!q) return 0;
+      const lower = q.toLowerCase();
+      let count = 0;
+      ch.cards.forEach(c => {
+        const text = [c.tag, c.title, ...(c.paragraphs || []), ...(c.bullets || [])].join(` `).toLowerCase();
+        if (text.includes(lower)) count += 1;
+      });
+      return count;
+    }
+
+    function getFilteredChapters() {
+      const q = searchQuery.trim().toLowerCase();
+      return CHAPTERS.filter(ch => {
+        if (listFilter === `bookmarked` && !appState.bookmarkedIds.includes(ch.id)) return false;
+        if (listFilter === `unread` && appState.readIds.includes(ch.id)) return false;
+        if (q && !getChapterSearchText(ch).includes(q)) return false;
+        return true;
+      });
+    }
+
+    // Sidebar Rendering
+    function renderSidebar() {
+      const listEl = document.getElementById(`chapterList`);
+      const countEl = document.getElementById(`sidebarCount`);
+      const pillEl = document.getElementById(`progressPill`);
+      if (!listEl) return;
+
+      const filtered = getFilteredChapters();
+      if (countEl) countEl.textContent = `${filtered.length} / ${CHAPTERS.length} 單元`;
+      if (pillEl) pillEl.textContent = `已讀 ${appState.readIds.length} / ${CHAPTERS.length} 單元`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="padding:1rem;font-size:0.85rem;color:var(--on-surface-variant);">沒有符合條件的單元。</div>`;
+        return;
+      }
+
+      const q = searchQuery.trim();
+      listEl.innerHTML = filtered.map(ch => {
+        const isActive = ch.id === appState.activeChapterId;
+        const isRead = appState.readIds.includes(ch.id);
+        const isBookmarked = appState.bookmarkedIds.includes(ch.id);
+        const matchCards = countCardMatches(ch, q);
+
+        return `
+          <button type="button" class="chapter-item ${isActive ? `active` : ``}" onclick="selectChapter('${ch.id}')">
+            <span class="chapter-num">${ch.num}</span>
+            <span class="chapter-meta">
+              <span class="chapter-name">${highlightText(ch.title, q)}</span>
+              ${q && matchCards > 0 ? `<span class="chapter-match-badge">命中 ${matchCards} 張知識卡片</span>` : ``}
+            </span>
+            <span class="chapter-status">
+              ${isBookmarked ? `<span title="已收藏">${SVG_ICONS.bookmarkSmall}</span>` : ``}
+              ${isRead ? `<span title="已讀">${SVG_ICONS.checkSmall}</span>` : ``}
+            </span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    // Pure SVG Charts Renderer
+    function renderChart(ch) {
+      const panel = document.getElementById(`chartPanel`);
+      const titleEl = document.getElementById(`chartTitle`);
+      const subEl = document.getElementById(`chartSubtitle`);
+      const controlsEl = document.getElementById(`chartControls`);
+      const wrapEl = document.getElementById(`chartSvgWrap`);
+      if (!panel || !titleEl || !subEl || !controlsEl || !wrapEl) return;
+
+      if (!ch.chartType) {
+        panel.style.display = `none`;
+        return;
+      }
+
+      panel.style.display = `flex`;
+      controlsEl.style.display = `none`;
+      controlsEl.innerHTML = ``;
+
+      if (ch.chartType === `gdp_breakdown`) {
+        titleEl.textContent = `2009 年美國 GDP（14.2 兆美元）結構分佈`;
+        subEl.textContent = `資料來源：美國商務部經濟分析局（BEA）｜單位：百分比`;
+        const rows = [
+          { group: `生產面`, label: `服務業（醫療、教育、金融等）`, val: 66.2, color: `var(--data-1)` },
+          { group: `生產面`, label: `耐久財（冰箱、汽車等）`, val: 13.4, color: `var(--data-4)` },
+          { group: `生產面`, label: `非耐久財（食物、衣服等）`, val: 13.4, color: `var(--data-3)` },
+          { group: `生產面`, label: `公共建設基礎設施`, val: 7.7, color: `var(--data-2)` },
+          { group: `需求面`, label: `家庭消費（C）`, val: 70.0, color: `var(--data-1)` },
+          { group: `需求面`, label: `政府直接採購支出（G）`, val: 21.0, color: `var(--data-3)` },
+          { group: `需求面`, label: `企業投資支出（I）`, val: 11.0, color: `var(--data-4)` }
+        ];
+        const width = 760;
+        const barHeight = 20;
+        const rowGap = 36;
+        const startY = 24;
+        const svgH = startY + rows.length * rowGap + 20;
+        const labelW = 240;
+        const maxBarW = 420;
+
+        let svg = `<svg viewBox="0 0 ${width} ${svgH}" width="100%" height="${svgH}" role="img" aria-label="2009年美國GDP結構圖">`;
+        rows.forEach((r, idx) => {
+          const y = startY + idx * rowGap;
+          const bw = (r.val / 80) * maxBarW;
+          svg += `<text x="0" y="${y + 14}" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">${r.group}</text>`;
+          svg += `<text x="52" y="${y + 14}" font-family="var(--font-body)" font-size="12.5" fill="var(--on-surface)">${r.label}</text>`;
+          svg += `<rect x="${labelW}" y="${y}" width="${maxBarW}" height="${barHeight}" rx="2" fill="var(--surface-container-low)" />`;
+          svg += `<rect x="${labelW}" y="${y}" width="${bw}" height="${barHeight}" rx="2" fill="${r.color}" />`;
+          svg += `<text x="${labelW + bw + 8}" y="${y + 14}" font-family="var(--font-label)" font-size="12" font-weight="500" fill="var(--on-surface)">${r.val}%</text>`;
+        });
+        svg += `</svg>`;
+        wrapEl.innerHTML = svg;
+      } else if (ch.chartType === `compound_growth`) {
+        titleEl.textContent = `經濟成長複利曲線互動圖（初始 GDP ＝ 100）`;
+        subEl.textContent = `點選書中四種年成長率，觀察 10 年、25 年與 40 年後的規模變化`;
+        controlsEl.style.display = `flex`;
+
+        const ratesData = {
+          1: { label: `1%（緩慢成長）`, pts: [100, 110, 128, 149], desc: `40 年後達 149` },
+          3: { label: `3%（美國近數十年平均）`, pts: [100, 134, 209, 326], desc: `40 年後達 326（逾 3 倍）` },
+          5: { label: `5%（景氣極佳／巴西、墨西哥）`, pts: [100, 163, 339, 704], desc: `40 年後達 704（逾 7 倍）` },
+          8: { label: `8%（日本 1960–70s／中國近數十年）`, pts: [100, 216, 685, 2172], desc: `40 年後達 2,172（約 22 倍）` }
+        };
+        const selected = appState.selectedGrowthRate || 3;
+
+        controlsEl.innerHTML = [1, 3, 5, 8].map(r => `
+          <button type="button" class="rate-btn ${selected === r ? `active` : ``}" onclick="selectGrowthRate(${r})">年成長 ${r}%</button>
+        `).join(``);
+
+        const activeData = ratesData[selected];
+        const width = 760;
+        const height = 250;
+        const padL = 62;
+        const padR = 40;
+        const padT = 28;
+        const padB = 40;
+        const plotW = width - padL - padR;
+        const plotH = height - padT - padB;
+        const years = [0, 10, 25, 40];
+        const xCoords = [0, 0.25, 0.625, 1].map(t => padL + t * plotW);
+        const maxVal = 2200;
+
+        let svg = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="經濟成長複利曲線圖">`;
+        // Horizontal gridlines
+        [0, 500, 1000, 1500, 2000].forEach(v => {
+          const y = padT + plotH - (v / maxVal) * plotH;
+          svg += `<line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1" />`;
+          svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${v}</text>`;
+        });
+
+        // Draw context lines for non-selected rates
+        [1, 3, 5, 8].forEach(r => {
+          if (r === selected) return;
+          const pts = ratesData[r].pts;
+          const d = pts.map((v, i) => `${i === 0 ? `M` : `L`}${xCoords[i]},${padT + plotH - (v / maxVal) * plotH}`).join(` `);
+          svg += `<path d="${d}" fill="none" stroke="var(--data-context)" stroke-width="1.5" stroke-dasharray="4 3" />`;
+        });
+
+        // Draw active line
+        const activeD = activeData.pts.map((v, i) => `${i === 0 ? `M` : `L`}${xCoords[i]},${padT + plotH - (v / maxVal) * plotH}`).join(` `);
+        svg += `<path d="${activeD}" fill="none" stroke="var(--data-1)" stroke-width="2.75" />`;
+
+        // Data dots & labels
+        activeData.pts.forEach((v, i) => {
+          const cx = xCoords[i];
+          const cy = padT + plotH - (v / maxVal) * plotH;
+          svg += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--data-1)" stroke="var(--surface-paper)" stroke-width="1.5" />`;
+          svg += `<text x="${cx}" y="${cy - 10}" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="var(--data-1)">${v}</text>`;
+          svg += `<text x="${cx}" y="${height - 14}" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">第 ${years[i]} 年</text>`;
+        });
+
+        svg += `<text x="${padL + 10}" y="${padT + 14}" font-family="var(--font-body)" font-size="12.5" font-weight="600" fill="var(--data-1)">目前選取：${activeData.label} — ${activeData.desc}</text>`;
+        svg += `</svg>`;
+        wrapEl.innerHTML = svg;
+      } else if (ch.chartType === `current_account`) {
+        titleEl.textContent = `2009 年美國經常帳四大類別收支（億美元）`;
+        subEl.textContent = `商品 5,160 億逆差與單邊移轉 1,300 億逆差，扣除服務與投資順差後總計逆差 4,190 億美元`;
+        const items = [
+          { label: `商品貿易餘額`, val: -5160 },
+          { label: `國際服務貿易`, val: 1380 },
+          { label: `國際投資收入`, val: 890 },
+          { label: `單邊移轉`, val: -1300 },
+          { label: `經常帳合計餘額`, val: -4190 }
+        ];
+        const width = 760;
+        const height = 220;
+        const zeroX = 430;
+        const scale = 250 / 5500;
+        let svg = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="2009年美國經常帳類別圖">`;
+        svg += `<line x1="${zeroX}" y1="16" x2="${zeroX}" y2="${height - 16}" stroke="var(--on-surface)" stroke-width="1.2" />`;
+        items.forEach((item, idx) => {
+          const y = 26 + idx * 36;
+          const bw = Math.abs(item.val) * scale;
+          const x = item.val >= 0 ? zeroX : zeroX - bw;
+          const color = item.val >= 0 ? `var(--data-1)` : `var(--data-2)`;
+          svg += `<text x="10" y="${y + 14}" font-family="var(--font-body)" font-size="13" font-weight="${idx === 4 ? `600` : `400`}" fill="var(--on-surface)">${item.label}</text>`;
+          svg += `<rect x="${x}" y="${y}" width="${bw}" height="20" rx="2" fill="${color}" />`;
+          const tx = item.val >= 0 ? x + bw + 8 : x - 8;
+          const anchor = item.val >= 0 ? `start` : `end`;
+          svg += `<text x="${tx}" y="${y + 14}" text-anchor="${anchor}" font-family="var(--font-label)" font-size="12" fill="${color}">${item.val > 0 ? `+` : ``}${item.val} 億</text>`;
+        });
+        svg += `</svg>`;
+        wrapEl.innerHTML = svg;
+      } else if (ch.chartType === `phillips_curve`) {
+        titleEl.textContent = `短期菲力普曲線 vs 長期自然失業率（5%～6%）`;
+        subEl.textContent = `短期呈失業與通膨反向取捨；長期經濟回歸自然失業率垂直線`;
+        const width = 760;
+        const height = 240;
+        let svg = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="菲力普曲線概念對照圖">`;
+        // Axes
+        svg += `<line x1="80" y1="20" x2="80" y2="195" stroke="var(--on-surface)" stroke-width="1.2" />`;
+        svg += `<line x1="80" y1="195" x2="700" y2="195" stroke="var(--on-surface)" stroke-width="1.2" />`;
+        svg += `<text x="72" y="30" text-anchor="end" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">高通膨</text>`;
+        svg += `<text x="72" y="190" text-anchor="end" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface-variant)">低通膨</text>`;
+        svg += `<text x="390" y="222" text-anchor="middle" font-family="var(--font-label)" font-size="12" fill="var(--on-surface-variant)">失業率（橫軸）</text>`;
+
+        // Long-run vertical line (5% - 6%)
+        svg += `<rect x="330" y="25" width="44" height="170" fill="var(--primary-container)" />`;
+        svg += `<line x1="352" y1="25" x2="352" y2="195" stroke="var(--data-1)" stroke-width="2" stroke-dasharray="5 4" />`;
+        svg += `<text x="352" y="18" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="var(--data-1)">長期自然失業率 5%～6%</text>`;
+
+        // Short-run downward curve
+        svg += `<path d="M 160 45 Q 250 135 560 170" fill="none" stroke="var(--data-2)" stroke-width="2.5" />`;
+        svg += `<circle cx="195" cy="78" r="4.5" fill="var(--data-2)" />`;
+        svg += `<text x="206" y="76" font-family="var(--font-body)" font-size="12" fill="var(--data-2)">低失業・高通膨（需求過熱）</text>`;
+        svg += `<circle cx="490" cy="159" r="4.5" fill="var(--data-2)" />`;
+        svg += `<text x="498" y="150" font-family="var(--font-body)" font-size="12" fill="var(--data-2)">高失業・低通膨（經濟衰退）</text>`;
+        svg += `<circle cx="352" cy="133" r="5" fill="var(--data-1)" />`;
+        svg += `<text x="364" y="128" font-family="var(--font-body)" font-size="12" font-weight="600" fill="var(--data-1)">潛在 GDP（金髮女孩經濟）</text>`;
+        svg += `</svg>`;
+        wrapEl.innerHTML = svg;
+      } else if (ch.chartType === `fiscal_budget`) {
+        titleEl.textContent = `2009 年美國聯邦預算：歲出與稅收結構（%）`;
+        subEl.textContent = `歲出 3.5 兆美元；個人所得稅與社安健保薪資稅合占稅收逾八成五`;
+        const width = 760;
+        const height = 225;
+        const spending = [
+          { l: `醫療支出`, v: 21.7, c: `var(--data-1)` },
+          { l: `社會安全退休金`, v: 19.4, c: `var(--data-1)` },
+          { l: `國防支出`, v: 18.8, c: `var(--data-4)` },
+          { l: `借款利息`, v: 5.3, c: `var(--data-2)` },
+          { l: `其他政府項目`, v: 35.0, c: `var(--data-context)` }
+        ];
+        const revenue = [
+          { l: `個人所得稅`, v: 43.5, c: `var(--data-1)` },
+          { l: `社安健保薪資稅`, v: 42.3, c: `var(--data-4)` },
+          { l: `公司所得稅`, v: 6.6, c: `var(--data-3)` },
+          { l: `貨物稅`, v: 3.0, c: `var(--data-2)` },
+          { l: `遺產與贈與稅`, v: 1.0, c: `var(--data-context)` }
+        ];
+
+        let svg = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="2009年美國聯邦預算結構圖">`;
+        svg += `<text x="0" y="18" font-family="var(--font-headline)" font-size="13" font-weight="600" fill="var(--on-surface)">歲出分布</text>`;
+        svg += `<text x="395" y="18" font-family="var(--font-headline)" font-size="13" font-weight="600" fill="var(--on-surface)">稅收來源</text>`;
+
+        spending.forEach((s, i) => {
+          const y = 34 + i * 36;
+          const bw = (s.v / 50) * 190;
+          svg += `<text x="0" y="${y + 14}" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">${s.l}</text>`;
+          svg += `<rect x="115" y="${y}" width="${bw}" height="18" rx="2" fill="${s.c}" />`;
+          svg += `<text x="${115 + bw + 6}" y="${y + 14}" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface)">${s.v}%</text>`;
+        });
+
+        revenue.forEach((r, i) => {
+          const y = 34 + i * 36;
+          const bw = (r.v / 50) * 190;
+          svg += `<text x="395" y="${y + 14}" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">${r.l}</text>`;
+          svg += `<rect x="515" y="${y}" width="${bw}" height="18" rx="2" fill="${r.c}" />`;
+          svg += `<text x="${515 + bw + 6}" y="${y + 14}" font-family="var(--font-label)" font-size="11.5" fill="var(--on-surface)">${r.v}%</text>`;
+        });
+        svg += `</svg>`;
+        wrapEl.innerHTML = svg;
+      } else if (ch.chartType === `debt_trajectory`) {
+        titleEl.textContent = `美國聯邦政府負債占 GDP 比率：歷史與 CBO 預測`;
+        subEl.textContent = `資料來源：國會預算辦公室（CBO）2010 年 6 月長期預測`;
+        const pts = [
+          { yr: `1946`, v: 108, proj: false },
+          { yr: `1970s`, v: 25, proj: false },
+          { yr: `1994`, v: 50, proj: false },
+          { yr: `2001`, v: 33, proj: false },
+          { yr: `2008`, v: 40, proj: false },
+          { yr: `2010`, v: 63, proj: false },
+          { yr: `2020 預估`, v: 87, proj: true },
+          { yr: `2035 預估`, v: 185, proj: true }
+        ];
+        const width = 760;
+        const height = 240;
+        const padL = 56;
+        const padR = 42;
+        const padT = 30;
+        const padB = 40;
+        const plotW = width - padL - padR;
+        const plotH = height - padT - padB;
+        const maxV = 200;
+
+        let svg = `<svg viewBox="0 0 ${width} ${height}" width="100%" height="${height}" role="img" aria-label="美國政府負債占GDP走勢圖">`;
+        [0, 50, 100, 150, 200].forEach(v => {
+          const y = padT + plotH - (v / maxV) * plotH;
+          svg += `<line x1="${padL}" y1="${y}" x2="${width - padR}" y2="${y}" stroke="var(--outline-variant)" stroke-width="1" />`;
+          svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${v}%</text>`;
+        });
+
+        const coords = pts.map((p, i) => ({
+          x: padL + (i / (pts.length - 1)) * plotW,
+          y: padT + plotH - (p.v / maxV) * plotH,
+          ...p
+        }));
+
+        // Historical solid segment (0..5)
+        const histD = coords.slice(0, 6).map((c, i) => `${i === 0 ? `M` : `L`}${c.x},${c.y}`).join(` `);
+        svg += `<path d="${histD}" fill="none" stroke="var(--data-1)" stroke-width="2.5" />`;
+        // Projected dashed segment (5..7)
+        const projD = coords.slice(5).map((c, i) => `${i === 0 ? `M` : `L`}${c.x},${c.y}`).join(` `);
+        svg += `<path d="${projD}" fill="none" stroke="var(--data-2)" stroke-width="2.5" stroke-dasharray="6 4" />`;
+
+        coords.forEach(c => {
+          const col = c.proj ? `var(--data-2)` : `var(--data-1)`;
+          svg += `<circle cx="${c.x}" cy="${c.y}" r="4.5" fill="${col}" stroke="var(--surface-paper)" stroke-width="1.5" />`;
+          svg += `<text x="${c.x}" y="${c.y - 10}" text-anchor="middle" font-family="var(--font-label)" font-size="11.5" font-weight="600" fill="${col}">${c.v}%</text>`;
+          svg += `<text x="${c.x}" y="${height - 14}" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">${c.yr}</text>`;
+        });
+        svg += `</svg>`;
+        wrapEl.innerHTML = svg;
+      }
+    }
+
+    // Detail View Renderer
+    function renderDetail() {
+      const filtered = getFilteredChapters();
+      const emptyEl = document.getElementById(`emptyState`);
+      const contentEl = document.getElementById(`detailContent`);
+      const bannerEl = document.getElementById(`searchBanner`);
+      const bannerTextEl = document.getElementById(`searchBannerText`);
+
+      const q = searchQuery.trim();
+      if (bannerEl && bannerTextEl) {
+        if (q) {
+          bannerEl.classList.add(`visible`);
+          bannerTextEl.textContent = `目前搜尋關鍵字：「${q}」，共篩選出 ${filtered.length} 個相關單元（符合段落已自動展開與標示）。`;
+        } else {
+          bannerEl.classList.remove(`visible`);
+        }
+      }
+
+      if (filtered.length === 0) {
+        if (emptyEl) emptyEl.classList.add(`visible`);
+        if (contentEl) contentEl.style.display = `none`;
+        return;
+      }
+
+      if (emptyEl) emptyEl.classList.remove(`visible`);
+      if (contentEl) contentEl.style.display = `flex`;
+      if (contentEl) contentEl.style.flexDirection = `column`;
+      if (contentEl) contentEl.style.gap = `var(--space-lg)`;
+
+      // Ensure active chapter belongs to filtered list
+      let ch = filtered.find(c => c.id === appState.activeChapterId);
+      if (!ch) {
+        ch = filtered[0];
+        appState.activeChapterId = ch.id;
+      }
+
+      const kickerEl = document.getElementById(`detailKicker`);
+      const titleEl = document.getElementById(`detailTitle`);
+      const leadEl = document.getElementById(`detailLead`);
+      if (kickerEl) kickerEl.textContent = `UNIT ${ch.num} ｜ ${ch.kicker}`;
+      if (titleEl) titleEl.innerHTML = highlightText(ch.title, q);
+      if (leadEl) leadEl.innerHTML = highlightText(ch.lead, q);
+
+      // Read & Bookmark state buttons
+      const isRead = appState.readIds.includes(ch.id);
+      const isBookmarked = appState.bookmarkedIds.includes(ch.id);
+      const btnRead = document.getElementById(`btnToggleRead`);
+      const lblRead = document.getElementById(`btnReadLabel`);
+      const btnBm = document.getElementById(`btnToggleBookmark`);
+      const lblBm = document.getElementById(`btnBookmarkLabel`);
+      if (btnRead && lblRead) {
+        btnRead.classList.toggle(`active`, isRead);
+        lblRead.textContent = isRead ? `已完成閱讀` : `標記已讀`;
+      }
+      if (btnBm && lblBm) {
+        btnBm.classList.toggle(`active`, isBookmarked);
+        lblBm.textContent = isBookmarked ? `已收藏本單元` : `收藏單元`;
+      }
+
+      // KPIs
+      const kpiGrid = document.getElementById(`kpiGrid`);
+      if (kpiGrid) {
+        kpiGrid.innerHTML = ch.kpis.map(k => `
+          <div class="washi-card">
+            <span class="washi-label">${highlightText(k.label, q)}</span>
+            <span class="washi-value">${highlightText(k.value, q)}</span>
+            <span class="washi-note">${highlightText(k.note, q)}</span>
+          </div>
+        `).join(``);
+      }
+
+      // Chart
+      renderChart(ch);
+
+      // Accordions
+      if (!openCardsMap[ch.id]) {
+        openCardsMap[ch.id] = [0]; // open first card by default
+      }
+      const accContainer = document.getElementById(`accordionContainer`);
+      const cardCountLbl = document.getElementById(`cardCountLabel`);
+      if (cardCountLbl) cardCountLbl.textContent = `共 ${ch.cards.length} 張卡片`;
+
+      if (accContainer) {
+        accContainer.innerHTML = ch.cards.map((card, idx) => {
+          const cardFullText = [card.tag, card.title, ...(card.paragraphs || []), ...(card.bullets || [])].join(` `).toLowerCase();
+          const forceOpenForSearch = Boolean(q && cardFullText.includes(q.toLowerCase()));
+          const isOpen = forceOpenForSearch || openCardsMap[ch.id].includes(idx);
+
+          const pHtml = (card.paragraphs || []).map(p => `<p>${highlightText(p, q)}</p>`).join(``);
+          const bHtml = (card.bullets && card.bullets.length)
+            ? `<ul>${card.bullets.map(b => `<li>${highlightText(b, q)}</li>`).join(``)}</ul>`
+            : ``;
+
+          return `
+            <article class="accordion-card ${isOpen ? `is-open` : ``}">
+              <button type="button" class="accordion-trigger" aria-expanded="${isOpen}" onclick="toggleAccordion('${ch.id}', ${idx})">
+                <span class="acc-icon">${SVG_ICONS[card.icon] || SVG_ICONS.book}</span>
+                <span class="acc-title-block">
+                  <span class="acc-tag">${highlightText(card.tag, q)}</span>
+                  <span class="acc-title">${highlightText(card.title, q)}</span>
+                </span>
+                <span class="acc-chevron">${SVG_ICONS.chevron}</span>
+              </button>
+              <div class="accordion-body">
+                ${pHtml}
+                ${bHtml}
+              </div>
+            </article>
+          `;
+        }).join(``);
+      }
+
+      // Note Box
+      const noteInput = document.getElementById(`chapterNoteInput`);
+      const noteStatus = document.getElementById(`noteStatus`);
+      if (noteInput) {
+        noteInput.value = appState.notes[ch.id] || ``;
+      }
+      if (noteStatus) {
+        noteStatus.textContent = appState.notes[ch.id] ? `已儲存本地紀錄` : `尚未編輯`;
+      }
+
+      // Pager state
+      const currentIdx = filtered.findIndex(c => c.id === ch.id);
+      const prevBtn = document.getElementById(`prevChapterBtn`);
+      const nextBtn = document.getElementById(`nextChapterBtn`);
+      if (prevBtn) prevBtn.disabled = currentIdx <= 0;
+      if (nextBtn) nextBtn.disabled = currentIdx >= filtered.length - 1;
+    }
+
+    // Interactive Handlers (all hoisted function declarations)
+    function selectChapter(id) {
+      appState.activeChapterId = id;
+      renderSidebar();
+      renderDetail();
+      closeDrawer();
+      const pane = document.getElementById(`detailPane`);
+      if (pane) pane.scrollTop = 0;
+      persistState();
+    }
+
+    function stepChapter(delta) {
+      const filtered = getFilteredChapters();
+      const idx = filtered.findIndex(c => c.id === appState.activeChapterId);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < filtered.length) {
+        selectChapter(filtered[nextIdx].id);
+      }
+    }
+
+    function toggleAccordion(chId, idx) {
+      if (!openCardsMap[chId]) openCardsMap[chId] = [];
+      const pos = openCardsMap[chId].indexOf(idx);
+      if (pos >= 0) {
+        openCardsMap[chId].splice(pos, 1);
+      } else {
+        openCardsMap[chId].push(idx);
+      }
+      renderDetail();
+    }
+
+    function expandAllAccordions(expand) {
+      const ch = CHAPTERS.find(c => c.id === appState.activeChapterId);
+      if (!ch) return;
+      openCardsMap[ch.id] = expand ? ch.cards.map((_, i) => i) : [];
+      renderDetail();
+    }
+
+    function toggleCurrentRead() {
+      const id = appState.activeChapterId;
+      const idx = appState.readIds.indexOf(id);
+      if (idx >= 0) {
+        appState.readIds.splice(idx, 1);
+        showSaveToast(`已取消「已讀」標記`);
+      } else {
+        appState.readIds.push(id);
+        showSaveToast(`已標記本單元為完成閱讀`);
+      }
+      renderSidebar();
+      renderDetail();
+      persistState();
+    }
+
+    function toggleCurrentBookmark() {
+      const id = appState.activeChapterId;
+      const idx = appState.bookmarkedIds.indexOf(id);
+      if (idx >= 0) {
+        appState.bookmarkedIds.splice(idx, 1);
+        showSaveToast(`已從收藏移除`);
+      } else {
+        appState.bookmarkedIds.push(id);
+        showSaveToast(`已加入收藏單元`);
+      }
+      renderSidebar();
+      renderDetail();
+      persistState();
+    }
+
+    function setListFilter(mode) {
+      listFilter = mode;
+      [`tabAll`, `tabBookmarked`, `tabUnread`].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove(`active`);
+      });
+      const activeId = mode === `all` ? `tabAll` : mode === `bookmarked` ? `tabBookmarked` : `tabUnread`;
+      const activeEl = document.getElementById(activeId);
+      if (activeEl) activeEl.classList.add(`active`);
+      renderSidebar();
+      renderDetail();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      const clearBtn = document.getElementById(`searchClearBtn`);
+      if (clearBtn) {
+        clearBtn.classList.toggle(`visible`, val.trim().length > 0);
+      }
+      renderSidebar();
+      renderDetail();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById(`searchInput`);
+      if (input) input.value = ``;
+      handleSearch(``);
+    }
+
+    function resetFilters() {
+      clearSearch();
+      setListFilter(`all`);
+    }
+
+    function selectGrowthRate(rate) {
+      appState.selectedGrowthRate = rate;
+      const ch = CHAPTERS.find(c => c.id === appState.activeChapterId);
+      if (ch) renderChart(ch);
+      persistState();
+    }
+
+    function handleNoteInput(val) {
+      const id = appState.activeChapterId;
+      const noteStatus = document.getElementById(`noteStatus`);
+      if (val.trim()) {
+        appState.notes[id] = val;
+      } else {
+        delete appState.notes[id];
+      }
+      if (noteStatus) noteStatus.textContent = `儲存中…`;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        persistState();
+        if (noteStatus) noteStatus.textContent = appState.notes[id] ? `已儲存本地紀錄` : `尚未編輯`;
+      }, 280);
+    }
+
+    function exportNotes() {
+      const lines = [
+        `《史丹佛給你最好懂的經濟學：總體經濟篇》學習紀錄`,
+        `==================================================`,
+        `已完成閱讀：${appState.readIds.length} / ${CHAPTERS.length} 單元`,
+        ``
+      ];
+      CHAPTERS.forEach(ch => {
+        const readTag = appState.readIds.includes(ch.id) ? `[已讀]` : `[未讀]`;
+        const bmTag = appState.bookmarkedIds.includes(ch.id) ? `[收藏]` : ``;
+        lines.push(`${ch.num} ${ch.title} ${readTag}${bmTag}`);
+        if (appState.notes[ch.id]) {
+          lines.push(`筆記：${appState.notes[ch.id]}`);
+        }
+        lines.push(``);
+      });
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `stanford-economics-notes.txt`
+        });
+        showSaveToast(`已匯出學習筆記檔`);
+      } else {
+        showSaveToast(`筆記內容已整理完畢`);
+      }
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`armed`);
+        const lbl = btn.querySelector(`.btn-label`);
+        if (lbl) lbl.textContent = `再按一次確認`;
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`armed`);
+            if (lbl) lbl.textContent = `重設紀錄`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`armed`);
+      const lbl = btn.querySelector(`.btn-label`);
+      if (lbl) lbl.textContent = `重設紀錄`;
+
+      appState = {
+        activeChapterId: `intro`,
+        readIds: [],
+        bookmarkedIds: [],
+        notes: {},
+        selectedGrowthRate: 3
+      };
+      persistState();
+      renderSidebar();
+      renderDetail();
+      showSaveToast(`已重設所有閱讀進度與筆記`);
+    }
+
+    function toggleDrawer() {
+      const sb = document.getElementById(`sidebar`);
+      const bd = document.getElementById(`drawerBackdrop`);
+      if (sb) sb.classList.toggle(`open`);
+      if (bd) bd.classList.toggle(`visible`);
+    }
+
+    function closeDrawer() {
+      const sb = document.getElementById(`sidebar`);
+      const bd = document.getElementById(`drawerBackdrop`);
+      if (sb) sb.classList.remove(`open`);
+      if (bd) bd.classList.remove(`visible`);
+    }
+
+    // Initialization
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeChapterId: saved.activeChapterId || `intro`,
+              readIds: Array.isArray(saved.readIds) ? saved.readIds : [],
+              bookmarkedIds: Array.isArray(saved.bookmarkedIds) ? saved.bookmarkedIds : [],
+              notes: saved.notes && typeof saved.notes === `object` ? saved.notes : {},
+              selectedGrowthRate: [1, 3, 5, 8].includes(saved.selectedGrowthRate) ? saved.selectedGrowthRate : 3
+            };
+          }
+        }
+      } catch (err) {
+        // Fallback to default state
+      }
+
+      renderSidebar();
+      renderDetail();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
