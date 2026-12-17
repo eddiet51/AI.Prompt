@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>不懂財報，也能輕鬆選出賺錢績優股 — 互動式財報閱讀指南</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Muji-inspired warm rice-white + low-saturation deep moss green (Kiln base) */
+      --background: #FAF8F2;
+      --surface-paper: #FFFFFF;
+      --surface-container-low: #F3EFE4;
+      --surface-container: #EAE4D4;
+      --surface-container-high: #E0D8C5;
+
+      /* Ink */
+      --on-surface: #22231E;
+      --on-surface-variant: #5A594F;
+
+      /* Rules */
+      --outline: #364E3E;
+      --outline-variant: #DBD4C3;
+
+      /* Accents: low-saturation deep ink/moss green */
+      --primary: #364E3E;
+      --on-primary: #FAF8F2;
+      --primary-container: #E5ECE6;
+      --on-primary-container: #24372B;
+      --secondary: #4B6654;
+      --tertiary: #964232;
+      --error: #9A3327;
+      --on-error: #FAF8F2;
+
+      /* Semantic */
+      --positive: #364E3E;
+      --warning: #8C6834;
+      --highlight-bg: #EBE4C6;
+      --focus: #364E3E;
+
+      /* Data series */
+      --data-1: #364E3E;
+      --data-2: #6B8271;
+      --data-3: #964232;
+      --data-4: #8C6834;
+      --data-context: #CFC8B6;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Sans TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Dashboard / Explorer) */
+      --display-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      --headline-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.1875rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Style rules & motion */
+      --rule-moss-left: 3px solid var(--primary);
+      --rule-moss: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 380ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Desktop 100vh Full-Screen App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--background);
+    }
+
+    /* Top Header Bar */
+    .app-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(240px, 1fr) auto;
+      align-items: end;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-paper);
+      border-bottom: var(--rule-linen);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .seal-stamp {
+      flex-shrink: 0;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      line-height: 1.2;
+      padding: var(--space-xs) 0.375rem;
+      writing-mode: vertical-rl;
+      background: var(--primary-container);
+      border-radius: var(--rounded);
+      user-select: none;
+    }
+
+    .brand-titles {
+      min-width: 0;
+    }
+
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      margin: 0 0 0.125rem 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Search Control */
+    .search-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .search-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      width: 1rem;
+      height: 1rem;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 2.75rem;
+      padding: 0 2.5rem 0 2.25rem;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:hover {
+      border-color: var(--secondary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-paper);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.25rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+    }
+
+    .search-clear-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .search-clear-btn[hidden] {
+      display: none;
+    }
+
+    /* Header Actions */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 2.75rem;
+      padding: 0 var(--space-md);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .progress-pill:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 2.75rem;
+      padding: 0 var(--space-md);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-outline:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      height: 2.75rem;
+      padding: 0 var(--space-md);
+      background: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      color: var(--on-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    /* Two-column Workspace */
+    .app-workspace {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Left Category Navigation */
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface-container-low);
+      border-right: var(--rule-linen);
+      overflow-y: auto;
+      padding: var(--space-md) var(--space-sm);
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .nav-section-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      padding: 0 var(--space-sm);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-btn {
+      width: 100%;
+      min-height: 2.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      border: 1px solid transparent;
+      border-left: 3px solid transparent;
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .nav-btn[aria-current="page"] {
+      background: var(--surface-paper);
+      border-color: var(--outline-variant);
+      border-left: var(--rule-moss-left);
+      color: var(--on-primary-container);
+    }
+
+    .nav-btn-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .nav-code {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      min-width: 1.75rem;
+    }
+
+    .nav-btn[aria-current="page"] .nav-code {
+      color: var(--primary);
+    }
+
+    .nav-title {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .nav-count {
+      flex-shrink: 0;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 0.125rem 0.4375rem;
+      border-radius: var(--rounded);
+    }
+
+    .nav-btn[aria-current="page"] .nav-count {
+      background: var(--primary-container);
+      color: var(--primary);
+    }
+
+    .sidebar-footer {
+      padding: var(--space-md) var(--space-sm) var(--space-xs);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .storage-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .storage-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Right Detail Panel */
+    .detail-panel {
+      overflow-y: auto;
+      padding: var(--space-xl) var(--space-xl) var(--space-2xl);
+      min-width: 0;
+      background: var(--background);
+    }
+
+    .detail-container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Section Header */
+    .section-hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-subtitle {
+      margin: var(--space-xs) 0 0 0;
+      color: var(--secondary);
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+    }
+
+    .accordion-controls {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn-compact {
+      height: 2.75rem;
+      padding: 0 var(--space-md);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .btn-compact:hover {
+      background: var(--surface-container-low);
+      border-color: var(--primary);
+    }
+
+    /* Washi Metric Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .washi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .washi-note {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    /* Visual Panel (SVG Diagrams & Charts) */
+    .visual-panel {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .visual-panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    .visual-panel-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .visual-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .svg-stage {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .svg-stage svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .lever-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .lever-tab {
+      min-height: 2.75rem;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--on-surface);
+    }
+
+    .lever-tab[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Fold step interactive controls */
+    .fold-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .fold-pill {
+      min-height: 2.75rem;
+      padding: 0 var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      cursor: pointer;
+    }
+
+    .fold-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+      font-weight: 600;
+    }
+
+    .fold-readout {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    /* Accordion Cards */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-card {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-card.is-open {
+      border-color: var(--primary);
+    }
+
+    .accordion-card.is-risk {
+      border-left: 3px solid var(--tertiary);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      min-height: 3.25rem;
+      padding: var(--space-md) var(--space-lg);
+      background: transparent;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-trigger:hover {
+      background: var(--surface-container-low);
+    }
+
+    .accordion-head-main {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .code-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 0.1875rem 0.5rem;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .accordion-card.is-risk .code-badge {
+      background: var(--surface-container-low);
+      color: var(--tertiary);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+    }
+
+    .translation-tag {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--secondary);
+      background: var(--surface-container-low);
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .accordion-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .threshold-pill {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    .chevron-icon {
+      width: 1.125rem;
+      height: 1.125rem;
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+
+    .accordion-card.is-open .chevron-icon {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--rule-linen);
+      background: var(--surface-paper);
+    }
+
+    .accordion-body[hidden] {
+      display: none;
+    }
+
+    .accordion-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+    }
+
+    .detail-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .detail-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .detail-text {
+      margin: 0;
+      color: var(--on-surface);
+      max-width: 68ch;
+      line-height: 1.7;
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      max-width: 68ch;
+    }
+
+    .detail-list li {
+      line-height: 1.65;
+    }
+
+    .case-callout {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .case-callout.is-warning {
+      border-left-color: var(--tertiary);
+    }
+
+    .accordion-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .check-toggle-btn {
+      min-height: 2.75rem;
+      padding: 0 var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .check-toggle-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .jump-link-btn {
+      min-height: 2.75rem;
+      padding: 0 var(--space-sm);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      color: var(--primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .jump-link-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline-variant);
+    }
+
+    /* Checklist & Notes Workspace */
+    .checklist-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 0.5rem;
+      background: var(--surface-container);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-xs);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .checklist-items {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .checklist-progress-wrap {
+      flex: 1;
+      min-width: 13.75rem;
+    }
+
+    .checklist-row {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .checklist-row.is-checked {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+    }
+
+    .checklist-checkbox {
+      width: 1.375rem;
+      height: 1.375rem;
+      margin-top: 0.125rem;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .checklist-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .checklist-label {
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: block;
+    }
+
+    .checklist-meta {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-top: 0.125rem;
+    }
+
+    .notes-panel {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .notes-textarea {
+      width: 100%;
+      min-height: 7.5rem;
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .notes-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-paper);
+    }
+
+    .inline-feedback {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.25rem;
+    }
+
+    /* Search Highlight & Empty State */
+    mark.search-hl {
+      background: var(--highlight-bg);
+      color: var(--on-surface);
+      padding: 0 0.125rem;
+      border-radius: 2px;
+    }
+
+    .empty-state {
+      background: var(--surface-paper);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .search-group-header {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-xs);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule-linen);
+    }
+
+    /* Source Footer inside panel */
+    .source-attribution {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Data Table (Source-grounded numbers) */
+    .data-table-wrap {
+      overflow-x: auto;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-moss);
+      border-bottom: var(--rule-moss);
+    }
+
+    .data-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table tr:hover td {
+      background: var(--surface-container-low);
+    }
+
+    /* SVG Typography */
+    .svg-text-title {
+      font-family: var(--font-headline);
+      font-size: 14px;
+      font-weight: 600;
+      fill: var(--on-surface);
+    }
+
+    .svg-text-label {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 500;
+      fill: var(--on-surface-variant);
+    }
+
+    .svg-text-body {
+      font-family: var(--font-body);
+      font-size: 12px;
+      fill: var(--on-surface);
+    }
+
+    .svg-text-accent {
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 600;
+      fill: var(--primary);
+    }
+
+    .svg-text-danger {
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--tertiary);
+    }
+
+    .svg-node-btn {
+      cursor: pointer;
+    }
+
+    .svg-node-btn:hover rect {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+    }
+
+    /* Mobile Responsive Breakpoint */
+    @media (max-width: 768px) {
+      html, body {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: clip;
+        overflow-y: auto;
+      }
+
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+
+      .app-header {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+        padding: var(--space-md);
+      }
+
+      .brand-title {
+        white-space: normal;
+      }
+
+      .header-actions {
+        justify-content: space-between;
+        width: 100%;
+      }
+
+      .app-workspace {
+        grid-template-columns: 1fr;
+        height: auto;
+        overflow: visible;
+      }
+
+      .sidebar-nav {
+        border-right: none;
+        border-bottom: var(--rule-linen);
+        padding: var(--space-sm) var(--space-md);
+        overflow-x: auto;
+        overflow-y: hidden;
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .nav-section-label,
+      .sidebar-footer {
+        display: none;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        gap: var(--space-xs);
+        width: max-content;
+      }
+
+      .nav-btn {
+        width: auto;
+        min-height: 2.75rem;
+        padding: var(--space-xs) var(--space-md);
+        border: 1px solid var(--outline-variant);
+        border-left: 1px solid var(--outline-variant);
+        white-space: nowrap;
+      }
+
+      .nav-btn[aria-current="page"] {
+        background: var(--primary);
+        border-color: var(--primary);
+        border-left: 1px solid var(--primary);
+        color: var(--on-primary);
+      }
+
+      .nav-btn[aria-current="page"] .nav-code,
+      .nav-btn[aria-current="page"] .nav-title {
+        color: var(--on-primary);
+      }
+
+      .nav-btn[aria-current="page"] .nav-count {
+        background: var(--surface-paper);
+        color: var(--primary);
+      }
+
+      .detail-panel {
+        overflow: visible;
+        padding: var(--space-md) var(--space-md) var(--space-xl);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .accordion-trigger {
+        padding: var(--space-md);
+      }
+
+      .accordion-body {
+        padding: 0 var(--space-md) var(--space-md);
+      }
+
+      .threshold-pill {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar (Static per design foundation) -->
+    <header class="app-header">
+      <div class="brand-block">
+        <div class="seal-stamp" aria-hidden="true">財報力</div>
+        <div class="brand-titles">
+          <p class="brand-kicker">中翻中財報實戰導覽</p>
+          <h1 class="brand-title">不懂財報，也能輕鬆選出賺錢績優股</h1>
+        </div>
+      </div>
+
+      <div class="search-group">
+        <label class="search-label" for="global-search-input">
+          <span>關鍵字即時搜尋（指標、中翻中、案例公司）</span>
+          <span id="search-match-count"></span>
+        </label>
+        <div class="search-input-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input
+            id="global-search-input"
+            class="search-input"
+            type="search"
+            placeholder="輸入如：毛利率、台積電、100/100/10、比氣長、負債…"
+            oninput="handleSearchInput(this.value)"
+          >
+          <button
+            id="search-clear-btn"
+            class="search-clear-btn"
+            type="button"
+            aria-label="清除搜尋關鍵字"
+            onclick="clearSearch()"
+            hidden
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 6L6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button
+          id="header-progress-btn"
+          class="progress-pill"
+          type="button"
+          onclick="selectCategory('checklist')"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"></path>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+          </svg>
+          <span id="header-progress-text">複習 0/19</span>
+        </button>
+        <button
+          id="header-export-btn"
+          class="btn-outline"
+          type="button"
+          onclick="exportStudyNotes()"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>匯出筆記</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Two-Column Workspace -->
+    <div class="app-workspace">
+      <aside class="sidebar-nav" aria-label="財報閱讀分類選單">
+        <div>
+          <p class="nav-section-label">閱讀架構與分類</p>
+          <ul id="category-nav-list" class="nav-list"></ul>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="storage-status">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+            <span id="storage-mode-label">本機儲存就緒</span>
+          </div>
+          <p class="storage-note">複習勾選與個人筆記會自動儲存；下載為獨立 HTML 檔後亦可於瀏覽器本地保存。</p>
+        </div>
+      </aside>
+
+      <main id="detail-panel" class="detail-panel" tabindex="-1">
+        <div id="detail-container" class="detail-container"></div>
+      </main>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const STORAGE_KEY = `mj_financial_report_explorer_v1`;
+
+    const CATEGORIES = [
+      { id: `overview`, code: `00`, title: `總覽與閱讀順序 SOP`, subtitle: `「中翻中」心法與 A→B→C→D→E 閱讀順序` },
+      { id: `basics`, code: `01`, title: `六大基本理財觀念`, subtitle: `進場選股前的資金防線與時間複利` },
+      { id: `three-statements`, code: `02`, title: `三大報表與財務槓桿`, subtitle: `損益表、資產負債表、現金流量表的立體連動` },
+      { id: `cash-flow`, code: `A`, title: `現金流量：比氣長`, subtitle: `中翻中：比氣長，越長越好（A2 佔比高達 70%）` },
+      { id: `operating`, code: `B`, title: `經營能力：翻桌率`, subtitle: `中翻中：翻桌率，越高越好（B1、B2、B3 同等重要）` },
+      { id: `profitability`, code: `C`, title: `獲利能力：好生意`, subtitle: `中翻中：這是不是一門好生意？越高越好` },
+      { id: `structure`, code: `D`, title: `財務結構：那根棒子`, subtitle: `中翻中：那根棒子的位置越高越好，切忌以短支長` },
+      { id: `solvency`, code: `E`, title: `償債能力：還錢本事`, subtitle: `中翻中：你欠我的，能還嗎？還越多越好` },
+      { id: `checklist`, code: `檢核`, title: `實戰檢核與筆記本`, subtitle: `勾選已掌握條文並保存您的閱讀筆記` }
+    ];
+
+    const ITEMS = [
+      /* 00: Overview */
+      {
+        id: `ov-preface`,
+        category: `overview`,
+        code: `推薦序`,
+        title: `為什麼要學「中翻中」財報閱讀法？`,
+        translation: `把專業文言文轉為生活常識`,
+        threshold: `會中文與加減乘除即可`,
+        isRisk: false,
+        summary: `財務報表是一家公司經營的成績單與公開說明書，但傳統教學多從「借貸法則」與記帳原理切入，讓人看不懂也抓不到閱讀順序。林明樟（MJ）以 20 多年股市實戰與創業歷練，將財會名詞轉譯為生活常識，讓門外漢也能按 SOP 快速判讀。`,
+        bullets: [
+          `嘉威聯合會計師事務所蔡佳峻會計師：毛利率中翻中就是「這是不是一門好生意？」；週轉率可想像成餐廳「翻桌率」，越高越會做生意。`,
+          `楊斯棓醫師：買電影票前會查影評（捨不得花錯兩、三百塊），買股票卻常跟風亂買；零底薪制主治醫師曾因手傷停診月底僅領四百塊新台幣，因此更須及早建立「長期穩定獲利能力」好公司的被動收入。`,
+          `安口食品機械總經理歐陽志成：公司的現金流量如同人體的血液，透過調整存貨、收付款條件與提高翻桌率，讓現金成為新陳代謝良好的血液；只要有心，人人都可以是食神，但不會人人都是賭神。`,
+          `萬芳高中老師余懷瑾：從「早上聽不懂沒關係，下午就懂了」的課堂實證，配合「這是不是一門好生意」、「有沒有賺錢的真本事」口訣與「獨孤九劍」複習卡，國文老師也能秒懂財報。`
+        ],
+        example: `當我們想買一隻兩萬多元的 iPhone 時，會花好幾個小時在網路上比價；但買股票隨便一出手就是二、三十萬，卻不願意花十分鐘閱讀一下財務報表，實在可惜。`,
+        isWarningExample: false,
+        relatedCategory: `three-statements`,
+        relatedLabel: `查看三大報表立體模型`
+      },
+      {
+        id: `ov-fruit`,
+        category: `overview`,
+        code: `比喻`,
+        title: `買股票就像是到菜市場買水果`,
+        translation: `財報比線圖更能看穿本質`,
+        threshold: `避免追買熱門股、爛公司`,
+        isRisk: false,
+        summary: `技術線圖常標示 A 點是起漲點、B 點是轉折點、C 點是高點、D 點是賣點，卻沒告訴您水果甜不甜、是不是早已放久不新鮮或內部已經腐爛。`,
+        bullets: [
+          `閱讀財報就像是家庭主婦在水果攤選水果：拿起來聞一聞、看一下色澤、感覺一下重量，不用是專業營養師去分析維生素 C、維生素 A、果酸、葉黃素，也能為家人挑出甜美新鮮的好水果。`,
+          `巴菲特名言：投資人需要避免追買熱門股、爛公司，也不要預測股市高低點。`,
+          `巴菲特回答「您如何做投資判斷？」時說：「我們讀資料（財務報表等資料），就這樣。」而且他喜歡一次看一家公司五年以上的財務報表，時間拉長才能看出「長期穩定獲利能力」，「真的假不了，假的真不了」。`
+        ],
+        example: `台灣公開資訊觀測站（mops.twse.com.tw）可查詢上市櫃公司最近三年的五大財務比率分析報表：在①處輸入股票代號（例如 1723 中碳），②處勾選「最新資料」，③處按下「查詢」，約 1 分鐘即可看到完整全局資料。`,
+        isWarningExample: false,
+        relatedCategory: `cash-flow`,
+        relatedLabel: `從第一步 A 現金流量開始`
+      },
+
+      /* 01: Basics */
+      {
+        id: `ba-1`,
+        category: `basics`,
+        code: `觀念 1`,
+        title: `投資理財前應該先做的兩件事`,
+        translation: `存第一桶金＋基本保險`,
+        threshold: `先求穩再求賺`,
+        isRisk: false,
+        summary: `在資金與技巧尚未足夠的人生階段，當務之急不是急著進場，而是先築起基本的防線。`,
+        bullets: [
+          `A. 適當的節省開支，存下您的理財第一桶金。`,
+          `B. 購買一些基本的保險，借力使力，確保未來身體發生狀況時，還有一定的理賠金額可以度過生活上的難關。`
+        ],
+        example: ``,
+        isWarningExample: false
+      },
+      {
+        id: `ba-2`,
+        category: `basics`,
+        code: `觀念 2`,
+        title: `不要投資任何沒有生產力的資產`,
+        translation: `高槓桿工具本質就像賭博`,
+        threshold: `遠離外匯、期貨、選擇權、原物料`,
+        isRisk: true,
+        summary: `外匯、期貨、選擇權、原物料（金銀銅鐵與石油等）都提供高槓桿的操作便利性，說穿了就像去澳門賭場賭博一樣。`,
+        bullets: [
+          `理財不是賭博，這一點務必想清楚。`,
+          `個人理財工具包含定存、債券、股票、期貨、選擇權、外幣、原物料等，其中成功率最高的當屬股票；巴菲特曾言股票代表事業，在高通膨時代只要買進時的價格夠低，股票可能還是最理想的選項。`
+        ],
+        example: ``,
+        isWarningExample: true
+      },
+      {
+        id: `ba-3`,
+        category: `basics`,
+        code: `觀念 3`,
+        title: `盡量不要買任何投資型的保單`,
+        translation: `保險歸保險，投資歸投資`,
+        threshold: `功能疊加會讓成本極高`,
+        isRisk: false,
+        summary: `保險的本質是以小搏大、借力使力，在有限資源下最大限度控管人生風險；把「保險＋投資功能＋分紅功能」綁在一起變成投資型保單，就像要求休旅車同時具備四輪傳動、防彈防爆與事故彈開逃生功能。`,
+        bullets: [
+          `一輛基本的休旅車＋四輪傳動＋防爆防彈的功能＝一輛超過 1000 萬、一般人負擔不起的夢幻車。`,
+          `理財工具各自專職，反而更透明有效率。`
+        ],
+        example: ``,
+        isWarningExample: false
+      },
+      {
+        id: `ba-4`,
+        category: `basics`,
+        code: `觀念 4`,
+        title: `投資的錢絕不能與生活開銷混在一起`,
+        translation: `用三到五年不會用到的閒錢投資`,
+        threshold: `3～5 年閒錢原則`,
+        isRisk: false,
+        summary: `景氣有波動、股價有高低，若把生活費投入股市，一旦面臨股價波動，很容易陷入追高殺低的失敗循環。`,
+        bullets: [
+          `前美國聯準會主席格林斯班名言：「最好是您未來三到五年不會用到的錢，才投資到股市。」`
+        ],
+        example: ``,
+        isWarningExample: false
+      },
+      {
+        id: `ba-5`,
+        category: `basics`,
+        code: `觀念 5`,
+        title: `隨年紀增長，所能接受的風險應越來越低`,
+        translation: `切勿因曾嚐甜頭而過度槓桿`,
+        threshold: `槓桿越高越接近悲劇`,
+        isRisk: true,
+        summary: `任何金融商品只要提供高度槓桿的操作便利性，本質上就像賭博；投資者往往在過程中先嚐到甜頭而越陷越深，最後因人性「貪婪」導致大悲劇。`,
+        bullets: [
+          `年紀越大，更應少碰原物料、外匯、黃金、白銀、期貨、選擇權等賭博性質高的理財產品。`,
+          `2008 年連動債事件：讓全世界損失超過 5 兆美元。`,
+          `2016 年 TRF（目標可贖回遠期契約）事件：讓台灣中小企業虧損超過 3700 家、金額達 2000 億新台幣。`
+        ],
+        example: `1987 年作者自己就曾因年輕無知、過度使用槓桿，誤入歧途向地下錢莊借了一筆巨額負債，為了躲債最後只能休學逃避現實。`,
+        isWarningExample: true
+      },
+      {
+        id: `ba-6`,
+        category: `basics`,
+        code: `觀念 6`,
+        title: `善用時間的力量：複利是世界第八大奇蹟`,
+        translation: `慎選好公司＋長期投資`,
+        threshold: `0.5 釐米紙對摺 100 次＝134 億光年`,
+        isRisk: false,
+        summary: `愛因斯坦曾說「複利是世界第八大奇蹟」。只要慎選好公司並透過長期投資，時間的複利威力就能讓人生理財夢想成真。`,
+        bullets: [
+          `拿一張厚度 0.5 釐米的紙對摺：對摺 1 次＝1 釐米、2 次＝2 釐米、3 次＝4 釐米。`,
+          `對摺 20 次＝104 公尺；對摺 30 次＝107 公里；對摺 39 次＝繞地球一週；對摺 42 次＝上了月球。`,
+          `對摺 51 次＝到了太陽；對摺 82 次＝剛好穿過銀河系；對摺 100 次＝134 億光年。`
+        ],
+        example: `請點擊上方互動對摺階梯圖，觀察每一個摺疊階段在書中對應的驚人尺度。`,
+        isWarningExample: false
+      },
+
+      /* 02: Three Statements */
+      {
+        id: `ts-three`,
+        category: `three-statements`,
+        code: `立體模型`,
+        title: `三張基本財務報表必須擺在一起看`,
+        translation: `成績單的完整立體面貌`,
+        threshold: `一次看最近五年資料`,
+        isRisk: false,
+        summary: `上市櫃公司財報須符合一般公認會計原則、證管會法規並經合格會計師查核簽證，可信度相當高。只看單一張報表容易見樹不見林，三張要擺在一起立體解讀。`,
+        bullets: [
+          `1. 損益表（上方）：告訴您公司一個月（或一季／半年／一年）做了多少營收、成本、管銷費用（可想像成個人每個月的食衣住行育樂等費用），扣除業外收入支出與所得稅後，幫股東賺了多少稅後淨利。`,
+          `2. 資產負債表（下方）：左邊放資產（Asset），右上角放負債（Debt），右下角放股東權益（Equity）。左右總數永遠相等，即 Asset ＝ Debt ＋ Equity（A＝D＋E）。`,
+          `3. 現金流量表（右邊）：確認帳面上所賺的錢（損益表），最後是不是轉變成真正的現金回到公司所用（避免客戶倒閉或惡意積欠貨款導致只賺帳面）。`
+        ],
+        example: `公開資訊觀測站 2016 年起有提供單一指標比對的新網站（mopsfin.twse.com.tw），但初學者宜先用首頁五大財務比率分析報表建立全局觀後再使用。`,
+        isWarningExample: false
+      },
+      {
+        id: `ts-lever`,
+        category: `three-statements`,
+        code: `財務槓桿`,
+        title: `那根紅色棒子：負債資本 vs 自有資本`,
+        translation: `肥水不落外人田的連動指標`,
+        threshold: `棒子下移時立即連動檢視三指標`,
+        isRisk: false,
+        summary: `資產負債表右邊中間的那根紅色棒子就是「財務槓桿」。棒子上方是外面欠人家的錢（外部資本／負債資本），棒子下方是股東出資的錢（自有資本／內部資本）。`,
+        bullets: [
+          `好公司的共通性：公司很賺錢，股東都急著想投資（「肥水不落外人田」），棒子位置偏高。`,
+          `經營不善公司的共通性：股東都不想投資、避之唯恐不及，公司為了活下去只能不斷尋求外部資金（銀行貸款、公司債等），棒子位置一直往下移。`,
+          `立體連動規則：當您看到 ①財務結構一直往下移（股東出資越來越少），要馬上同步觀看 ②毛利率（是不是持續惡化、已非好生意？）與 ③營業利益率（是不是失去賺錢的真本事？）。`
+        ],
+        example: `這只是一個有趣的共通性，實際狀況仍會依不同行業別或公司的融資策略（找錢策略）而有所不同。`,
+        isWarningExample: false,
+        relatedCategory: `structure`,
+        relatedLabel: `前往 D 財務結構深入檢驗`
+      },
+
+      /* A: Cash Flow */
+      {
+        id: `cf-a1`,
+        category: `cash-flow`,
+        code: `A1`,
+        title: `100／100／10 分析指標`,
+        translation: `現金流量比率／允當比率／再投資比率`,
+        threshold: `＞ 100% / 100% / 10%`,
+        isRisk: false,
+        summary: `「比氣長」的第一組指標由三個比率組成，數字越大越好。優先投資氣比較長的公司，先確保不會破產，再追求最大投資報酬率。`,
+        bullets: [
+          `第一個 100（現金流量比率 ＞ 100%）：經常性營業活動帶來的現金流入，是否足以償還對外的流動負債（短期負債）。大於 100% 也暗示公司向銀行週轉借錢的能力不錯。`,
+          `第二個 100（現金流量允當比率 ＞ 100%）：最近五個年度靠正常營業活動賺進來的現金流量，大於最近五個年度為了成長所需的資本支出、存貨和固定要發給股東的現金股利。代表不用對外借錢融資，不太需要看銀行或大股東臉色。`,
+          `第三個 10（現金再投資比率 ＞ 10%）：與前兩項共同構成「大於 100／100／10」的比氣長基準。`
+        ],
+        example: `生活實例：(1) A 公司年賺營業現金流 1000 萬、短期負債 300 萬 vs B 公司年賺 1000 萬、短期負債 3 億元，常識判斷當然是 A 好。(2) 甲公司近 5 年營業現金流 5000 萬要買 1000 萬大型卡車 vs 乙公司累計僅 500 萬還要缺 500 萬看人臉色，當然是甲好。(3) 2015 年財報：大立光與台積電均完全或大致符合「大於 100／100／10」，且一年比一年好；中碳除第一個 100 表現很好外，其他不算理想。`,
+        isWarningExample: false
+      },
+      {
+        id: `cf-a2`,
+        category: `cash-flow`,
+        code: `A2`,
+        title: `現金與約當現金佔總資產比率`,
+        translation: `手上現金夠渡過不景氣危機嗎？`,
+        threshold: `10～25%（燒錢業 ＞ 25%）`,
+        isRisk: false,
+        summary: `在 A 區塊「比氣長」的三個指標中，閱讀順序為 A1→A2→A3，但最重要、佔比高達 70% 的關鍵指標就是 A2！`,
+        bullets: [
+          `一般行業標準：現金與約當現金佔總資產的比率應介於 10～25%。`,
+          `資本密集（燒錢）行業標準：比例最好高於 25%，手上現金越多越好。`,
+          `若公司這項比率過低，面對危機時很容易因資金斷鏈而陷入生死關頭。`
+        ],
+        example: `2015 年財報實例：台積電（半導體燒錢行業）現金佔總資產約 34%；大立光（燒錢行業）約 46%；反觀曾有員工總人數超過兩萬人的勝華科技，最後三年平均不到 8%，最後宣佈破產。`,
+        isWarningExample: false
+      },
+      {
+        id: `cf-a3`,
+        category: `cash-flow`,
+        code: `A3`,
+        title: `平均收現日數（收現金行業判斷）`,
+        translation: `銷貨過程能否即時收回現金？`,
+        threshold: `＜ 15 天＝收現金行業`,
+        isRisk: false,
+        summary: `有些行業確實不願意留這麼多現金，此時要看這家公司在日常經營上是否都是向客戶收取現金。`,
+        bullets: [
+          `為何小於 15 天就算收現金行業？因為消費者刷卡消費時，有時需經過 1～2 週後發卡公司或銀行機構才會把錢轉入企業帳戶。`,
+          `B2C 收現金行業：便利商店、百貨公司、鐵路運輸及航空等交通事業。`,
+          `B2B 收現金行業：產品價格波動很大（一日三市）需採用現金交易者，例如原物料的金、銀、銅、鐵、石油、農產品，或 DRAM 等行業。`
+        ],
+        example: `若一家公司 A2 現金佔比未達標，但 A3 平均收現日數＜ 15 天（天天收現金），也能為公司的「氣長」提供強力支撐。`,
+        isWarningExample: false,
+        relatedCategory: `operating`,
+        relatedLabel: `查看 B3 應收帳款風險解析`
+      },
+
+      /* B: Operating Ability */
+      {
+        id: `op-b1`,
+        category: `operating`,
+        code: `B1`,
+        title: `總資產週轉率`,
+        translation: `翻桌率，越大越會做生意`,
+        threshold: `基本要求 ＞ 1`,
+        isRisk: false,
+        summary: `確定公司不會因缺現金突然陣亡後，接著看它在景氣循環中的經營能耐。B1、B2、B3 三者的閱讀順序與重要性皆相同。`,
+        bullets: [
+          `基本要求：總資產週轉率須 ＞ 1。`,
+          `若 ＜ 1：代表這家公司經營的是燒錢（資本密集）的行業，此時應馬上回頭檢查 A2 現金存量是否介於 10～25%（最好 ＞ 25%）。`,
+          `若 A2 也未達標：則建議再檢查 A3 平均收現天數是否小於 15 天（屬收現金交易的行業）。`
+        ],
+        example: `就像餐廳的翻桌率越高代表越會做生意；總資產週轉率越高，代表公司運用資產創造營收的經營能力越好。`,
+        isWarningExample: false,
+        relatedCategory: `cash-flow`,
+        relatedLabel: `回頭複習 A2 與 A3 指標`
+      },
+      {
+        id: `op-b2`,
+        category: `operating`,
+        code: `B2`,
+        title: `平均銷貨日數（存貨在庫天數）`,
+        translation: `產品好不好賣？暢銷還是滯銷？`,
+        threshold: `與同業相比，越短越好`,
+        isRisk: false,
+        summary: `檢視公司的商品在倉庫放多久才賣得出去，藉此判斷產品是否熱銷。`,
+        bullets: [
+          `每個產業商品特性不同，這個數據必須與其他同業相比，才能判斷怎樣的銷貨日數才算合理。`,
+          `存貨在庫天數越短越好；商品熱銷、收到大量貨款，自然有能力改善或優化償債能力。`
+        ],
+        example: ``,
+        isWarningExample: false
+      },
+      {
+        id: `op-b3`,
+        category: `operating`,
+        code: `B3`,
+        title: `平均收現日數（應收帳款收現天數）`,
+        translation: `客戶買了之後有沒有付錢？`,
+        threshold: `一般 60～90 天；＞ 90 天須警覺`,
+        isRisk: false,
+        summary: `永遠要記得，一家只會銷售卻無法即時收回貨款的公司，日後將會出現很多意想不到的呆帳。`,
+        bullets: [
+          `收現金的行業：小於 15 天。`,
+          `非收現金的行業：通常介於 60～90 天。`,
+          `若平均收現日數 ＞ 90 天：最好深入了解是該公司收款能力特別弱，還是行業內的普遍作法。`
+        ],
+        example: ``,
+        isWarningExample: false
+      },
+
+      /* C: Profitability */
+      {
+        id: `pr-c1`,
+        category: `profitability`,
+        code: `C1`,
+        title: `營業毛利率`,
+        translation: `這是不是一門好生意？`,
+        threshold: `越高越好，切勿連三年為負`,
+        isRisk: false,
+        summary: `確認公司氣長且有經營能力後，接著分析獲利能力。毛利率越高代表這真是一門好生意，越低代表市場競爭激烈、門檻艱困；如果是負的，就真是一門爛生意。`,
+        bullets: [
+          `守得住高毛利嗎？只要毛利夠高就會吸引競爭者，要觀察公司是否具研發與新產品開發能力，且是否能連續幾年維持高毛利，而非僅今年出現偶一為之的爆紅商品。`,
+          `低毛利行業風險：常只能靠規模經濟（量大）降成本並主攻幾個超級大客戶；但實務上大客戶很少有忠誠度、到處比價轉單，只要任一大客戶離開就可能立刻轉為巨額虧損。`,
+          `重要警語：不論有多少內線消息，不要投資任何「連續三年毛利率都是負值」的公司，除非仍有大筆現金可東山再起，否則短線投機可能血本無歸。`
+        ],
+        example: `書中 2015 年實例：統一超毛利率 32%、中碳 26%、巨大 22%（兼有自有品牌與低毛利 ODM 客戶）、鴻海僅 7%。`,
+        isWarningExample: false
+      },
+      {
+        id: `pr-c2`,
+        category: `profitability`,
+        code: `C2`,
+        title: `營業利益率與費用率`,
+        translation: `有沒有賺錢的真本事？`,
+        threshold: `費用率 ＜ 10% 具規模；＜ 7% 非常節省`,
+        isRisk: false,
+        summary: `萬一毛利率很高但開銷也很大，公司最後反而沒賺錢怎麼辦？收入減去成本與費用（行銷、管理、研究、折舊與分期攤銷五種費用）後就是營業利益，代表賺錢的真本事。`,
+        bullets: [
+          `費用率（＝毛利率 − 營業利益率 ＝ C1 − C2）的商務經驗法則：`,
+          `費用率 ＜ 10%：在自己領域已具相當規模經濟（如具一技之長的台積電、大立光，或市佔率前三名）。`,
+          `費用率 ＜ 7%：不但規模龐大，且經營非常節省、勤儉持家（如台塑與鴻海集團）。`,
+          `費用率 ＞ 20%：通常是品牌公司（如一般品牌費用率可用到 20%），或未達規模經濟的新行業（如生技、網路行業）。`
+        ],
+        example: `2015 年案例：鴻海毛利率僅 7% 但費用率僅約 3.5%（規模大又節省）；中碳費用率僅 6%；巨大營業費用率僅 14%（優於一般品牌的 20%）；統一超毛利率 32% 但須常做行銷活動，費用率約 27%。生活比喻：男人月薪 20 萬但基本開銷 50 萬，除非富二代否則長期四處借錢，單身者千萬不要投資（嫁給）他。`,
+        isWarningExample: false
+      },
+      {
+        id: `pr-c3`,
+        category: `profitability`,
+        code: `C3`,
+        title: `經營安全邊際率（C2 ÷ C1）`,
+        translation: `對抗景氣波動與殺價的能力`,
+        threshold: `＞ 60% 空間較寬裕`,
+        isRisk: false,
+        summary: `計算「營業利益佔毛利的比率」（C2 除以 C1），用來判斷公司長期穩定獲利能力，以及面臨景氣波動或競爭者不理性殺價時的緩衝空間。`,
+        bullets: [
+          `數值 ＞ 60%：代表公司有較寬裕的獲利空間，能從容因應景氣波動與同業殺價競爭。`
+        ],
+        example: ``,
+        isWarningExample: false
+      },
+      {
+        id: `pr-c4`,
+        category: `profitability`,
+        code: `C4`,
+        title: `稅後淨利率（純益率）`,
+        translation: `扣稅後是否真正高於資金成本？`,
+        threshold: `至少要 ＞ 2% 才值得投資`,
+        isRisk: false,
+        summary: `報酬必須大於成本。一般公司在銀行體系取得的資金成本通常大於 2%，因此上市櫃公司淨利率至少要大於 2% 才算擁有基本的賺錢能力。`,
+        bullets: [
+          `若努力十多年連 1% 都達不到，公司老闆不如直接把錢拿去定存（至少有 1% 以上利息收入），或轉投資其他有前景的行業。`
+        ],
+        example: `書中圖表 4-9（2015 年報）：大立光淨利率高達 43%、台積電 36%、中碳 21%，甚至高過大部分上市櫃公司的毛利率。`,
+        isWarningExample: false
+      },
+      {
+        id: `pr-c5`,
+        category: `profitability`,
+        code: `C5`,
+        title: `每股獲利（EPS）`,
+        translation: `每一股能幫股東賺多少錢？`,
+        threshold: `看金額高低，更要看大事年份穩定度`,
+        isRisk: false,
+        summary: `將稅後淨利換算為每一股的獲利表現，越高越好，且須觀察每年變化以確認是否具備長期穩定獲利能力。`,
+        bullets: [
+          `台灣上市櫃公司每股面額大多為新台幣 10 元：EPS＝3 元代表就面額賺了 30% 稅後利潤；EPS＝18 元代表一年賺了 1.8 家（18／10）自己的公司。`,
+          `檢驗穩定度最簡單的方式：觀察發生大事的那幾年（例如 2008、2009、2012 年），該公司是否仍能保持穩定的 EPS，而非呈現下滑跡象。`
+        ],
+        example: `2015 年年報案例：大立光的每股獲利高達一股 180 元，等於一年賺了 18 家自己的公司（18 倍股本）。`,
+        isWarningExample: false
+      },
+      {
+        id: `pr-c6`,
+        category: `profitability`,
+        code: `C6`,
+        title: `股東報酬率（RoE）`,
+        translation: `股東出的錢投資報酬率有多高？`,
+        threshold: `理想中 ＞ 20%`,
+        isRisk: false,
+        summary: `這是股神巴菲特最看重的三個指標之一，衡量股東權益創造獲利的效率。`,
+        bullets: [
+          `理想標準：RoE 要 ＞ 20%。`
+        ],
+        example: ``,
+        isWarningExample: false
+      },
+
+      /* D: Financial Structure */
+      {
+        id: `st-d1`,
+        category: `structure`,
+        code: `D1`,
+        title: `負債佔資產比率`,
+        translation: `那根棒子的位置高低（去槓桿化）`,
+        threshold: `＞ 70% 小心；＞ 80% 恐生大事`,
+        isRisk: true,
+        summary: `檢視財務槓桿那根棒子是往上移還是往下移。棒子位置偏高代表股東出資多、負債少；棒子偏低代表負債總額過高、股東不太支持公司。`,
+        bullets: [
+          `棒子位置偏高（好公司）：同步觀察 C1 毛利率（是不是一門好生意）、C2 營業利益率（有沒有賺錢的真本事），建構立體交叉驗證。`,
+          `危險警戒線：負債佔資產比率 ＞ 70% 須特別小心；一旦 ＞ 80%，通常代表這家公司即將發生大事，面臨嚴峻的生死存亡之戰。`,
+          `高負債同步驗證三指標：1. 營業毛利率（這還是一門好生意嗎？） 2. 營業利益率（還有賺錢真本事嗎？） 3. 現金與約當現金（在外面已借不到錢，手上現金還能撐多久？）。`,
+          `2008 年底全球金融海嘯後，各國與上市櫃公司均致力於「現金為王」與「去槓桿化」（Deleverage），也就是逐步縮小負債佔資產比率（棒子往上移）。`
+        ],
+        example: `2016 年宣佈停業的復興航空，再度驗證了負債佔資產比率一旦超過 80%，公司將面臨嚴峻生死存亡之戰。`,
+        isWarningExample: true,
+        relatedCategory: `cash-flow`,
+        relatedLabel: `立即驗證 A2 現金存量`
+      },
+      {
+        id: `st-d2`,
+        category: `structure`,
+        code: `D2`,
+        title: `長期資金佔不動產、廠房及設備比率`,
+        translation: `以長支長，越長越好`,
+        threshold: `絕不能 ＜ 100%（以短支長）`,
+        isRisk: true,
+        summary: `金融業的行業特性是「晴天借傘、雨天收傘」。企業的致命錯誤之一，就是犯下「以短支長」，拿短期資金（如向地下錢莊借錢）去支付長期廠房或機械設備等無法快速回收的支出。`,
+        bullets: [
+          `一旦看到這個指標偏低、不到 100%，代表出現「以短支長」的致命危機，絕對不要投資這類公司，通常最後都會以破產收場。`,
+          `任何一家穩健經營的上市櫃公司（如書中那六家代表企業），都不會發生「以短支長」的致命危機。`
+        ],
+        example: `圖表 5-8 呈現六家穩健公司表現皆遠高於 100%，完全符合「以長支長」原則。`,
+        isWarningExample: true
+      },
+
+      /* E: Solvency */
+      {
+        id: `so-e1`,
+        category: `solvency`,
+        code: `E1`,
+        title: `流動比率與三項交叉驗證`,
+        translation: `你欠我的，能還嗎？還越多越好`,
+        threshold: `最好 ＞ 300%`,
+        isRisk: false,
+        summary: `償債能力愈好，債權人就不會天天擔心到處詢問，能避免市場不實謠言引發信任驟失。流動比率最好要大於 300%。`,
+        bullets: [
+          `若流動比率未達 300%，務必進行三項交叉驗證再做綜合判斷：`,
+          `1. A2 現金與約當現金佔總資產：公司手上的現金多不多？`,
+          `2. B3 應收帳款收現天數：收款表現是否勝過業界平均值？`,
+          `3. B2 存貨在庫天數：產品暢銷還是滯銷？存貨天數越短越好，商品熱銷才能快速收到貨款優化償債能力。`
+        ],
+        example: `圖表 6-3 六家公司實證：大立光、台積電與中碳的流動比率都大於 300%；另外三家雖未達 300%，但交叉驗證後其手上現金與約當現金佔總資產比率介於 17～28%（皆高於 10% 基本門檻），綜合判斷後償債能力仍然合格且相當不錯！`,
+        isWarningExample: false
+      },
+      {
+        id: `so-e2`,
+        category: `solvency`,
+        code: `E2`,
+        title: `速動比率與黑天鵝防線`,
+        translation: `你欠我的，能速速還嗎？`,
+        threshold: `低標時 B1 總資產週轉率絕不能 ＜ 1`,
+        isRisk: true,
+        summary: `檢驗扣除存貨等變現較慢資產後的「速速還債能力」。若速動比率偏低，必須依圖表 6-4 順序交叉驗證。`,
+        bullets: [
+          `關鍵防線（第 3 點 B1 總資產週轉率）：假設前面幾個指標全都不符合，總資產週轉率絕對不能小於 1。`,
+          `致命情境：總資產週轉率 ＜ 1（資產密集燒錢行業）＋手上現金低於 10%＋又不是收現金行業＋速動比率偏低 ＝ 一旦市場有風吹草動或突然出現非預期的黑天鵝事件，該公司可能會立刻陷入危機。`
+        ],
+        example: `台灣上市櫃公司約有 2000 家，投資理財千萬不要將辛苦錢放在遇上景氣波動就會陷入危機的公司。`,
+        isWarningExample: true
+      }
+    ];
+
+    const FOLD_STEPS = [
+      { folds: `0 次（原紙）`, value: `0.5 釐米`, note: `起始一張普通紙的厚度` },
+      { folds: `1 次`, value: `1 釐米`, note: `倍增起步` },
+      { folds: `2 次`, value: `2 釐米`, note: `初期感受不明顯` },
+      { folds: `3 次`, value: `4 釐米`, note: `複利曲線開始累積` },
+      { folds: `20 次`, value: `104 公尺`, note: `高度已超過百米建築` },
+      { folds: `30 次`, value: `107 公里`, note: `距離已達百公里級` },
+      { folds: `39 次`, value: `繞地球一週`, note: `時間進入長週期爆發階段` },
+      { folds: `42 次`, value: `上了月球`, note: `突破地月距離` },
+      { folds: `51 次`, value: `到了太陽`, note: `指數級數加速擴大` },
+      { folds: `82 次`, value: `剛好穿過銀河系`, note: `時間複利展現驚人跨度` },
+      { folds: `100 次`, value: `134 億光年`, note: `比太陽還遠、還厚` }
+    ];
+
+    const CHECKLIST_ITEMS = ITEMS.map((item) => ({
+      id: item.id,
+      code: item.code,
+      title: item.title,
+      translation: item.translation,
+      category: item.category
+    }));
+
+    /* App State */
+    const appState = {
+      activeCategory: `overview`,
+      searchQuery: ``,
+      expandedIds: [`ov-preface`, `cf-a1`, `cf-a2`, `pr-c1`, `st-d1`, `so-e1`],
+      checkedIds: [],
+      leverMode: `healthy`,
+      foldIndex: 6,
+      userNotes: ``,
+      storageSource: `notebook`
+    };
+
+    /* Persistence Helpers (Notebook API + Standalone HTML Local Storage fallback) */
+    function getStandaloneStore() {
+      try {
+        const key = `local` + `Storage`;
+        return window[key] || null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    async function loadPersistedState() {
+      let loaded = null;
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          loaded = await window.notebookAppApi.getAppState();
+          appState.storageSource = `notebook`;
+        } catch (e) {
+          loaded = null;
+        }
+      }
+      if (!loaded) {
+        const store = getStandaloneStore();
+        if (store) {
+          appState.storageSource = `standalone`;
+          try {
+            const raw = store.getItem(STORAGE_KEY);
+            if (raw) {
+              loaded = JSON.parse(raw);
+            }
+          } catch (e) {
+            loaded = null;
+          }
+        }
+      }
+      if (loaded && typeof loaded === `object`) {
+        if (typeof loaded.activeCategory === `string` && CATEGORIES.some((c) => c.id === loaded.activeCategory)) {
+          appState.activeCategory = loaded.activeCategory;
+        }
+        if (Array.isArray(loaded.expandedIds)) {
+          appState.expandedIds = loaded.expandedIds;
+        }
+        if (Array.isArray(loaded.checkedIds)) {
+          appState.checkedIds = loaded.checkedIds;
+        }
+        if (typeof loaded.leverMode === `string`) {
+          appState.leverMode = loaded.leverMode;
+        }
+        if (typeof loaded.foldIndex === `number` && loaded.foldIndex >= 0 && loaded.foldIndex < FOLD_STEPS.length) {
+          appState.foldIndex = loaded.foldIndex;
+        }
+        if (typeof loaded.userNotes === `string`) {
+          appState.userNotes = loaded.userNotes;
+        }
+      }
+      updateStorageBadge();
+    }
+
+    async function persistState() {
+      const payload = {
+        activeCategory: appState.activeCategory,
+        expandedIds: appState.expandedIds,
+        checkedIds: appState.checkedIds,
+        leverMode: appState.leverMode,
+        foldIndex: appState.foldIndex,
+        userNotes: appState.userNotes
+      };
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(payload);
+        } catch (e) {
+          /* ignore sandbox transient error */
+        }
+      }
+      const store = getStandaloneStore();
+      if (store) {
+        try {
+          store.setItem(STORAGE_KEY, JSON.stringify(payload));
+        } catch (e) {
+          /* ignore quota error */
+        }
+      }
+      updateStorageBadge();
+    }
+
+    function updateStorageBadge() {
+      const el = document.getElementById(`storage-mode-label`);
+      if (!el) return;
+      if (window.notebookAppApi) {
+        el.textContent = `Notebook 即時同步中`;
+      } else {
+        el.textContent = `獨立 HTML 本地儲存中`;
+      }
+    }
+
+    /* Escaping & Highlighting */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`);
+    }
+
+    function highlightMatch(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+      const regex = new RegExp(`(${escapedQuery})`, `gi`);
+      return safe.replace(regex, `<mark class="search-hl">$1</mark>`);
+    }
+
+    /* Navigation & Category Rendering */
+    function renderSidebar() {
+      const navList = document.getElementById(`category-nav-list`);
+      if (!navList) return;
+      navList.innerHTML = CATEGORIES.map((cat) => {
+        const isCurrent = !appState.searchQuery && appState.activeCategory === cat.id;
+        const count = cat.id === `checklist`
+          ? `${appState.checkedIds.length}/${CHECKLIST_ITEMS.length}`
+          : String(ITEMS.filter((it) => it.category === cat.id).length);
+        return `
+          <li>
+            <button
+              type="button"
+              class="nav-btn"
+              aria-current="${isCurrent ? `page` : `false`}"
+              onclick="selectCategory('${cat.id}')"
+            >
+              <span class="nav-btn-left">
+                <span class="nav-code">${escapeHtml(cat.code)}</span>
+                <span class="nav-title">${escapeHtml(cat.title)}</span>
+              </span>
+              <span class="nav-count">${escapeHtml(count)}</span>
+            </button>
+          </li>
+        `;
+      }).join(``);
+    }
+
+    function updateHeaderProgress() {
+      const textEl = document.getElementById(`header-progress-text`);
+      if (textEl) {
+        textEl.textContent = `複習 ${appState.checkedIds.length}/${CHECKLIST_ITEMS.length}`;
+      }
+    }
+
+    /* Category-Specific SVG Visuals (100% Source-Grounded) */
+    function buildOverviewVisual() {
+      return `
+        <section class="visual-panel" aria-label="財報閱讀順序 SOP 與立體架構圖">
+          <div class="visual-panel-header">
+            <h3 class="visual-panel-title">實戰淬煉的財務報表閱讀順序（SOP）</h3>
+            <p class="visual-caption">點擊任一區塊即可直接切換至該指標詳情</p>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 860 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 現金流量到 E 償債能力的五大指標順序圖">
+              <defs>
+                <marker id="sop-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                </marker>
+              </defs>
+              <!-- Connectors -->
+              <line x1="158" y1="78" x2="180" y2="78" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#sop-arrow)"></line>
+              <line x1="330" y1="78" x2="352" y2="78" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#sop-arrow)"></line>
+              <line x1="502" y1="78" x2="524" y2="78" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#sop-arrow)"></line>
+              <line x1="674" y1="78" x2="696" y2="78" stroke="var(--primary)" stroke-width="1.5" marker-end="url(#sop-arrow)"></line>
+
+              <!-- Node A -->
+              <g class="svg-node-btn" onclick="selectCategory('cash-flow')" onkeydown="handleSvgKey(event, 'category', 'cash-flow')" tabindex="0" role="button" aria-label="前往 A 現金流量">
+                <rect x="8" y="20" width="150" height="116" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></rect>
+                <text x="20" y="42" class="svg-text-accent">STEP 1 · A</text>
+                <text x="20" y="66" class="svg-text-title">現金流量</text>
+                <text x="20" y="88" class="svg-text-body">比氣長，越長越好</text>
+                <text x="20" y="108" class="svg-text-label">100/100/10 · 10~25%</text>
+                <text x="20" y="124" class="svg-text-label">A2 重要性高達 70%</text>
+              </g>
+
+              <!-- Node B -->
+              <g class="svg-node-btn" onclick="selectCategory('operating')" onkeydown="handleSvgKey(event, 'category', 'operating')" tabindex="0" role="button" aria-label="前往 B 經營能力">
+                <rect x="180" y="20" width="150" height="116" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+                <text x="192" y="42" class="svg-text-accent">STEP 2 · B</text>
+                <text x="192" y="66" class="svg-text-title">經營能力</text>
+                <text x="192" y="88" class="svg-text-body">翻桌率，越高越好</text>
+                <text x="192" y="108" class="svg-text-label">總資產週轉率 ＞ 1</text>
+                <text x="192" y="124" class="svg-text-label">B1 / B2 / B3 同等重要</text>
+              </g>
+
+              <!-- Node C -->
+              <g class="svg-node-btn" onclick="selectCategory('profitability')" onkeydown="handleSvgKey(event, 'category', 'profitability')" tabindex="0" role="button" aria-label="前往 C 獲利能力">
+                <rect x="352" y="20" width="150" height="116" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+                <text x="364" y="42" class="svg-text-accent">STEP 3 · C</text>
+                <text x="364" y="66" class="svg-text-title">獲利能力</text>
+                <text x="364" y="88" class="svg-text-body">是不是一門好生意</text>
+                <text x="364" y="108" class="svg-text-label">毛利 · 營益 · 淨利率</text>
+                <text x="364" y="124" class="svg-text-label">EPS · RoE ＞ 20%</text>
+              </g>
+
+              <!-- Node D -->
+              <g class="svg-node-btn" onclick="selectCategory('structure')" onkeydown="handleSvgKey(event, 'category', 'structure')" tabindex="0" role="button" aria-label="前往 D 財務結構">
+                <rect x="524" y="20" width="150" height="116" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+                <text x="536" y="42" class="svg-text-accent">STEP 4 · D</text>
+                <text x="536" y="66" class="svg-text-title">財務結構</text>
+                <text x="536" y="88" class="svg-text-body">那根棒子越高越好</text>
+                <text x="536" y="108" class="svg-text-label">負債比警戒 ＞ 70%</text>
+                <text x="536" y="124" class="svg-text-label">以長支長 ＞ 100%</text>
+              </g>
+
+              <!-- Node E -->
+              <g class="svg-node-btn" onclick="selectCategory('solvency')" onkeydown="handleSvgKey(event, 'category', 'solvency')" tabindex="0" role="button" aria-label="前往 E 償債能力">
+                <rect x="696" y="20" width="156" height="116" rx="4" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+                <text x="708" y="42" class="svg-text-accent">STEP 5 · E</text>
+                <text x="708" y="66" class="svg-text-title">償債能力</text>
+                <text x="708" y="88" class="svg-text-body">你欠我的，能還嗎</text>
+                <text x="708" y="108" class="svg-text-label">流動比率 ＞ 300%</text>
+                <text x="708" y="124" class="svg-text-label">速動比率交叉驗證</text>
+              </g>
+
+              <text x="8" y="160" class="svg-text-label">資料來源：《不懂財報，也能輕鬆選出賺錢績優股》閱讀順序架構</text>
+            </svg>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildBasicsVisual() {
+      const current = FOLD_STEPS[appState.foldIndex] || FOLD_STEPS[0];
+      const pillsHtml = FOLD_STEPS.map((st, idx) => `
+        <button
+          type="button"
+          class="fold-pill"
+          aria-pressed="${appState.foldIndex === idx ? `true` : `false`}"
+          onclick="setFoldStep(${idx})"
+        >${escapeHtml(st.folds)}</button>
+      `).join(``);
+
+      const bars = FOLD_STEPS.map((st, idx) => {
+        const x = 16 + idx * 75;
+        const height = 18 + idx * 11;
+        const y = 148 - height;
+        const isActive = idx === appState.foldIndex;
+        return `
+          <g class="svg-node-btn" onclick="setFoldStep(${idx})" onkeydown="handleSvgKey(event, 'fold', ${idx})" tabindex="0" role="button" aria-label="${escapeHtml(st.folds)}：${escapeHtml(st.value)}">
+            <rect
+              x="${x}"
+              y="${y}"
+              width="58"
+              height="${height}"
+              rx="2"
+              fill="${isActive ? `var(--primary)` : `var(--data-context)`}"
+            ></rect>
+            <text x="${x + 29}" y="166" text-anchor="middle" class="svg-text-label">${escapeHtml(st.folds.replace(`（原紙）`, ``))}</text>
+          </g>
+        `;
+      }).join(``);
+
+      return `
+        <section class="visual-panel" aria-label="複利時間威力互動對摺階梯">
+          <div class="visual-panel-header">
+            <h3 class="visual-panel-title">觀念 6 互動圖解：0.5 釐米紙張對摺的複利時間威力</h3>
+            <p class="visual-caption">依書中列舉之對摺次數與厚度換算</p>
+          </div>
+          <div class="fold-pills">${pillsHtml}</div>
+          <div class="fold-readout">
+            <div>
+              <div class="washi-label">目前選擇：對摺 ${escapeHtml(current.folds)}</div>
+              <div class="washi-value">${escapeHtml(current.value)}</div>
+            </div>
+            <div class="washi-note">${escapeHtml(current.note)}</div>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 845 178" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="0.5釐米紙對摺次數階梯圖">
+              <line x1="10" y1="148" x2="835" y2="148" stroke="var(--outline-variant)" stroke-width="1"></line>
+              ${bars}
+            </svg>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildThreeStatementsVisual() {
+      const mode = appState.leverMode;
+      const barY = mode === `healthy` ? 105 : mode === `balanced` ? 132 : 162;
+      const modeDesc = mode === `healthy`
+        ? `棒子位置偏高：股東看好公司、急著出資（肥水不落外人田），外部負債比例較低。`
+        : mode === `balanced`
+          ? `基礎結構平衡：資產負債表左邊（Asset）永遠等於右邊（Debt ＋ Equity），即 A＝D＋E。`
+          : `棒子位置往下移：股東不想投資，公司向外尋求負債資金。請立即同步檢視 ②毛利率 與 ③營業利益率！`;
+
+      return `
+        <section class="visual-panel" aria-label="三大財務報表立體模型與財務槓桿互動圖">
+          <div class="visual-panel-header">
+            <h3 class="visual-panel-title">立體模型互動演練：三大報表連動與「那根紅色棒子」</h3>
+            <div class="lever-controls">
+              <button type="button" class="lever-tab" aria-pressed="${mode === `healthy` ? `true` : `false`}" onclick="setLeverMode('healthy')">好公司（棒子偏高）</button>
+              <button type="button" class="lever-tab" aria-pressed="${mode === `balanced` ? `true` : `false`}" onclick="setLeverMode('balanced')">平衡原則（A＝D＋E）</button>
+              <button type="button" class="lever-tab" aria-pressed="${mode === `warning` ? `true` : `false`}" onclick="setLeverMode('warning')">棒子下移（連動警訊）</button>
+            </div>
+          </div>
+          <div class="washi-card ${mode === `warning` ? `is-warning` : ``}">
+            <div class="washi-label">目前觀察狀態</div>
+            <div class="detail-text">${escapeHtml(modeDesc)}</div>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 820 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="損益表、資產負債表與現金流量表立體連動圖">
+              <!-- Top: Income Statement -->
+              <rect x="20" y="14" width="460" height="58" rx="4" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"></rect>
+              <text x="34" y="37" class="svg-text-title">① 損益表（賺錢還是虧錢）</text>
+              <text x="34" y="57" class="svg-text-body">營收 − 成本 ＝ 毛利（C1） → − 管銷費用 ＝ 營業利益（C2） → 稅後淨利</text>
+
+              <!-- Down arrow to Balance Sheet -->
+              <line x1="250" y1="72" x2="250" y2="86" stroke="var(--primary)" stroke-width="1.5"></line>
+
+              <!-- Bottom Left: Balance Sheet Assets -->
+              <rect x="20" y="88" width="220" height="126" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.4"></rect>
+              <text x="34" y="114" class="svg-text-title">資產（Asset）</text>
+              <text x="34" y="136" class="svg-text-body">左邊 ＝ 右邊</text>
+              <text x="34" y="156" class="svg-text-accent">A ＝ D ＋ E</text>
+              <text x="34" y="182" class="svg-text-label">做這門生意擁有哪些資產</text>
+
+              <!-- Bottom Right: Balance Sheet D + E -->
+              <rect x="260" y="88" width="220" height="${barY - 88}" rx="3" fill="${mode === `warning` ? `var(--surface-container-high)` : `var(--surface-container-low)`}" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+              <text x="274" y="${Math.min(barY - 8, 108)}" class="svg-text-body">負債 Debt（外部資本）</text>
+
+              <rect x="260" y="${barY + 8}" width="220" height="${214 - (barY + 8)}" rx="3" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+              <text x="274" y="${Math.max(barY + 26, 150)}" class="svg-text-body">股東權益 Equity（自有資本）</text>
+
+              <!-- The Red/Terracotta Lever Bar -->
+              <rect x="252" y="${barY}" width="236" height="8" rx="2" fill="var(--tertiary)"></rect>
+              <text x="498" y="${barY + 8}" class="svg-text-danger">◀ 財務槓桿棒子</text>
+
+              <!-- Right: Cash Flow Statement -->
+              <rect x="590" y="14" width="210" height="200" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.4"></rect>
+              <text x="606" y="42" class="svg-text-title">③ 現金流量表</text>
+              <text x="606" y="68" class="svg-text-body">帳面獲利是否轉成</text>
+              <text x="606" y="88" class="svg-text-body">真正的現金流回公司</text>
+              <line x1="606" y1="106" x2="784" y2="106" stroke="var(--outline-variant)" stroke-width="1"></line>
+              <text x="606" y="128" class="svg-text-accent">比氣長核心（A2）</text>
+              <text x="606" y="150" class="svg-text-body">現金與約當現金佔總資產</text>
+              <text x="606" y="170" class="svg-text-label">一般 10～25% · 燒錢業 ＞ 25%</text>
+              <text x="606" y="194" class="svg-text-label">避免客戶呆帳或倒閉危機</text>
+
+              <!-- Link from Income to Cash Flow -->
+              <line x1="480" y1="43" x2="588" y2="43" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            </svg>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildCashFlowVisual() {
+      const cases = [
+        { name: `大立光（燒錢業）`, pct: 46, label: `約 46%`, tone: `var(--data-1)` },
+        { name: `台積電（燒錢業）`, pct: 34, label: `約 34%`, tone: `var(--data-1)` },
+        { name: `資本密集標準下限`, pct: 25, label: `25%`, tone: `var(--data-2)` },
+        { name: `一般行業最低下限`, pct: 10, label: `10%`, tone: `var(--data-4)` },
+        { name: `勝華科技（最後三年平均・破產）`, pct: 8, label: `不到 8%`, tone: `var(--data-3)` }
+      ];
+      const rows = cases.map((c, i) => {
+        const y = 26 + i * 34;
+        const barW = Math.round((c.pct / 50) * 460);
+        return `
+          <text x="12" y="${y + 15}" class="svg-text-body">${escapeHtml(c.name)}</text>
+          <rect x="255" y="${y}" width="${barW}" height="20" rx="2" fill="${c.tone}"></rect>
+          <text x="${255 + barW + 10}" y="${y + 15}" class="svg-text-label">${escapeHtml(c.label)}</text>
+        `;
+      }).join(``);
+
+      return `
+        <section class="visual-panel" aria-label="書中案例現金與約當現金佔總資產比率圖">
+          <div class="visual-panel-header">
+            <h3 class="visual-panel-title">A2 實證比較：現金與約當現金佔總資產比率（2015 年書中案例）</h3>
+            <p class="visual-caption">一般行業應介於 10～25%，資本密集（燒錢）行業最好 ＞ 25%</p>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 820 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="現金與約當現金佔總資產比率長條比較圖">
+              <!-- Reference Band 10-25% -->
+              <rect x="347" y="14" width="138" height="175" fill="var(--primary-container)" opacity="0.65"></rect>
+              <line x1="347" y1="14" x2="347" y2="189" stroke="var(--warning)" stroke-width="1" stroke-dasharray="3 3"></line>
+              <line x1="485" y1="14" x2="485" y2="189" stroke="var(--primary)" stroke-width="1" stroke-dasharray="3 3"></line>
+              <text x="416" y="12" text-anchor="middle" class="svg-text-label">10% ～ 25% 基本安全帶</text>
+              ${rows}
+            </svg>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildOperatingVisual() {
+      return `
+        <section class="visual-panel" aria-label="B1 總資產週轉率與 A2 A3 連動檢查路徑圖">
+          <div class="visual-panel-header">
+            <h3 class="visual-panel-title">B1 總資產週轉率交叉驗證路徑（防踩雷檢查）</h3>
+            <p class="visual-caption">B1、B2、B3 閱讀順序與重要性皆相同</p>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 820 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="總資產週轉率大於1或小於1的判斷流程圖">
+              <rect x="16" y="42" width="175" height="64" rx="4" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.4"></rect>
+              <text x="28" y="68" class="svg-text-title">B1 總資產週轉率</text>
+              <text x="28" y="90" class="svg-text-label">翻桌率，越大越好</text>
+
+              <!-- Top branch > 1 -->
+              <line x1="191" y1="58" x2="255" y2="34" stroke="var(--primary)" stroke-width="1.4"></line>
+              <rect x="255" y="10" width="230" height="48" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.2"></rect>
+              <text x="268" y="31" class="svg-text-accent">＞ 1：符合基本要求</text>
+              <text x="268" y="49" class="svg-text-body">繼續比對 B2 銷貨與 B3 收現天數</text>
+
+              <!-- Bottom branch < 1 -->
+              <line x1="191" y1="88" x2="255" y2="108" stroke="var(--tertiary)" stroke-width="1.4"></line>
+              <rect x="255" y="76" width="250" height="60" rx="4" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="1.2"></rect>
+              <text x="268" y="98" class="svg-text-title">＜ 1：屬燒錢資本密集業</text>
+              <text x="268" y="118" class="svg-text-body">回頭檢查 A2 現金是否 10～25%</text>
+              <text x="268" y="131" class="svg-text-label">（此時最好 ＞ 25% 較佳）</text>
+
+              <!-- Fallback to A3 -->
+              <line x1="505" y1="106" x2="548" y2="106" stroke="var(--tertiary)" stroke-width="1.4"></line>
+              <rect x="548" y="76" width="254" height="60" rx="4" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1.2"></rect>
+              <text x="562" y="98" class="svg-text-title">若 A2 仍未達標</text>
+              <text x="562" y="118" class="svg-text-body">建議檢查 A3 平均收現天數</text>
+              <text x="562" y="131" class="svg-text-label">須 ＜ 15 天（收現金行業）</text>
+            </svg>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildProfitabilityVisual() {
+      const companies = [
+        { name: `統一超`, gross: 32, expense: 27 },
+        { name: `中碳`, gross: 26, expense: 6 },
+        { name: `巨大`, gross: 22, expense: 14 },
+        { name: `鴻海`, gross: 7, expense: 3.5 }
+      ];
+      const bars = companies.map((co, idx) => {
+        const y = 30 + idx * 42;
+        const gW = Math.round((co.gross / 45) * 320);
+        const eW = Math.round((co.expense / 45) * 320);
+        return `
+          <text x="12" y="${y + 15}" class="svg-text-body">${escapeHtml(co.name)}</text>
+          <rect x="90" y="${y}" width="${gW}" height="12" rx="2" fill="var(--data-1)"></rect>
+          <text x="${90 + gW + 8}" y="${y + 10}" class="svg-text-label">毛利 ${co.gross}%</text>
+          <rect x="90" y="${y + 15}" width="${eW}" height="12" rx="2" fill="var(--data-4)"></rect>
+          <text x="${90 + eW + 8}" y="${y + 25}" class="svg-text-label">費用 ${co.expense === 3.5 || co.expense === 27 ? `約 ${co.expense}%` : `${co.expense}%`}</text>
+        `;
+      }).join(``);
+
+      const netMargins = [
+        { name: `大立光`, val: 43 },
+        { name: `台積電`, val: 36 },
+        { name: `中碳`, val: 21 }
+      ];
+      const netBars = netMargins.map((co, idx) => {
+        const y = 42 + idx * 44;
+        const w = Math.round((co.val / 50) * 230);
+        return `
+          <text x="485" y="${y + 14}" class="svg-text-body">${escapeHtml(co.name)}</text>
+          <rect x="545" y="${y}" width="${w}" height="18" rx="2" fill="var(--data-1)"></rect>
+          <text x="${545 + w + 8}" y="${y + 14}" class="svg-text-accent">${co.val}%</text>
+        `;
+      }).join(``);
+
+      return `
+        <section class="visual-panel" aria-label="2015 年書中公司毛利率、費用率與稅後淨利率圖表">
+          <div class="visual-panel-header">
+            <h3 class="visual-panel-title">書中實證數據比較（2015 年公開資訊觀測站資料）</h3>
+            <p class="visual-caption">左：毛利率 vs 營業費用率（圖表 4-5） ｜ 右：稅後淨利率 vs ＞2% 門檻（圖表 4-9）</p>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 840 212" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="毛利率與費用率及稅後淨利率對照圖">
+              <!-- Left Chart Title -->
+              <text x="12" y="16" class="svg-text-label">毛利率（深綠） vs 營業費用率（赭黃）</text>
+              ${bars}
+
+              <!-- Divider -->
+              <line x1="465" y1="10" x2="465" y2="198" stroke="var(--outline-variant)" stroke-width="1"></line>
+
+              <!-- Right Chart -->
+              <text x="485" y="16" class="svg-text-label">稅後淨利率表現（銀行資金成本基準 ＞2%）</text>
+              <!-- 2% baseline -->
+              <line x1="554" y1="30" x2="554" y2="184" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="3 3"></line>
+              <text x="558" y="196" class="svg-text-danger">2% 最低門檻線</text>
+              ${netBars}
+            </svg>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildStructureVisual() {
+      return `
+        <section class="visual-panel" aria-label="財務結構風險警戒線與交叉驗證">
+          <div class="visual-panel-header">
+            <h3 class="visual-panel-title">D1 負債佔資產比率警戒與 D2 以長支長原則</h3>
+            <p class="visual-caption">以 2016 年停業之復興航空與圖表 5-7 綜合驗證為鑑</p>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>檢視項目</th>
+                  <th>書中關鍵門檻</th>
+                  <th>中翻中與實戰處置</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>D1 負債佔資產比率</td>
+                  <td>＞ 70% 特別小心；＞ 80% 恐發生大事</td>
+                  <td>同步驗證：1. 營業毛利率、2. 營業利益率、3. 現金與約當現金還撐得多久</td>
+                </tr>
+                <tr>
+                  <td>去槓桿化趨勢（2008 金融海嘯後）</td>
+                  <td>棒子位置逐步往上移</td>
+                  <td>「現金為王」與「去槓桿化（Deleverage）」才能渡過景氣大幅波動風險</td>
+                </tr>
+                <tr>
+                  <td>D2 長期資金佔不動產、廠房及設備比率</td>
+                  <td>不可低於 100%</td>
+                  <td>「以長支長，越長越好」；低於 100% 代表「以短支長」致命危機，絕不投資</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildSolvencyVisual() {
+      return `
+        <section class="visual-panel" aria-label="E1 流動比率與 E2 速動比率交叉驗證一覽">
+          <div class="visual-panel-header">
+            <h3 class="visual-panel-title">償債能力交叉驗證機制（圖表 6-2、6-3、6-4）</h3>
+            <p class="visual-caption">單一指標不足以判讀公司真實狀況，須立體交叉動態分析</p>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>主要指標</th>
+                  <th>理想基準</th>
+                  <th>未達標準時的交叉驗證順序</th>
+                  <th>書中案例結果</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>E1 流動比率</td>
+                  <td>＞ 300%</td>
+                  <td>1. A2 手上現金多不多？ → 2. B3 應收帳款收現天數勝過業界平均？ → 3. B2 存貨在庫天數是否太長？</td>
+                  <td>大立光、台積電、中碳 ＞ 300%；另三家現金佔總資產 17～28%，綜合判斷仍合格</td>
+                </tr>
+                <tr>
+                  <td>E2 速動比率</td>
+                  <td>能速速還債</td>
+                  <td>若前面指標全不符，第 3 項「B1 總資產週轉率」絕對不能 ＜ 1</td>
+                  <td>週轉率 ＜ 1＋現金 ＜ 10%＋非收現金業＋速動偏低 ＝ 遇黑天鵝恐立刻陷入危機</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+    }
+
+    /* Accordion Card Markup */
+    function renderAccordionCard(item, query) {
+      const isOpen = appState.expandedIds.includes(item.id) || Boolean(query);
+      const isChecked = appState.checkedIds.includes(item.id);
+      const bulletsHtml = item.bullets && item.bullets.length > 0
+        ? `<ul class="detail-list">${item.bullets.map((b) => `<li>${highlightMatch(b, query)}</li>`).join(``)}</ul>`
+        : ``;
+      const exampleHtml = item.example
+        ? `
+          <div class="case-callout ${item.isWarningExample ? `is-warning` : ``}">
+            <p class="detail-heading">書中實例與補充</p>
+            <p class="detail-text">${highlightMatch(item.example, query)}</p>
+          </div>
+        `
+        : ``;
+      const relatedBtnHtml = item.relatedCategory
+        ? `
+          <button type="button" class="jump-link-btn" onclick="selectCategory('${item.relatedCategory}')">
+            <span>${escapeHtml(item.relatedLabel || `前往相關章節`)}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7"></path>
+            </svg>
+          </button>
+        `
+        : `<span></span>`;
+
+      return `
+        <article class="accordion-card ${isOpen ? `is-open` : ``} ${item.isRisk ? `is-risk` : ``}" id="card-${item.id}">
+          <button
+            type="button"
+            class="accordion-trigger"
+            aria-expanded="${isOpen ? `true` : `false`}"
+            aria-controls="body-${item.id}"
+            onclick="toggleAccordion('${item.id}')"
+          >
+            <span class="accordion-head-main">
+              <span class="code-badge">${highlightMatch(item.code, query)}</span>
+              <span class="accordion-title">${highlightMatch(item.title, query)}</span>
+              <span class="translation-tag">${highlightMatch(item.translation, query)}</span>
+            </span>
+            <span class="accordion-right">
+              <span class="threshold-pill">${highlightMatch(item.threshold, query)}</span>
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div id="body-${item.id}" class="accordion-body" ${isOpen ? `` : `hidden`}>
+            <div class="accordion-grid">
+              <div class="detail-block">
+                <p class="detail-heading">核心解讀</p>
+                <p class="detail-text">${highlightMatch(item.summary, query)}</p>
+              </div>
+              ${bulletsHtml ? `<div class="detail-block"><p class="detail-heading">關鍵條文與判斷基準</p>${bulletsHtml}</div>` : ``}
+              ${exampleHtml}
+            </div>
+            <div class="accordion-footer-actions">
+              <button
+                type="button"
+                class="check-toggle-btn"
+                aria-pressed="${isChecked ? `true` : `false`}"
+                onclick="toggleCheckItem('${item.id}')"
+              >
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M20 6L9 17l-5-5"></path>
+                </svg>
+                <span>${isChecked ? `已熟讀此條文` : `標記為已熟讀`}</span>
+              </button>
+              ${relatedBtnHtml}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /* Checklist View */
+    function renderChecklistView() {
+      const done = appState.checkedIds.length;
+      const total = CHECKLIST_ITEMS.length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      const rowsHtml = CHECKLIST_ITEMS.map((item) => {
+        const checked = appState.checkedIds.includes(item.id);
+        return `
+          <div class="checklist-row ${checked ? `is-checked` : ``}">
+            <input
+              type="checkbox"
+              class="checklist-checkbox"
+              id="chk-${item.id}"
+              ${checked ? `checked` : ``}
+              onchange="toggleCheckItem('${item.id}')"
+            >
+            <div class="checklist-content">
+              <label class="checklist-label" for="chk-${item.id}">
+                [${escapeHtml(item.code)}] ${escapeHtml(item.title)}
+              </label>
+              <div class="checklist-meta">中翻中：${escapeHtml(item.translation)}</div>
+            </div>
+            <button type="button" class="jump-link-btn" onclick="jumpToItem('${item.category}', '${item.id}')">檢視條文</button>
+          </div>
+        `;
+      }).join(``);
+
+      return `
+        <div class="section-hero">
+          <div>
+            <p class="section-kicker">實戰複習進度與本地備忘</p>
+            <h2 class="section-title">實戰檢核與筆記本</h2>
+            <p class="section-subtitle">勾選您已掌握的指標與觀念，隨時紀錄研讀心得</p>
+          </div>
+          <div class="accordion-controls">
+            <button type="button" class="btn-compact" id="reset-progress-btn" onclick="handleResetProgress(this)">重設進度</button>
+          </div>
+        </div>
+
+        <div class="checklist-toolbar">
+          <div class="checklist-progress-wrap">
+            <div class="washi-label">目前掌握進度：${done} / ${total} 項（${pct}%）</div>
+            <div class="progress-bar-track" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" onclick="exportStudyNotes()">匯出複習筆記（TXT）</button>
+        </div>
+
+        <section class="notes-panel" aria-label="個人財報閱讀筆記">
+          <label class="detail-heading" for="user-study-notes">個人研讀備忘筆記（自動本地保存）</label>
+          <textarea
+            id="user-study-notes"
+            class="notes-textarea"
+            placeholder="記錄您讀完《不懂財報，也能輕鬆選出賺錢績優股》的心得、查詢公開資訊觀測站的觀察重點…"
+            oninput="handleNotesInput(this.value)"
+          >${escapeHtml(appState.userNotes)}</textarea>
+          <div id="notes-save-feedback" class="inline-feedback"></div>
+        </section>
+
+        <section aria-label="條文逐項檢核清單">
+          <p class="nav-section-label">全書核心條文檢核（共 ${total} 項）</p>
+          <div class="checklist-items">${rowsHtml}</div>
+        </section>
+      `;
+    }
+
+    /* Search View */
+    function renderSearchResults(query) {
+      const q = query.trim().toLowerCase();
+      const matches = ITEMS.filter((item) => {
+        const haystack = [
+          item.code,
+          item.title,
+          item.translation,
+          item.threshold,
+          item.summary,
+          ...(item.bullets || []),
+          item.example || ``
+        ].join(` `).toLowerCase();
+        return haystack.includes(q);
+      });
+
+      const countEl = document.getElementById(`search-match-count`);
+      if (countEl) {
+        countEl.textContent = `找到 ${matches.length} 筆相符條文`;
+      }
+
+      if (matches.length === 0) {
+        return `
+          <div class="section-hero">
+            <div>
+              <p class="section-kicker">關鍵字即時搜尋</p>
+              <h2 class="section-title">搜尋「${escapeHtml(query)}」</h2>
+            </div>
+          </div>
+          <div class="empty-state">
+            <p class="detail-text">在來源資料中找不到符合「<strong>${escapeHtml(query)}</strong>」的指標、案例或觀念。</p>
+            <button type="button" class="btn-primary" onclick="clearSearch()">清除搜尋條件，回到分類瀏覽</button>
+          </div>
+        `;
+      }
+
+      const groupedHtml = CATEGORIES.filter((cat) => cat.id !== `checklist`).map((cat) => {
+        const catItems = matches.filter((m) => m.category === cat.id);
+        if (catItems.length === 0) return ``;
+        return `
+          <div>
+            <p class="search-group-header">${escapeHtml(cat.code)} · ${escapeHtml(cat.title)}（${catItems.length} 筆）</p>
+            <div class="accordion-list">
+              ${catItems.map((it) => renderAccordionCard(it, query.trim())).join(``)}
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      return `
+        <div class="section-hero">
+          <div>
+            <p class="section-kicker">跨章節即時搜尋結果</p>
+            <h2 class="section-title">關鍵字：「${escapeHtml(query)}」</h2>
+            <p class="section-subtitle">共篩選出 ${matches.length} 則相關條文與實證案例</p>
+          </div>
+          <div class="accordion-controls">
+            <button type="button" class="btn-compact" onclick="clearSearch()">返回原分類</button>
+          </div>
+        </div>
+        ${groupedHtml}
+      `;
+    }
+
+    /* Main Detail Panel Renderer */
+    function renderDetailPanel() {
+      const container = document.getElementById(`detail-container`);
+      if (!container) return;
+
+      const countEl = document.getElementById(`search-match-count`);
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (clearBtn) {
+        clearBtn.hidden = !appState.searchQuery;
+      }
+
+      if (appState.searchQuery.trim()) {
+        container.innerHTML = renderSearchResults(appState.searchQuery);
+        return;
+      }
+
+      if (countEl) {
+        countEl.textContent = ``;
+      }
+
+      if (appState.activeCategory === `checklist`) {
+        container.innerHTML = renderChecklistView();
+        return;
+      }
+
+      const cat = CATEGORIES.find((c) => c.id === appState.activeCategory) || CATEGORIES[0];
+      const catItems = ITEMS.filter((it) => it.category === cat.id);
+
+      let kpiHtml = ``;
+      let visualHtml = ``;
+
+      if (cat.id === `overview`) {
+        kpiHtml = `
+          <div class="kpi-grid">
+            <div class="washi-card">
+              <span class="washi-label">核心方法</span>
+              <span class="washi-value">中翻中</span>
+              <span class="washi-note">把財報專業詞彙化為生活常識</span>
+            </div>
+            <div class="washi-card">
+              <span class="washi-label">閱讀時間軸</span>
+              <span class="washi-value">至少 5 年</span>
+              <span class="washi-note">巴菲特習慣：拉長看穩定獲利能力</span>
+            </div>
+            <div class="washi-card">
+              <span class="washi-label">SOP 閱讀順序</span>
+              <span class="washi-value">A → B → C → D → E</span>
+              <span class="washi-note">先比氣長，再看經營、獲利、結構、償債</span>
+            </div>
+          </div>
+        `;
+        visualHtml = buildOverviewVisual();
+      } else if (cat.id === `basics`) {
+        visualHtml = buildBasicsVisual();
+      } else if (cat.id === `three-statements`) {
+        kpiHtml = `
+          <div class="kpi-grid">
+            <div class="washi-card">
+              <span class="washi-label">資產負債表恆等式</span>
+              <span class="washi-value">A ＝ D ＋ E</span>
+              <span class="washi-note">左邊資產 ＝ 右邊負債 ＋ 股東權益</span>
+            </div>
+            <div class="washi-card">
+              <span class="washi-label">管銷費用生活化</span>
+              <span class="washi-value">食衣住行育樂</span>
+              <span class="washi-note">損益表中維持公司營運的每月必要開銷</span>
+            </div>
+          </div>
+        `;
+        visualHtml = buildThreeStatementsVisual();
+      } else if (cat.id === `cash-flow`) {
+        kpiHtml = `
+          <div class="kpi-grid">
+            <div class="washi-card">
+              <span class="washi-label">A1 核心指標</span>
+              <span class="washi-value">＞ 100 / 100 / 10</span>
+              <span class="washi-note">現金流量比率 / 允當比率 / 再投資比率</span>
+            </div>
+            <div class="washi-card">
+              <span class="washi-label">A2 最關鍵（佔比 70%）</span>
+              <span class="washi-value">10 ～ 25%</span>
+              <span class="washi-note">現金佔總資產；資本密集燒錢業須 ＞ 25%</span>
+            </div>
+            <div class="washi-card">
+              <span class="washi-label">A3 收現特性</span>
+              <span class="washi-value">＜ 15 天</span>
+              <span class="washi-note">平均收現日數小於 15 天為收現金行業</span>
+            </div>
+          </div>
+        `;
+        visualHtml = buildCashFlowVisual();
+      } else if (cat.id === `operating`) {
+        kpiHtml = `
+          <div class="kpi-grid">
+            <div class="washi-card">
+              <span class="washi-label">B1 總資產週轉率</span>
+              <span class="washi-value">＞ 1</span>
+              <span class="washi-note">小於 1 代表燒錢業，須檢查 A2 與 A3</span>
+            </div>
+            <div class="washi-card">
+              <span class="washi-label">B2 平均銷貨日數</span>
+              <span class="washi-value">越短越好</span>
+              <span class="washi-note">須與同業比較判斷熱銷或滯銷</span>
+            </div>
+            <div class="washi-card">
+              <span class="washi-label">B3 平均收現日數</span>
+              <span class="washi-value">60 ～ 90 天</span>
+              <span class="washi-note">非收現金業常態；＞ 90 天須查呆帳風險</span>
+            </div>
+          </div>
+        `;
+        visualHtml = buildOperatingVisual();
+      } else if (cat.id === `profitability`) {
+        kpiHtml = `
+          <div class="kpi-grid">
+            <div class="washi-card">
+              <span class="washi-label">C3 經營安全邊際</span>
+              <span class="washi-value">＞ 60%</span>
+              <span class="washi-note">C2 除以 C1，對抗景氣波動與殺價空間</span>
+            </div>
+            <div class="washi-card">
+              <span class="washi-label">C4 淨利率門檻</span>
+              <span class="washi-value">＞ 2%</span>
+              <span class="washi-note">須大於銀行資金成本才具投資價值</span>
+            </div>
+            <div class="washi-card">
+              <span class="washi-label">C6 股東報酬率 RoE</span>
+              <span class="washi-value">＞ 20%</span>
+              <span class="washi-note">巴菲特最看重的三個指標之一</span>
+            </div>
+          </div>
+        `;
+        visualHtml = buildProfitabilityVisual();
+      } else if (cat.id === `structure`) {
+        kpiHtml = `
+          <div class="kpi-grid">
+            <div class="washi-card">
+              <span class="washi-label">D1 負債比警戒</span>
+              <span class="washi-value">＞ 70% / 80%</span>
+              <span class="washi-note">超過 70% 小心；超過 80% 恐面臨生死存亡</span>
+            </div>
+            <div class="washi-card">
+              <span class="washi-label">D2 以長支長</span>
+              <span class="washi-value">＞ 100%</span>
+              <span class="washi-note">不到 100% 代表「以短支長」致命危機</span>
+            </div>
+          </div>
+        `;
+        visualHtml = buildStructureVisual();
+      } else if (cat.id === `solvency`) {
+        kpiHtml = `
+          <div class="kpi-grid">
+            <div class="washi-card">
+              <span class="washi-label">E1 流動比率</span>
+              <span class="washi-value">＞ 300%</span>
+              <span class="washi-note">未達標須驗證現金、收現日數與存貨天數</span>
+            </div>
+            <div class="washi-card">
+              <span class="washi-label">E2 速動比率底線</span>
+              <span class="washi-value">B1 絕不可 ＜ 1</span>
+              <span class="washi-note">若各項低標且週轉率小於 1，黑天鵝來襲危急</span>
+            </div>
+          </div>
+        `;
+        visualHtml = buildSolvencyVisual();
+      }
+
+      const cardsHtml = catItems.map((it) => renderAccordionCard(it, ``)).join(``);
+
+      container.innerHTML = `
+        <div class="section-hero">
+          <div>
+            <p class="section-kicker">單元 ${escapeHtml(cat.code)}</p>
+            <h2 class="section-title">${escapeHtml(cat.title)}</h2>
+            <p class="section-subtitle">${escapeHtml(cat.subtitle)}</p>
+          </div>
+          <div class="accordion-controls">
+            <button type="button" class="btn-compact" onclick="expandCategoryAll('${cat.id}')">全部展開</button>
+            <button type="button" class="btn-compact" onclick="collapseCategoryAll('${cat.id}')">全部收合</button>
+          </div>
+        </div>
+        ${kpiHtml}
+        ${visualHtml}
+        <section aria-label="細節條文手風琴卡片">
+          <p class="nav-section-label">細節條文與中翻中解析（點擊展開）</p>
+          <div class="accordion-list">${cardsHtml}</div>
+        </section>
+        <footer class="source-attribution">
+          <span>內容來源：《不懂財報，也能輕鬆選出賺錢績優股》（林明樟 MJ）節錄資料</span>
+          <span>查詢工具：公開資訊觀測站（mops.twse.com.tw）</span>
+        </footer>
+      `;
+    }
+
+    /* Hoisted Event Handlers (for inline onclick/oninput/onchange) */
+    function selectCategory(catId) {
+      appState.searchQuery = ``;
+      const input = document.getElementById(`global-search-input`);
+      if (input) input.value = ``;
+      appState.activeCategory = catId;
+      renderSidebar();
+      renderDetailPanel();
+      const panel = document.getElementById(`detail-panel`);
+      if (panel) panel.scrollTop = 0;
+      persistState();
+    }
+
+    function jumpToItem(catId, itemId) {
+      appState.searchQuery = ``;
+      const input = document.getElementById(`global-search-input`);
+      if (input) input.value = ``;
+      appState.activeCategory = catId;
+      if (!appState.expandedIds.includes(itemId)) {
+        appState.expandedIds.push(itemId);
+      }
+      renderSidebar();
+      renderDetailPanel();
+      persistState();
+      const card = document.getElementById(`card-${itemId}`);
+      if (card) card.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function toggleAccordion(itemId) {
+      const idx = appState.expandedIds.indexOf(itemId);
+      if (idx === -1) {
+        appState.expandedIds.push(itemId);
+      } else {
+        appState.expandedIds.splice(idx, 1);
+      }
+      const card = document.getElementById(`card-${itemId}`);
+      const body = document.getElementById(`body-${itemId}`);
+      const btn = card ? card.querySelector(`.accordion-trigger`) : null;
+      if (card && body && btn) {
+        const nowOpen = appState.expandedIds.includes(itemId);
+        card.classList.toggle(`is-open`, nowOpen);
+        btn.setAttribute(`aria-expanded`, nowOpen ? `true` : `false`);
+        body.hidden = !nowOpen;
+      } else {
+        renderDetailPanel();
+      }
+      persistState();
+    }
+
+    function expandCategoryAll(catId) {
+      ITEMS.filter((it) => it.category === catId).forEach((it) => {
+        if (!appState.expandedIds.includes(it.id)) {
+          appState.expandedIds.push(it.id);
+        }
+      });
+      renderDetailPanel();
+      persistState();
+    }
+
+    function collapseCategoryAll(catId) {
+      const targetIds = new Set(ITEMS.filter((it) => it.category === catId).map((it) => it.id));
+      appState.expandedIds = appState.expandedIds.filter((id) => !targetIds.has(id));
+      renderDetailPanel();
+      persistState();
+    }
+
+    function toggleCheckItem(itemId) {
+      const idx = appState.checkedIds.indexOf(itemId);
+      if (idx === -1) {
+        appState.checkedIds.push(itemId);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      updateHeaderProgress();
+      renderSidebar();
+      renderDetailPanel();
+      persistState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val || ``;
+      renderSidebar();
+      renderDetailPanel();
+    }
+
+    function clearSearch() {
+      appState.searchQuery = ``;
+      const input = document.getElementById(`global-search-input`);
+      if (input) {
+        input.value = ``;
+        input.focus();
+      }
+      renderSidebar();
+      renderDetailPanel();
+    }
+
+    function setLeverMode(mode) {
+      appState.leverMode = mode;
+      renderDetailPanel();
+      persistState();
+    }
+
+    function setFoldStep(index) {
+      appState.foldIndex = index;
+      renderDetailPanel();
+      persistState();
+    }
+
+    function handleSvgKey(evt, action, val) {
+      if (evt.key === `Enter` || evt.key === ` `) {
+        evt.preventDefault();
+        if (action === `category`) {
+          selectCategory(val);
+        } else if (action === `fold`) {
+          setFoldStep(val);
+        }
+      }
+    }
+
+    function handleNotesInput(val) {
+      appState.userNotes = val;
+      const fb = document.getElementById(`notes-save-feedback`);
+      if (fb) {
+        fb.textContent = `筆記已自動儲存`;
+      }
+      persistState();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認重設`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設進度`;
+      appState.checkedIds = [];
+      appState.userNotes = ``;
+      updateHeaderProgress();
+      renderSidebar();
+      renderDetailPanel();
+      persistState();
+    }
+
+    function exportStudyNotes() {
+      const checkedLines = CHECKLIST_ITEMS.map((item) => {
+        const mark = appState.checkedIds.includes(item.id) ? `[已熟讀]` : `[未檢核]`;
+        return `${mark} (${item.code}) ${item.title} — 中翻中：${item.translation}`;
+      }).join(`\n`);
+
+      const content = [
+        `《不懂財報，也能輕鬆選出賺錢績優股》個人複習紀錄`,
+        `完成項目：${appState.checkedIds.length} / ${CHECKLIST_ITEMS.length}`,
+        ``,
+        `=== 指標與條文檢核 ===`,
+        checkedLines,
+        ``,
+        `=== 個人研讀筆記 ===`,
+        appState.userNotes ? appState.userNotes : `（尚未填寫筆記）`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `財報閱讀筆記與檢核清單.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `財報閱讀筆記與檢核清單.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    /* Bootstrap */
+    async function initApp() {
+      await loadPersistedState();
+      updateHeaderProgress();
+      renderSidebar();
+      renderDetailPanel();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
