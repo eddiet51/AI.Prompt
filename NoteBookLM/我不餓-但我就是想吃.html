@@ -1,0 +1,3062 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>我不餓，但我就是想吃 — 互動覺察筆記與21天挑戰</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln base tokens adapted to #FAF8F2 warm cream & low-saturation ink green */
+      --background: #FAF8F2;
+      --surface-container-low: #F2EFE6;
+      --surface-container: #EAE5D9;
+      --surface-container-high: #E0D9CA;
+      --surface-card: #FDFCF8;
+
+      /* Ink */
+      --on-surface: #1C1B18;
+      --on-surface-variant: #59554C;
+
+      /* Rules */
+      --outline: #2C2A25;
+      --outline-variant: #D7D1C3;
+
+      /* Accents: low-saturation ink green & minimal cinnabar seal */
+      --primary: #3B5242;
+      --on-primary: #FAF8F2;
+      --primary-container: #E5ECE6;
+      --on-primary-container: #27382C;
+      --secondary: #4A5D46;
+      --tertiary: #9E3B2B;
+      --error: #9E2A22;
+      --on-error: #FAF8F2;
+
+      /* Data series */
+      --data-1: #3B5242;
+      --data-2: #9E3B2B;
+      --data-3: #1C1B18;
+      --data-4: #8A6F48;
+      --data-context: #C7BFB0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.08em;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #3B5242;
+      --warning: #8A6F48;
+      --focus: #3B5242;
+      --highlight-mark: #E4ECE5;
+
+      /* Type scale (Dashboard / Tool) */
+      --display-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Desktop 100vh App Shell */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--background);
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--surface-container-low);
+      border-right: var(--rule-linen);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .sidebar-header {
+      padding: var(--space-lg) var(--space-lg) var(--space-md);
+      border-bottom: var(--rule-linen);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+
+    .brand-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .brand-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .brand-subtitle {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      line-height: 1.2;
+      padding: 0.375rem 0.25rem;
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .sidebar-progress {
+      padding: var(--space-sm) var(--space-lg);
+      border-bottom: var(--rule-linen);
+      background-color: var(--background);
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--space-sm) var(--space-sm);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: 0.625rem 0.75rem;
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .nav-btn.active {
+      background-color: var(--primary-container);
+      border-left: 2px solid var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .nav-icon {
+      flex-shrink: 0;
+      color: var(--secondary);
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .nav-btn.active .nav-icon {
+      color: var(--primary);
+    }
+
+    .nav-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .nav-label-sub {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.2;
+    }
+
+    .nav-label-main {
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .sidebar-footer {
+      padding: var(--space-md) var(--space-lg);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+    }
+
+    .storage-status {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .footer-actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Right Detail Pane */
+    .main-pane {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+      min-width: 0;
+      background-color: var(--background);
+    }
+
+    .search-toolbar {
+      padding: var(--space-md) var(--space-xl);
+      border-bottom: var(--rule-linen);
+      background-color: var(--background);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .search-field-group {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .search-icon-box {
+      position: absolute;
+      left: 0.75rem;
+      display: inline-flex;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+    }
+
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      background-color: var(--surface-card);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: 0.5625rem 0.75rem;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .text-input.with-icon {
+      padding-left: 2.375rem;
+      padding-right: 4.5rem;
+    }
+
+    .text-input:focus, .select-input:focus, .textarea-input:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.375rem;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.5rem;
+      min-height: 32px;
+      font-size: var(--label-size);
+      cursor: pointer;
+      color: var(--on-surface-variant);
+      display: none;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .toolbar-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+
+    .search-count-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      padding: 0.375rem 0.625rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 0.875rem;
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0.375rem 0.625rem;
+      font-size: 0.8125rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .btn-danger-outline {
+      background-color: transparent;
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+    }
+
+    .btn-danger-outline:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    /* Detail Scroll Canvas */
+    .detail-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: var(--space-xl);
+    }
+
+    .detail-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+    }
+
+    .section-header {
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 600;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-lede {
+      font-size: var(--body-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+
+    .section-actions {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Washi KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-card .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .washi-card .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .washi-card .kpi-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      line-height: 1.45;
+    }
+
+    /* Interactive Panel Box */
+    .interactive-panel {
+      background-color: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    .panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .panel-subtitle {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Tab Pills inside Panels */
+    .pill-row {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: 0.4375rem 0.75rem;
+      min-height: 44px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .pill-btn:hover {
+      background-color: var(--surface-container);
+    }
+
+    .pill-btn.active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* 21-Day Tracker Grid */
+    .challenge-part {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .part-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      margin: 0;
+      padding-top: var(--space-xs);
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .day-tile {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: 0.625rem 0.75rem;
+      min-height: 44px;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .day-tile:hover {
+      background-color: var(--surface-container);
+    }
+
+    .day-tile.done {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .day-check {
+      width: 18px;
+      height: 18px;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      background-color: var(--surface-card);
+      color: var(--on-primary);
+    }
+
+    .day-tile.done .day-check {
+      background-color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .day-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .day-num {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+    }
+
+    .day-name {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    /* Accordion Cards */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-card {
+      background-color: var(--surface-card);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .accordion-card.is-open {
+      border-left: 2px solid var(--primary);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: var(--space-md) var(--space-lg);
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .accordion-trigger:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .accordion-head-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .accordion-tags {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .tag-chip {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--secondary);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: 0.125rem 0.4375rem;
+    }
+
+    .accordion-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.35;
+    }
+
+    .accordion-summary {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .accordion-chevron {
+      flex-shrink: 0;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-out);
+      display: inline-flex;
+    }
+
+    .accordion-card.is-open .accordion-chevron {
+      transform: rotate(180deg);
+      color: var(--primary);
+    }
+
+    .accordion-body {
+      display: none;
+      padding: 0 var(--space-lg) var(--space-lg);
+      border-top: var(--rule-linen);
+      background-color: var(--background);
+    }
+
+    .accordion-card.is-open .accordion-body {
+      display: block;
+    }
+
+    .accordion-body-inner {
+      padding-top: var(--space-md);
+      max-width: 68ch;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .accordion-body-inner p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .accordion-body-inner ul, .accordion-body-inner ol {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .quote-block {
+      margin: var(--space-xs) 0;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--secondary);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    mark.search-hit {
+      background-color: var(--highlight-mark);
+      color: var(--on-primary-container);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* Forms & Logs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .range-input {
+      flex: 1;
+      min-width: 160px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+
+    .score-pill {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      min-width: 56px;
+      text-align: center;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: 0.25rem 0.5rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .log-item {
+      background-color: var(--surface-container-low);
+      border-left: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .log-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .log-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border: 1px dashed var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* SVG Container */
+    .svg-stage {
+      width: 100%;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .inline-feedback {
+      font-size: 0.875rem;
+      color: var(--primary);
+      min-height: 1.25rem;
+    }
+
+    .inline-feedback.is-warning {
+      color: var(--tertiary);
+    }
+
+    /* Mobile Responsive <= 768px */
+    @media (max-width: 768px) {
+      html, body {
+        height: auto;
+        min-height: 100dvh;
+        overflow-y: auto;
+      }
+
+      .app-shell {
+        display: flex;
+        flex-direction: column;
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+        border-right: none;
+        border-bottom: var(--rule-linen);
+      }
+
+      .sidebar-header {
+        padding: var(--space-md);
+      }
+
+      .sidebar-progress {
+        padding: var(--space-sm) var(--space-md);
+      }
+
+      .nav-scroll {
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: var(--space-sm) var(--space-md);
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .nav-list {
+        flex-direction: row;
+        gap: var(--space-sm);
+      }
+
+      .nav-btn {
+        width: auto;
+        flex-shrink: 0;
+        white-space: nowrap;
+        border-left: 1px solid var(--outline-variant);
+        border-bottom: 2px solid transparent;
+        background-color: var(--surface-card);
+        padding: 0.5rem 0.75rem;
+      }
+
+      .nav-btn.active {
+        border-left: 1px solid var(--primary);
+        border-bottom: 2px solid var(--primary);
+      }
+
+      .sidebar-footer {
+        padding: var(--space-sm) var(--space-md);
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+
+      .main-pane {
+        height: auto;
+        overflow: visible;
+      }
+
+      .search-toolbar {
+        padding: var(--space-md);
+      }
+
+      .detail-scroll {
+        overflow: visible;
+        padding: var(--space-md);
+      }
+
+      .accordion-trigger {
+        padding: var(--space-md);
+      }
+
+      .accordion-body {
+        padding: 0 var(--space-md) var(--space-md);
+      }
+
+      .interactive-panel {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .search-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .toolbar-meta {
+        justify-content: space-between;
+      }
+      .footer-actions {
+        width: 100%;
+      }
+      .footer-actions .btn {
+        flex: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Category Menu (Desktop) / Top Navigation (Mobile) -->
+    <aside class="sidebar" aria-label="章節與工具分類選單">
+      <header class="sidebar-header">
+        <div>
+          <p class="brand-kicker">UNWINDING HABITS</p>
+          <h1 class="brand-title">我不餓，但我就是想吃</h1>
+          <p class="brand-subtitle">21天挑戰與習慣迴圈覺察筆記</p>
+        </div>
+        <div class="seal-stamp" aria-hidden="true">覺察實證</div>
+      </header>
+
+      <div class="sidebar-progress">
+        <div class="progress-meta">
+          <span>21天挑戰進度</span>
+          <span id="sidebar-progress-text">0 / 21 天</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0" id="sidebar-progress-bar">
+          <div class="progress-fill" id="sidebar-progress-fill"></div>
+        </div>
+      </div>
+
+      <nav class="nav-scroll" aria-label="章節分類">
+        <ul class="nav-list" id="category-nav-list"></ul>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="storage-status" id="storage-status-text">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span id="storage-mode-label">初始化儲存空間…</span>
+        </div>
+        <div class="footer-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportUserNotes()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            匯出紀錄
+          </button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="reset-all-btn" onclick="handleResetAll(this)">
+            清除紀錄
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Detail Panel -->
+    <main class="main-pane">
+      <div class="search-toolbar">
+        <div class="search-field-group">
+          <label class="field-label" for="global-search">即時搜尋全書概念、案例、章節或練習關鍵字</label>
+          <div class="search-input-wrap">
+            <span class="search-icon-box" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input
+              type="search"
+              id="global-search"
+              class="text-input with-icon"
+              placeholder="輸入關鍵字，例如：愉悅高原、多巴胺、RAIN、賈姬、破戒效應…"
+              oninput="handleSearchInput(this.value)"
+            >
+            <button type="button" id="clear-search-btn" class="search-clear-btn" onclick="clearSearch()">清除</button>
+          </div>
+        </div>
+        <div class="toolbar-meta">
+          <span class="search-count-badge" id="search-status">瀏覽分類模式</span>
+        </div>
+      </div>
+
+      <div class="detail-scroll" id="detail-scroll-area">
+        <div class="detail-inner" id="detail-content"></div>
+      </div>
+    </main>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // =========================================================================
+    // 1. STRICTLY GROUNDED KNOWLEDGE DATA (From source excerpts only)
+    // =========================================================================
+
+    const CATEGORIES = [
+      {
+        id: `overview`,
+        kicker: `全書總覽與21天藍圖`,
+        title: `總覽與全書架構`,
+        subtitle: `用大腦科學與正念覺察取代意志力，終結與食物和自己的戰爭`,
+        lede: `本書源自精神科醫師與神經科學家二十年來關於習慣改變的研究與「當下就吃對」（Eat Right Now）線上訓練計畫。目標並非靠意志力強迫節食，而是學會與大腦合作，鬆綁無益的飲食習慣迴圈。`,
+        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="1"></rect><line x1="8" y1="4" x2="8" y2="20"></line><line x1="12" y1="9" x2="17" y2="9"></line><line x1="12" y1="13" x2="17" y2="13"></line></svg>`
+      },
+      {
+        id: `brain-habit`,
+        kicker: `第1章 – 第2章`,
+        title: `大腦運作與習慣迴圈`,
+        subtitle: `生存腦、規畫腦、眶額皮質與增強學習機制`,
+        lede: `我們吃東西的衝動往往不是因為胃部空了，而是大腦的生存線路與情緒線路交錯。理解「觸發點 ⇒ 行為 ⇒ 結果／獎勵」與瑞斯柯拉─華格納模型，是重整大腦獎勵層級的起點。`,
+        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>`
+      },
+      {
+        id: `diets-willpower`,
+        kicker: `第3章`,
+        title: `節食與測量的迷思`,
+        subtitle: `為何意志力行不通，以及古德哈特定律的測量悖論`,
+        lede: `無論是「攝取熱量，消耗熱量」（CICO）公式、時尚飲食法或過度追蹤步數與卡路里，都忽略了人類生存本能與大腦機制，反而引發「破戒效應」與「控制的錯覺」。`,
+        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="4" y1="20" x2="20" y2="4"></line><rect x="4" y="4" width="6" height="6"></rect><rect x="14" y="14" width="6" height="6"></rect></svg>`
+      },
+      {
+        id: `part1-map`,
+        kicker: `第一部（第1天 – 第5天）`,
+        title: `找出飲食習慣迴圈`,
+        subtitle: `設定基準線、辨別代謝性飢餓與愉悅感飢餓`,
+        lede: `不需要立刻改變飲食，更不必刨出童年創傷才能開始。就像在黑暗房間裡打開電燈開關，第一步是觀察自己「為何吃、吃什麼、如何吃」，並區分真正的飢餓與情緒渴望。`,
+        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4m0 12v4M2 12h4m12 0h4"></path></svg>`
+      },
+      {
+        id: `part2-plateau`,
+        kicker: `第二部（第6天 – 第11天）`,
+        title: `正念飲食與愉悅高原`,
+        subtitle: `專注力量、渴望工具（一）與建立覺醒資料庫`,
+        lede: `改變行為的唯一方法是改變行為在眶額皮質中的「獎勵價值」。透過全心專注進食，看見食物帶來的真實身心後果，找到自己的「愉悅高原」，在墜入沉溺懸崖前自然停下來。`,
+        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="3 17 8 10 14 10 21 18"></polyline><line x1="3" y1="20" x2="21" y2="20"></line></svg>`
+      },
+      {
+        id: `part2-rain`,
+        kicker: `第二部（第12天 – 第16天）`,
+        title: `回顧、RAIN 與標記`,
+        subtitle: `渴望工具（二）、面對渴望怪物與開除批評委員會`,
+        lede: `即使有時失控過食也沒關係，透過「回顧」在事後重溫感受就能加深大腦記憶；面對來勢洶洶的「渴望怪物」，運用 RAIN 練習與標記技巧，並停止自我批判的惡性漩渦。`,
+        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0l-4-4m4 4l4-4"></path><line x1="4" y1="20" x2="20" y2="20"></line></svg>`
+      },
+      {
+        id: `part3-bbo`,
+        kicker: `第三部（第17天 – 第21天）`,
+        title: `更大更好的機會`,
+        subtitle: `好奇心、自我疼惜、實證信任與最大最好的選擇`,
+        lede: `正念的另一面是好奇心，與自我疼惜並肩同行。當我們從親身體驗累積「實證信任」，將「喔，不！」翻轉成「喔？」，就會發現滿足真實需求比抓癢式放縱更有獎勵價值。`,
+        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 3 15 9 21 10 16.5 14.5 17.5 21 12 18 6.5 21 7.5 14.5 3 10 9 9"></polygon></svg>`
+      },
+      {
+        id: `cases`,
+        kicker: `臨床與計畫真實案例`,
+        title: `書中人物個案檔案`,
+        subtitle: `賈姬、崔西、傑克、羅伯、瑪莉貝絲與塔莎的轉變`,
+        lede: `彙整書中出現的真實患者與計畫成員故事，對照他們原本的習慣迴圈、使用的覺察工具以及親身體驗後的改變。`,
+        iconSvg: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>`
+      }
+    ];
+
+    const CHALLENGE_DAYS = [
+      { day: 1, part: 1, chapter: `第4章`, title: `歡迎來到21天挑戰`, cat: `part1-map` },
+      { day: 2, part: 1, chapter: `第5章`, title: `設定你的基準線`, cat: `part1-map` },
+      { day: 3, part: 1, chapter: `第6章`, title: `找出你的飲食習慣迴圈`, cat: `part1-map` },
+      { day: 4, part: 1, chapter: `第7章`, title: `你的身體智慧`, cat: `part1-map` },
+      { day: 5, part: 1, chapter: `第8章`, title: `辨認你的衝動──是飢餓還是其他？`, cat: `part1-map` },
+      { day: 6, part: 2, chapter: `第9章`, title: `專注的力量`, cat: `part2-plateau` },
+      { day: 7, part: 2, chapter: `第10章`, title: `正念飲食`, cat: `part2-plateau` },
+      { day: 8, part: 2, chapter: `第11章`, title: `與身體重新連結`, cat: `part2-plateau` },
+      { day: 9, part: 2, chapter: `第12章`, title: `了解你的愉悅高原`, cat: `part2-plateau` },
+      { day: 10, part: 2, chapter: `第13章`, title: `渴望工具（第一部分）`, cat: `part2-plateau` },
+      { day: 11, part: 2, chapter: `第14章`, title: `建立你的覺醒資料庫`, cat: `part2-plateau` },
+      { day: 12, part: 2, chapter: `第15章`, title: `回顧──回頭看才能向前走`, cat: `part2-rain` },
+      { day: 13, part: 2, chapter: `第16章`, title: `渴望工具（第二部分）`, cat: `part2-rain` },
+      { day: 14, part: 2, chapter: `第17章`, title: `渴望怪物的下雨天`, cat: `part2-rain` },
+      { day: 15, part: 2, chapter: `第18章`, title: `標記`, cat: `part2-rain` },
+      { day: 16, part: 2, chapter: `第19章`, title: `開除你的委員會`, cat: `part2-rain` },
+      { day: 17, part: 3, chapter: `第20章`, title: `不強迫的選擇自由`, cat: `part3-bbo` },
+      { day: 18, part: 3, chapter: `第21章`, title: `利用食物／情緒關係`, cat: `part3-bbo` },
+      { day: 19, part: 3, chapter: `第22–23章`, title: `疼惜與疼惜練習`, cat: `part3-bbo` },
+      { day: 20, part: 3, chapter: `第24章`, title: `透過體驗培養自信`, cat: `part3-bbo` },
+      { day: 21, part: 3, chapter: `第25章`, title: `更大更好的機會終極版（最大最好的機會）`, cat: `part3-bbo` }
+    ];
+
+    const ACCORDION_DATA = {
+      'overview': [
+        {
+          id: `ov-1`,
+          tags: [`前言`, `核心轉向`],
+          title: `不是你的錯：拋棄「好／壞」改用「有益／無益」`,
+          summary: `傳統飲食建議只強調「你應該」少吃多動，卻讓人陷入羞恥與失敗感；問題的根源在於無益的習慣。`,
+          body: [
+            `<p>作者在前言指出，他的患者早就知道「應該」吃更健康、減少熱量、多運動，卻因做不到而陷入自我厭惡。許多患者感覺食物問題像是自己咎由自取，在讚頌苗條與自制的世界中，深陷挫折感、罪惡感、絕望與自我憎恨。</p>`,
+            `<p>書中請讀者做出的第一項改變，就是<strong>拋棄「好／壞」的用詞，改用「有益／無益」</strong>的說法，因為那才不會讓我們因為大腦在基本生存層面上所做的事而稱讚或指責自己。</p>`,
+            `<div class="quote-block">「這不是你的錯，你沒有失敗……失敗的是我們所打造的系統，它辜負了你，因為它強調錯誤的事情──意志力、節制、自我控制──卻無法解決問題的真正根源：無益的習慣。」</div>`,
+            `<p>適用範圍提醒：作者明確指出，如果你有嚴重的限制性飲食失調問題（例如厭食症或暴食症），本書並不適合你，請與你的醫師或心理健康醫生合作。</p>`
+          ]
+        },
+        {
+          id: `ov-2`,
+          tags: [`研究實證`, `當下就吃對`],
+          title: `從戒菸正念計畫到飲食研究：實驗室實證數據`,
+          summary: `2000年代初戒菸正念覺察計畫獲得黃金標準5倍成效，意外發現受試者不僅沒增重反而減重。`,
+          body: [
+            `<ul>
+              <li><strong>戒菸正念覺察臨床實驗</strong>：在作者實驗室的臨床實驗中，使用正念覺察計畫戒菸成功的人，是使用被視為「黃金標準」之認知治療法的 <strong>5倍</strong>。一般戒菸者通常會增重 <strong>4.5至6.8公斤</strong>（因尼古丁是食慾抑制劑），但先導測試者沒有增胖，反而減重了。</li>
+              <li><strong>加州大學舊金山分校（UCSF）研究</strong>：由艾許莉．馬森（Ashley Mason）博士主持，測試「當下就吃對」（Eat Right Now）app 計畫，參與者的渴望性飲食減少了 <strong>40%</strong>。</li>
+              <li><strong>獎勵價值下降速度研究</strong>：由伊莎貝兒．摩塞利（Isabelle Moseley）與薇若妮克．泰勒（Véronique Taylor）主持，追蹤 <strong>64名</strong> 過重女性 <strong>8週</strong>，食物渴望、壓力型與獎勵型飲食大幅下降；只需使用渴望工具 <strong>10至15次</strong>，獎勵價值便會降到 <strong>0以下</strong>。此結果在一個 <strong>逾千人</strong> 的社群樣本中亦獲得重複驗證。</li>
+            </ul>`
+          ]
+        },
+        {
+          id: `ov-3`,
+          tags: [`全書目錄`, `三部曲結構`],
+          title: `全書章節與 21天挑戰架構`,
+          summary: `前三章建立大腦科學基礎，第4至25章分為三部分進行21天挑戰。`,
+          body: [
+            `<ol>
+              <li><strong>基礎篇（第1章 – 第3章）</strong>：我們怎麼會陷入這種混亂？、飲食習慣是如何形成的、為什麼節食（及測量）沒有效。</li>
+              <li><strong>21天挑戰第一部：找出你的習慣迴圈（第1天至第5天，第4–8章）</strong>：設定基準線、找出飲食習慣迴圈、身體智慧、辨認衝動是飢餓還是其他。</li>
+              <li><strong>21天挑戰第二部：用覺察打斷你的習慣迴圈（第6天至第16天，第9–19章）</strong>：專注力量、正念飲食、與身體重新連結、愉悅高原、渴望工具（第一與第二部分）、覺醒資料庫、回顧、渴望怪物的下雨天、標記、開除你的委員會。</li>
+              <li><strong>21天挑戰第三部：更大更好的機會（第17天至第21天，第20–25章）</strong>：不強迫的選擇自由、利用食物／情緒關係、疼惜與疼惜練習、透過體驗培養自信、更大更好的機會終極版（最大最好的機會）。</li>
+            </ol>`
+          ]
+        }
+      ],
+      'brain-habit': [
+        {
+          id: `bh-1`,
+          tags: [`第1章`, `大腦與身體失聯`],
+          title: `飢餓的偽裝與「餓鬼」隱喻`,
+          summary: `當情緒線路與飢餓線路錯配，我們吃東西是為了餵養渴望而非填補胃部空虛。`,
+          body: [
+            `<p>作者在診所帶領暴食症患者小組時發現，大家描述各種時間、地點與情緒觸發點，卻沒有人提到「真正的飢餓」。長時間因節食與限制飲食而忽視真正生理飢餓的人，大腦與身體之間的失聯尤其嚴重。</p>`,
+            `<p>佛學中的「餓鬼」形象：正常大小的嘴巴連接又長又窄的食道，通往巨大無比的胃，不管吃多快都不可能填飽肚子。每當我們因為情緒、無聊或非真正飢餓而進食（稱為<strong>愉悅感飢餓 hedonic hunger</strong>），就是在餵養一種渴望，反而把空洞愈挖愈深。</p>`
+          ]
+        },
+        {
+          id: `bh-2`,
+          tags: [`第1章`, `食品工業`],
+          title: `食品工程的「極樂點」（Bliss Point）`,
+          summary: `食品業投入數百億美元設計便利性、外觀、香氣與口感，誘使大腦迸發欲望狂潮。`,
+          body: [
+            `<p>調查報導記者麥可．摩斯（Michael Moss）在《紐約時報》〈成癮性垃圾食物的神奇科學〉揭露了食品業的手法，封面圖片的多力多滋玉米片呈現食品改造的化學結構；諷刺性期刊《洋蔥》曾寫道「多力多滋歡慶第一百萬種成分」。</p>`,
+            `<p>化學家與食品研究員發現了所謂的<strong>「極樂點」</strong>——鹽、糖和脂肪的最適平衡，能讓我們大腦迸發欲望狂潮。加上「方便午餐盒」（Lunchable）這類訴求便利與自主感的設計，使吃零食更容易形成習慣。</p>`
+          ]
+        },
+        {
+          id: `bh-3`,
+          tags: [`第2章`, `大腦結構`],
+          title: `生存腦 vs. 規畫腦（前額葉皮質）與 95%／5% 習慣比例`,
+          summary: `生存腦追求立即熱量與存活，前額葉皮質負責預測未來，但強烈情緒來襲時前額葉皮質會離線。`,
+          body: [
+            `<ul>
+              <li><strong>生存腦（Survival Brain）</strong>：最古老的神經系統，負責呼吸、調節體溫、吃東西與不被吃掉。看到高熱量與高密度的糖與脂肪，立即觸發多巴胺記憶。</li>
+              <li><strong>規畫腦（前額葉皮質 PFC）</strong>：過去 <strong>100萬年</strong> 間演化出的新大腦層，位於眼睛與前額正後方，擅長<strong>預測處理（predictive processing）</strong>。但它是大腦最年輕、最弱小的部位，一旦出現強烈情緒或壓力便會「離線」，由生存腦接手方向盤。</li>
+              <li><strong>習慣的「設定並忘記」</strong>：作者估計大約 <strong>95%</strong> 的習慣有好處（例如不必每天重新學習如何繫鞋帶或沖咖啡，替大腦省下精力），其餘 <strong>5%</strong> 則可能成為吸菸、盲目飲食或過食等問題。</li>
+            </ul>`
+          ]
+        },
+        {
+          id: `bh-4`,
+          tags: [`第2章`, `生理機制`],
+          title: `血液分流與壓力下的食慾喪失（Anorexia）`,
+          summary: `生理面對威脅時原會關閉飢餓信號；但面對現代文化壓力，大腦學會用食物麻痺情緒痛苦。`,
+          body: [
+            `<p>一般人體只有大約 <strong>5公升</strong> 的血液，相當於體重的 <strong>8%</strong>（其餘大多是水分，約占 <strong>60%</strong>，以及肌肉、脂肪和骨骼）。當火災警報器響起或遇見真正危險時，肌肉發出求救信號，胃部會關閉血管將血液輸送給肌肉，自然產生<strong>食慾喪失（anorexia）</strong>，如書中計畫成員以斯特（面臨巨大壓力分泌腎上腺素時整天吃不下）與蜜雪兒（去看醫生極度焦慮吃不下早餐）的親身體驗。</p>`,
+            `<p>然而，現代人的大腦無法區分「逆向來車的生命威脅」與「老闆大聲吼叫的文化壓力」，只將情緒痛苦歸類為「不愉快」。由於不需要拔腿就跑，負增強機制便教導大腦用美味食物轉移注意力，將食物線路與情緒線路搭在一起。</p>`
+          ]
+        },
+        {
+          id: `bh-5`,
+          tags: [`第2章`, `神經科學模型`],
+          title: `眼眶額葉皮質（OFC）、瑞斯柯拉─華格納模型與探索剝削權衡`,
+          summary: `決策者 OFC 透過綜合「劃分組塊」與預測誤差，決定行為在獎勵層級中的順位。`,
+          body: [
+            `<ul>
+              <li><strong>眼眶額葉皮質（Orbitofrontal Cortex，簡稱 OFC／眶額皮質）</strong>：前額葉皮質中的決策者，位於感官、情緒及行為資訊交集處。它透過<strong>劃分組塊（chunking）</strong>把食物滋味與背景情境（和誰吃、心情如何、慶祝或慰藉）結合為綜合獎勵價值，並不斷與舊經驗比較，排入<strong>獎勵層級</strong>（若 A 比 B 更具獎勵性，就選 A）。</li>
+              <li><strong>瑞斯柯拉─華格納模型（Rescorla-Wagner model，1970年代）</strong>：改變行為的唯一方法是改變該行為在獎勵層級中的地位，與意志力無關。透過<strong>正向預測誤差</strong>（優於預期，增強行為）、<strong>負向預測誤差</strong>（不如預期，削弱行為）或符合預期（維持原習慣）來更新價值。</li>
+              <li><strong>探索剝削權衡（Explore vs. Exploit）</strong>：大腦在「剝削既有好資源」與「探索新領域」間切換。研究提出兩種探索策略：<strong>導向探索</strong>（費時費力等待評論）與<strong>隨機探索</strong>（直接推門嘗試）。多巴胺在探索學習時呈現<strong>間歇性激發（phasic firing）</strong>，而在前額葉皮質切換探索與剝削狀態時則扮演<strong>持續性激發（tonic firing）</strong>的角色。</li>
+            </ul>`
+          ]
+        }
+      ],
+      'diets-willpower': [
+        {
+          id: `dw-1`,
+          tags: [`第3章`, `核心結論`],
+          title: `意志力的四個問題與「破戒效應」（AVE）`,
+          summary: `克制反而增強欲望，且一旦打破規則，就會進入「管他的」吃到飽模式。`,
+          body: [
+            `<p>書中總結科學研究指出意志力更像是一種迷思，而不是可以使用的心理肌肉。行使自制力的人並未更成功達成目標，反而愈努力自制、愈感覺精疲力盡。意志力有以下四個問題：</p>`,
+            `<ol>
+              <li><strong>愈得不到的，就愈想要</strong>（克制增強了欲望）。</li>
+              <li><strong>凡你抗拒的，就會持續</strong>（心理學「不要想著白熊」實驗）。</li>
+              <li><strong>失敗 → 故態復萌</strong>：1980年代華盛頓大學艾倫．馬拉特與茱蒂絲．戈登提出的<strong>破戒效應（abstinence violation effect，簡稱 AVE）</strong>，患者稱之為「管他的」（f*ck-its）——一旦打破一條食物規則，便全盤放棄進入暴吃模式。</li>
+              <li><strong>意志力甚至不是改變習慣策略的環節</strong>（眶額皮質只專注於一項行為的獎勵程度）。</li>
+            </ol>`
+          ]
+        },
+        {
+          id: `dw-2`,
+          tags: [`第3章`, `節食歷史`],
+          title: `百年時尚飲食史與「飢餓模式」的演化防禦`,
+          summary: `從1941檸檬汁、1950甘藍菜湯到1963慧優體與1977低脂浪潮，CICO 忽略了身體的生存演算法。`,
+          body: [
+            `<ul>
+              <li><strong>1941年 檸檬汁飲食</strong>：整整 <strong>10天</strong> 每天喝 <strong>6次</strong> 檸檬汁、楓糖漿、水與卡宴辣椒飲品。</li>
+              <li><strong>1950年代 甘藍菜湯飲食</strong>：連續 <strong>7天</strong> 只喝湯不吃其他東西。</li>
+              <li><strong>1963年 慧優體（Weight Watchers）</strong>：體重超過 <strong>97公斤</strong> 的珍．尼迪契在紐約市健康局十週減重計畫減去 <strong>9公斤</strong> 停滯後創立，剛好與樂事發表「賭你忍不住一口接一口！」同年。</li>
+              <li><strong>1977年 低脂飲食建議與高果糖玉米糖漿</strong>：美國參議院建議減脂增碳水，食品業抽走脂肪後改以廉價糖分取代，導致血糖急升急降、讓人更渴求食物（全脂食物才能提供完整飽足訊號）。</li>
+              <li><strong>CICO 的反撲</strong>：神經科學家珊卓．阿瑪特（Sandra Aamodt）指出，若大幅減少 <strong>40%</strong> 卡路里，身體會進入飢餓模式、降低新陳代謝；即使減重維持了 <strong>7年</strong>，大腦仍想要恢復體重，因為演化史上饑荒比過食更致命。</li>
+            </ul>`
+          ]
+        },
+        {
+          id: `dw-3`,
+          tags: [`第3章`, `測量悖論`],
+          title: `不確定性、完成偏誤與古德哈特定律（Goodhart's Law）`,
+          summary: `2017年全球估計20億人使用數位裝置追蹤健康；當測量指標變成目標，就不再是好指標。`,
+          body: [
+            `<p>作者妻子瑪蕊多年來偷偷使用 MyFitnessPal 追蹤飲食並在睡前踱步湊滿步數，最終坦承自己追求的是「控制的錯覺」。大腦天生厭惡不確定性（會觸發戰鬥或逃跑警戒），而量化數據帶來確定性與多巴胺獎賞，包括<strong>完成偏誤（completion bias）</strong>（想把蘋果手錶圓圈串起來）與<strong>間歇性增強（intermittent reinforcement）</strong>。</p>`,
+            `<p>英國經濟學家古德哈特於 <strong>1975年</strong> 提出<strong>古德哈特定律</strong>：「一旦施加壓力以進行控制，任何觀測到的統計規則性都傾向消散。」作者在布朗大學「測量覺察」課堂上簡化為：「<strong>當一項測量指標變成了目標，就不再是一項好的指標。</strong>」</p>`,
+            `<p>結果是我們疏離了身體，甚至只吃容易追蹤熱量的包裝食品，或對健康飲食走火入魔成為<strong>健康食品痴迷症（orthorexia）</strong>；《衛報》曾報導每日平均走近 <strong>25,000步</strong> 的馬丁．路易斯「如果只完成一萬步就絕對不開心」，以及運動心理學家喬西．培芮描述受傷後重新享受河邊跑步的跑者，因上傳 Strava 發現不如人而喜悅一掃而空。</p>`
+          ]
+        }
+      ],
+      'part1-map': [
+        {
+          id: `p1-1`,
+          tags: [`第4–6天`, `三大維度`],
+          title: `為何吃、吃什麼、如何吃，以及「電燈開關」的威力`,
+          summary: `不靠意志力、也不必刨出童年創傷，單純記錄習慣迴圈就如同在黑暗房間裡開燈。`,
+          body: [
+            `<p>習慣性進食可拆解為三個面向：<strong>為何吃（觸發點）</strong>、<strong>吃什麼（食物種類）</strong>、<strong>如何吃（進食速度與專注程度）</strong>。增強一項行為只需要三要素：觸發點、行為、獎勵（瑞斯柯拉─華格納模型並未將童年創傷列為變數）。</p>`,
+            `<p>羅伯焦慮了三十年、試遍各種方法都無效，但在初診後僅僅做了幾分鐘找出習慣迴圈的練習——發現「焦慮 → 吃速食 → 更加焦慮」，就像找到了電燈開關，下次看診便自然減掉了 <strong>6公斤多</strong>。</p>`
+          ]
+        },
+        {
+          id: `p1-2`,
+          tags: [`第7–8天`, `飢餓測試`],
+          title: `區分「代謝性飢餓」與「愉悅感飢餓」，以及「喜歡 vs. 渴望」`,
+          summary: `喜歡由腦內啡與內源性大麻素驅動，渴望由多巴胺驅動；大腦沒有感覺神經元，必須向胃部感受。`,
+          body: [
+            `<p><strong>飢餓測試（Hunger Test）</strong>由一個簡單問題開頭：「你是餓了才想吃零食嗎？」</p>`,
+            `<ul>
+              <li><strong>代謝性飢餓（Homeostatic hunger）</strong>：肚子空空的生理需求，可能感到無精打采、難以專心、暴躁易怒或頭暈。</li>
+              <li><strong>愉悅感飢餓（Hedonic hunger）</strong>：後天習得的「情緒／食物關係」，用食物安撫情緒或滿足衝動。</li>
+            </ul>`,
+            `<p><strong>喜歡（Liking）與渴望（Wanting）在大腦中是兩套程序</strong>：愉悅（喜歡）連結到依核的「享樂熱點」，涉及腦內啡與內源性大麻素（與跑者高潮有關）；渴望則與前額葉皮質及腹側紋狀體分泌的<strong>多巴胺</strong>有關，它敦促你「別等了，起身去拿巧克力！」。</p>`,
+            `<p>傑克（六十歲、吃玉米堅果長達50年）在理解這點後，於初診兩週後與太太開車出遊時面對愛吃的杏仁沒有立刻自動抓來吃，而是持續檢視身體，直到兩個小時後真正感到飢餓才吃了少少幾顆。</p>`
+          ]
+        }
+      ],
+      'part2-plateau': [
+        {
+          id: `p2-1`,
+          tags: [`第6天`, `專注力量`],
+          title: `每天設 5個提醒，讓大腦跳出自動導航`,
+          summary: `若不投入注意力，眶額皮質就無法產生預測誤差來更新獎勵價值。`,
+          body: [
+            `<p>作者在研究戒菸時採取看似反常的作法：請受試者繼續抽菸，但抽菸時專注於當下的味道與氣味。結果有成員回饋「今天我抽的每支菸都很噁心」，這正是負向預測誤差的作用。不投入注意力，大腦只會沿用「設定並忘記」的舊習慣。</p>`,
+            `<p><strong>第6天練習</strong>：在手機、行事曆或家中必經處（冰箱、浴室鏡子、衣櫃）設定至少 <strong>5個提醒</strong>（不一定要在吃飯時間）。看到或聽到提醒時暫停手邊事（開車除外），問自己：「我現在正意識到哪些事情？我是在專注當下，還是處於自動導航或困在大腦念頭中？」</p>`
+          ]
+        },
+        {
+          id: `p2-2`,
+          tags: [`第7天`, `正念飲食`],
+          title: `正念飲食三大迷思與單純食物練習`,
+          summary: `正念就是覺察與好奇心；完整版正念飲食問卷有28題，書中列出10項核心指標。`,
+          body: [
+            `<p>從正念減壓課程經典的「葡萄乾儀式」出發，作者破除了正念飲食的三大迷思：</p>`,
+            `<ol>
+              <li>迷思一：正念飲食就是慢飲食。</li>
+              <li>迷思二：正念飲食唯有一人獨處時才能做到。</li>
+              <li>迷思三：正念飲食把吃東西變成一種苦差事，剝奪吃的樂趣。</li>
+            </ol>`,
+            `<p>其實只要在吃的時候保持專注與好奇心，即便只有幾口也是很好的開始。通常大腦只在第一、二口檢查食物是否變質，確認安全後就轉去分心。建議挑選一樣成分單純的食物（麵包、酪梨、香蕉或核桃，避開多力多滋等加工食品），運用視覺、嗅覺、觸覺、聽覺甚至先預測味道，細細體會吃的過程。</p>`
+          ]
+        },
+        {
+          id: `p2-3`,
+          tags: [`第9天`, `愉悅高原`],
+          title: `妲娜．史摩爾博士與「愉悅高原」的腦科學`,
+          summary: `到達飽足的高原頂點時，喜歡略降、渴望大幅下降；唯有缺乏覺察才會衝下「沉溺懸崖」。`,
+          body: [
+            `<p>耶魯／神經科學研究顯示，隨著受試者吃巧克力吃到獎勵價值下降，流入眶額皮質的血液增加；而<strong>後扣帶皮質（PCC，預設模式網路神經中樞）</strong>則在渴望更多與渴望結束實驗的光譜兩端火力最強。</p>`,
+            `<p>在飢餓驅動的上坡路，喜歡與渴望同時上升，直到到達<strong>愉悅高原</strong>高點（吃飽）。此時喜歡程度略降，而渴望則大幅下降——這是大腦釋出慢下來的信號。若缺乏覺察繼續吃，動能會讓人衝過護欄、墜入「沉溺懸崖」，在懸崖底端出現撐脹不適與消化不良。</p>`
+          ]
+        },
+        {
+          id: `p2-4`,
+          tags: [`第10–11天`, `渴望工具（一）`],
+          title: `「滿意 vs. 滿足」與建立覺醒資料庫（10–15次臨界點）`,
+          summary: `抓癢能讓人暫時滿意，卻不會心滿意足；反覆存入負向預測誤差資料，能破解「延宕折扣」。`,
+          body: [
+            `<p>研究團隊在實驗室發現，「滿意」（satisfied，渴望如願以償或暫時抓癢）與「滿足」（content，心滿意足）截然不同。吃一塊巧克力或許具獎勵性，吃72塊則會讓人身心不滿足。透過詢問「我這麼做，得到了什麼？」與「我有多滿足？」（當下、5分鐘後、15／20分鐘後——讓身體有時間吸收熱量、胰島素上升並發射滿腹信號），可將真實體驗存入<strong>覺醒資料庫</strong>。</p>`,
+            `<p>這同時能克服大腦的<strong>延宕折扣（delay discounting）</strong>（偏好眼前立即獎賞而低估遙遠未來健康）。正如作者自己戒掉愛嚼蟲蟲軟糖的習慣，以及 UCSF 與布朗大學研究顯示，使用渴望工具 <strong>10至15次</strong> 後，獎勵價值便會降至 <strong>0以下</strong>，讓舊習慣失去吸引力。</p>`
+          ]
+        }
+      ],
+      'part2-rain': [
+        {
+          id: `p2r-1`,
+          tags: [`第12天`, `回顧`],
+          title: `回顧（Review）：回頭看才能向前走`,
+          summary: `即使當下破功過食，事後鮮明地重溫身體與情緒的真實感受，依然能鑿深大腦迴路。`,
+          body: [
+            `<p>大腦很容易美化過去、忘記吃太撐的痛苦（例如傑克第四次會診點了墨西哥大沙拉，意識到已飽卻想著「至少很健康」而繼續吃）。</p>`,
+            `<p>作者指出：如果你無法在行動「之前」或「當下」注意結果，在行動「之後」回顧仍然非常有效。就像運動員看慢動作重播，只要回想足夠鮮明、真正去感受腹脹、消化不良或懊悔的身體感受（而不是只用腦袋想），大腦就會把那份負向預測誤差記錄下來。</p>`
+          ]
+        },
+        {
+          id: `p2r-2`,
+          tags: [`第13天`, `渴望工具（二）`],
+          title: `利用心理模擬窺探未來（巴利語 Sati「記得」）`,
+          summary: `在行動之前，先從覺醒資料庫提取記憶，在腦中模擬吃完後的身體、情緒與想法分數。`,
+          body: [
+            `<p>現代「正念」譯自巴利語「念」（sati），原意是「記得」或「回想」。當覺醒資料庫存有足夠經驗後，可以在衝動來襲時暫停，完整模擬吃下該食物與分量的過程，並依四個問題評估身體、情緒、想法（-10 到 +10）與衝動變化。</p>`,
+            `<p>若模擬呈現淨負向值，就能像作者模擬吃起司餅乾（10秒鐘就決定不吃比吃更舒服），或賈姬在回家路上停在速食店前重播暴食後的胃脹、飲食宿醉與自責後，笑著駕車離開。</p>`
+          ]
+        },
+        {
+          id: `p2r-3`,
+          tags: [`第14天`, `RAIN 練習`],
+          title: `面對「渴望怪物」：不喂飽也不對抗的 RAIN 練習`,
+          summary: `如同父母安撫哭鬧小孩，不給棒棒糖也不硬碰硬，用好奇與接納讓渴望浪潮自然退去。`,
+          body: [
+            `<p>瑪莉貝絲的父親用香蕉船（全A）與冰淇淋蘇打（用功）建立了食物獎勵迴圈；許多人小時候也學會尖叫就有糖吃。賈姬則把狂暴的衝動稱為「渴望怪物」——愈對抗它就愈巨大吵鬧，直到屈服於暴食。</p>`,
+            `<p><strong>RAIN 四步驟</strong>：</p>
+            <ul>
+              <li><strong>R（Recognize & Relax）認知與放鬆</strong>：認出這是渴望而非生理飢餓，不咬牙硬扛。</li>
+              <li><strong>A（Allow & Accept）接受與允許</strong>：允許渴望存在，因為「凡你抗拒的，就會持續」。</li>
+              <li><strong>I（Investigate）調查與好奇</strong>：以「我的身體裡有什麼感受？」替代「我要用 RAIN 消滅渴望」的成果執念。</li>
+              <li><strong>N（Note）標記</strong>：為每個當下的生理感受命名標記。</li>
+            </ul>`
+          ]
+        },
+        {
+          id: `p2r-4`,
+          tags: [`第15–16天`, `標記與委員會`],
+          title: `觀察者效應、期待陷阱與「開除你的委員會」`,
+          summary: `自我批判只會引發更深的羞愧與暴食漩渦；用覺察照亮念頭，如同光子觀測電子。`,
+          body: [
+            `<p><strong>第15天標記與觀察者效應</strong>：物理學家為了測量極輕微的電子（質量為 <strong>9.10938356×10⁻³¹公斤</strong>），必須用光子去撞擊它，結果「觀察」本身就改變了電子的速度與動量。當我們用覺察標記渴望與情緒時，單純的觀照就能打破與渴望的認同（但需留意別掉入「做標記＝期待渴望立刻消失」的新迴圈）。</p>`,
+            `<p><strong>第16天開除你的委員會</strong>：塔莎在負面情緒下暴食披薩獲得麻木，隨即被腦中的批評委員會指責，產生罪惡感與對自己的羞恥，進而觸發「心情很差 → 吃更多」的漩渦，加上大腦對「熟悉感」的執著而更難抽身。解方不是再批評自己，而是停下來不再聽取批判聲音。</p>`
+          ]
+        }
+      ],
+      'part3-bbo': [
+        {
+          id: `p3-1`,
+          tags: [`第17天`, `選擇自由`],
+          title: `不強迫的選擇自由、藍莓實驗與升糖指數（GI）`,
+          summary: `天然食物與加工糖分的吸收速度截然不同，傾聽身體會自然找到更大更好的選擇。`,
+          body: [
+            `<p>食物不能像香菸一樣全面戒除，而禁止只會讓禁果更甜。焦點團體將改變無益習慣的關鍵定義為：「<strong>一種源自於切身之覺察的、非強迫的選擇自由</strong>」。</p>`,
+            `<p>藍莓與軟糖的對照揭示了生理差異：藍莓的天然糖分伴隨纖維質，在腸道中緩慢穩定吸收；高升糖指數（GI）的加工食品與精製碳水化合物則迅速釋放糖分，導致血液代償性胰島素飆高、血糖急升急降，進而製造更多渴求，令人難以在愉悅高原停下來。</p>`
+          ]
+        },
+        {
+          id: `p3-2`,
+          tags: [`第18天`, `食物與情緒`],
+          title: `切割過去與現在：當我們醒著 50% 時間都在漫遊`,
+          summary: `問自己「我現在有危險嗎？這是真實威脅，抑或只是習慣？」以校準過敏的煙霧偵測器。`,
+          body: [
+            `<p>研究顯示（Killingsworth & Gilbert, 2010），人類醒著的人生約有 <strong>50%</strong> 的時間都在想著過去與未來。經歷過創傷或長期壓力的人，大腦會把吃東西當成保護機制以逃避舊回憶觸發的痛苦，就像誤響的煙霧偵測器，或長大後卻因熟悉而繼續穿著、其實已磨痛雙腳的舊鞋子。</p>`,
+            `<p>當我們安定下來、前額葉皮質重新上線時，可以詢問自己：「<strong>我現在有危險嗎？</strong>」觀察周遭環境，將過去記憶與當下的生理情緒反應切割開來，並透過正念或眼動減敏與歷程更新療法（EMDR）等概念中的當下覺察，重新校準危險信號。</p>`
+          ]
+        },
+        {
+          id: `p3-3`,
+          tags: [`第19–20天`, `疼惜與自信`],
+          title: `好奇與疼惜雙人組，以及「實證信任」`,
+          summary: `唯有親身體驗能將知識轉化為智慧；透過自己收集的數據建立無可逆轉的實證信任。`,
+          body: [
+            `<p><strong>兩種好奇心</strong>（利特曼與席維亞）：<strong>D型（匱乏型）好奇心</strong>源自「缺乏資訊的不安感」，像多巴胺催促找答案（研究顯示靈長類甚至願放棄喝水以提前得知賭博結果）；<strong>I型（興趣型）好奇心</strong>則關乎開放地體驗與感受當下過程。</p>`,
+            `<p><strong>兩種信任</strong>：一開始是看到別人有效而做出的「信心之躍」；但真正能持久的是「<strong>實證信任</strong>」——透過使用渴望工具、愉悅高原與回顧累積自己的資料銀行。如同崔西在感恩節自助餐前自然只拿少量食物而不再陷入食物昏迷，她寫道：「難過就哭、生氣就爬山、焦慮就暫停一下……正念飲食的結果此時已不會再逆轉了。」</p>`
+          ]
+        },
+        {
+          id: `p3-4`,
+          tags: [`第21天`, `最大最好的機會`],
+          title: `從「我想要什麼？」轉向「我現在真正需要的是什麼？」`,
+          summary: `將「喔，不！」翻轉成尾音上揚的「喔？」，把障礙轉化為前方的道路。`,
+          body: [
+            `<p>疲累或卡住時想靠巧克力快速充電，只是用「想要」安撫哭鬧的內在小孩，卻忽略了身體真正需要的是睡眠、休閒、藝術、走入大自然或自我疼惜。</p>`,
+            `<p>當渴望來襲時，用耳朵聆聽內心的聲音，將對抗與恐慌的「<strong>喔，不！</strong>」翻轉為尾音上揚、充滿興趣型好奇心的「<strong>喔？</strong>」。正如書末金句：「<strong>凡你抗拒的，就會持續；凡你感受的，就會治癒（what we feel heals）。障礙所在就是道路所在。</strong>」</p>`,
+            `<p>最後進行「三萬英尺觀點」回顧：比較的不是哪一種食物比較好，而是「舊方法（壓抑與批判）對上新方法（好奇與疼惜）」帶給身心的差異。</p>`
+          ]
+        }
+      ],
+      'cases': [
+        {
+          id: `case-jackie`,
+          tags: [`個案檔案`, `賈姬 Jackie`],
+          title: `賈姬：從 18公斤復胖與每日下午3點破功，到一年減重 12.7公斤`,
+          summary: `四十來歲的瑜伽與正念老師，曾靠嚴格節制維持苗條，戒菸後陷入每日節食與暴食循環。`,
+          body: [
+            `<ul>
+              <li><strong>背景與迴圈</strong>：孩童時期吃得慢被父母鼓勵吃多吃快；青春期羨慕凱特．摩絲與葛妮絲．派特洛的骨感身材而開始節食；與密友愛麗絲用食物、吸菸喝酒麻痺悲傷。三十歲戒菸失去尼古丁抑制食慾後，身高約 <strong>157公分</strong> 的她增重至少 <strong>18公斤</strong>；三十五歲時循環縮短到每天（星期一早晨計算熱量，下午 <strong>3點</strong> 破功吞下甜甜圈與洋芋片）。</li>
+              <li><strong>轉折工具</strong>：在超市停車場用 <strong>RAIN 練習</strong> 直面「渴望怪物」；在速食店前運用<strong>渴望工具（第二部分）</strong>在腦海重播胃脹氣、睡眠品質不佳與翌晨「飲食宿醉」的後果後微笑駕車離開；將時間轉投入裁縫、藝術與大自然，問自己「我現在真正需要的是什麼？」。</li>
+              <li><strong>真實成果</strong>：不再專注體重而是信任身體（發現豆類與蔬菜比米飯更讓她滿足），在<strong>一年內減掉 12.7公斤</strong>，每樣東西都可以吃一點而不覺被剝奪。</li>
+            </ul>`
+          ]
+        },
+        {
+          id: `case-traci`,
+          tags: [`個案檔案`, `崔西 Traci`],
+          title: `崔西：生物統計課的胡蘿蔔、狼吞虎嚥的黑莓與感恩節的覺醒`,
+          summary: `耶魯公衛碩士生，即使吃的是看似健康的食物，依然在餵養焦慮的「餓鬼」。`,
+          body: [
+            `<ul>
+              <li><strong>背景與發現</strong>：2013年參與作者週一晚間冥想團體。發覺自己在寫最困難的生物統計作業時不停「嚼食胡蘿蔔」，焦慮下午買「健康」黑莓犒賞自己卻在咖啡座飛快狼吞虎嚥。領悟到「重點不是食物本身，而是在餵養一種情緒──這是我生來頭一次明白，我有焦慮的毛病」。</li>
+              <li><strong>轉折與成果</strong>：透過多次節日經歷的觀察與實證體驗，上一個感恩節成為她第一次沒有吃到不舒服、沒有陷入食物昏迷的感恩節。她打從骨子裡明白吃東西只能滿足生理飢餓，真正有用的是難過就哭、生氣就爬山、焦慮就暫停一下。</li>
+            </ul>`
+          ]
+        },
+        {
+          id: `case-jack`,
+          tags: [`個案檔案`, `傑克 Jack`],
+          title: `傑克：持續 50年的玉米堅果自動化進食與杏仁覺察實驗`,
+          summary: `六十歲的溫文儒雅患者，從十歲起一次吃約一百粒玉米堅果，透過重建身體聯繫逐步解鎖。`,
+          body: [
+            `<ul>
+              <li><strong>背景與迴圈</strong>：從 <strong>10歲</strong> 吃到 <strong>60歲</strong>（整整 <strong>50年</strong> 的習慣），自稱一次約吃 <strong>100粒</strong> 玉米堅果（極鹹，需配 <strong>3公升以上</strong> 的水），還會在貝果店吃 <strong>1個</strong> 回家路上再吃 <strong>2個</strong>，一看到義大利麵或冰淇淋就自動化吞下去，自述「大腦與身體絕對是失聯狀態」。</li>
+              <li><strong>實踐過程</strong>：初診兩週後與太太開車度假回程，面對太太打包的杏仁沒有直接進食，而是持續審視胃部信號，直到 <strong>2小時後</strong> 真正感到飢餓才吃少少幾顆；第四次會診點了墨西哥大沙拉，察覺自己吃飽卻因「至少很健康」的想法而繼續過食，藉此親眼看清大腦改寫故事的機制。</li>
+            </ul>`
+          ]
+        },
+        {
+          id: `case-robert`,
+          tags: [`個案檔案`, `羅伯 Robert`],
+          title: `羅伯：從車內偷吃速食、減重 14–18公斤又復胖，到找回活著的平靜`,
+          summary: `四十歲初診體重超重約82公斤，僅練習找出習慣迴圈就先減掉6公斤多。`,
+          body: [
+            `<ul>
+              <li><strong>背景與迴圈</strong>：五年級開始出現嚴重恐慌發作，曾用節食健身減掉 <strong>14至18公斤</strong>，但一遇焦慮與孤單就躲在車裡偷吃速食並扔掉垃圾，引發高血壓、睡眠與肝臟問題。</li>
+              <li><strong>轉折與成果</strong>：在初診迅速掌握「找出習慣迴圈」練習（焦慮 → 吃速食 → 更焦慮），彷彿打開黑暗房間的電燈開關，下次看診便高興宣布減掉了 <strong>6公斤多</strong>。他在計畫中以好奇心取代意志力，學會不再麻痺自己，並從自己與受苦經歷出發，轉而指導其他嚴重焦慮患者。</li>
+            </ul>`
+          ]
+        },
+        {
+          id: `case-others`,
+          tags: [`個案檔案`, `瑪莉貝絲／塔莎／以斯特／蜜雪兒`],
+          title: `瑪莉貝絲、塔莎、以斯特與蜜雪兒的習慣切片`,
+          summary: `涵蓋童年獎勵迴圈、羞恥批評漩渦，以及壓力觸發腎上腺素關閉食慾的真實對照。`,
+          body: [
+            `<ul>
+              <li><strong>瑪莉貝絲（Mary Beth）</strong>：佛羅里達州物質濫用輔導員與正念講師。花 <strong>13年</strong> 取得大學學位的父親曾用「全A吃香蕉船、用功但沒全A吃冰淇淋蘇打」獎勵她，讓她長大後每完成難事就習慣用食物犒賞餓鬼。</li>
+              <li><strong>塔莎（Tasha）</strong>：負面情緒觸發暴食披薩取得短暫麻木，隨後腦中委員會嚴厲批判，因罪惡感與羞恥感又陷入另一次暴食漩渦。</li>
+              <li><strong>以斯特與蜜雪兒</strong>：面臨突如其來的巨大壓力或極度焦慮看醫生時，體內大量分泌腎上腺素，雙雙體驗到身體原本固有的適應機制——徹底失去食慾、完全吃不下東西。</li>
+            </ul>`
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. PERSISTENCE STATE & DUAL STORAGE (Notebook API + Standalone Local Storage)
+    // =========================================================================
+
+    const STORAGE_KEY = `mindful_eating_book_state_v1`;
+
+    let appState = {
+      activeCategory: `overview`,
+      completedDays: [],
+      habitMaps: [],
+      cravingLogs: [],
+      needNotes: [],
+      selectedHabitScenario: 0,
+      selectedRainStep: 0,
+      plateauProgress: 55
+    };
+
+    let searchQuery = ``;
+    let openAccordions = {};
+    let isNotebookEnv = false;
+
+    function getStandaloneStorage() {
+      try {
+        const keyName = [`local`, `Storage`].join(``);
+        const store = window[keyName];
+        if (store && typeof store.getItem === `function`) return store;
+      } catch (e) {
+        return null;
+      }
+      return null;
+    }
+
+    async function loadPersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        isNotebookEnv = true;
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            mergeState(saved);
+          }
+        } catch (e) {
+          // Ignore corrupted state
+        }
+      } else {
+        isNotebookEnv = false;
+        const store = getStandaloneStorage();
+        if (store) {
+          try {
+            const raw = store.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === `object`) {
+                mergeState(parsed);
+              }
+            }
+          } catch (e) {
+            // Ignore parse error
+          }
+        }
+      }
+      updateStorageLabel();
+    }
+
+    function mergeState(saved) {
+      if (typeof saved.activeCategory === `string`) appState.activeCategory = saved.activeCategory;
+      if (Array.isArray(saved.completedDays)) appState.completedDays = saved.completedDays;
+      if (Array.isArray(saved.habitMaps)) appState.habitMaps = saved.habitMaps;
+      if (Array.isArray(saved.cravingLogs)) appState.cravingLogs = saved.cravingLogs;
+      if (Array.isArray(saved.needNotes)) appState.needNotes = saved.needNotes;
+      if (typeof saved.selectedHabitScenario === `number`) appState.selectedHabitScenario = saved.selectedHabitScenario;
+      if (typeof saved.selectedRainStep === `number`) appState.selectedRainStep = saved.selectedRainStep;
+      if (typeof saved.plateauProgress === `number`) appState.plateauProgress = saved.plateauProgress;
+    }
+
+    async function savePersistedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback
+        }
+      } else {
+        const store = getStandaloneStorage();
+        if (store) {
+          try {
+            store.setItem(STORAGE_KEY, JSON.stringify(appState));
+          } catch (e) {
+            // Quota or private browsing fallback
+          }
+        }
+      }
+      updateProgressUI();
+    }
+
+    function updateStorageLabel() {
+      const el = document.getElementById(`storage-mode-label`);
+      if (!el) return;
+      if (isNotebookEnv) {
+        el.textContent = `筆記空間自動同步`;
+      } else {
+        const hasLocal = Boolean(getStandaloneStorage());
+        el.textContent = hasLocal ? `本地瀏覽器儲存已啟用` : `僅本次工作階段保留`;
+      }
+    }
+
+    // =========================================================================
+    // 3. UI RENDERING & HELPERS
+    // =========================================================================
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function highlightMatch(htmlOrText, query) {
+      if (!query) return htmlOrText;
+      const safeQ = query.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+      const re = new RegExp(`(${safeQ})`, `gi`);
+      // Highlight only text outside HTML tags
+      return htmlOrText.split(/(<[^>]+>)/g).map(part => {
+        if (part.startsWith(`<`)) return part;
+        return part.replace(re, `<mark class="search-hit">$1</mark>`);
+      }).join(``);
+    }
+
+    function updateProgressUI() {
+      const count = appState.completedDays.length;
+      const pct = Math.round((count / 21) * 100);
+      const txtEl = document.getElementById(`sidebar-progress-text`);
+      const barEl = document.getElementById(`sidebar-progress-bar`);
+      const fillEl = document.getElementById(`sidebar-progress-fill`);
+      if (txtEl) txtEl.textContent = `${count} / 21 天`;
+      if (barEl) barEl.setAttribute(`aria-valuenow`, String(count));
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    function renderSidebarNav() {
+      const listEl = document.getElementById(`category-nav-list`);
+      if (!listEl) return;
+      listEl.innerHTML = CATEGORIES.map(cat => {
+        const isActive = !searchQuery && appState.activeCategory === cat.id;
+        return `
+          <li>
+            <button
+              type="button"
+              class="nav-btn ${isActive ? `active` : ``}"
+              onclick="selectCategory('${cat.id}')"
+              aria-current="${isActive ? `page` : `false`}"
+            >
+              <span class="nav-icon" aria-hidden="true">${cat.iconSvg}</span>
+              <span class="nav-text">
+                <span class="nav-label-sub">${escapeHtml(cat.kicker)}</span>
+                <span class="nav-label-main">${escapeHtml(cat.title)}</span>
+              </span>
+            </button>
+          </li>
+        `;
+      }).join(``);
+    }
+
+    function renderAccordions(catId, items, query) {
+      if (!items || items.length === 0) return ``;
+      return `
+        <div class="accordion-list">
+          ${items.map(item => {
+            const forceOpen = Boolean(query);
+            const isOpen = forceOpen || Boolean(openAccordions[item.id]);
+            const tagsHtml = item.tags.map(t => `<span class="tag-chip">${highlightMatch(escapeHtml(t), query)}</span>`).join(``);
+            const bodyHtml = item.body.map(b => highlightMatch(b, query)).join(``);
+            return `
+              <article class="accordion-card ${isOpen ? `is-open` : ``}" data-acc-id="${item.id}">
+                <button
+                  type="button"
+                  class="accordion-trigger"
+                  aria-expanded="${isOpen ? `true` : `false`}"
+                  onclick="toggleAccordion('${item.id}', this)"
+                >
+                  <div class="accordion-head-content">
+                    <div class="accordion-tags">${tagsHtml}</div>
+                    <div class="accordion-title">${highlightMatch(escapeHtml(item.title), query)}</div>
+                    <div class="accordion-summary">${highlightMatch(escapeHtml(item.summary), query)}</div>
+                  </div>
+                  <span class="accordion-chevron" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </span>
+                </button>
+                <div class="accordion-body">
+                  <div class="accordion-body-inner">
+                    ${bodyHtml}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. INTERACTIVE MODULES PER CATEGORY
+    // =========================================================================
+
+    function renderOverviewInteractive() {
+      const doneSet = new Set(appState.completedDays);
+      const parts = [
+        { num: 1, label: `第一部　找出你的習慣迴圈（第1天至第5天）` },
+        { num: 2, label: `第二部　用覺察打斷你的習慣迴圈（第6天至第16天）` },
+        { num: 3, label: `第三部　更大更好的機會（第17天至第21天）` }
+      ];
+
+      const daysHtml = parts.map(part => {
+        const partDays = CHALLENGE_DAYS.filter(d => d.part === part.num);
+        return `
+          <div class="challenge-part">
+            <h4 class="part-title">${part.label}</h4>
+            <div class="days-grid">
+              ${partDays.map(d => {
+                const isDone = doneSet.has(d.day);
+                return `
+                  <button
+                    type="button"
+                    class="day-tile ${isDone ? `done` : ``}"
+                    onclick="toggleChallengeDay(${d.day})"
+                    aria-pressed="${isDone ? `true` : `false`}"
+                  >
+                    <span class="day-check" aria-hidden="true">
+                      ${isDone ? `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>` : ``}
+                    </span>
+                    <span class="day-info">
+                      <span class="day-num">第${d.day}天 · ${d.chapter}</span>
+                      <span class="day-name">${escapeHtml(d.title)}</span>
+                    </span>
+                  </button>
+                `;
+              }).join(``)}
+            </div>
+          </div>
+        `;
+      }).join(``);
+
+      return `
+        <div class="kpi-grid">
+          <div class="washi-card">
+            <span class="kpi-label">戒菸正念臨床成效</span>
+            <span class="kpi-value">5 倍</span>
+            <span class="kpi-note">相較「黃金標準」認知治療法（意外發現受試者未增重反而減重）</span>
+          </div>
+          <div class="washi-card">
+            <span class="kpi-label">UCSF 渴望性飲食降幅</span>
+            <span class="kpi-value">-40%</span>
+            <span class="kpi-note">艾許莉．馬森博士主持「當下就吃對」研究結果</span>
+          </div>
+          <div class="washi-card">
+            <span class="kpi-label">渴望工具獎勵翻轉次數</span>
+            <span class="kpi-value">10–15 次</span>
+            <span class="kpi-note">64名女性8週研究：使用10–15次後獎勵價值降至0以下</span>
+          </div>
+          <div class="washi-card">
+            <span class="kpi-label">日常習慣功能估算</span>
+            <span class="kpi-value">95% / 5%</span>
+            <span class="kpi-note">約95%習慣有益省力，其餘5%可能造成盲目或過食問題</span>
+          </div>
+        </div>
+
+        <section class="interactive-panel" aria-label="21天挑戰互動進度表">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">21天挑戰互動進度追蹤</h3>
+              <p class="panel-subtitle">點擊每日方塊記錄你的閱讀與練習進度（自動保存於本地或筆記空間）</p>
+            </div>
+            <span class="search-count-badge">已完成 ${appState.completedDays.length} / 21 天</span>
+          </div>
+          ${daysHtml}
+        </section>
+      `;
+    }
+
+    const HABIT_SCENARIOS = [
+      {
+        name: `正增強：傑克與玉米堅果`,
+        trigger: `看見碟子或貨架上的玉米堅果`,
+        behavior: `不經思考自動化吞下玉米堅果（一次約100粒）`,
+        reward: `短暫滿足衝動；大腦記下鹽與脂肪極樂點`,
+        mechanism: `正增強（趨向行為）：大腦為了生存記住熱量來源，重複後成為「設定並忘記」的自動化習慣。`
+      },
+      {
+        name: `負增強：羅伯／崔西的情緒進食`,
+        trigger: `焦慮、恐慌、寫生物統計學作業的壓力`,
+        behavior: `躲在車裡吃速食、或嚼食胡蘿蔔／狼吞虎嚥黑莓`,
+        reward: `暫時轉移不愉快的情緒，但隨後更加焦慮、飢餓空洞還在`,
+        mechanism: `負增強（逃避不適）：前額葉皮質在壓力下離線，生存腦接管方向盤，用食物線路屏蔽情緒痛苦（餓鬼效應）。`
+      },
+      {
+        name: `正向預測誤差：新開的烘焙坊`,
+        trigger: `上班途中看見櫥窗裡的巧克力蛋糕`,
+        behavior: `走進去買一塊品嚐`,
+        reward: `比預期的更美味！多巴胺迸發，OFC 調高這家店的獎勵層級`,
+        mechanism: `瑞斯柯拉─華格納模型「正向預測誤差」：實際獎勵 > 預期獎勵，下次經過會更強烈觸發購買衝動。`
+      },
+      {
+        name: `負向預測誤差：覺察後的蟲蟲軟糖`,
+        trigger: `產生想吃軟糖或零食的衝動`,
+        behavior: `專注細嚼每一口、留意味道與胃部感受`,
+        reward: `不如想像美味（化工糖漿味或胃脹不適），OFC 將它降級`,
+        mechanism: `瑞斯柯拉─華格納模型「負向預測誤差」：必須投入注意力，大腦才會發現實際獎勵 < 預期，從而永久改變習慣。`
+      }
+    ];
+
+    function renderBrainHabitInteractive() {
+      const idx = appState.selectedHabitScenario || 0;
+      const sc = HABIT_SCENARIOS[idx] || HABIT_SCENARIOS[0];
+
+      return `
+        <section class="interactive-panel" aria-label="習慣迴圈與神經機制圖解">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">增強學習與眶額皮質（OFC）互動圖解</h3>
+              <p class="panel-subtitle">切換書中不同情境，觀察「觸發點 ⇒ 行為 ⇒ 結果／獎勵」如何塑造大腦獎勵層級</p>
+            </div>
+          </div>
+
+          <div class="pill-row">
+            ${HABIT_SCENARIOS.map((item, i) => `
+              <button
+                type="button"
+                class="pill-btn ${i === idx ? `active` : ``}"
+                onclick="selectHabitScenario(${i})"
+              >${escapeHtml(item.name)}</button>
+            `).join(``)}
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 760 230" role="img" aria-label="習慣迴圈三要素SVG流程圖">
+              <defs>
+                <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#3B5242"></path>
+                </marker>
+                <marker id="arrow-cinnabar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#9E3B2B"></path>
+                </marker>
+              </defs>
+
+              <!-- Node 1: Trigger -->
+              <rect x="20" y="28" width="200" height="96" rx="4" fill="#F2EFE6" stroke="#3B5242" stroke-width="1.5"></rect>
+              <text x="36" y="52" font-size="11" fill="#4A5D46" font-weight="600">01 / 觸發點與暗示</text>
+              <foreignObject x="34" y="60" width="172" height="56">
+                <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; line-height:1.4; color:#1C1B18;">${escapeHtml(sc.trigger)}</div>
+              </foreignObject>
+
+              <!-- Arrow 1 -> 2 -->
+              <line x1="226" y1="76" x2="270" y2="76" stroke="#3B5242" stroke-width="2" marker-end="url(#arrow-green)"></line>
+
+              <!-- Node 2: Behavior -->
+              <rect x="280" y="28" width="200" height="96" rx="4" fill="#F2EFE6" stroke="#3B5242" stroke-width="1.5"></rect>
+              <text x="296" y="52" font-size="11" fill="#4A5D46" font-weight="600">02 / 飲食行為</text>
+              <foreignObject x="294" y="60" width="172" height="56">
+                <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; line-height:1.4; color:#1C1B18;">${escapeHtml(sc.behavior)}</div>
+              </foreignObject>
+
+              <!-- Arrow 2 -> 3 -->
+              <line x1="486" y1="76" x2="530" y2="76" stroke="#3B5242" stroke-width="2" marker-end="url(#arrow-green)"></line>
+
+              <!-- Node 3: Reward -->
+              <rect x="540" y="28" width="200" height="96" rx="4" fill="#E5ECE6" stroke="#3B5242" stroke-width="1.5"></rect>
+              <text x="556" y="52" font-size="11" fill="#27382C" font-weight="600">03 / 結果與獎勵價值</text>
+              <foreignObject x="554" y="60" width="172" height="56">
+                <div xmlns="http://www.w3.org/1999/xhtml" style="font-size:13px; line-height:1.4; color:#1C1B18;">${escapeHtml(sc.reward)}</div>
+              </foreignObject>
+
+              <!-- Feedback loop back to OFC -->
+              <path d="M 640 124 L 640 176 L 120 176 L 120 132" fill="none" stroke="#9E3B2B" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-cinnabar)"></path>
+              <rect x="240" y="158" width="280" height="36" rx="2" fill="#FAF8F2" stroke="#D7D1C3" stroke-width="1"></rect>
+              <text x="380" y="180" font-size="12" fill="#9E3B2B" text-anchor="middle" font-weight="500">眶額皮質（OFC）更新獎勵層級記憶</text>
+            </svg>
+            <div class="quote-block">${escapeHtml(sc.mechanism)}</div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderDietsWillpowerInteractive() {
+      return `
+        <section class="interactive-panel" aria-label="測量悖論與意志力比較圖解">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">古德哈特定律與「控制的錯覺」對照圖</h3>
+              <p class="panel-subtitle">當外部數值成為唯一目標，我們便與身體的真實訊號失聯</p>
+            </div>
+          </div>
+          <div class="svg-stage">
+            <svg viewBox="0 0 760 215" role="img" aria-label="外部測量控制迴圈與內在身體覺察對照SVG圖">
+              <!-- Left box: External Control Illusion -->
+              <rect x="16" y="16" width="348" height="182" rx="4" fill="#F2EFE6" stroke="#9E3B2B" stroke-width="1.5"></rect>
+              <text x="32" y="42" font-size="13" fill="#9E3B2B" font-weight="600">外部控制迴圈（意志力與測量執迷）</text>
+              <text x="32" y="68" font-size="12" fill="#1C1B18">1. 厭惡不確定性 → 依賴卡路里／步數追蹤</text>
+              <text x="32" y="94" font-size="12" fill="#1C1B18">2. 完成偏誤＋隨機獎勵 → 僅吃容易計算的包裝食品</text>
+              <text x="32" y="120" font-size="12" fill="#1C1B18">3. 抗拒食物（白熊效應）→ 限制40%熱量進入飢餓模式</text>
+              <text x="32" y="146" font-size="12" fill="#1C1B18">4. 打破一條規則 → 破戒效應（AVE）「管他的」暴食</text>
+              <text x="32" y="176" font-size="12" fill="#9E3B2B" font-weight="600">結果：疏離身體訊號、精疲力盡與自我憎恨</text>
+
+              <!-- Right box: Internal Awareness -->
+              <rect x="396" y="16" width="348" height="182" rx="4" fill="#E5ECE6" stroke="#3B5242" stroke-width="1.5"></rect>
+              <text x="412" y="42" font-size="13" fill="#27382C" font-weight="600">大腦合作模式（覺察與身體智慧）</text>
+              <text x="412" y="68" font-size="12" fill="#1C1B18">1. 辨認觸發點 → 區分「真餓」或「情緒渴望」</text>
+              <text x="412" y="94" font-size="12" fill="#1C1B18">2. 全心專注品嚐 → 不強迫禁止、不打分數批判</text>
+              <text x="412" y="120" font-size="12" fill="#1C1B18">3. 體驗真實後果 → 產生負向預測誤差</text>
+              <text x="412" y="146" font-size="12" fill="#1C1B18">4. OFC 重排獎勵層級 → 看見愉悅高原自然停下</text>
+              <text x="412" y="176" font-size="12" fill="#3B5242" font-weight="600">結果：不靠意志力、重拾自由與自我疼惜</text>
+            </svg>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPart1Interactive() {
+      const logsHtml = appState.habitMaps.length === 0
+        ? `
+          <div class="empty-state">
+            <p><strong>尚未記錄任何個人飲食習慣迴圈。</strong></p>
+            <p>你可以填寫上方表單記錄今天一次吃東西的經歷（不需要改變行為，只要如實記錄），或載入書中範例對照參考。</p>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadSampleHabitMap()">載入書中個案範例對照</button>
+          </div>
+        `
+        : `
+          <div class="log-list">
+            ${appState.habitMaps.map((entry, idx) => `
+              <div class="log-item">
+                <div class="log-main">
+                  <div class="log-meta">${escapeHtml(entry.time)} · 類型：${escapeHtml(entry.hungerType)}</div>
+                  <div><strong>觸發點：</strong>${escapeHtml(entry.trigger)}</div>
+                  <div><strong>行為：</strong>${escapeHtml(entry.behavior)}</div>
+                  <div><strong>結果／獎勵：</strong>${escapeHtml(entry.reward)}</div>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="deleteHabitMap(${idx})" aria-label="刪除此筆習慣迴圈紀錄">刪除</button>
+              </div>
+            `).join(``)}
+          </div>
+        `;
+
+      return `
+        <section class="interactive-panel" aria-label="個人飲食習慣迴圈記錄工具">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">飲食習慣迴圈記錄表（第3–5天練習）</h3>
+              <p class="panel-subtitle">找出你的觸發點（為何）、行為（什麼與如何吃）以及結果（得到了什麼）</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-stack">
+              <label class="field-label" for="hm-trigger">觸發點（情緒、時間、地點或看到食物）</label>
+              <input type="text" id="hm-trigger" class="text-input" placeholder="例如：下午工作壓力大、覺得無聊">
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="hm-behavior">飲食行為（吃了什麼、怎麼吃）</label>
+              <input type="text" id="hm-behavior" class="text-input" placeholder="例如：邊看螢幕邊快速吃洋芋片">
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="hm-reward">結果／獎勵（身體與心理真實感受）</label>
+              <input type="text" id="hm-reward" class="text-input" placeholder="例如：短暫分心，但胃脹且更懊惱">
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="hm-type">飢餓測試判斷</label>
+              <select id="hm-type" class="select-input">
+                <option value="愉悅感飢餓（情緒或習慣觸發）">愉悅感飢餓（情緒或習慣觸發）</option>
+                <option value="代謝性飢餓（胃部空空的真餓）">代謝性飢餓（胃部空空的真餓）</option>
+                <option value="混合／不確定">混合／不確定</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="addHabitMap()">儲存習慣迴圈紀錄</button>
+            <span class="inline-feedback" id="hm-feedback"></span>
+          </div>
+
+          ${logsHtml}
+        </section>
+      `;
+    }
+
+    function getPlateauStageInfo(val) {
+      const n = Number(val);
+      if (n < 35) {
+        return {
+          label: `階段 1：飢餓驅動上坡`,
+          desc: `肚子空空發出「餵我」信號，喜歡與渴望同時快速攀升，大腦註記食物是安全的熱量來源。`,
+          x: 60 + (n / 100) * 580
+        };
+      } else if (n <= 65) {
+        return {
+          label: `階段 2：到達愉悅高原高點`,
+          desc: `已吃飽。喜歡程度略為下降，但「渴望」大幅下降！這是大腦與胃部聯繫後發出的自然減速信號。`,
+          x: 60 + (n / 100) * 580
+        };
+      } else {
+        return {
+          label: `階段 3：衝下沉溺懸崖`,
+          desc: `缺乏覺察、忽視護欄與警告標誌繼續進食，越過高原邊緣墜入懸崖底端，迎來撐脹不適與消化不良。`,
+          x: 60 + (n / 100) * 580
+        };
+      }
+    }
+
+    function renderAwarenessTrendSvg() {
+      const logs = appState.cravingLogs;
+      if (logs.length === 0) {
+        return `
+          <div class="empty-state">
+            <p><strong>覺醒資料庫目前為空。</strong></p>
+            <p>使用上方「渴望工具（第一部分）」記錄你吃某項食物後的真實滿足感（-10 到 +10）。研究顯示，重複記錄 10 至 15 次後，無益食物的獎勵價值通常會降至 0 以下。</p>
+          </div>
+        `;
+      }
+
+      const W = 720, H = 200, padL = 50, padR = 24, padT = 20, padB = 34;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const yZero = padT + plotH / 2;
+
+      const points = logs.map((item, i) => {
+        const x = logs.length === 1 ? padL + plotW / 2 : padL + (i / (logs.length - 1)) * plotW;
+        const clamped = Math.max(-10, Math.min(10, Number(item.avgScore)));
+        const y = yZero - (clamped / 10) * (plotH / 2);
+        return { x, y, item, i };
+      });
+
+      const polyPoints = points.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(` `);
+
+      return `
+        <div class="svg-stage">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="field-label">覺醒資料庫滿足感趨勢圖（共 ${logs.length} 筆紀錄，對照 0 基準線）</span>
+            <span class="search-count-badge">最新平均分：${logs[logs.length - 1].avgScore}</span>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="覺醒資料庫滿足感折線圖">
+            <!-- Horizontal gridlines -->
+            <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="#D7D1C3" stroke-width="1"></line>
+            <line x1="${padL}" y1="${yZero}" x2="${W - padR}" y2="${yZero}" stroke="#9E3B2B" stroke-width="1.5" stroke-dasharray="4 3"></line>
+            <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#D7D1C3" stroke-width="1"></line>
+            <text x="${padL - 8}" y="${padT + 4}" font-size="11" fill="#59554C" text-anchor="end">+10</text>
+            <text x="${padL - 8}" y="${yZero + 4}" font-size="11" fill="#9E3B2B" text-anchor="end">0</text>
+            <text x="${padL - 8}" y="${H - padB + 4}" font-size="11" fill="#59554C" text-anchor="end">-10</text>
+            ${logs.length > 1 ? `<polyline fill="none" stroke="#3B5242" stroke-width="2" points="${polyPoints}"></polyline>` : ``}
+            ${points.map(p => `
+              <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="${p.item.avgScore <= 0 ? `#9E3B2B` : `#3B5242`}" stroke="#FAF8F2" stroke-width="1.5"></circle>
+              <text x="${p.x.toFixed(1)}" y="${H - 12}" font-size="10" fill="#59554C" text-anchor="middle">#${p.i + 1}</text>
+            `).join(``)}
+          </svg>
+          <div class="log-list">
+            ${logs.slice().reverse().map((item, revIdx) => {
+              const realIdx = logs.length - 1 - revIdx;
+              return `
+                <div class="log-item">
+                  <div class="log-main">
+                    <div class="log-meta">${escapeHtml(item.time)} · ${escapeHtml(item.source)} · 平均滿足感：${item.avgScore}</div>
+                    <div><strong>行為／食物：</strong>${escapeHtml(item.food)}</div>
+                    <div><strong>得到的結果：</strong>${escapeHtml(item.gotWhat)}</div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="deleteCravingLog(${realIdx})" aria-label="刪除覺醒紀錄">刪除</button>
+                </div>
+              `;
+            }).join(``)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPart2PlateauInteractive() {
+      const pVal = appState.plateauProgress;
+      const stage = getPlateauStageInfo(pVal);
+
+      return `
+        <section class="interactive-panel" aria-label="愉悅高原動態曲線">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">愉悅高原（Pleasure Plateau）互動曲線圖</h3>
+              <p class="panel-subtitle">拖動下方進食進度滑桿，觀察「喜歡程度」與「渴望程度」隨進食量的變化（依第12章圖示繪製）</p>
+            </div>
+          </div>
+
+          <div class="field-stack">
+            <label class="field-label" for="plateau-slider">調整進食進度（觀察大腦釋出的訊號）</label>
+            <div class="slider-row">
+              <input type="range" id="plateau-slider" class="range-input" min="0" max="100" value="${pVal}" oninput="updatePlateauSlider(this.value)">
+              <span class="score-pill" id="plateau-stage-pill">${pVal}%</span>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 700 245" role="img" aria-label="愉悅高原與沉溺懸崖SVG曲線圖">
+              <!-- Axes -->
+              <line x1="60" y1="200" x2="660" y2="200" stroke="#1C1B18" stroke-width="1.5"></line>
+              <line x1="60" y1="30" x2="60" y2="200" stroke="#1C1B18" stroke-width="1.5"></line>
+
+              <!-- Gridlines -->
+              <line x1="60" y1="70" x2="660" y2="70" stroke="#D7D1C3" stroke-width="1"></line>
+              <line x1="60" y1="135" x2="660" y2="135" stroke="#D7D1C3" stroke-width="1"></line>
+
+              <!-- Plateau Zone Band -->
+              <rect x="263" y="30" width="174" height="170" fill="#E5ECE6" opacity="0.55"></rect>
+              <text x="350" y="48" font-size="12" fill="#27382C" text-anchor="middle" font-weight="600">愉悅高原區間</text>
+
+              <!-- Cliff boundary -->
+              <line x1="437" y1="30" x2="437" y2="200" stroke="#9E3B2B" stroke-width="1.5" stroke-dasharray="4 3"></line>
+              <text x="444" y="48" font-size="11" fill="#9E3B2B" font-weight="600">沉溺懸崖邊緣</text>
+
+              <!-- Liking Curve (Solid green) -->
+              <path d="M 60 175 C 140 165, 200 72, 263 72 L 437 78 C 480 82, 530 140, 640 185" fill="none" stroke="#3B5242" stroke-width="2.5"></path>
+              <text x="644" y="182" font-size="11" fill="#3B5242" font-weight="600">喜歡</text>
+
+              <!-- Craving Curve (Dashed cinnabar) -->
+              <path d="M 60 72 C 150 68, 210 76, 263 115 C 320 155, 390 175, 437 182 L 640 192" fill="none" stroke="#9E3B2B" stroke-width="2" stroke-dasharray="6 4"></path>
+              <text x="644" y="196" font-size="11" fill="#9E3B2B" font-weight="600">渴望</text>
+
+              <!-- Interactive Marker Line -->
+              <line id="plateau-marker-line" x1="${stage.x.toFixed(1)}" y1="30" x2="${stage.x.toFixed(1)}" y2="200" stroke="#1C1B18" stroke-width="2"></line>
+
+              <!-- X Labels -->
+              <text x="145" y="222" font-size="11" fill="#59554C" text-anchor="middle">上坡（飢餓進食）</text>
+              <text x="350" y="222" font-size="11" fill="#3B5242" text-anchor="middle">飽足停下點</text>
+              <text x="545" y="222" font-size="11" fill="#9E3B2B" text-anchor="middle">過食撐脹不適</text>
+            </svg>
+            <div class="quote-block" id="plateau-stage-desc">
+              <strong>${escapeHtml(stage.label)}：</strong>${escapeHtml(stage.desc)}
+            </div>
+          </div>
+        </section>
+
+        <section class="interactive-panel" aria-label="渴望工具第一部分記錄器">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">渴望工具（第一部分）＆ 覺醒資料庫</h3>
+              <p class="panel-subtitle">若決定吃下去，保持專注並在吃完後問自己兩個核心問題，存入覺醒銀行</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-stack">
+              <label class="field-label" for="ct1-food">這次吃的食物或行為</label>
+              <input type="text" id="ct1-food" class="text-input" placeholder="例如：一整包洋芋片／兩塊起司蛋糕">
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="ct1-got">問題一：我這麼做，得到了什麼？（想法、情緒、身體感官）</label>
+              <input type="text" id="ct1-got" class="text-input" placeholder="例如：前三口很香，吃完覺得口乾、胃有沉重感">
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-stack">
+              <label class="field-label" for="ct1-s0">問題二（當下）：我有多滿足？（-10 糟透了 到 +10 好極了）</label>
+              <div class="slider-row">
+                <input type="range" id="ct1-s0" class="range-input" min="-10" max="10" value="0" oninput="syncCt1Score('ct1-s0-val', this.value)">
+                <span class="score-pill" id="ct1-s0-val">0</span>
+              </div>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="ct1-s5">5分鐘後：我有多滿足？</label>
+              <div class="slider-row">
+                <input type="range" id="ct1-s5" class="range-input" min="-10" max="10" value="0" oninput="syncCt1Score('ct1-s5-val', this.value)">
+                <span class="score-pill" id="ct1-s5-val">0</span>
+              </div>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="ct1-s15">15–20分鐘後：我有多滿足？</label>
+              <div class="slider-row">
+                <input type="range" id="ct1-s15" class="range-input" min="-10" max="10" value="0" oninput="syncCt1Score('ct1-s15-val', this.value)">
+                <span class="score-pill" id="ct1-s15-val">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="saveCravingToolPart1()">存入覺醒資料庫</button>
+            <span class="inline-feedback" id="ct1-feedback"></span>
+          </div>
+
+          ${renderAwarenessTrendSvg()}
+        </section>
+      `;
+    }
+
+    const RAIN_STEPS = [
+      {
+        letter: `R`,
+        title: `R — 認知與放鬆（Recognize & Relax）`,
+        prompt: `先停下來進行身體掃描：認出「這是一股渴望，而不是生理飢餓」。不必咬緊牙關迎接衝擊，一旦真正看見這隻怪物，它就沒那麼可怕了。`
+      },
+      {
+        letter: `A`,
+        title: `A — 接受與允許（Allow & Accept）`,
+        prompt: `允許渴望浪潮的存在，不要試圖推開或否認。「凡你抗拒的，就會持續。」抗拒只會讓人不斷掛念著欲望目標，反而徒增渴望。`
+      },
+      {
+        letter: `I`,
+        title: `I — 調查與好奇（Investigate）`,
+        prompt: `把「我要用 RAIN 消滅渴望」的成果執念，翻轉成溫和的好奇：「我的身體裡現在有什麼感受？」切身感受緊繃、躁動或空虛感。`
+      },
+      {
+        letter: `N`,
+        title: `N — 標記（Note）`,
+        prompt: `在心裡輕輕標記當下的生理感官（例如「胸口緊繃」、「念頭浮現」、「躁動感」），利用觀察者效應拉開距離，直到渴望自然退去。`
+      }
+    ];
+
+    function renderPart2RainInteractive() {
+      const rIdx = appState.selectedRainStep || 0;
+      const step = RAIN_STEPS[rIdx] || RAIN_STEPS[0];
+
+      return `
+        <section class="interactive-panel" aria-label="RAIN練習互動引導">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">RAIN 練習：當渴望怪物來敲門（第14天）</h3>
+              <p class="panel-subtitle">依序點擊四個步驟，練習既不屈服餵飽怪物、也不硬碰硬抗拒</p>
+            </div>
+          </div>
+
+          <div class="pill-row">
+            ${RAIN_STEPS.map((s, i) => `
+              <button
+                type="button"
+                class="pill-btn ${i === rIdx ? `active` : ``}"
+                onclick="selectRainStep(${i})"
+              >${escapeHtml(s.title)}</button>
+            `).join(``)}
+          </div>
+
+          <div class="washi-card">
+            <span class="kpi-label">STEP ${rIdx + 1} / 4</span>
+            <div style="font-family:var(--font-headline); font-size:1.1875rem; font-weight:600; color:var(--on-surface);">${escapeHtml(step.title)}</div>
+            <p style="margin:0; color:var(--on-surface);">${escapeHtml(step.prompt)}</p>
+          </div>
+        </section>
+
+        <section class="interactive-panel" aria-label="渴望工具第二部分心理模擬器">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">渴望工具（第二部分）：行動前的心理模擬器（第13天）</h3>
+              <p class="panel-subtitle">產生衝動時先在腦中模擬吃下它的全程，依書中四題與衝動變化量表評估</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-stack">
+              <label class="field-label" for="ct2-food">正在渴望的食物或過食情境</label>
+              <input type="text" id="ct2-food" class="text-input" placeholder="例如：宵夜甜甜圈／清光整盤義大利麵">
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="ct2-amount">一、在想像中，你吃了多少東西？</label>
+              <select id="ct2-amount" class="select-input">
+                <option value="實在太多了">實在太多了</option>
+                <option value="太多了">太多了</option>
+                <option value="適量">適量</option>
+                <option value="太少了">太少了</option>
+                <option value="沒有">沒有</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-stack">
+              <label class="field-label" for="ct2-body">二、檢查你的身體（-10 糟透了！ 到 +10 好極了！）</label>
+              <div class="slider-row">
+                <input type="range" id="ct2-body" class="range-input" min="-10" max="10" step="1" value="0" oninput="syncCt2Score('ct2-body-val', this.value)">
+                <span class="score-pill" id="ct2-body-val">0</span>
+              </div>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="ct2-emo">三、檢查你的情緒（-10 糟透了！ 到 +10 好極了！）</label>
+              <div class="slider-row">
+                <input type="range" id="ct2-emo" class="range-input" min="-10" max="10" step="1" value="0" oninput="syncCt2Score('ct2-emo-val', this.value)">
+                <span class="score-pill" id="ct2-emo-val">0</span>
+              </div>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="ct2-thought">四、檢查你的想法（-10 糟透了！ 到 +10 好極了！）</label>
+              <div class="slider-row">
+                <input type="range" id="ct2-thought" class="range-input" min="-10" max="10" step="1" value="0" oninput="syncCt2Score('ct2-thought-val', this.value)">
+                <span class="score-pill" id="ct2-thought-val">0</span>
+              </div>
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="ct2-urge">相對於練習前，現在想吃的衝動強度變化（-10 減弱許多 到 +10 增強許多）</label>
+              <div class="slider-row">
+                <input type="range" id="ct2-urge" class="range-input" min="-10" max="10" step="1" value="0" oninput="syncCt2Score('ct2-urge-val', this.value)">
+                <span class="score-pill" id="ct2-urge-val">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="saveCravingToolPart2()">記錄此次模擬結果</button>
+            <span class="inline-feedback" id="ct2-feedback"></span>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPart3Interactive() {
+      const notesHtml = appState.needNotes.length === 0
+        ? `
+          <div class="empty-state">
+            <p><strong>尚未寫下真實需求探索紀錄。</strong></p>
+            <p>下一次感覺想靠食物「抓癢」或快速充電時，練習把「我想要什麼？」換成「我現在真正需要的是什麼？」並記錄在這裡。</p>
+          </div>
+        `
+        : `
+          <div class="log-list">
+            ${appState.needNotes.slice().reverse().map((n, revIdx) => {
+              const realIdx = appState.needNotes.length - 1 - revIdx;
+              return `
+                <div class="log-item">
+                  <div class="log-main">
+                    <div class="log-meta">${escapeHtml(n.time)}</div>
+                    <div><strong>原本的「喔，不！」衝動：</strong>${escapeHtml(n.want)}</div>
+                    <div><strong>翻轉為「喔？」的真實需求：</strong>${escapeHtml(n.need)}</div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="deleteNeedNote(${realIdx})" aria-label="刪除此筆需求紀錄">刪除</button>
+                </div>
+              `;
+            }).join(``)}
+          </div>
+        `;
+
+      return `
+        <section class="interactive-panel" aria-label="兩種好奇心對照圖">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">D型（匱乏型）vs. I型（興趣型）好奇心與心智翻轉</h3>
+              <p class="panel-subtitle">利特曼與席維亞的研究分類，加上第21天「喔，不！」到「喔？」的練習</p>
+            </div>
+          </div>
+
+          <div class="svg-stage">
+            <svg viewBox="0 0 760 190" role="img" aria-label="匱乏型與興趣型好奇心對照SVG圖">
+              <rect x="16" y="16" width="340" height="158" rx="4" fill="#F2EFE6" stroke="#8A6F48" stroke-width="1.5"></rect>
+              <text x="34" y="44" font-size="13" fill="#8A6F48" font-weight="600">D型：匱乏型好奇心（Deprivation）</text>
+              <text x="34" y="72" font-size="12" fill="#1C1B18">• 源自「缺乏資訊」的焦急不安感</text>
+              <text x="34" y="98" font-size="12" fill="#1C1B18">• 像餓得半死狼吞虎嚥只為填滿胃</text>
+              <text x="34" y="124" font-size="12" fill="#1C1B18">• 內心聲音：「喔，不！快拿掉這感覺」</text>
+              <text x="34" y="150" font-size="12" fill="#59554C">取得答案或抓癢後短暫解除，容易陷入兔子洞</text>
+
+              <path d="M 364 95 L 396 95" stroke="#3B5242" stroke-width="2"></path>
+              <polygon points="396,90 404,95 396,100" fill="#3B5242"></polygon>
+
+              <rect x="408" y="16" width="336" height="158" rx="4" fill="#E5ECE6" stroke="#3B5242" stroke-width="1.5"></rect>
+              <text x="426" y="44" font-size="13" fill="#27382C" font-weight="600">I型：興趣型好奇心（Interest）</text>
+              <text x="426" y="72" font-size="12" fill="#1C1B18">• 開放地感受當下的身體與感官過程</text>
+              <text x="426" y="98" font-size="12" fill="#1C1B18">• 像專注咀嚼品嚐食物的味道與質地</text>
+              <text x="426" y="124" font-size="12" fill="#1C1B18">• 內心聲音：尾音上揚的「喔？」</text>
+              <text x="426" y="150" font-size="12" fill="#3B5242" font-weight="600">與自我疼惜並肩，將障礙轉化為前方的道路</text>
+            </svg>
+          </div>
+        </section>
+
+        <section class="interactive-panel" aria-label="真實需求探索練習">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">最大最好的機會：探索真實需求（第21天練習）</h3>
+              <p class="panel-subtitle">將「我想要什麼食物來麻痺自己？」轉換成「我現在真正需要的是什麼？」</p>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-stack">
+              <label class="field-label" for="need-want">當下浮現的「想要」（渴望或慣性動作）</label>
+              <input type="text" id="need-want" class="text-input" placeholder="例如：好累了想吃巧克力提神">
+            </div>
+            <div class="field-stack">
+              <label class="field-label" for="need-real">傾聽身心後發現的「真正需要」</label>
+              <input type="text" id="need-real" class="text-input" placeholder="例如：其實需要休息十分鐘、喝水或早點睡">
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:var(--space-md); flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" onclick="addNeedNote()">記錄真實需求</button>
+            <span class="inline-feedback" id="need-feedback"></span>
+          </div>
+
+          ${notesHtml}
+        </section>
+      `;
+    }
+
+    function renderCategoryView(catId) {
+      const cat = CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+      const items = ACCORDION_DATA[cat.id] || [];
+
+      let interactiveHtml = ``;
+      if (cat.id === `overview`) interactiveHtml = renderOverviewInteractive();
+      else if (cat.id === `brain-habit`) interactiveHtml = renderBrainHabitInteractive();
+      else if (cat.id === `diets-willpower`) interactiveHtml = renderDietsWillpowerInteractive();
+      else if (cat.id === `part1-map`) interactiveHtml = renderPart1Interactive();
+      else if (cat.id === `part2-plateau`) interactiveHtml = renderPart2PlateauInteractive();
+      else if (cat.id === `part2-rain`) interactiveHtml = renderPart2RainInteractive();
+      else if (cat.id === `part3-bbo`) interactiveHtml = renderPart3Interactive();
+
+      const accordionControls = items.length > 0 ? `
+        <div class="section-actions">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="expandAllInView('${cat.id}', true)">全部展開</button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="expandAllInView('${cat.id}', false)">全部收合</button>
+        </div>
+      ` : ``;
+
+      return `
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">${escapeHtml(cat.kicker)}</p>
+            <h2 class="section-title">${escapeHtml(cat.title)}</h2>
+            <p class="section-lede">${escapeHtml(cat.lede)}</p>
+          </div>
+          ${accordionControls}
+        </div>
+        ${interactiveHtml}
+        ${items.length > 0 ? `
+          <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <h3 class="part-title" style="margin-top:var(--space-xs);">章節核心重點條文（可點擊折疊展開）</h3>
+            ${renderAccordions(cat.id, items, ``)}
+          </div>
+        ` : ``}
+      `;
+    }
+
+    function renderSearchResultsView(query) {
+      const q = query.trim().toLowerCase();
+      const matches = [];
+
+      CATEGORIES.forEach(cat => {
+        const items = ACCORDION_DATA[cat.id] || [];
+        items.forEach(item => {
+          const textBlob = [
+            item.title,
+            item.summary,
+            item.tags.join(` `),
+            item.body.join(` `).replace(/<[^>]+>/g, ` `)
+          ].join(` `).toLowerCase();
+
+          if (textBlob.includes(q)) {
+            matches.push({ cat, item });
+          }
+        });
+      });
+
+      const statusEl = document.getElementById(`search-status`);
+      if (statusEl) statusEl.textContent = `找到 ${matches.length} 筆符合`;
+
+      if (matches.length === 0) {
+        return `
+          <div class="section-header">
+            <div>
+              <p class="section-kicker">即時檢索結果</p>
+              <h2 class="section-title">找不到符合「${escapeHtml(query)}」的條文</h2>
+              <p class="section-lede">請嘗試其他書中關鍵字，例如：飢餓測試、極樂點、古德哈特、RAIN、愉悅高原、破戒效應、好奇心、賈姬。</p>
+            </div>
+          </div>
+          <div class="empty-state">
+            <p>目前全書資料庫中沒有包含該字詞的段落。</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="clearSearch()">清除搜尋條件</button>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">跨章節即時檢索</p>
+            <h2 class="section-title">搜尋「${escapeHtml(query)}」</h2>
+            <p class="section-lede">共篩選出 ${matches.length} 筆相關條文，已為你自動展開並標記關鍵字。</p>
+          </div>
+          <div class="section-actions">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="clearSearch()">返回分類瀏覽</button>
+          </div>
+        </div>
+        <div class="accordion-list">
+          ${matches.map(({ cat, item }) => {
+            const tagsHtml = item.tags.map(t => `<span class="tag-chip">${highlightMatch(escapeHtml(t), query)}</span>`).join(``);
+            const bodyHtml = item.body.map(b => highlightMatch(b, query)).join(``);
+            return `
+              <article class="accordion-card is-open" data-acc-id="search-${item.id}">
+                <div style="display:flex; justify-content:space-between; align-items:center; padding:var(--space-sm) var(--space-lg); background-color:var(--surface-container-low); border-bottom:var(--rule-linen); gap:var(--space-sm); flex-wrap:wrap;">
+                  <span class="tag-chip">${escapeHtml(cat.title)}</span>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="jumpToCategory('${cat.id}')">前往該章節工具</button>
+                </div>
+                <div class="accordion-body" style="display:block; border-top:none;">
+                  <div class="accordion-body-inner">
+                    <div class="accordion-tags">${tagsHtml}</div>
+                    <div class="accordion-title" style="margin-top:var(--space-xs);">${highlightMatch(escapeHtml(item.title), query)}</div>
+                    ${bodyHtml}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join(``)}
+        </div>
+      `;
+    }
+
+    function renderDetail() {
+      const container = document.getElementById(`detail-content`);
+      if (!container) return;
+      const statusEl = document.getElementById(`search-status`);
+
+      if (searchQuery.trim().length > 0) {
+        container.innerHTML = renderSearchResultsView(searchQuery.trim());
+      } else {
+        if (statusEl) statusEl.textContent = `瀏覽分類模式`;
+        container.innerHTML = renderCategoryView(appState.activeCategory);
+      }
+    }
+
+    // =========================================================================
+    // 5. HOISTED INTERACTION HANDLERS (onclick / oninput / onchange)
+    // =========================================================================
+
+    function selectCategory(catId) {
+      searchQuery = ``;
+      const searchInput = document.getElementById(`global-search`);
+      if (searchInput) searchInput.value = ``;
+      const clearBtn = document.getElementById(`clear-search-btn`);
+      if (clearBtn) clearBtn.classList.remove(`visible`);
+
+      appState.activeCategory = catId;
+      savePersistedState();
+      renderSidebarNav();
+      renderDetail();
+
+      const scrollEl = document.getElementById(`detail-scroll-area`);
+      if (scrollEl) scrollEl.scrollTop = 0;
+    }
+
+    function jumpToCategory(catId) {
+      selectCategory(catId);
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val || ``;
+      const clearBtn = document.getElementById(`clear-search-btn`);
+      if (clearBtn) {
+        if (searchQuery.trim().length > 0) clearBtn.classList.add(`visible`);
+        else clearBtn.classList.remove(`visible`);
+      }
+      renderSidebarNav();
+      renderDetail();
+    }
+
+    function clearSearch() {
+      const searchInput = document.getElementById(`global-search`);
+      if (searchInput) searchInput.value = ``;
+      handleSearchInput(``);
+    }
+
+    function toggleAccordion(accId, btnEl) {
+      const card = btnEl ? btnEl.closest(`.accordion-card`) : null;
+      const currentlyOpen = Boolean(openAccordions[accId]);
+      const nextOpen = !currentlyOpen;
+      openAccordions[accId] = nextOpen;
+
+      if (card) {
+        card.classList.toggle(`is-open`, nextOpen);
+      }
+      if (btnEl) {
+        btnEl.setAttribute(`aria-expanded`, nextOpen ? `true` : `false`);
+      }
+    }
+
+    function expandAllInView(catId, shouldExpand) {
+      const items = ACCORDION_DATA[catId] || [];
+      items.forEach(item => {
+        openAccordions[item.id] = shouldExpand;
+      });
+      renderDetail();
+    }
+
+    function toggleChallengeDay(dayNum) {
+      const idx = appState.completedDays.indexOf(dayNum);
+      if (idx === -1) {
+        appState.completedDays.push(dayNum);
+        appState.completedDays.sort((a, b) => a - b);
+      } else {
+        appState.completedDays.splice(idx, 1);
+      }
+      savePersistedState();
+      renderDetail();
+    }
+
+    function selectHabitScenario(idx) {
+      appState.selectedHabitScenario = idx;
+      savePersistedState();
+      renderDetail();
+    }
+
+    function selectRainStep(idx) {
+      appState.selectedRainStep = idx;
+      savePersistedState();
+      renderDetail();
+    }
+
+    function updatePlateauSlider(val) {
+      const num = Number(val);
+      appState.plateauProgress = num;
+      const stage = getPlateauStageInfo(num);
+
+      const pill = document.getElementById(`plateau-stage-pill`);
+      if (pill) pill.textContent = `${num}%`;
+
+      const marker = document.getElementById(`plateau-marker-line`);
+      if (marker) {
+        marker.setAttribute(`x1`, stage.x.toFixed(1));
+        marker.setAttribute(`x2`, stage.x.toFixed(1));
+      }
+
+      const desc = document.getElementById(`plateau-stage-desc`);
+      if (desc) {
+        desc.innerHTML = `<strong>${escapeHtml(stage.label)}：</strong>${escapeHtml(stage.desc)}`;
+      }
+      savePersistedState();
+    }
+
+    function formatNow() {
+      const d = new Date();
+      const pad = n => String(n).padStart(2, `0`);
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function addHabitMap() {
+      const trigEl = document.getElementById(`hm-trigger`);
+      const behEl = document.getElementById(`hm-behavior`);
+      const rewEl = document.getElementById(`hm-reward`);
+      const typeEl = document.getElementById(`hm-type`);
+      const fbEl = document.getElementById(`hm-feedback`);
+
+      if (!trigEl || !behEl || !rewEl || !typeEl) return;
+      const trigger = trigEl.value.trim();
+      const behavior = behEl.value.trim();
+      const reward = rewEl.value.trim();
+      const hungerType = typeEl.value;
+
+      if (!trigger || !behavior || !reward) {
+        if (fbEl) {
+          fbEl.className = `inline-feedback is-warning`;
+          fbEl.textContent = `請填寫觸發點、行為與結果／獎勵三個欄位。`;
+        }
+        return;
+      }
+
+      appState.habitMaps.unshift({
+        time: formatNow(),
+        trigger,
+        behavior,
+        reward,
+        hungerType
+      });
+      savePersistedState();
+      renderDetail();
+      const newFb = document.getElementById(`hm-feedback`);
+      if (newFb) {
+        newFb.className = `inline-feedback`;
+        newFb.textContent = `已儲存至個人習慣迴圈紀錄。`;
+      }
+    }
+
+    function loadSampleHabitMap() {
+      appState.habitMaps.unshift(
+        {
+          time: `書中範例（羅伯）`,
+          trigger: `強烈焦慮與恐慌感`,
+          behavior: `躲在車裡偷吃速食並扔掉垃圾`,
+          reward: `短暫麻痺焦慮，但隨後因健康擔憂而更加焦慮`,
+          hungerType: `愉悅感飢餓（情緒或習慣觸發）`
+        },
+        {
+          time: `書中範例（傑克）`,
+          trigger: `看見碟子裡的玉米堅果`,
+          behavior: `不經思考自動化吞下大量玉米堅果`,
+          reward: `滿足那股衝動（大腦與身體失聯）`,
+          hungerType: `愉悅感飢餓（情緒或習慣觸發）`
+        }
+      );
+      savePersistedState();
+      renderDetail();
+    }
+
+    function deleteHabitMap(idx) {
+      appState.habitMaps.splice(idx, 1);
+      savePersistedState();
+      renderDetail();
+    }
+
+    function syncCt1Score(labelId, val) {
+      const el = document.getElementById(labelId);
+      if (el) el.textContent = Number(val) > 0 ? `+${val}` : String(val);
+    }
+
+    function syncCt2Score(labelId, val) {
+      const el = document.getElementById(labelId);
+      if (el) el.textContent = Number(val) > 0 ? `+${val}` : String(val);
+    }
+
+    function saveCravingToolPart1() {
+      const foodEl = document.getElementById(`ct1-food`);
+      const gotEl = document.getElementById(`ct1-got`);
+      const s0El = document.getElementById(`ct1-s0`);
+      const s5El = document.getElementById(`ct1-s5`);
+      const s15El = document.getElementById(`ct1-s15`);
+      const fbEl = document.getElementById(`ct1-feedback`);
+
+      if (!foodEl || !gotEl || !s0El || !s5El || !s15El) return;
+      const food = foodEl.value.trim();
+      const gotWhat = gotEl.value.trim();
+      if (!food || !gotWhat) {
+        if (fbEl) {
+          fbEl.className = `inline-feedback is-warning`;
+          fbEl.textContent = `請填寫食物／行為名稱與「得到了什麼」的觀察。`;
+        }
+        return;
+      }
+
+      const avg = ((Number(s0El.value) + Number(s5El.value) + Number(s15El.value)) / 3).toFixed(1);
+      appState.cravingLogs.push({
+        time: formatNow(),
+        source: `渴望工具（一）`,
+        food,
+        gotWhat,
+        avgScore: Number(avg)
+      });
+      savePersistedState();
+      renderDetail();
+      const newFb = document.getElementById(`ct1-feedback`);
+      if (newFb) {
+        newFb.className = `inline-feedback`;
+        newFb.textContent = `已存入覺醒資料庫（本次平均滿足感：${avg}）。`;
+      }
+    }
+
+    function saveCravingToolPart2() {
+      const foodEl = document.getElementById(`ct2-food`);
+      const amtEl = document.getElementById(`ct2-amount`);
+      const bodyEl = document.getElementById(`ct2-body`);
+      const emoEl = document.getElementById(`ct2-emo`);
+      const thEl = document.getElementById(`ct2-thought`);
+      const urgeEl = document.getElementById(`ct2-urge`);
+      const fbEl = document.getElementById(`ct2-feedback`);
+
+      if (!foodEl || !amtEl || !bodyEl || !emoEl || !thEl || !urgeEl) return;
+      const food = foodEl.value.trim();
+      if (!food) {
+        if (fbEl) {
+          fbEl.className = `inline-feedback is-warning`;
+          fbEl.textContent = `請先輸入你正在模擬的食物或過食情境。`;
+        }
+        return;
+      }
+
+      const avg = ((Number(bodyEl.value) + Number(emoEl.value) + Number(thEl.value)) / 3).toFixed(1);
+      const urge = Number(urgeEl.value);
+      const summary = `模擬分量：${amtEl.value}｜身心想法均分：${avg}｜衝動變化：${urge > 0 ? `+` + urge : urge}`;
+
+      appState.cravingLogs.push({
+        time: formatNow(),
+        source: `渴望工具（二）模擬`,
+        food,
+        gotWhat: summary,
+        avgScore: Number(avg)
+      });
+      savePersistedState();
+
+      const guidance = urge < 0
+        ? `衝動已減弱（${urge}），你正從覺醒資料庫提取實證力量！已同步記錄。`
+        : `若衝動未減弱或仍強烈，表示需要更多實際體驗資料；若決定去吃，請用渴望工具第一部分專注記錄。已同步記錄。`;
+
+      if (fbEl) {
+        fbEl.className = `inline-feedback`;
+        fbEl.textContent = guidance;
+      }
+    }
+
+    function deleteCravingLog(idx) {
+      appState.cravingLogs.splice(idx, 1);
+      savePersistedState();
+      renderDetail();
+    }
+
+    function addNeedNote() {
+      const wantEl = document.getElementById(`need-want`);
+      const realEl = document.getElementById(`need-real`);
+      const fbEl = document.getElementById(`need-feedback`);
+      if (!wantEl || !realEl) return;
+
+      const want = wantEl.value.trim();
+      const need = realEl.value.trim();
+      if (!want || !need) {
+        if (fbEl) {
+          fbEl.className = `inline-feedback is-warning`;
+          fbEl.textContent = `請填寫當下的「想要」與覺察到的「真正需要」。`;
+        }
+        return;
+      }
+
+      appState.needNotes.push({
+        time: formatNow(),
+        want,
+        need
+      });
+      savePersistedState();
+      renderDetail();
+      const newFb = document.getElementById(`need-feedback`);
+      if (newFb) {
+        newFb.className = `inline-feedback`;
+        newFb.textContent = `已記錄你的真實需求探索。`;
+      }
+    }
+
+    function deleteNeedNote(idx) {
+      appState.needNotes.splice(idx, 1);
+      savePersistedState();
+      renderDetail();
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清除`;
+        setTimeout(() => {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `清除紀錄`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清除紀錄`;
+      appState.completedDays = [];
+      appState.habitMaps = [];
+      appState.cravingLogs = [];
+      appState.needNotes = [];
+      savePersistedState();
+      renderDetail();
+    }
+
+    function exportUserNotes() {
+      const lines = [
+        `《我不餓，但我就是想吃》個人覺察與21天挑戰紀錄`,
+        `匯出時間：${formatNow()}`,
+        `21天挑戰已完成：${appState.completedDays.length} / 21 天（第 ${appState.completedDays.join(`, `) || `無`} 天）`,
+        ``,
+        `--- 飲食習慣迴圈紀錄（${appState.habitMaps.length} 筆） ---`
+      ];
+      appState.habitMaps.forEach((h, i) => {
+        lines.push(`${i + 1}. [${h.time}] (${h.hungerType}) 觸發點：${h.trigger} | 行為：${h.behavior} | 結果：${h.reward}`);
+      });
+      lines.push(``, `--- 覺醒資料庫與渴望工具紀錄（${appState.cravingLogs.length} 筆） ---`);
+      appState.cravingLogs.forEach((c, i) => {
+        lines.push(`${i + 1}. [${c.time}] (${c.source}) ${c.food} | 平均滿足感：${c.avgScore} | ${c.gotWhat}`);
+      });
+      lines.push(``, `--- 真實需求探索紀錄（${appState.needNotes.length} 筆） ---`);
+      appState.needNotes.forEach((n, i) => {
+        lines.push(`${i + 1}. [${n.time}] 想要：${n.want} -> 真正需要：${n.need}`);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `mindful-eating-notes.txt`
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement(`a`);
+        a.href = url;
+        a.download = `mindful-eating-notes.txt`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    // =========================================================================
+    // 6. BOOTSTRAP
+    // =========================================================================
+
+    async function initApp() {
+      await loadPersistedState();
+      // Open first accordion of overview by default so initial view feels informative
+      if (Object.keys(openAccordions).length === 0) {
+        openAccordions[`ov-1`] = true;
+      }
+      updateProgressUI();
+      renderSidebarNav();
+      renderDetail();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
