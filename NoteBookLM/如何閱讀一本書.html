@@ -1,0 +1,3023 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>如何閱讀一本書 — 互動式閱讀法知識庫</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln base tokens + 2. User-requested #FAF8F2 & low-saturation ink green */
+      --background: #FAF8F2;               /* 暖米白底色 */
+      --surface-paper: #FDFCF9;            /* 閱讀卡片淨白紙面 */
+      --surface-container-low: #F3EFE4;    /* 淺和紙底：左側分類欄與標本面板 */
+      --surface-container: #EAE4D5;        /* 暖灰陶土：標籤、次要區塊 */
+      --surface-container-high: #E0D8C5;   /* 深陶土：懸停與選取底色 */
+
+      /* 墨色系統 */
+      --on-surface: #1F2421;               /* 溫潤墨炭色 */
+      --on-surface-variant: #595D58;       /* 風化灰石：說明文字與次要資訊 */
+
+      /* 線條系統 */
+      --outline: #2C3630;                  /* 墨綠炭線條 */
+      --outline-variant: #D9D3C5;          /* 亞麻細線：分隔線與卡片邊框 */
+      --backdrop-scrim: rgba(31, 36, 33, 0.32); /* 手機抽屜半透明遮罩 */
+
+      /* 重點色：低飽和墨綠為主、朱紅印章作點綴 */
+      --primary: #3A5343;                  /* 低飽和墨綠重點色 */
+      --on-primary: #FAF8F2;
+      --primary-container: #E5ECE7;        /* 極淺墨綠水洗底：啟用狀態與標記 */
+      --on-primary-container: #24362B;
+      --secondary: #4A5D46;                /* 苔蘚綠：副標與圖表註解 */
+      --tertiary: #9E3B2B;                 /* 朱泥印章紅：僅作單一豎排印章與重點對比 */
+      --error: #9E2A22;
+      --on-error: #FAF8F2;
+
+      /* 3. Shared tokens */
+      --positive: #3A5343;
+      --warning: #8A6F48;
+      --focus: #3A5343;
+
+      /* 圖表資料色系 */
+      --data-1: #3A5343;
+      --data-2: #5A7060;
+      --data-3: #8A6F48;
+      --data-4: #9E3B2B;
+      --data-context: #D2CBBD;
+
+      /* 字體家族 */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Dashboard / Explorer 級距 */
+      --display-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* 圓角與工藝線條 */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-primary-left: 3px solid var(--primary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+
+      /* 間距尺規 (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* 動態曲線 */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      letter-spacing: 0;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* 桌面端 100vh 全螢幕雙欄 App 骨架 */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--background);
+    }
+
+    /* 頂部工具列：標題 + 即時搜尋 + 進度/匯出 */
+    .app-header {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: auto minmax(220px, 420px) auto;
+      align-items: end;
+      gap: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--background);
+      border-bottom: var(--rule-linen);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      min-width: 0;
+    }
+
+    .brand-icon {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: var(--rule-linen);
+      background-color: var(--surface-container-low);
+      border-radius: var(--rounded);
+      color: var(--primary);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      color: var(--on-surface);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      margin: var(--space-xs) 0 0 0;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .seal-stamp {
+      flex-shrink: 0;
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      line-height: 1.15;
+      padding: 0.3rem 0.25rem;
+      writing-mode: vertical-rl;
+      border-radius: var(--rounded);
+      user-select: none;
+    }
+
+    /* 搜尋欄位（含上方明確標籤） */
+    .search-field-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 0;
+    }
+
+    .field-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .search-count-tag {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    .search-input-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.65rem;
+      pointer-events: none;
+      color: var(--on-surface-variant);
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 0.45rem 2.25rem 0.45rem 2.15rem;
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .search-input:hover {
+      border-color: var(--primary);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 0.35rem;
+      width: 28px;
+      height: 28px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-radius: var(--rounded);
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .search-clear-btn:hover {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    /* 頂部右側操作組 */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.45rem 0.75rem;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+
+    .progress-bar-track {
+      width: 54px;
+      height: 5px;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      min-height: 40px;
+      padding: 0.45rem 0.85rem;
+      border-radius: var(--rounded);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-linen);
+      background-color: var(--surface-paper);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+
+    .btn-subtle {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface-variant);
+    }
+
+    .btn-danger-armed {
+      background-color: var(--tertiary);
+      border-color: var(--tertiary);
+      color: var(--on-error);
+    }
+
+    .btn-danger-armed:hover {
+      background-color: var(--error);
+      border-color: var(--error);
+    }
+
+    /* 主雙欄工作區 */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 316px minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    /* 左側分類選單（獨立捲動） */
+    .sidebar {
+      overflow-y: auto;
+      background-color: var(--surface-container-low);
+      border-right: var(--rule-linen);
+      padding: var(--space-md) var(--space-md) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .sidebar::-webkit-scrollbar,
+    .detail-panel::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar::-webkit-scrollbar-thumb,
+    .detail-panel::-webkit-scrollbar-thumb {
+      background-color: var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+
+    .nav-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .nav-group-label {
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      border-bottom: var(--rule-linen);
+      margin-bottom: var(--space-xs);
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: 0.6rem 0.7rem;
+      min-height: 44px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-item:hover {
+      background-color: var(--surface-container);
+    }
+
+    .nav-item.active {
+      background-color: var(--primary-container);
+      border-left: 3px solid var(--primary);
+      color: var(--on-primary-container);
+    }
+
+    .nav-item-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .nav-item-kicker {
+      display: block;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.3;
+    }
+
+    .nav-item.active .nav-item-kicker {
+      color: var(--primary);
+    }
+
+    .nav-item-title {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin-top: 2px;
+    }
+
+    .nav-item.active .nav-item-title {
+      font-weight: 700;
+      color: var(--on-primary-container);
+    }
+
+    .nav-item-meta {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .nav-match-badge {
+      padding: 0.05rem 0.35rem;
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      font-size: 0.6875rem;
+    }
+
+    .nav-done-tag {
+      color: var(--primary);
+      font-weight: 500;
+    }
+
+    /* 右側詳情面板（獨立捲動） */
+    .detail-panel {
+      overflow-y: auto;
+      padding: var(--space-lg) var(--space-xl) var(--space-2xl);
+      background-color: var(--background);
+    }
+
+    .detail-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* 手機端頂部水平分類列（桌面隱藏） */
+    .mobile-category-strip {
+      display: none;
+    }
+
+    .mobile-bottom-bar {
+      display: none;
+    }
+
+    /* 詳情標頭 */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .section-header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .section-title {
+      margin: var(--space-xs) 0 0 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .section-lead {
+      margin: 0;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      line-height: 1.7;
+    }
+
+    .section-toolbar {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Washi 指標小卡網格 */
+    .washi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .washi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .washi-note {
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* SVG 圖解面板 */
+    .diagram-panel {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-left: var(--rule-primary-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .diagram-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .diagram-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+    }
+
+    .diagram-caption {
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .svg-frame {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .svg-frame svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    /* 手風琴條文卡片 */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .acc-card {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .acc-card.is-open {
+      border-color: var(--primary);
+    }
+
+    .acc-card.is-mastered {
+      border-left: 3px solid var(--primary);
+    }
+
+    .acc-header-row {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .acc-trigger {
+      flex: 1;
+      min-width: 0;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: 0.9rem 1rem;
+      min-height: 52px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .acc-trigger:hover {
+      background-color: var(--surface-container-low);
+    }
+
+    .acc-chevron {
+      flex-shrink: 0;
+      margin-top: 0.25rem;
+      color: var(--primary);
+      transition: transform var(--dur-short) var(--ease-in-out);
+    }
+
+    .acc-card.is-open .acc-chevron {
+      transform: rotate(90deg);
+    }
+
+    .acc-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .acc-meta-line {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin-bottom: 0.2rem;
+    }
+
+    .acc-tag {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    .acc-source-chap {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    .acc-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.03125rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+    }
+
+    .acc-preview {
+      margin: 0.2rem 0 0 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    .acc-card.is-open .acc-preview {
+      display: none;
+    }
+
+    .acc-check-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0 0.9rem;
+      min-width: 82px;
+      min-height: 44px;
+      border: none;
+      border-left: var(--rule-linen);
+      background-color: transparent;
+      color: var(--on-surface-variant);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .acc-check-btn:hover {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+    }
+
+    .acc-check-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    /* 手風琴展開內容 */
+    .acc-body {
+      display: none;
+      padding: 0 1rem 1.15rem 2.65rem;
+      border-top: var(--rule-linen);
+      background-color: var(--surface-paper);
+    }
+
+    .acc-card.is-open .acc-body {
+      display: block;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .acc-content {
+      padding-top: var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .acc-content p {
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .acc-content ul, .acc-content ol {
+      margin: var(--space-xs) 0 var(--space-md) 0;
+      padding-left: 1.25rem;
+    }
+
+    .acc-content li {
+      margin-bottom: 0.4rem;
+    }
+
+    .acc-quote {
+      margin: var(--space-md) 0;
+      padding: 0.75rem 1rem;
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--primary);
+      font-family: var(--font-headline);
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    .acc-quote cite {
+      display: block;
+      margin-top: 0.35rem;
+      font-style: normal;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+
+    .acc-examples {
+      margin-top: var(--space-sm);
+      padding: 0.65rem 0.85rem;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .acc-examples strong {
+      color: var(--primary);
+    }
+
+    /* 關鍵字高亮 */
+    mark.hl {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0 0.15rem;
+      border-radius: var(--rounded);
+      font-weight: 500;
+    }
+
+    /* 筆記與檢核實作區 */
+    .notebook-panel {
+      background-color: var(--surface-paper);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .text-input, .textarea-input, .select-input {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: 2rem;
+    }
+
+    .text-input:focus, .textarea-input:focus, .select-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-container);
+    }
+
+    .textarea-input {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .note-saved-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .saved-note-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-primary-left);
+      border-radius: var(--rounded);
+      padding: 0.75rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .saved-note-meta {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      margin-bottom: 0.25rem;
+    }
+
+    .saved-note-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      white-space: pre-wrap;
+    }
+
+    .empty-state {
+      padding: var(--space-xl) var(--space-lg);
+      text-align: center;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+    }
+
+    .empty-state p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .status-toast {
+      font-size: 0.75rem;
+      color: var(--primary);
+      font-weight: 500;
+      min-height: 1.2em;
+    }
+
+    /* 手機版抽屜與 RWD */
+    .mobile-drawer-backdrop {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+      }
+
+      .app-header {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+        padding: var(--space-md);
+      }
+
+      .brand-block {
+        justify-content: space-between;
+      }
+
+      .header-actions {
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .workspace {
+        display: block;
+        overflow: visible;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .sidebar.mobile-open {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 56px;
+        width: min(86vw, 340px);
+        z-index: 40;
+        box-shadow: none;
+        border-right: var(--rule-sumi);
+      }
+
+      .mobile-drawer-backdrop.visible {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background-color: var(--backdrop-scrim);
+        z-index: 35;
+      }
+
+      /* 頂部流暢水平導覽頁籤 */
+      .mobile-category-strip {
+        display: flex;
+        gap: var(--space-xs);
+        overflow-x: auto;
+        padding: var(--space-sm) var(--space-md);
+        background-color: var(--surface-container-low);
+        border-bottom: var(--rule-linen);
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .mobile-tab-chip {
+        flex-shrink: 0;
+        min-height: 44px;
+        padding: 0.45rem 0.85rem;
+        border: var(--rule-linen);
+        border-radius: var(--rounded);
+        background-color: var(--surface-paper);
+        color: var(--on-surface);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+
+      .mobile-tab-chip.active {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        color: var(--on-primary);
+      }
+
+      .detail-panel {
+        overflow: visible;
+        padding: var(--space-md) var(--space-md) 5.5rem;
+      }
+
+      .acc-body {
+        padding: 0 0.85rem 1rem 0.85rem;
+      }
+
+      /* 底部導覽列 */
+      .mobile-bottom-bar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 56px;
+        background-color: var(--surface-paper);
+        border-top: var(--rule-linen);
+        z-index: 45;
+      }
+
+      .mobile-bar-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        min-height: 44px;
+        border: none;
+        background: transparent;
+        color: var(--on-surface);
+        font-size: 0.8125rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .mobile-bar-btn.active {
+        color: var(--primary);
+        background-color: var(--primary-container);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .acc-header-row {
+        flex-direction: column;
+      }
+      .acc-check-btn {
+        border-left: none;
+        border-top: var(--rule-linen);
+        justify-content: flex-start;
+        padding: 0.5rem 1rem;
+      }
+      .btn {
+        min-height: 44px;
+      }
+      .header-actions .btn {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部導覽與搜尋列 -->
+    <header class="app-header">
+      <div class="brand-block">
+        <div style="display:flex;align-items:center;gap:var(--space-md);min-width:0;">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              <line x1="9" y1="7" x2="16" y2="7"></line>
+              <line x1="9" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 class="brand-title">如何閱讀一本書</h1>
+            <p class="brand-sub">莫提默·J. 艾德勒 / 查爾斯·范多倫 · 閱讀藝術知識庫</p>
+          </div>
+        </div>
+        <div class="seal-stamp" aria-label="閱讀藝術印記">閱讀之藝</div>
+      </div>
+
+      <div class="search-field-wrap">
+        <label for="global-search" class="field-label">
+          <span>關鍵字即時搜尋（規則、章節、概念、書例）</span>
+          <span id="search-match-status" class="search-count-tag"></span>
+        </label>
+        <div class="search-input-box">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="global-search" class="search-input" type="search" placeholder="輸入詞彙，如：檢視閱讀、主旨、詞義、金字塔、牛頓…" oninput="handleSearchInput(this.value)">
+          <button id="search-clear-btn" type="button" class="search-clear-btn" aria-label="清除搜尋" onclick="clearSearch()">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="progress-pill" title="已掌握條文比例">
+          <span id="progress-label">掌握 0 / 0</span>
+          <div class="progress-bar-track" aria-hidden="true">
+            <div id="progress-bar-fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-subtle" onclick="exportNotesFile()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          匯出筆記
+        </button>
+        <button id="reset-progress-btn" type="button" class="btn" onclick="handleResetProgress(this)">重設進度</button>
+      </div>
+    </header>
+
+    <!-- 手機版水平導覽列 -->
+    <nav id="mobile-category-strip" class="mobile-category-strip" aria-label="快速章節切換"></nav>
+
+    <!-- 雙欄主體 -->
+    <div class="workspace">
+      <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" onclick="closeMobileDrawer()"></div>
+
+      <!-- 左側分類選單 -->
+      <aside id="sidebar-nav" class="sidebar" aria-label="書籍章節分類選單"></aside>
+
+      <!-- 右側詳情面板 -->
+      <main id="detail-panel" class="detail-panel" tabindex="-1">
+        <div id="detail-inner" class="detail-inner"></div>
+      </main>
+    </div>
+
+    <!-- 手機版底部導覽 -->
+    <nav class="mobile-bottom-bar" aria-label="行動端功能切換">
+      <button id="mob-btn-drawer" type="button" class="mobile-bar-btn" onclick="toggleMobileDrawer()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        全書目錄
+      </button>
+      <button id="mob-btn-notebook" type="button" class="mobile-bar-btn" onclick="selectCategory('notebook')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        三種筆記
+      </button>
+      <button type="button" class="mobile-bar-btn" onclick="scrollDetailTop()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+        回到頂部
+      </button>
+    </nav>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    const BOOK_SECTIONS = [
+      {
+        id: `overview`,
+        group: `全書總覽`,
+        kicker: `版本與全書藍圖`,
+        title: `作者簡介、序言與閱讀金字塔`,
+        lead: `莫提默·J. 艾德勒（1902–2001）與查爾斯·范多倫（1926–）共同署名改寫的 1970 年新版，旨在帶領讀者從「獲得資訊」跨越到「增進理解力」，使讀書如金字塔般基礎厚實、頂端尖銳。`,
+        diagramType: `pyramid`,
+        metrics: [
+          { label: `初版與新版`, value: `1940 / 1970`, note: `序言寫於 1972 年 3 月 26 日` },
+          { label: `閱讀層次`, value: `4 個層次`, note: `基礎、檢視、分析、主題閱讀` },
+          { label: `書的金字塔`, value: `99% vs 1%`, note: `僅少數傑作值得反覆咀嚼消化` }
+        ],
+        items: [
+          {
+            id: `ov-authors`,
+            tag: `作者與編寫背景`,
+            chapter: `作者簡介 / 序言`,
+            title: `莫提默·J. 艾德勒與查爾斯·范多倫的改寫緣起`,
+            preview: `艾德勒主編《西方世界的經典》與 1974 年第十五版《大英百科全書》指導；范多倫於 1970 年新版大幅增補。`,
+            bodyHtml: `
+              <p><strong>莫提默·J. 艾德勒（1902–2001）</strong>以學者、教育家、編輯等多重面貌享有盛名，除寫作《如何閱讀一本書》外，以主編西方世界經典，並擔任 <strong>1974 年第十五版《大英百科全書》</strong>的編輯指導而聞名於世。</p>
+              <p><strong>查爾斯·范多倫（1926– ）</strong>曾任美國哥倫比亞大學教授，後與艾德勒一起工作，一方面襄助編輯《大英百科全書》，一方面將本書 <strong>1940 年初版</strong>內容大幅度增補改寫；兩人亦於 1969 年合著大英百科全書出版公司出版的二十冊《美國編年史》，並共同主持長達八年的經典著作研討會。</p>
+              <p>1940 年初版曾高踞全美暢銷書排行榜首一年多，並譯為法文、瑞典文、德文、西班牙文與義大利文。</p>
+            `
+          },
+          {
+            id: `ov-speed`,
+            tag: `序言核心`,
+            chapter: `序言`,
+            title: `不同速度閱讀法與學校教育的斷層`,
+            preview: `巴斯卡名言：「讀得太快或太慢，都一無所獲。」教育體系多半停留在小學六年級的基礎閱讀指導。`,
+            bodyHtml: `
+              <p>針對當代人著迷於速讀課程的現象，新版提出<strong>「不同速度的閱讀法」</strong>才是解決之道：目標是讀得更好，有時候要讀得慢一點，有時候要讀得快一點。</p>
+              <blockquote class="acc-quote">
+                「讀得太快或太慢，都一無所獲。」
+                <cite>—— 法國學者巴斯卡（Pascal），約三百年前</cite>
+              </blockquote>
+              <p>哥倫比亞大學教育學院詹姆斯·墨塞爾教授於 1939 年在《大西洋月刊》發表《學校教育的失敗》指出：整體而言，小學五、六年級前閱讀學習曲線穩定進步，但過了這一點便「跌入死寂的水平」。許多學生就算進了大學，閱讀能力仍停留在小學六年級程度，無法掌握嚴謹論述文的中心思想。</p>
+            `
+          },
+          {
+            id: `ov-structure`,
+            tag: `全書架構`,
+            chapter: `序言`,
+            title: `1970 年新版全書四篇組織`,
+            preview: `相較 1940 年原版，第一篇確立四個閱讀層次，第三篇大幅擴充不同讀物讀法，第四篇為全新章節。`,
+            bodyHtml: `
+              <ul>
+                <li><strong>第一篇（閱讀的層次）：</strong>介紹基礎閱讀、檢視閱讀、分析閱讀、主題閱讀四種層次，是新版編排與內容最基本且決定性的改變。</li>
+                <li><strong>第二篇（分析閱讀）：</strong>詳述分析閱讀規則，與原版最相近但經過大幅改寫。</li>
+                <li><strong>第三篇（閱讀不同讀物之道）：</strong>全書增加最多的部分，說明如何接觸實用性與理論性作品、想像的文學（抒情詩、史詩、小說、戲劇）、歷史、科學與數學、社會科學與哲學，以及參考書、報章雜誌與廣告。</li>
+                <li><strong>第四篇（主題閱讀）：</strong>討論如何閱讀一系列相關書籍並掌握其相互補充與衝突的問題，為全新章節。</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch1`,
+        group: `第一篇 · 閱讀的層次`,
+        kicker: `第一章`,
+        title: `閱讀的活力與藝術`,
+        lead: `閱讀不是被動接收，而是像棒球捕手般主動「接住」作者投出的意念。本書專為想藉閱讀「增進理解力」的人而寫，教導讀者如何向「缺席的老師」學習。`,
+        diagramType: `catcher`,
+        metrics: [
+          { label: `主動類比`, value: `投手與捕手`, note: `寫作與閱讀同屬主動的活動` },
+          { label: `三大目標`, value: `理解 / 資訊 / 娛樂`, note: `本書聚焦於增進理解力的閱讀` },
+          { label: `學習區分`, value: `缺席的老師`, note: `讀書須自行提問、思考並尋找答案` }
+        ],
+        items: [
+          {
+            id: `ch1-active`,
+            tag: `核心比喻`,
+            chapter: `第一章`,
+            title: `主動的閱讀：棒球投手與捕手的藝術`,
+            preview: `沒有完全被動的閱讀；閱讀越主動、對自己與書本要求越多，收穫與探索能力就越大。`,
+            bodyHtml: `
+              <p>多數人誤以為寫與說是主動的，讀與聽是被動的，但事實上聽眾或讀者的「接收」應如同棒球賽中的<strong>捕手</strong>。投手或打擊手負責讓球動起來，捕手則主動接住快速球、曲線球、變化球與慢速球，讓球停下來。</p>
+              <p>「球」本身是毫無感覺的被動體；寫作與閱讀的作品正是那只球，由主動且有活力的作者與讀者共同掌握。讀者想接住多少作者意念，取決於他閱讀時有多主動，以及在每種閱讀活動中投入多少技巧。</p>
+              <div class="acc-examples"><strong>媒體時代的警訊：</strong>收音機與電視等現代傳播媒體將觀點精緻包裝，反而以壓倒性的氾濫資訊阻礙了理解力，使人像錄影機接收錄影帶般不必思考就能表現得宜。</div>
+            `
+          },
+          {
+            id: `ch1-goals`,
+            tag: `閱讀目標`,
+            chapter: `第一章`,
+            title: `為獲得資訊而讀 vs. 為求得理解而讀`,
+            preview: `娛樂閱讀無須規則；真正考驗閱讀藝術的，是面對超越既有理解力的書籍，不假外助地自我提升。`,
+            bodyHtml: `
+              <p>在閱讀的三大目標（娛樂消遣、獲得資訊、增進理解力）中，<strong>獲得資訊</strong>與<strong>增進理解</strong>的差異不能以道里計：</p>
+              <ul>
+                <li><strong>為獲得資訊而讀：</strong>閱讀報紙、雜誌或與自身既有理解力完全相當的書。你一讀就懂，增加了資訊量，但理解力並未增強。</li>
+                <li><strong>為求得理解而讀：</strong>試著閱讀一開始並不怎麼瞭解、水平比自己高上一截的作品。沒有任何外力（老師或導讀書）幫助，只憑藉自己的心智運作與玩味字句，從模糊推進到深入體會，猶如自我破繭而出。</li>
+              </ul>
+              <p>為增進理解而閱讀須具備兩個條件：一是一開始存在<strong>不相等的理解程度</strong>（作者比讀者高桿）；二是閱讀者必須把這份不相等克服到一定程度，達到與作者相當的溝通。</p>
+            `
+          },
+          {
+            id: `ch1-learning`,
+            tag: `學習哲學`,
+            chapter: `第一章`,
+            title: `吸收資訊與被啟發、指導型與自我發現型學習`,
+            preview: `吸收資訊只運用記憶力知道「發生了什麼」；被啟發則是理解「為什麼」並解釋得出來。`,
+            bodyHtml: `
+              <p>蒙田曾說：「初學者的無知在於未學，而學者的無知在於學後。」亞歷山大·蒲伯稱只讀得廣卻讀不通的書獃子為「無知的閱讀者」，希臘人則稱好讀書卻讀不懂的人為<strong>「半瓶醋」（Sophomores）</strong>。</p>
+              <ul>
+                <li><strong>指導型學習（輔助型的自我發現學習）：</strong>與農業、醫學同為輔助性藝術，學習者立足於別人傳達的文字或口頭訊息（閱讀或傾聽）。</li>
+                <li><strong>自我發現型學習（非輔助型的自我發現學習）：</strong>沒有老師指導，立足於自然或世界進行研究、調查與深思熟慮。</li>
+              </ul>
+              <p>閱讀的藝術其實包含了所有非輔助型自我發現學習的技巧：<strong>敏銳的觀察、靈敏可靠的記憶、想像的空間，以及訓練有素的分析、省思能力</strong>。</p>
+            `
+          },
+          {
+            id: `ch1-teacher`,
+            tag: `學習關係`,
+            chapter: `第一章`,
+            title: `老師的出席與缺席`,
+            preview: `傾聽是向眼前的活生生老師學習；閱讀則是向「缺席的老師」學習。`,
+            bodyHtml: `
+              <p>向活生生的老師提問，他會直接回答你，省下思考時間；但向一本書提問時，書籍如同自然或世界一樣沈默，你必須自己進行思考與分析，才能從書中找到答案。</p>
+              <p>離開學校後的成人教育完全依賴書籍本身，沒有老師在旁指導，因此懂得如何讓書本教導自己，正是本書最主要的目的。</p>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch2`,
+        group: `第一篇 · 閱讀的層次`,
+        kicker: `第二章`,
+        title: `四種漸進累積的閱讀層次`,
+        lead: `閱讀分為四個「層次」而非「種類」，因為高層次包含了所有較低層次的特性。第一層次沒有在第二層次消失，第四層次則包含並超過所有層次。`,
+        diagramType: `levels`,
+        metrics: [
+          { label: `層次一`, value: `基礎閱讀`, note: `問：「這個句子在說什麼？」` },
+          { label: `層次二`, value: `檢視閱讀`, note: `問：「這本書在談什麼？」` },
+          { label: `層次三 / 四`, value: `分析 / 主題`, note: `追尋理解 / 跨書架構主題分析` }
+        ],
+        items: [
+          {
+            id: `ch2-l1`,
+            tag: `層次一`,
+            chapter: `第二章`,
+            title: `基礎閱讀（Elementary Reading）`,
+            preview: `又稱初級閱讀、基本閱讀或初步閱讀，擺脫文盲狀態，解決語言與認字問題。`,
+            bodyHtml: `
+              <p>通常在小學階段完成。孩子看到白紙上的黑色符號代表「貓坐在帽子上」，關心的是語言本身而非深意。此層次要回答的典型問題是：<strong>「這個句子在說什麼？」</strong></p>
+              <p>即使精通母語的成人，打開不熟悉的外文書或遇上早期閱讀教育遺留的技術性障礙時，仍會再次碰上第一層次的閱讀問題。</p>
+            `
+          },
+          {
+            id: `ch2-l2`,
+            tag: `層次二`,
+            chapter: `第二章`,
+            title: `檢視閱讀（Inspectional Reading）`,
+            preview: `又稱略讀或預讀，特點是強調「時間」——在有限時間內系統化略讀並抓出全書重點。`,
+            bodyHtml: `
+              <p>目標是從表面觀察一本書，學習書的表象所能教給你的一切。例如規定用十五分鐘讀完一本書，或同樣時間內念完兩倍厚的書。此層次回答的典型問題是：</p>
+              <ul>
+                <li>「這本書在談什麼？」</li>
+                <li>「這本書的架構如何？」</li>
+                <li>「這本書包含哪些部分？」</li>
+                <li>「這是哪一類的書——小說、歷史，還是科學論文？」</li>
+              </ul>
+            `
+          },
+          {
+            id: `ch2-l3`,
+            tag: `層次三`,
+            chapter: `第二章`,
+            title: `分析閱讀（Analytical Reading）`,
+            preview: `全盤、完整、優質的閱讀——如果檢視閱讀是在有限時間內做到最好，分析閱讀則是在無限時間裡做到最好。`,
+            bodyHtml: `
+              <p>分析閱讀永遠是一種專注的活動，讀者要緊抓住一本書直到它成為自己的一部分。這層次特別是為了<strong>追尋理解</strong>而設；若目標僅是獲得資訊或消遣，則完全無須用到分析閱讀。</p>
+              <blockquote class="acc-quote">
+                「有些書可以淺嘗即止，有些書是要生吞活剝，只有少數的書是要咀嚼與消化的。」
+                <cite>—— 弗蘭西斯·培根（Francis Bacon）</cite>
+              </blockquote>
+            `
+          },
+          {
+            id: `ch2-l4`,
+            tag: `層次四`,
+            chapter: `第二章`,
+            title: `主題閱讀（Syntopical Reading）`,
+            preview: `最高、最複雜且最系統化的閱讀，又稱比較閱讀（comparative reading）。`,
+            bodyHtml: `
+              <p>進行主題閱讀時，讀者會閱讀許多本書而非單一本書，並列舉各書之間的相關處，提出所有書都談到的主題。更進一步，讀者還要能架構出一個<strong>可能在哪一本書裡都沒有提過的主題分析</strong>。雖然最主動也最花力氣，但收穫往往最為豐碩。</p>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch3`,
+        group: `第一篇 · 閱讀的層次`,
+        kicker: `第三章`,
+        title: `第一個層次：基礎閱讀`,
+        lead: `追溯美國閱讀教育的歷史演變與學習閱讀的四個階段，說明為何必須超越小學與矯正教育，讓高中與大學真正培養出能分析與主題閱讀的讀者。`,
+        metrics: [
+          { label: `第二階段認字`, value: `300–400 字`, note: `一年級結束時基本識字量` },
+          { label: `矯正閱讀需求`, value: `50% / 75%+`, note: `1971紐約市立大學一半新生 / 部分高中逾75%` },
+          { label: `學校教育總長`, value: `20 年`, note: `12年中小學 + 4年大學 + 4年研究所` }
+        ],
+        items: [
+          {
+            id: `ch3-history`,
+            tag: `歷史趨勢`,
+            chapter: `第三章`,
+            title: `美國閱讀教育的演變與教學法轉向`,
+            preview: `從 19 世紀 ABC 教學法、發音法，到 1840 年霍拉斯·曼視覺法與 1920–1930 年默讀理解潮流。`,
+            bodyHtml: `
+              <ul>
+                <li><strong>ABC 教學法：</strong>遲至 1870 年仍與古希臘羅馬學校相近，先學字母發音，再練無意義音節組合（如 ab, ac, ad, ib, ic）。</li>
+                <li><strong>發音法（Phonic method）：</strong>19 世紀中葉變革，由發音而非字母辨識字彙，動用複雜印刷技術標示母音發音。</li>
+                <li><strong>視覺法（Sight method）：</strong>起源於德國，由霍拉斯·曼（Horace Mann）等人於 1840 年提倡，先看整個單字、整個句子與含義，最後才學字母；在 1920–1930 年轉向默讀理解時盛行（1920–1925 年幾成一家獨尊）。</li>
+                <li><strong>當代新教學法：</strong>包含折衷教學法、個別閱讀教學法、語言經驗教學法、初期教學字母（ITA）、全神貫注教學法、「看說」（see-say / look-say）等。</li>
+              </ul>
+            `
+          },
+          {
+            id: `ch3-stages`,
+            tag: `四個階段`,
+            chapter: `第三章`,
+            title: `學習基礎閱讀的四個階段`,
+            preview: `所有四個階段皆屬於第一層次的基礎閱讀，通常在老師指導下完成。`,
+            bodyHtml: `
+              <ol>
+                <li><strong>閱讀準備階段（出生到六、七歲）：</strong>相當於學前教育或幼稚園，含身體（良好視聽力）、智力（記住字與字母）、語言（口齒清晰說出正確句子）與個人（專注、與他人共學）四種準備。三級跳往往導致失敗。</li>
+                <li><strong>認字（一年級閱讀能力）：</strong>看圖識字，第一年結束基本上認識三百到四百個字。孩子在幾週內突然明白符號意義（例如「貓坐在帽子上」），是七歲前最驚人的智能表現。</li>
+                <li><strong>字彙增長與課文運用（四年級／功能性讀寫能力）：</strong>從上下文線索揭發不熟悉的字眼，學會不同領域讀法，能閱讀交通號志、圖片說明與填寫簡單表格。</li>
+                <li><strong>精練與增進技巧（八至十年級讀寫能力）：</strong>小學或初中畢業時期，能消化閱讀經驗、轉化觀點、比較同一主題下不同作者的論點。</li>
+              </ol>
+              <p>唯有精通這四個階段，讀者才準備好從有老師指導的基礎閱讀，邁向靠自己學習的更高層次閱讀。</p>
+            `
+          },
+          {
+            id: `ch3-higher`,
+            tag: `高等教育觀察`,
+            chapter: `第三章`,
+            title: `矯正閱讀與理想教育階梯`,
+            preview: `多數速讀課程只是克服初級教育失敗的「矯正閱讀」，尚未帶人超越第一層次。`,
+            bodyHtml: `
+              <p>高中矯正閱讀不時有高達 <strong>75% 以上</strong>學生需要補救；1971 年秋季紐約市立大學約四萬名新生中，也有高達一半（超過兩萬名）需要閱讀矯正課程。</p>
+              <p>作者指出：一個人文素養優良的高中應培養出能<strong>分析閱讀</strong>的讀者；一個優秀的大學應培育出能<strong>主題閱讀</strong>的讀者。若花費十二年中小學、四年大學加上四年研究所（共二十年）才勉強學會如何閱讀，教育體制必然出了問題。</p>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch4`,
+        group: `第一篇 · 閱讀的層次`,
+        kicker: `第四章`,
+        title: `第二層次：檢視閱讀`,
+        lead: `檢視閱讀是一體兩面的藝術：第一階段是「有系統的略讀或粗讀」，第二階段是「粗淺的閱讀」，並結合依讀物難度調整的多元閱讀速度與指針訓練。`,
+        diagramType: `inspectional`,
+        metrics: [
+          { label: `略讀步驟`, value: `6 個步驟`, note: `幾分鐘至最多一小時掌握架構` },
+          { label: `粗淺閱讀`, value: `從頭讀完`, note: `遇不懂不停頓，50%理解亦勝於無知` },
+          { label: `指針訓練`, value: `快 2–3 倍`, note: `克服「逗留」與「倒退」習慣` }
+        ],
+        items: [
+          {
+            id: `ch4-skim`,
+            tag: `檢視閱讀一`,
+            chapter: `第四章`,
+            title: `有系統的略讀（粗讀）六步驟`,
+            preview: `像偵探尋找線索，也像打穀過程過濾出營養的谷核，判斷此書是否值得投入分析閱讀。`,
+            bodyHtml: `
+              <ol>
+                <li><strong>先看書名頁，有序就先看序：</strong>快速瀏覽副標題、宗旨與作者特殊角度，在腦中歸類書籍類型。</li>
+                <li><strong>研究目錄頁：</strong>如同出發旅行前看地圖，對全書基本架構做概括性理解（如彌爾頓《失樂園》要旨、吉朋《羅馬帝國衰亡史》分析性綱要）。</li>
+                <li><strong>檢閱索引：</strong>評估議題範圍、引用書籍與作者，挑出重要詞目並查看其被引用頁數多寡與幾頁內文。</li>
+                <li><strong>讀出版者的介紹（書衣宣傳文案）：</strong>許多論說性書籍的文案由作者協助撰寫，能摘要主旨；若只是空洞吹牛，也能反面看出此書可能沒什麼重要內容。</li>
+                <li><strong>挑出與主題息息相關的篇章：</strong>從目錄印象挑選核心章節，細讀開頭或結尾的摘要說明。</li>
+                <li><strong>東翻翻西翻翻，不忽略最後兩三頁：</strong>念一兩段或連續讀幾頁（不要太多），尋找主要論點訊號與主題脈動；極少作者能抵擋在結尾幾頁重新整理自己重要觀點的誘惑。</li>
+              </ol>
+            `
+          },
+          {
+            id: `ch4-superficial`,
+            tag: `檢視閱讀二`,
+            chapter: `第四章`,
+            title: `粗淺的閱讀：面對難書的唯一正確起手式`,
+            preview: `頭一次面對一本難讀的書，從頭到尾先讀完一遍，碰到不懂的地方不要停下來查詢或思索。`,
+            bodyHtml: `
+              <p>只注意你能理解的部分，略過不懂的章節、註解、評論或參考資料。一旦在頑固段落停下糾纏，你就被打敗了，往往從此一無所知。</p>
+              <p>先通讀一遍即使只瞭解 <strong>50% 或更少</strong>，也能為第二次重讀提供基礎。例如學校逼高中生一幕幕查註腳讀《裘利斯·凱撒》、《皆大歡喜》或《哈姆雷特》，反而在讀到最後時忘了開頭，毀了閱讀莎士比亞戲劇的樂趣；讀亞當·斯密《國富論》亦同，若執著於每頁細節，就會錯過薪水、租金、利潤、利息、市場定價與自由貿易等大原則。</p>
+            `
+          },
+          {
+            id: `ch4-speed`,
+            tag: `速度與生理習慣`,
+            chapter: `第四章`,
+            title: `多元閱讀速度、逗留、倒退與手指「指針」訓練`,
+            preview: `理想閱讀不是一味求快，而是依內容難度切換速度；並透過雙手訓練眼睛消除逗留與倒退。`,
+            bodyHtml: `
+              <p>許多未受訓練的讀者習慣「半出聲」（sub-vocalize），眼睛在每行字會在五、六個地方發生<strong>「逗留」（fixate）</strong>，每看兩三行又會<strong>「倒退」（regress）</strong>回前面句子。但大腦在一瞥之間就能掌握整個句子或段落。</p>
+              <p><strong>手部指針訓練法：</strong>將大拇指與食指、中指合併當作「指針」，順著字行移動，速度比眼睛習慣的速度快一點，強迫眼睛跟著手移動，練習後速度可比以前快<strong>兩三倍</strong>，並能像計時器般幫助專注。</p>
+              <div class="acc-examples"><strong>理解力的試金石——《獨立宣言》：</strong>全文印出不到三頁。後半段的「事實」列舉與修辭可快速讀過，但前兩段包含「不可剝奪的」、「權利」、「自由」、「幸福」、「同意」、「正義的力量」等字句，沒人能以超過一分鐘二十字的速度讀完，必須花幾天、幾星期甚至好幾年推敲沉思。</div>
+              <blockquote class="acc-quote">
+                「慢不該慢到不值得，快不該快到有損於滿足與理解。」
+                <cite>—— 第四章〈檢視閱讀的摘要〉</cite>
+              </blockquote>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch5`,
+        group: `第一篇 · 閱讀的層次`,
+        kicker: `第五章`,
+        title: `如何做一個自我要求的讀者`,
+        lead: `主動閱讀的核心在於邊讀邊提出四個基本問題，並以筆「寫出言外之意」，透過七種畫記與三種筆記讓書真正屬於自己。`,
+        metrics: [
+          { label: `主動閱讀核心`, value: `4 個基本問題`, note: `超越基礎閱讀皆須依序提問並作答` },
+          { label: `畫記與筆記`, value: `7 技巧 / 3 層次`, note: `結構、概念、辯證三種筆記法` },
+          { label: `習慣養成`, value: `如學滑雪`, note: `先分解練習單一規則，再融為整體動作` }
+        ],
+        items: [
+          {
+            id: `ch5-questions`,
+            tag: `核心規則`,
+            chapter: `第五章`,
+            title: `閱讀者必須提出的四個基本問題`,
+            preview: `有自我要求與無自我要求的讀者之間的天壤之別，就在於能否提出並精準回答這四個問題。`,
+            bodyHtml: `
+              <ol>
+                <li><strong>整體來說，這本書到底在談些什麼？</strong>找出主題，看作者如何依次發展並分解出從屬關鍵議題。</li>
+                <li><strong>作者細部說了什麼，怎麼說的？</strong>找出主要想法、聲明與論點，理解作者傳達的特殊訊息。</li>
+                <li><strong>這本書說得有道理嗎？是全部有道理，還是部分有道理？</strong>必須先回答前兩題瞭解全書後，才負起責任做出自己的判斷。</li>
+                <li><strong>這本書跟你有什麼關係？</strong>問這些資訊有何意義、為何作者認為重要，以及對你有哪些更深的含意或行動建議（在主題閱讀中尤為關鍵）。</li>
+              </ol>
+              <p>檢視閱讀多半回答前兩題；分析閱讀必須回答完整四題（尤其是第三題的判斷）；主題閱讀則特別重視第四題。</p>
+            `
+          },
+          {
+            id: `ch5-marking`,
+            tag: `讓書屬於自己`,
+            chapter: `第五章`,
+            title: `在書上做筆記的理由與七種方法`,
+            preview: `買書只是擁有財產上的所有權；寫出言外之意，與作者對話與爭辯，才是在智力上真正擁有這本書。`,
+            bodyHtml: `
+              <p>做筆記的三個理由：<strong>1) 讓你保持清醒</strong>；<strong>2) 主動閱讀就是思考，思考需要語言寫下或說出</strong>；<strong>3) 幫助記住作者的思想</strong>。這是你能對作者付出的最高敬意。</p>
+              <ul>
+                <li>(1) 畫底線：在主要重點或有力句子下畫線。</li>
+                <li>(2) 在畫底線處的欄外再加畫一道線：強調已畫線部分，或標記太長不適合畫底線的整段文字。</li>
+                <li>(3) 空白處做星號或其他符號：慎用，僅標記全書十來個最重要的聲明或段落，可折角或夾書籤。</li>
+                <li>(4) 空白處編號：為作者論點發展出的一連串重要陳述標上順序。</li>
+                <li>(5) 空白處記下其他頁碼：標記前後呼應或相異之處，常寫 <code>Cf</code>（比較參照）。</li>
+                <li>(6) 圈出關鍵字或句子：功能同畫底線。</li>
+                <li>(7) 在書頁空白處做筆記：記下問答或簡化論點；<strong>最後空白頁</strong>作個人索引，<strong>書前空白頁</strong>寫全書整體架構大綱（展現智力所有權，勝過藏書印章）。</li>
+              </ul>
+            `
+          },
+          {
+            id: `ch5-three-notes`,
+            tag: `三種筆記方法`,
+            chapter: `第五章`,
+            title: `結構筆記、概念筆記與辯證筆記`,
+            preview: `依據檢視、分析、主題三種不同的閱讀層次，採取截然不同的筆記視角。`,
+            bodyHtml: `
+              <ul>
+                <li><strong>結構筆記（Structural note-making）：</strong>用於<em>檢視閱讀</em>，通常寫在目錄頁或書名頁。重點是全書的類型、主題與整體架構，而非內容細節。</li>
+                <li><strong>概念筆記（Conceptual note-making）：</strong>用於<em>分析閱讀</em>（針對準確性、意義與作者觀點，進而衍生個人觀點）及<em>主題閱讀</em>（記錄跨書其他頁碼）。</li>
+                <li><strong>辯證筆記（Dialectical note-making）：</strong>用於<em>主題閱讀</em>的高階方法。因為涉及多本書而非單一本書，通常用單獨一張紙，就單一主題把所有作者共同參與討論的陳述與疑問順序排列。</li>
+              </ul>
+            `
+          },
+          {
+            id: `ch5-habit`,
+            tag: `練習心法`,
+            chapter: `第五章`,
+            title: `由許多規則中養成一個習慣（滑雪類比）`,
+            preview: `知道規則不等於擁有技巧；習慣是照著規則反覆練習而成的第二天性。`,
+            bodyHtml: `
+              <p>就像成人初學滑雪時，必須分別記住屈膝、下望山丘、重心向下、挺直背部、身體前傾等步驟，顯得笨手笨腳；但等每個單一動作都很熟練後，便能忘掉分開的步驟，將所有動作壓縮連結成一個優美和諧的整體滑行。</p>
+              <p>分析閱讀的心智活動比滑雪更複雜，但只要逐條練習並熟練個別規則，最終都會融為流暢自然的閱讀習慣。</p>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch6`,
+        group: `第二篇 · 分析閱讀`,
+        kicker: `第六章 · 第一階段（規則一）`,
+        title: `一本書的分類`,
+        lead: `分析閱讀的第一階段共有四個規則，旨在「找出一本書在談些什麼」。規則一要求讀者越早知道自己在讀哪一類書越好，因為不同學科有不同的教法與讀法。`,
+        diagramType: `analytical`,
+        metrics: [
+          { label: `規則一`, value: `書籍分類`, note: `最好在開始閱讀前透過檢視閱讀判斷` },
+          { label: `二分原則`, value: `實用 vs. 理論`, note: `「應該如何做」與「是什麼」之別` },
+          { label: `理論三類`, value: `歷史 / 科學 / 哲學`, note: `依時間地點與生活經驗程度區分` }
+        ],
+        items: [
+          {
+            id: `ch6-rule1`,
+            tag: `規則一`,
+            chapter: `第六章`,
+            title: `規則一：依照書本的種類與主題作分類`,
+            preview: `先區分虛構的小說類與傳達知識的論說性作品（expository），再細分論說類性質。`,
+            bodyHtml: `
+              <p>虛構作品（小說、戲劇、史詩、抒情詩）與<strong>論說性作品</strong>（由觀點、理論、假設、推斷與論證組成，以傳達知識為主）往往在表面互相滲透——例如《大街》或《憤怒的葡萄》有社會學影子，《宇宙與愛因斯坦博士》讀起來如小說般流暢——因此讀者必須在閱讀前透過書名、副標題、目錄、序言與索引（即檢視閱讀）先行判斷。</p>
+              <div class="acc-examples"><strong>小心誤讀書名：</strong>許多年輕人誤將達爾文 1859 年的《物種起源》記成《人種起源》（達爾文後來才寫《人類始祖》）；讀吉朋《羅馬帝國衰亡史》時若忽略「衰亡」二字而誤作「興亡」，便會困惑為何第一章〈安東尼時代的帝國版圖與武力〉從極盛時期開篇。</div>
+            `
+          },
+          {
+            id: `ch6-practical-theoretical`,
+            tag: `基本分類原則`,
+            chapter: `第六章`,
+            title: `實用性作品 vs. 理論性作品`,
+            preview: `知與行之別：理論性作品教你「這是什麼」（常說「是」）；實用性作品教你「如何去做」（常說「應該」）。`,
+            bodyHtml: `
+              <ul>
+                <li><strong>理論性作品：</strong>關注去明白或瞭解某件事，常見「是」與事實陳述，無關乎如何行動。例如康德《純粹理性批判》、洛克《論人類悟性》（探討人類知識的起源、真理與極限）。</li>
+                <li><strong>實用性作品：</strong>關注知識的實際應用與操作規則，常出現「應該」「應當」「好」「壞」「結果」「意義」等字眼，且帶有雄辯或說服讀者行動的成分。凡技術手冊、烹飪工程指南、經濟倫理政治等規範性論述皆屬之——例如康德《實踐理性批判》、洛克《論文明政府的起源、擴張與終點》、亞當·斯密《國富論》及本書《如何閱讀一本書》。</li>
+              </ul>
+              <p>注意：即使你不同意一本倫理或經濟書的結論（甚至認為它行不通），也不會改變它是「實用性作品」的事實；此外，《共產黨宣言》屬於雄辯文告，馬克思《資本論》則遠不止於此。</p>
+            `
+          },
+          {
+            id: `ch6-three-theoretical`,
+            tag: `理論作品三分法`,
+            chapter: `第六章`,
+            title: `區分歷史、科學與哲學`,
+            preview: `歷史處理特定時空的真實事件；科學依賴超越日常的特殊經驗；哲學訴諸人類共通的日常經驗。`,
+            bodyHtml: `
+              <ul>
+                <li><strong>歷史：</strong>就是「紀事」（Chronotopic，希臘文 chronos 時間 + topos 地點），處理發生在過去特定時間與地點的真實事件，常以說故事的形態呈現並帶有個人評論。</li>
+                <li><strong>科學：</strong>尋求發生在任何時空的定律或通則。判斷關鍵在於：它所強調的內容<strong>超越日常、例行、正常生活的經驗</strong>，仰賴實驗室或實地考察的特殊觀察（如伽利略《兩種新科學》、牛頓《光學》、達爾文《物種起源》、佛洛伊德臨床精神分析）。</li>
+                <li><strong>哲學：</strong>同樣追求一般真理，但提出的事實與觀察<strong>不會超越一般人的日常共通經驗</strong>，如同坐在搖椅上利用共通經驗思考問題（如洛克《論人類悟性》）。</li>
+              </ul>
+              <div class="acc-examples"><strong>經典跨界與演變：</strong>亞里士多德稱《物理學》為科學論述，依現代用法屬哲學；牛頓將作品定名為《自然哲學的數學原理》，實為科學經典；威廉·詹姆斯《心理學原理》則採中間路線，結合科學細節與讀者日常經驗查證，仍以科學為主。</div>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch7`,
+        group: `第二篇 · 分析閱讀`,
+        kicker: `第七章 · 第一階段（規則二至四）`,
+        title: `透視一本書`,
+        lead: `每一本書封面下都藏著一套骨架。讀者要用 X 光般的透視眼找出整體大意、列舉架構大綱並發掘作者想解答的問題，完成分析閱讀的第一階段。`,
+        metrics: [
+          { label: `規則二`, value: `一句話大意`, note: `確認掌握全書整體感，不自欺` },
+          { label: `規則三`, value: `列出大綱`, note: `如同檢視房屋房間與動線` },
+          { label: `規則四`, value: `作者的問題`, note: `區分理論性與實用性典型提問` }
+        ],
+        items: [
+          {
+            id: `ch7-rule2`,
+            tag: `規則二`,
+            chapter: `第七章`,
+            title: `規則二：用單一句子或一小段話敘述整本書的內容`,
+            preview: `不要滿足於「我知道在談什麼，但是說不出來」；能簡短說出整體，才算看見全書主題。`,
+            bodyHtml: `
+              <p>一本書如同藝術品，必須有貫穿全體的統一主題。讀者應參考書名與前言（如希羅多德《歷史》引言），但最終找出整體大意是讀者的責任，只有讀完全書後才能確定。</p>
+              <div class="acc-examples">
+                <strong>書中舉證的經典摘要範例：</strong>
+                <ul>
+                  <li><strong>《奧德賽》（亞里士多德《詩學》摘要）：</strong>某男人離家十年，海神嫉妒使其孤獨悲傷，家鄉遭追求者揮霍財富與對付其子；終在暴風雨中歸來，讓少數人認出並摧毀敵人，一切重回手中。</li>
+                  <li><strong>《湯姆瓊斯》：</strong>男孩遇到女孩，男孩失掉女孩，男孩又得到女孩。</li>
+                  <li><strong>亞里士多德《倫理學》：</strong>探索人類快樂的本質、獲得或失去快樂的狀態，並說明行為與思想上如何培養道德與心智善行。</li>
+                  <li><strong>《國富論》：</strong>探討國家財富資源，從勞力分工、薪資租金利潤、資本運用與貨幣起源，比較政經系統並討論自由貿易好處。</li>
+                  <li><strong>《物種起源》：</strong>敘述生物數不清世代的變化，透過畜養與自然狀態下「物競天擇，適者生存」演化新物種，並以地層絕種動物、胚胎學與解剖學佐證。</li>
+                  <li><strong>《論人類悟性》：</strong>探討人類知識起源、真理與極限，指出人無與生俱來觀念、知識皆來自經驗，並指證語言傳遞思想的正確用法與濫用。</li>
+                </ul>
+              </div>
+              <p>注意：全書大意沒有唯一標準版本，但仍有精簡、準確與真實性的客觀檢驗標準。</p>
+            `
+          },
+          {
+            id: `ch7-rule3`,
+            tag: `規則三`,
+            chapter: `第七章`,
+            title: `規則三：列舉重要篇章並說明如何組成整體架構`,
+            preview: `一本好書像一棟擁有獨立房間與動線（走廊、樓梯）的房子；各部分有機融合，而非一堆磚頭。`,
+            bodyHtml: `
+              <p>規則二看的是「整體性」，規則三看的是「複雜度」——兩者互為必要，只有列出各部分如何推演主題，才能證明摘要並非靠猜測得來。</p>
+              <p><strong>通用大綱公式：</strong>(1) 全書分為幾部分，各談什麼；(2) 各主要部分又分為哪些段落 X、Y、Z；(3) 每段落包含重點 A、B、C、D 等。不必死板照著原書章節劃分——例如分析亞里士多德《倫理學》（十卷）可歸納為六大主題部分；分析<strong>美國聯邦憲法</strong>亦可分出前言、第一條（再細分一至十款立法權與彈劾等）、第二三四五六七條及修正案前十條人權宣言。</p>
+              <p><strong>閱讀與寫作的互惠技巧：</strong>作者先建骨架再添加血肉（詳細解讀與生命）將骨架隱藏起來；讀者則要剝開表象發現隱藏的骨架。一本好書應具備整體感、清楚明白（綱要區隔清楚）與前後連貫（重點條理有序）。小說等文學作品須全本讀完才能掌握整體，但部分論說性書籍的重要獨立部分亦可單獨透視。</p>
+            `
+          },
+          {
+            id: `ch7-rule4`,
+            tag: `規則四`,
+            chapter: `第七章`,
+            title: `規則四：找出作者在問的問題，或想解決的問題`,
+            preview: `書的內容是答案，讀者須精確還原作者一開始想回答的主要問題、次要問題及問題順序。`,
+            bodyHtml: `
+              <p>注意避免「意圖謬誤」（intentional fallacy，如企圖從《哈姆雷特》直接分析莎士比亞的個人心理）。找出問題時可使用兩套典型問句清單：</p>
+              <ul>
+                <li><strong>理論性問題：</strong>某件事存在嗎？是什麼樣的事？發生的原因或條件為何？目的與影響是什麼？特性與關聯為何？如何進行？</li>
+                <li><strong>實用性問題：</strong>有哪些結果可選擇？該採取什麼手段達成結果？應採取哪些行動及順序？在何種條件下什麼事是對的或更好的？</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch8`,
+        group: `第二篇 · 分析閱讀`,
+        kicker: `第八章 · 第二階段（規則五）`,
+        title: `與作者找出共通的詞義`,
+        lead: `分析閱讀第二階段（規則五至八）旨在「詮釋一本書的內容」。不同於商業談判在最後才達成共識，分析閱讀的第一步就是透過「文法」與「邏輯」面向與作者達成共識（coming to terms）。`,
+        metrics: [
+          { label: `規則五`, value: `共通詞義`, note: `找出重要單字 + 確認當下精確意義` },
+          { label: `核心區分`, value: `單字 vs. 詞義`, note: `一字可多義，一義亦可由多字表達` },
+          { label: `解讀方法`, value: `拼圖推敲`, note: `利用已知上下文線索定位未知詞義` }
+        ],
+        items: [
+          {
+            id: `ch8-word-term`,
+            tag: `語言與思想`,
+            chapter: `第八章`,
+            title: `單字（Word）vs. 詞義（Term）`,
+            preview: `「詞義」是沒有模糊地帶的單字。溝通只有在作者與讀者對同一個字採取唯一相同意義時才算完成。`,
+            bodyHtml: `
+              <p>「溝通」（communication）字根來自「共通」（common）。單字本身在字典裡常有多重意義，唯有在特定上下文中作者與讀者採用完全相同的意義（例如區分「閱讀」是指娛樂 Xa、資訊 Xb、還是追求理解 Xc，使思想在 Xc 相遇），才算是建立了<strong>詞義</strong>。</p>
+              <p>因此，詮釋閱讀包含兩個步驟：<strong>文法面向</strong>（處理單字與語言表象）與<strong>邏輯面向</strong>（超越語言，處理詞義與背後思想）。不同於詩歌常刻意製造文字模糊感，論說性作品追求善用語言、排除模糊。</p>
+            `
+          },
+          {
+            id: `ch8-find-keywords`,
+            tag: `規則五步驟一`,
+            chapter: `第八章`,
+            title: `找出關鍵字的消極與積極線索`,
+            preview: `書中多數日常用語可像和朋友談話般直接理解；真正重要的關鍵字往往是讓你困惑的字或專門用語。`,
+            bodyHtml: `
+              <ul>
+                <li><strong>消極線索（從讀者角度）：</strong>閱讀時讓你感到頭痛、有困擾的字，往往就是作者有特殊用法的關鍵字（如愛丁頓《物理世界的本質》中「儀表閱讀」屬日常用法，而討論因果論時的「原因」則屬特殊用法）。</li>
+                <li><strong>積極線索（從作者角度）：</strong>作者用括號、斜體字或下定義特別強調的字；各學科傳統的<strong>專門用語（technical vocabulary）</strong>（如歐幾里得幾何學的「點」「線」「面」「角」「平行線」，亞當·斯密的「財富」「勞工」「資本」「地租」，達爾文的「物種」「變種」「天擇」）；作者個人用來分析辯論的<strong>特殊用語（special vocabulary）</strong>；以及作者與其他作者爭執辨析的用語。</li>
+              </ul>
+            `
+          },
+          {
+            id: `ch8-find-meaning`,
+            tag: `規則五步驟二`,
+            chapter: `第八章`,
+            title: `如何確認字義：拼圖法、一字多義與同義字`,
+            preview: `不能單靠字典找詞義；必須利用上下文已經瞭解的字句，像玩拼圖般推敲未知字義。`,
+            bodyHtml: `
+              <p>以歐幾里得定義「點，不含有任何部分」（A point is that which has no part.）為例：讀者必須藉由早已熟悉的「部分」、「整體」、「者」等詞彙，推論出點是簡單、非物質實體的個體。</p>
+              <p>實務上須特別分辨作者的<strong>用語（vocabulary）</strong>與<strong>專業術語（terminology）</strong>清單，並留意三種複雜關係：</p>
+              <ul>
+                <li><strong>一字多義的切換：</strong>判斷一個字是單一意義或多重意義（例如「閱讀」可能指 Xabc、Xbc 或只指 Xc），並從上下文找出變換理由。</li>
+                <li><strong>同義字（Synonyms）：</strong>不同單字可能表達同一詞義（如「啟發」與「領悟」都指向「理解力的增進」），切勿誤以為作者換了用字就換了概念。</li>
+                <li><strong>片語（Phrase）：</strong>完整的片語可作為主語或謂語，如同單字般代表單一詞義，且因為字詞互相約束，往往比單字更不易模糊。</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch9`,
+        group: `第二篇 · 分析閱讀`,
+        kicker: `第九章 · 第二階段（規則六至八）`,
+        title: `判斷作者的主旨與論述`,
+        lead: `在找出詞義之後，讀者接著要從「句子」找出作者的知識聲明（主旨），再從「句群關聯」重構推理過程（論述），最後盤點已解決與未解決的問題。`,
+        metrics: [
+          { label: `規則六`, value: `關鍵句與主旨`, note: `區分文法單位「句子」與邏輯單位「主旨」` },
+          { label: `規則七`, value: `基本論述`, note: `從前提與理由重構作者主張` },
+          { label: `規則八`, value: `問題盤點`, note: `區分已解決與作者自知無法解決的問題` }
+        ],
+        items: [
+          {
+            id: `ch9-rule6`,
+            tag: `規則六`,
+            chapter: `第九章`,
+            title: `規則六：圈出重要句子，找出其中的主旨（Propositions）`,
+            preview: `主旨是作者表達知識或判斷的聲明；句子與主旨並非「紐扣與紐扣洞」般一對一的關係。`,
+            bodyHtml: `
+              <p>書中並非每個句子都是主旨（疑問句提出問題，主旨則是問題的答案）。即使是敘述句，若字詞有歧義（如「閱讀就是學習」在不同脈絡有不同意涵），或複合句包含多個條件（「如果……就」），一個句子也可能表達多重主旨。</p>
+              <p><strong>找出關鍵句的線索：</strong>閱讀時感到困惑且難以一讀即懂的句子（懷疑是智慧的開始）、包含已圈出關鍵字的句子，以及位於核心論述中擔任前提或結論的句子。接著藉助前後相關句子與基本文法結構（修飾語與主謂關係）解讀出主旨。</p>
+            `
+          },
+          {
+            id: `ch9-rule7`,
+            tag: `規則七`,
+            chapter: `第九章`,
+            title: `規則七：從相關文句的關聯中架構基本論述（Arguments）`,
+            preview: `論述是一組提供結論根據或理由的敘述，常跨越段落出現，須由讀者循線重新編排。`,
+            bodyHtml: `
+              <p>若只有主旨而無理論支持，便只是個人抒發想法。論述通常透過「因為……所以」、「如果……那麼」、「根據……」等邏輯詞彙連結前提與結論（注意：論述推理成立不代表結論必然真實，因為前提本身可能錯誤）。</p>
+              <p>幾何或數學作品（如歐幾里得、伽利略、牛頓）常是一段落即一個論述；但一般作品的論述可能分散整章。讀者可在書頁空白處編號串連句序，並善用作者在章節結尾提供的摘要（如達爾文《物種起源》最後一章〈精華摘要與結論〉）。</p>
+              <div class="acc-examples"><strong>兩大階段的交集：</strong>第一階段（由大到小拆解全書骨架）與第二階段（由詞義、主旨到論述）在「主旨與論述」的層次會合，完成全書內容的完整詮釋。</div>
+            `
+          },
+          {
+            id: `ch9-rule8`,
+            tag: `規則八`,
+            chapter: `第九章`,
+            title: `規則八：確定作者解決了哪些問題，還有哪些未解決`,
+            preview: `在未解決的問題中，進一步確定哪些是作者明確承認自己無法解決的問題。`,
+            bodyHtml: `
+              <p>完成規則五至八，即具備了回答主動閱讀第二個基本問題（「作者細部說了什麼，怎麼說的？」）的所有材料。此刻讀者已打開心靈與眼睛、閉上嘴巴伴隨作者而行，正式取得與作者辯論的資格。</p>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch10_11`,
+        group: `第二篇 · 分析閱讀`,
+        kicker: `第十、十一章 · 第三階段`,
+        title: `公正地評斷與贊同反對`,
+        lead: `分析閱讀第三階段建立在廣義「修辭」的禮節上——不只是有禮貌，而是能有效且負責任地回話。先懂再評，並用客觀證據支持自己的贊同或反對。`,
+        metrics: [
+          { label: `規則九`, value: `暫緩評論`, note: `未完成前兩階段瞭解前絕不輕易回話` },
+          { label: `批評條件`, value: `三個規則`, note: `完整瞭解、不爭強好辯、提出理論基礎` },
+          { label: `核心準則`, value: `讀精非讀多`, note: `檢驗作品是否真實且具備意義` }
+        ],
+        items: [
+          {
+            id: `ch10-rule9`,
+            tag: `規則九與禮節`,
+            chapter: `第十章`,
+            title: `暫緩評論的重要性與批評式閱讀的三個規則`,
+            preview: `文法與邏輯之後，第三階段依靠修辭藝術；只有真正讀懂一本書後，才有批評的權利與責任。`,
+            bodyHtml: `
+              <p><strong>規則九：</strong>除非你聽清楚了，也確定自己瞭解了，否則就不要回話（不要急著開始批評）。</p>
+              <p>第十章摘要了與作者「辯論」的批評式閱讀三個規則：</p>
+              <ol>
+                <li><strong>第一：</strong>要求讀者先完整地瞭解一本書，不要急著開始批評。</li>
+                <li><strong>第二：</strong>懇請讀者不要爭強好辯或盲目反對。</li>
+                <li><strong>第三：</strong>將知識上的不同意見看作是大體上可以解決的問題——要求讀者為自己不同的意見找到<strong>理論基礎</strong>，清楚區分「有理性客觀證據支持的真理」與「缺乏理論支持的個人意見」。</li>
+              </ol>
+            `
+          },
+          {
+            id: `ch11-judge`,
+            tag: `贊同或反對`,
+            chapter: `第十一章`,
+            title: `回答「這是真實的嗎？」與「這究竟有沒有意義？」`,
+            preview: `讀者首先只能說「我讀懂了」或「我沒懂」；面對流行讀物更要堅守真實性與啟發性的標準。`,
+            bodyHtml: `
+              <p>若讀完一本書卻「沒懂」，原則上應心平氣和回去重新研究；唯有一種例外——當你擁有充分理論支持證明書本身混亂不清時，「我沒懂」本身就是一項評論。</p>
+              <p>作者警醒讀者，西方社會近年許多暢銷流行讀物以「新奇、譁眾取寵、迷惑人心」為標準，反而遺忘了對作品最高的兩大質問：<strong>「這是真實的嗎？」</strong>（適用於數學、科學、哲學、歷史與詩）與<strong>「這究竟有沒有意義？」</strong>（區分僅被過濾的訊息與真正的啟發）。</p>
+              <blockquote class="acc-quote">
+                「如果我像一般人一樣讀那麼多書，我就跟他們一樣愚蠢了。」
+                <cite>—— 霍布斯（Thomas Hobbes），第十一章引述</cite>
+              </blockquote>
+              <p>所謂「讀得很好」（Well-read），衡量的是閱讀的「質」而非「量」。分析閱讀的規則雖是理想標準，但精讀少數好書能讓好學生成為老師、好讀者成為作者。</p>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch12`,
+        group: `第二篇 · 分析閱讀`,
+        kicker: `第十二章`,
+        title: `輔助閱讀：內在與外在閱讀`,
+        lead: `內在閱讀是僅靠自己頭腦閱讀書本本身；外在閱讀則是借助外力。關鍵原則是先獨立完成內在閱讀，再有節制地使用四種外在輔助來源。`,
+        metrics: [
+          { label: `閱讀區分`, value: `內在 vs. 外在`, note: `先獨立思考，不輕易一手拿書一手拿字典` },
+          { label: `輔助來源`, value: `4 個部分`, note: `相關經驗、其他的書、導論摘要、工具書` },
+          { label: `導讀鐵則`, value: `讀完再看`, note: `先讀導讀會曲解原書並養成依賴` }
+        ],
+        items: [
+          {
+            id: `ch12-intrinsic`,
+            tag: `基本態度`,
+            chapter: `第十二章`,
+            title: `外在輔助的順序與四大來源`,
+            preview: `讀書時另一手拿字典或先看評論文章通常是壞主意；獨立練習越多，越不需依賴外力。`,
+            bodyHtml: `
+              <p>外在輔助閱讀可分成四個部分：<strong>第一，相關經驗</strong>；<strong>第二，其他的書</strong>；<strong>第三，導論與摘要</strong>；<strong>第四，工具書</strong>。</p>
+              <p>我們無法完全孤立地閱讀一本書（過往讀過的書與生活經驗必然參與詮釋與比較），但在尋求任何外力幫助之前，應先靠自己獨立閱讀。經常如此練習，對外在助力的依賴就會越來越少。</p>
+            `
+          },
+          {
+            id: `ch12-guides`,
+            tag: `使用規範`,
+            chapter: `第十二章`,
+            title: `導論手冊與情節摘要的正確用法`,
+            preview: `必須「讀完全書之後」才能看詮釋或導讀手冊；摘要永遠不能代替真正的閱讀。`,
+            bodyHtml: `
+              <p>若在閱讀原書之前先看導讀，讀者會受限於導讀者的觀點而忽略其他重要論點，一旦沒有導讀便不知所措。唯有自己讀通全書後再看導讀，才能站在與導讀者平等的水平上對話，甚至看出導讀何處有誤。</p>
+              <p>摘錄與內容摘要僅有兩種正當用途：<strong>1) 喚醒已經讀過的記憶</strong>（但分析閱讀時最好自己作摘要）；<strong>2) 在主題閱讀時幫助判斷特定議題是否與主題相關</strong>。</p>
+            `
+          }
+        ]
+      },
+      {
+        id: `part3-genres`,
+        group: `第三篇 · 不同讀物的閱讀方法`,
+        kicker: `第三篇節錄（上）`,
+        title: `實用、故事、報導與文摘`,
+        lead: `不同類型讀物要求讀者調整問題與心態：實用書須靠行動解決問題，故事書須全心投入角色世界，報導與文摘則考驗讀者的警覺與篩選力。`,
+        metrics: [
+          { label: `實用作品`, value: `行動解決`, note: `任何實用書都無法替你解決實際問題` },
+          { label: `故事書`, value: `快讀投入`, note: `活在角色的虛構世界中，勿先疑慮` },
+          { label: `報導警語`, value: `Caveat lector`, note: `讀者要擦亮眼睛，留意記者偏差與新聞管理` }
+        ],
+        items: [
+          {
+            id: `p3-practical`,
+            tag: `實用性作品`,
+            chapter: `第三篇`,
+            title: `閱讀實用性書的特殊義務`,
+            preview: `理論作品能解決自己提出的問題；實用作品關心的實際問題，只能靠讀者採取行動來解決。`,
+            bodyHtml: `
+              <p>當你的實際問題是如何賺錢謀生，教人交朋友或影響別人的書只能給建議，無法替你解決問題。同樣地，《如何閱讀一本書》是一本實用的書，如果你認同並接受它的觀點與規則，就必須親自去實踐練習，書本身無法替你解決學習閱讀的問題。</p>
+            `
+          },
+          {
+            id: `p3-fiction`,
+            tag: `想像的文學`,
+            chapter: `第三篇`,
+            title: `如何閱讀故事書：快讀與全心全意`,
+            preview: `把想像文學讀通的唯一方法，是去感受與體驗，讓角色進入心靈。`,
+            bodyHtml: `
+              <p>閱讀故事書的第一個建議是：<strong>快讀，並且全心全意地讀</strong>。理想上故事應一口氣讀完，至少要將閱讀時間壓縮到合理長度，以免忘記先前情節與事件。</p>
+              <p>最重要的是讓想像的作品在你身上發生作用：相信其中發生的事件，盡量試著活在角色的虛構世界裡而非你的世界。除非你真正盡力活在其中並瞭解角色為何如此行事，否則不要任意批評。</p>
+            `
+          },
+          {
+            id: `p3-news-digest`,
+            tag: `新聞與文摘`,
+            chapter: `第三篇`,
+            title: `當代事件報導的五個警覺與文摘限制`,
+            preview: `留意「新聞管理」與記者「知識不足」；《時代》《新聞週刊》《讀者文摘》雖能濃縮資訊，卻無法替代原著。`,
+            bodyHtml: `
+              <p>閱讀當代事件報導時，除了留意作者立場與特殊用語，最難回答的問題是：<strong>「報導者真的知道事實嗎？是否知道被報導人物私下的思想與決定？」</strong>由於存在「新聞管理」（management of the news）與消息來源的利益考量，記者縱使懷抱善意仍可能「知識不足」。對這類書最精準的規則是一句拉丁警告：<strong>讀者要擦亮眼睛（Caveat lector）</strong>。</p>
+              <p>關於《時代》、《新聞週刊》與《讀者文摘》等濃縮刊物：一般資訊類文章經過專家編輯濃縮往往比原著更好，但頂尖文章（如蒙田的散文）一旦濃縮必有遺珠之憾，此時摘要唯一的功能是激勵讀者去閱讀原著。</p>
+            `
+          }
+        ]
+      },
+      {
+        id: `part3-sciences`,
+        group: `第三篇 · 不同讀物的閱讀方法`,
+        kicker: `第三篇節錄（下）`,
+        title: `數學、科學與社會科學`,
+        lead: `數學與科學經典考驗邏輯全貌與閱讀主動性；而社會科學因缺乏統一用語且聚焦於議題而非單一權威，自然導向跨書籍的「主題閱讀」。`,
+        metrics: [
+          { label: `數學閱讀`, value: `拿筆從頭讀`, note: `比任何書更需在空白處寫筆記` },
+          { label: `科學經典`, value: `掌握全貌`, note: `如牛頓《原理》先讀定理、引理與旁注` },
+          { label: `社會科學`, value: `多書並讀`, note: `常無權威單書，直接過渡至主題閱讀` }
+        ],
+        items: [
+          {
+            id: `p3-math-sci`,
+            tag: `科學與數學`,
+            chapter: `第三篇`,
+            title: `讀數學、牛頓《自然哲學的數學原理》與科普書`,
+            preview: `想瞭解數學本身必須拿筆從頭讀到尾；若為讀科學書而遇數學推導，則可跳著略讀掌握系統架構。`,
+            bodyHtml: `
+              <p>以牛頓《自然哲學的數學原理》為例：第一次從頭讀時不需逐一推敲每個作圖問題與定理證明，應先看定理說明、結論、引理（lemmas）、系理（corollaries）與旁注（scholiums），特別不可錯過第三卷結尾名為「宇宙系統」的一般旁注。覺得困難時可暫時略過圖表，以看清牛頓如何建構整個系統。</p>
+              <p>閱讀科普書（甚至是一篇三頁沒有圖表與方程式的 DNA 短文，或懷特海《數學入門》、林肯·巴內特《宇宙和愛因斯坦博士》、巴瑞·康孟納討論環保危機的《封閉的循環》）比故事書困難得多，要求讀者展現極高的主動性與所有分析閱讀規則。</p>
+            `
+          },
+          {
+            id: `p3-social`,
+            tag: `社會科學作品`,
+            chapter: `第三篇`,
+            title: `為何社會科學必須依靠主題閱讀`,
+            preview: `作者常未清楚定義用語，且焦點在於「特定議題」而非「特定權威書」，因此常須同時讀許多相關書籍。`,
+            bodyHtml: `
+              <p>閱讀社會科學作品時，列大綱不難，但與作者達成共識極為困難，因為作者往往無法將用語規則說明清楚；而在最後一個問題「這與我何干」上，讀者也容易因自身偏見而未見缺點就先反對。</p>
+              <p>更重要的是，社會科學是新領域，少有像哲學或歷史那樣的權威單書，作品又不斷推陳出新。無論關注強制執行法、種族、教育、稅收或地方政府問題，讀者都必須針對同一主題同時閱讀多本相關著作——這正是分析閱讀無法處理，必須進入第四層次「主題閱讀」的原因。</p>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch20`,
+        group: `第四篇 · 閱讀的最終目標`,
+        kicker: `第二十章`,
+        title: `第四層次：主題閱讀`,
+        lead: `主題閱讀是最主動、最花力氣卻最有收穫的閱讀。在分析閱讀中「書是主人」，但在主題閱讀中「是書在服務你，而不是你在服務書」。`,
+        diagramType: `syntopical`,
+        metrics: [
+          { label: `主客易位`, value: `做書的主人`, note: `書為你的主題服務，而非理解單書全貌` },
+          { label: `主題特質`, value: `跟著閱讀走`, note: `讀越多越能精確篩除一半無關書籍` },
+          { label: `核心步驟`, value: `5 個步驟`, note: `找章節→中立詞彙→主旨→議題→分析` }
+        ],
+        items: [
+          {
+            id: `ch20-prep`,
+            tag: `前置與檢視`,
+            chapter: `第二十章`,
+            title: `主題閱讀的矛盾與檢視閱讀的角色`,
+            preview: `雖然主題須在開始前確認，但真正的議題往往跟著閱讀演進；檢視閱讀與分析閱讀是前置作業。`,
+            bodyHtml: `
+              <p>主題閱讀有兩個基本要求：知道對特定問題牽涉不只一本書，以及知道該讀哪些書。在決定書單時常會遇到矛盾——你必須讀了許多相關著作（例如「愛」這個主題），讀完才發現有一半的書與主題無關。</p>
+              <p>檢視閱讀在此扮演關鍵角色：先以瀏覽與粗讀快速篩選各書與主題真正相關的章節。切記，此刻你的工作不是理解整本書，而是找出該書對你的主題有何幫助（作者甚至可能是在無意間幫你解決問題）。</p>
+            `
+          },
+          {
+            id: `ch20-steps`,
+            tag: `核心方法`,
+            chapter: `第二十章`,
+            title: `主題閱讀的五個步驟`,
+            preview: `強迫不同時代與領域的作者使用你的中立語言，展開一場客觀且有條理的跨時空對話。`,
+            bodyHtml: `
+              <ol>
+                <li><strong>步驟一（找到相關章節）：</strong>透過檢視閱讀檢視書單，找出各書中與你的主題真正相關的章節。</li>
+                <li><strong>步驟二（帶引作者與你達成共識）：</strong>根據主題創造一套<strong>中立的詞彙</strong>，無論作者是否實際用過這些字眼，都強迫作者使用你的語言來詮釋（這往往是最困難的一步）。</li>
+                <li><strong>步驟三（釐清問題 / 建立中立主旨）：</strong>建立一個中立的主旨，列出一連串問題，使大多數作者都能解讀為針對這些問題提出了回答。</li>
+                <li><strong>步驟四（界定議題）：</strong>界定主要及次要議題，將作者針對各個問題的不同意見整理陳列在各議題之旁（有時須從作者並未主要關心的段落解讀其觀點）。</li>
+                <li><strong>步驟五（分析討論）：</strong>將問題與議題按順序排列（共通性高的放前面），釐清議題關係以突顯主題。務必保持<strong>對話式的疏離與客觀</strong>，每次解讀某作家觀點時，皆從其原著引出一段話並列佐證。</li>
+              </ol>
+            `
+          },
+          {
+            id: `ch20-tools`,
+            tag: `主題工具書`,
+            chapter: `第二十章`,
+            title: `主題閱讀加上主題工具書的指導功能`,
+            preview: `從不同作者相互衝突、補充或評論的章節對照中，強化個別章節的詮釋能力。`,
+            bodyHtml: `
+              <p>使用主題閱讀研讀經典名著並搭配主題工具書，能提供重要的詮釋指導：</p>
+              <ul>
+                <li><strong>第一：</strong>相關主題能為讀者提供詮釋章節的方向，由讀者自己找出章節與主題真正相關之處。</li>
+                <li><strong>第二：</strong>針對同一主題從不同作者收集出的章節，能強化詮釋能力——彼此衝突的論點互相對照能讓人更明白其意義；一位作者的章節亦常能補充或評論另一位作者的觀點。</li>
+              </ul>
+            `
+          }
+        ]
+      },
+      {
+        id: `ch21`,
+        group: `第四篇 · 閱讀的最終目標`,
+        kicker: `第二十一章`,
+        title: `閱讀與心智的成長`,
+        lead: `閱讀方法只是手段之一，另一項不可或缺的手段是「選書」。只有閱讀超越你既有能力與頭腦的書，才能讓心智真正成長，邁向書的金字塔頂端。`,
+        diagramType: `pyramid`,
+        metrics: [
+          { label: `99% 書籍`, value: `娛樂與資訊`, note: `對閱讀技巧毫無幫助，掃瞄即可` },
+          { label: `1% 至萬分之一`, value: `僅幾千本經典`, note: `真正值得咀嚼消化的分析閱讀對象` },
+          { label: `終極收穫`, value: `更有智慧`, note: `不只是知識多，而是更懂得生命` }
+        ],
+        items: [
+          {
+            id: `ch21-goodbooks`,
+            tag: `選書手段`,
+            chapter: `第二十一章`,
+            title: `為何必須閱讀「超越你能力的書」`,
+            preview: `若所讀的書全在能力範圍之內，閱讀數量再多，閱讀技巧與心智也不會進步。`,
+            bodyHtml: `
+              <p>如果只讀娛樂消遣的書或單純報導未知事實的資訊書，腦袋裡只是多了資訊，心智基本上跟過去沒什麼兩樣。想要成為更好的閱讀者，就必須選擇<strong>看起來超越你既有能力、對你有所要求的好書</strong>。</p>
+              <p>只要運用本書教導的檢視與分析閱讀技巧，沒有一本好書能逃開你的掌握；反過來說，總有一些更偉大的書跑在你前面，能不斷帶領你的心智成長，讓你對人與人、人與自然或永恆問題有更深刻體認，而不只是增加瑣碎知識。</p>
+            `
+          },
+          {
+            id: `ch21-pyramid`,
+            tag: `書的金字塔`,
+            chapter: `第二十一章`,
+            title: `書的金字塔：99% 與百分之一的現實`,
+            preview: `西方傳統寫出的幾百萬冊書籍中，百分之九十九只適於娛樂消遣或接收資訊，掃瞄一下便夠了。`,
+            bodyHtml: `
+              <p>在西方傳統寫出的幾百萬冊書籍中，有 <strong>99%</strong> 對提升閱讀技巧毫無幫助，根本用不著對它們做分析閱讀，快速掃瞄一下即可。</p>
+              <p>真正能讓你學習如何閱讀、如何生活的書，只有<strong>百分之一、千分之一，甚或萬分之一</strong>（可能不超過幾千本）。這些作者的精心傑作談論人類永恆感興趣的主題並具備特殊洞察力，對讀者要求嚴苛，值得做一次真正的分析閱讀。</p>
+            `
+          }
+        ]
+      },
+      {
+        id: `notebook`,
+        group: `實作工具`,
+        kicker: `寫出言外之意`,
+        title: `三種筆記與一本書實作工作區`,
+        lead: `運用第五章「結構筆記」、「概念筆記」與第二十章「辯證筆記」整理你正在閱讀的書；資料將自動保存於目前執行環境（Gemini Notebook 或獨立 HTML 瀏覽器本地儲存），亦可一鍵匯出成文字檔。`,
+        isNotebookTool: true,
+        items: []
+      }
+    ];
+
+    const NOTEBOOK_PROMPT_HINTS = {
+      "結構筆記": `【檢視閱讀用】記錄這本書的類型、整體在談什麼（一兩句話）、全書各部分的架構大綱。`,
+      "概念筆記": `【分析與主題閱讀用】記錄關鍵字與詞義（單字 vs 詞義）、作者的重要主旨與論述、已解決／未解決問題，或你與作者的贊同／反對觀點。`,
+      "辯證筆記": `【主題閱讀用】就單一主題，建立中立詞彙與問題清單，並列不同作者的觀點對照與原書引文。`
+    };
+
+    let appState = {
+      activeCategoryId: `overview`,
+      searchQuery: ``,
+      searchCollapsedIds: [],
+      expandedIds: [`ov-authors`, `ch1-active`, `ch2-l1`, `ch4-skim`, `ch5-questions`, `ch6-rule1`, `ch7-rule2`, `ch8-word-term`, `ch9-rule6`, `ch10-rule9`, `ch12-intrinsic`, `p3-practical`, `p3-math-sci`, `ch20-steps`, `ch21-pyramid`],
+      masteredIds: [],
+      notes: []
+    };
+
+    const STORAGE_KEY = `how_to_read_a_book_v1_state`;
+    let isMobileDrawerOpen = false;
+    let isStandaloneMode = false;
+
+    function getStandaloneStore() {
+      try {
+        const key = `local` + `Storage`;
+        return window[key] || null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    async function loadPersistedState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            mergeSavedState(saved);
+          }
+        } else {
+          isStandaloneMode = true;
+          const store = getStandaloneStore();
+          if (store) {
+            const raw = store.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && typeof parsed === `object`) {
+                mergeSavedState(parsed);
+              }
+            }
+          }
+        }
+      } catch (err) {
+        // Fallback safely to default state
+      }
+    }
+
+    function mergeSavedState(saved) {
+      if (typeof saved.activeCategoryId === `string` && BOOK_SECTIONS.some(s => s.id === saved.activeCategoryId)) {
+        appState.activeCategoryId = saved.activeCategoryId;
+      }
+      if (Array.isArray(saved.expandedIds)) {
+        appState.expandedIds = saved.expandedIds;
+      }
+      if (Array.isArray(saved.masteredIds)) {
+        appState.masteredIds = saved.masteredIds;
+      }
+      if (Array.isArray(saved.notes)) {
+        appState.notes = saved.notes;
+      }
+    }
+
+    async function savePersistedState() {
+      const payload = {
+        activeCategoryId: appState.activeCategoryId,
+        expandedIds: appState.expandedIds,
+        masteredIds: appState.masteredIds,
+        notes: appState.notes
+      };
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(payload);
+        } else {
+          const store = getStandaloneStore();
+          if (store) {
+            store.setItem(STORAGE_KEY, JSON.stringify(payload));
+          }
+        }
+      } catch (err) {
+        // Ignore quota errors gracefully
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+      const regex = new RegExp(`(${escapedQuery})`, `gi`);
+      return safe.replace(regex, `<mark class="hl">$1</mark>`);
+    }
+
+    function stripTags(html) {
+      const tmp = document.createElement(`div`);
+      tmp.innerHTML = html;
+      return tmp.textContent || tmp.innerText || ``;
+    }
+
+    function itemMatchesQuery(item, query) {
+      if (!query) return true;
+      const q = query.toLowerCase();
+      const haystack = [
+        item.tag,
+        item.chapter,
+        item.title,
+        item.preview,
+        stripTags(item.bodyHtml)
+      ].join(` `).toLowerCase();
+      return haystack.indexOf(q) !== -1;
+    }
+
+    function getAllItemIds() {
+      const ids = [];
+      BOOK_SECTIONS.forEach(sec => {
+        sec.items.forEach(item => ids.push(item.id));
+      });
+      return ids;
+    }
+
+    function updateProgressUI() {
+      const allIds = getAllItemIds();
+      const total = allIds.length;
+      const masteredCount = appState.masteredIds.filter(id => allIds.indexOf(id) !== -1).length;
+      const pct = total > 0 ? Math.round((masteredCount / total) * 100) : 0;
+
+      const labelEl = document.getElementById(`progress-label`);
+      const fillEl = document.getElementById(`progress-bar-fill`);
+      if (labelEl) labelEl.textContent = `掌握 ${masteredCount} / ${total}`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    }
+
+    function renderDiagramSVG(type) {
+      if (type === `pyramid`) {
+        return `
+          <div class="diagram-panel">
+            <div class="diagram-header">
+              <h3 class="diagram-title">圖解：閱讀與書籍的金字塔</h3>
+              <span class="diagram-caption">依序言與第二十一章繪製 · 基礎厚實，頂端尖銳</span>
+            </div>
+            <div class="svg-frame">
+              <svg viewBox="0 0 680 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="書的金字塔與四個閱讀層次圖解">
+                <!-- 左側：四層次漸進金字塔 -->
+                <polygon points="160,24 275,204 45,204" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <line x1="131" y1="69" x2="189" y2="69" stroke="var(--outline-variant)" stroke-width="1.2"/>
+                <line x1="102" y1="114" x2="218" y2="114" stroke="var(--outline-variant)" stroke-width="1.2"/>
+                <line x1="74" y1="159" x2="246" y2="159" stroke="var(--outline-variant)" stroke-width="1.2"/>
+                <polygon points="160,24 189,69 131,69" fill="var(--primary)" opacity="0.9"/>
+
+                <text x="160" y="54" text-anchor="middle" fill="var(--on-primary)" font-size="11" font-weight="600">主題閱讀</text>
+                <text x="160" y="96" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="600">第三層：分析閱讀</text>
+                <text x="160" y="141" text-anchor="middle" fill="var(--on-surface)" font-size="12" font-weight="500">第二層：檢視閱讀（略讀＋粗讀）</text>
+                <text x="160" y="187" text-anchor="middle" fill="var(--on-surface-variant)" font-size="12">第一層：基礎閱讀（四個階段）</text>
+
+                <!-- 分隔線 -->
+                <line x1="330" y1="24" x2="330" y2="206" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+
+                <!-- 右側：書的金字塔（第二十一章） -->
+                <polygon points="505,24 625,204 385,204" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <polygon points="505,24 532,64 478,64" fill="var(--tertiary)"/>
+                <line x1="478" y1="64" x2="532" y2="64" stroke="var(--outline)" stroke-width="1.2"/>
+
+                <text x="550" y="45" fill="var(--tertiary)" font-size="12" font-weight="600">1%～萬分之一（幾千本）</text>
+                <text x="550" y="61" fill="var(--on-surface-variant)" font-size="11">值得反覆咀嚼的分析閱讀傑作</text>
+                <line x1="528" y1="45" x2="544" y2="45" stroke="var(--tertiary)" stroke-width="1.2"/>
+
+                <text x="505" y="138" text-anchor="middle" fill="var(--on-surface)" font-size="13" font-weight="600">99% 書籍（幾百萬冊）</text>
+                <text x="505" y="158" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">娛樂消遣或單純接收資訊</text>
+                <text x="505" y="176" text-anchor="middle" fill="var(--secondary)" font-size="11.5">掃瞄一下即可，無須分析閱讀</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === `catcher`) {
+        return `
+          <div class="diagram-panel">
+            <div class="diagram-header">
+              <h3 class="diagram-title">圖解：作者與讀者的主動傳接模型</h3>
+              <span class="diagram-caption">依第一章繪製 · 作者如投手，讀者如捕手</span>
+            </div>
+            <div class="svg-frame">
+              <svg viewBox="0 0 680 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="作者投手與讀者捕手的主動溝通模型">
+                <rect x="20" y="24" width="175" height="96" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="107" y="54" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="600">作者（投手 / 打擊手）</text>
+                <text x="107" y="76" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">主動控球、發送意念</text>
+                <text x="107" y="96" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">缺席的老師（須自己發問）</text>
+
+                <line x1="205" y1="72" x2="275" y2="72" stroke="var(--primary)" stroke-width="1.6"/>
+                <polygon points="275,67 285,72 275,77" fill="var(--primary)"/>
+
+                <circle cx="340" cy="72" r="46" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="340" y="68" text-anchor="middle" fill="var(--on-primary-container)" font-size="13" font-weight="600">作品（球）</text>
+                <text x="340" y="87" text-anchor="middle" fill="var(--secondary)" font-size="11">本身被動，由雙方共有</text>
+
+                <line x1="395" y1="72" x2="465" y2="72" stroke="var(--primary)" stroke-width="1.6"/>
+                <polygon points="465,67 475,72 465,77" fill="var(--primary)"/>
+
+                <rect x="485" y="24" width="175" height="96" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="572" y="54" text-anchor="middle" fill="var(--primary)" font-size="13" font-weight="600">讀者（捕手）</text>
+                <text x="572" y="76" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">主動接住快速／變化球</text>
+                <text x="572" y="96" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11.5">克服不相等理解力</text>
+
+                <text x="340" y="142" text-anchor="middle" fill="var(--secondary)" font-size="11.5">雙方達成相當的理解程度 → 完成清楚的溝通</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === `levels`) {
+        return `
+          <div class="diagram-panel">
+            <div class="diagram-header">
+              <h3 class="diagram-title">圖解：四種閱讀層次的漸進包含關係</h3>
+              <span class="diagram-caption">依第二章繪製 · 較高層次包含較低層次的特性</span>
+            </div>
+            <div class="svg-frame">
+              <svg viewBox="0 0 680 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="閱讀四個層次的漸進包含關係">
+                <rect x="18" y="14" width="644" height="156" rx="2" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+                <text x="34" y="38" fill="var(--primary)" font-size="12.5" font-weight="600">4. 主題閱讀（比較閱讀）— 讀很多書，架構單書未提及的主題分析</text>
+
+                <rect x="34" y="48" width="612" height="108" rx="2" fill="var(--surface-paper)" stroke="var(--outline-variant)" stroke-width="1.3"/>
+                <text x="50" y="70" fill="var(--on-surface)" font-size="12.5" font-weight="600">3. 分析閱讀 — 在無限時間裡咀嚼消化，追尋深層理解</text>
+
+                <rect x="50" y="80" width="580" height="64" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.2"/>
+                <text x="66" y="101" fill="var(--on-primary-container)" font-size="12" font-weight="600">2. 檢視閱讀 — 在有限時間內系統略讀，掌握書的類型與架構</text>
+
+                <rect x="66" y="110" width="548" height="24" rx="2" fill="var(--primary)"/>
+                <text x="340" y="126" text-anchor="middle" fill="var(--on-primary)" font-size="11.5" font-weight="500">1. 基礎閱讀 — 擺脫文盲，認出「這個句子在說什麼？」</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === `inspectional`) {
+        return `
+          <div class="diagram-panel">
+            <div class="diagram-header">
+              <h3 class="diagram-title">圖解：檢視閱讀一體兩面與速度調節</h3>
+              <span class="diagram-caption">依第四章繪製 · 有系統略讀 + 粗淺閱讀</span>
+            </div>
+            <div class="svg-frame">
+              <svg viewBox="0 0 680 155" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="檢視閱讀兩步驟與眼睛指針訓練">
+                <rect x="18" y="16" width="205" height="122" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="120" y="40" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="600">檢視一：有系統的略讀</text>
+                <text x="32" y="64" fill="var(--on-surface)" font-size="11.5">1. 書名頁與序言 → 2. 目錄頁</text>
+                <text x="32" y="84" fill="var(--on-surface)" font-size="11.5">3. 索引詞目 → 4. 出版者書衣</text>
+                <text x="32" y="104" fill="var(--on-surface)" font-size="11.5">5. 相關篇章摘要 → 6. 翻讀結尾</text>
+                <text x="32" y="124" fill="var(--secondary)" font-size="11">目標：了解全書架構</text>
+
+                <line x1="229" y1="77" x2="249" y2="77" stroke="var(--primary)" stroke-width="1.5"/>
+                <polygon points="249,73 257,77 249,81" fill="var(--primary)"/>
+
+                <rect x="260" y="16" width="195" height="122" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="357" y="40" text-anchor="middle" fill="var(--primary)" font-size="12.5" font-weight="600">檢視二：粗淺的閱讀</text>
+                <text x="274" y="66" fill="var(--on-surface)" font-size="11.5">• 難書從頭到尾先讀完一遍</text>
+                <text x="274" y="86" fill="var(--on-surface)" font-size="11.5">• 不懂處不停下來查字典註腳</text>
+                <text x="274" y="106" fill="var(--on-surface)" font-size="11.5">• 先掌握 50% 或少許能懂處</text>
+                <text x="274" y="124" fill="var(--secondary)" font-size="11">目標：為第二次重讀打底</text>
+
+                <line x1="461" y1="77" x2="481" y2="77" stroke="var(--primary)" stroke-width="1.5"/>
+                <polygon points="481,73 489,77 481,81" fill="var(--primary)"/>
+
+                <rect x="492" y="16" width="170" height="122" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="577" y="40" text-anchor="middle" fill="var(--on-primary-container)" font-size="12.5" font-weight="600">速度與指針訓練</text>
+                <text x="506" y="66" fill="var(--on-surface)" font-size="11.5">• 消除每行5–6次逗留</text>
+                <text x="506" y="86" fill="var(--on-surface)" font-size="11.5">• 消除每2–3行倒退</text>
+                <text x="506" y="106" fill="var(--on-surface)" font-size="11.5">• 三指合併帶動視線</text>
+                <text x="506" y="124" fill="var(--primary)" font-size="11" font-weight="600">速度可提升兩三倍</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === `analytical`) {
+        return `
+          <div class="diagram-panel">
+            <div class="diagram-header">
+              <h3 class="diagram-title">圖解：分析閱讀三階段架構地圖</h3>
+              <span class="diagram-caption">依第六至十一章繪製 · 專家能一次完成各階段</span>
+            </div>
+            <div class="svg-frame">
+              <svg viewBox="0 0 680 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="分析閱讀三個階段規則架構">
+                <rect x="16" y="16" width="204" height="118" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="30" y="39" fill="var(--primary)" font-size="12.5" font-weight="600">第一階段：找架構（規則 1–4）</text>
+                <text x="30" y="61" fill="var(--on-surface)" font-size="11.5">1. 依種類與主題分類</text>
+                <text x="30" y="80" fill="var(--on-surface)" font-size="11.5">2. 最簡短句子說出全書大意</text>
+                <text x="30" y="99" fill="var(--on-surface)" font-size="11.5">3. 列出全書及各部分綱要</text>
+                <text x="30" y="118" fill="var(--on-surface)" font-size="11.5">4. 找出作者要解決的問題</text>
+
+                <line x1="226" y1="75" x2="242" y2="75" stroke="var(--primary)" stroke-width="1.5"/>
+                <polygon points="242,71 250,75 242,79" fill="var(--primary)"/>
+
+                <rect x="252" y="16" width="204" height="118" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+                <text x="266" y="39" fill="var(--primary)" font-size="12.5" font-weight="600">第二階段：詮釋內容（規則 5–8）</text>
+                <text x="266" y="61" fill="var(--on-surface)" font-size="11.5">5. 詮釋關鍵字達成共通詞義</text>
+                <text x="266" y="80" fill="var(--on-surface)" font-size="11.5">6. 從重要句子抓出主旨</text>
+                <text x="266" y="99" fill="var(--on-surface)" font-size="11.5">7. 找出論述重構前因後果</text>
+                <text x="266" y="118" fill="var(--on-surface)" font-size="11.5">8. 盤點已解決與未解決問題</text>
+
+                <line x1="462" y1="75" x2="478" y2="75" stroke="var(--primary)" stroke-width="1.5"/>
+                <polygon points="478,71 486,75 478,79" fill="var(--primary)"/>
+
+                <rect x="488" y="16" width="176" height="118" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="502" y="39" fill="var(--on-primary-container)" font-size="12.5" font-weight="600">第三階段：公正評斷</text>
+                <text x="502" y="61" fill="var(--on-surface)" font-size="11.5">9. 先完整瞭解，暫緩評論</text>
+                <text x="502" y="80" fill="var(--on-surface)" font-size="11.5">• 不爭強好辯或盲目反對</text>
+                <text x="502" y="99" fill="var(--on-surface)" font-size="11.5">• 為不同意見找理論基礎</text>
+                <text x="502" y="118" fill="var(--secondary)" font-size="11">問：真實嗎？有意義嗎？</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+
+      if (type === `syntopical`) {
+        return `
+          <div class="diagram-panel">
+            <div class="diagram-header">
+              <h3 class="diagram-title">圖解：主題閱讀五個操作步驟</h3>
+              <span class="diagram-caption">依第二十章繪製 · 讀者是書的主人</span>
+            </div>
+            <div class="svg-frame">
+              <svg viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="主題閱讀五個步驟流程圖">
+                <rect x="10" y="24" width="116" height="68" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"/>
+                <text x="68" y="48" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="600">步驟一</text>
+                <text x="68" y="66" text-anchor="middle" fill="var(--on-surface)" font-size="11">檢視書單找</text>
+                <text x="68" y="81" text-anchor="middle" fill="var(--on-surface)" font-size="11">出相關章節</text>
+
+                <line x1="128" y1="58" x2="142" y2="58" stroke="var(--primary)" stroke-width="1.4"/>
+                <rect x="144" y="24" width="116" height="68" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"/>
+                <text x="202" y="48" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="600">步驟二</text>
+                <text x="202" y="66" text-anchor="middle" fill="var(--on-surface)" font-size="11">建立中立詞彙</text>
+                <text x="202" y="81" text-anchor="middle" fill="var(--on-surface)" font-size="11">帶引作者共識</text>
+
+                <line x1="262" y1="58" x2="276" y2="58" stroke="var(--primary)" stroke-width="1.4"/>
+                <rect x="278" y="24" width="116" height="68" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"/>
+                <text x="336" y="48" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="600">步驟三</text>
+                <text x="336" y="66" text-anchor="middle" fill="var(--on-surface)" font-size="11">建立中立主旨</text>
+                <text x="336" y="81" text-anchor="middle" fill="var(--on-surface)" font-size="11">列出共通問題</text>
+
+                <line x1="396" y1="58" x2="410" y2="58" stroke="var(--primary)" stroke-width="1.4"/>
+                <rect x="412" y="24" width="116" height="68" rx="2" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.4"/>
+                <text x="470" y="48" text-anchor="middle" fill="var(--primary)" font-size="11.5" font-weight="600">步驟四</text>
+                <text x="470" y="66" text-anchor="middle" fill="var(--on-surface)" font-size="11">界定主次議題</text>
+                <text x="470" y="81" text-anchor="middle" fill="var(--on-surface)" font-size="11">並列不同意見</text>
+
+                <line x1="530" y1="58" x2="544" y2="58" stroke="var(--primary)" stroke-width="1.4"/>
+                <rect x="546" y="24" width="124" height="68" rx="2" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"/>
+                <text x="608" y="48" text-anchor="middle" fill="var(--on-primary-container)" font-size="11.5" font-weight="600">步驟五</text>
+                <text x="608" y="66" text-anchor="middle" fill="var(--on-surface)" font-size="11">依序分析討論</text>
+                <text x="608" y="81" text-anchor="middle" fill="var(--on-surface)" font-size="11">客觀附原書引文</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+
+      return ``;
+    }
+
+    function renderSidebar() {
+      const sidebar = document.getElementById(`sidebar-nav`);
+      const mobileStrip = document.getElementById(`mobile-category-strip`);
+      if (!sidebar || !mobileStrip) return;
+
+      const q = appState.searchQuery.trim();
+      const groups = [];
+      const groupMap = {};
+
+      BOOK_SECTIONS.forEach(sec => {
+        if (!groupMap[sec.group]) {
+          groupMap[sec.group] = [];
+          groups.push({ name: sec.group, sections: groupMap[sec.group] });
+        }
+        groupMap[sec.group].push(sec);
+      });
+
+      let sidebarHtml = ``;
+      let mobileTabsHtml = ``;
+
+      groups.forEach(grp => {
+        sidebarHtml += `<div class="nav-group"><div class="nav-group-label">${escapeHtml(grp.name)}</div>`;
+        grp.sections.forEach(sec => {
+          const isActive = appState.activeCategoryId === sec.id && !q;
+          const totalItems = sec.items.length;
+          const masteredInSec = sec.items.filter(it => appState.masteredIds.indexOf(it.id) !== -1).length;
+          const matchInSec = q ? sec.items.filter(it => itemMatchesQuery(it, q)).length : 0;
+
+          let metaHtml = ``;
+          if (sec.isNotebookTool) {
+            metaHtml = `<span>${appState.notes.length} 則</span>`;
+          } else if (q) {
+            metaHtml = matchInSec > 0
+              ? `<span class="nav-match-badge">${matchInSec} 筆</span>`
+              : `<span>0 筆</span>`;
+          } else {
+            metaHtml = `<span class="${masteredInSec === totalItems && totalItems > 0 ? `nav-done-tag` : ``}">${masteredInSec}/${totalItems}</span>`;
+          }
+
+          sidebarHtml += `
+            <button type="button" class="nav-item ${isActive ? `active` : ``}" onclick="selectCategory('${sec.id}')">
+              <div class="nav-item-main">
+                <span class="nav-item-kicker">${escapeHtml(sec.kicker)}</span>
+                <span class="nav-item-title">${escapeHtml(sec.title)}</span>
+              </div>
+              <div class="nav-item-meta">${metaHtml}</div>
+            </button>
+          `;
+
+          mobileTabsHtml += `
+            <button type="button" class="mobile-tab-chip ${appState.activeCategoryId === sec.id ? `active` : ``}" onclick="selectCategory('${sec.id}')">
+              ${escapeHtml(sec.title)}
+            </button>
+          `;
+        });
+        sidebarHtml += `</div>`;
+      });
+
+      sidebar.innerHTML = sidebarHtml;
+      mobileStrip.innerHTML = mobileTabsHtml;
+    }
+
+    function renderAccordionItem(item, query) {
+      const isOpen = query
+        ? appState.searchCollapsedIds.indexOf(item.id) === -1
+        : appState.expandedIds.indexOf(item.id) !== -1;
+      const isMastered = appState.masteredIds.indexOf(item.id) !== -1;
+
+      const bodyContent = query
+        ? highlightHtmlContent(item.bodyHtml, query)
+        : item.bodyHtml;
+
+      return `
+        <article class="acc-card ${isOpen ? `is-open` : ``} ${isMastered ? `is-mastered` : ``}" id="card-${item.id}">
+          <div class="acc-header-row">
+            <button type="button" class="acc-trigger" aria-expanded="${isOpen ? `true` : `false`}" onclick="toggleAccordion('${item.id}')">
+              <svg class="acc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+              <div class="acc-title-wrap">
+                <div class="acc-meta-line">
+                  <span class="acc-tag">${highlightText(item.tag, query)}</span>
+                  <span class="acc-source-chap">${highlightText(item.chapter, query)}</span>
+                </div>
+                <h3 class="acc-title">${highlightText(item.title, query)}</h3>
+                <p class="acc-preview">${highlightText(item.preview, query)}</p>
+              </div>
+            </button>
+            <button type="button" class="acc-check-btn" aria-pressed="${isMastered ? `true` : `false`}" onclick="toggleMastered('${item.id}')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                ${isMastered
+                  ? `<polyline points="20 6 9 17 4 12"></polyline>`
+                  : `<rect x="4" y="4" width="16" height="16" rx="2"></rect>`}
+              </svg>
+              <span>${isMastered ? `已掌握` : `標記掌握`}</span>
+            </button>
+          </div>
+          <div class="acc-body">
+            <div class="acc-content">${bodyContent}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function highlightHtmlContent(html, query) {
+      if (!query) return html;
+      const wrapper = document.createElement(`div`);
+      wrapper.innerHTML = html;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, `\\$&`);
+      const regex = new RegExp(`(${escapedQuery})`, `gi`);
+
+      function walk(node) {
+        if (node.nodeType === 3) {
+          const text = node.nodeValue;
+          if (regex.test(text)) {
+            regex.lastIndex = 0;
+            const span = document.createElement(`span`);
+            span.innerHTML = escapeHtml(text).replace(regex, `<mark class="hl">$1</mark>`);
+            node.parentNode.replaceChild(span, node);
+          }
+        } else if (node.nodeType === 1 && node.tagName !== `MARK`) {
+          Array.from(node.childNodes).forEach(walk);
+        }
+      }
+
+      walk(wrapper);
+      return wrapper.innerHTML;
+    }
+
+    function renderNotebookSection(section) {
+      const notesHtml = appState.notes.length === 0
+        ? `<div class="empty-state">
+             <p>目前尚未記錄任何讀書筆記。建議從第五章「結構筆記」、「概念筆記」或第二十章「辯證筆記」開始寫下你的第一個書名與問題。</p>
+           </div>`
+        : appState.notes.map((note, index) => `
+            <div class="saved-note-card">
+              <div style="min-width:0;flex:1;">
+                <div class="saved-note-meta">${escapeHtml(note.noteType)} · ${escapeHtml(note.bookTitle)} · ${escapeHtml(note.createdAt)}</div>
+                <p class="saved-note-body">${escapeHtml(note.content)}</p>
+              </div>
+              <button type="button" class="btn btn-subtle" onclick="deleteNote(${index})">刪除</button>
+            </div>
+          `).join(``);
+
+      return `
+        <div class="section-header">
+          <div class="section-header-top">
+            <div>
+              <div class="section-kicker">${escapeHtml(section.group)} · ${escapeHtml(section.kicker)}</div>
+              <h2 class="section-title">${escapeHtml(section.title)}</h2>
+            </div>
+          </div>
+          <p class="section-lead">${escapeHtml(section.lead)}</p>
+        </div>
+
+        <section class="notebook-panel" aria-label="新增閱讀筆記">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="note-book-input" class="field-label">書名或主題名稱</label>
+              <input id="note-book-input" class="text-input" type="text" placeholder="例如：《國富論》或「自由貿易」主題">
+            </div>
+            <div class="form-group">
+              <label for="note-type-select" class="field-label">筆記類型（依本書第五、二十章）</label>
+              <select id="note-type-select" class="select-input" onchange="updateNoteHint(this.value)">
+                <option value="結構筆記">結構筆記（檢視閱讀 · 全書架構）</option>
+                <option value="概念筆記">概念筆記（分析閱讀 · 詞義主旨）</option>
+                <option value="辯證筆記">辯證筆記（主題閱讀 · 跨書討論）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="note-content-input" class="field-label">
+              <span>筆記內容（寫出言外之意）</span>
+              <span id="note-hint-text" style="color:var(--secondary);font-weight:400;">${escapeHtml(NOTEBOOK_PROMPT_HINTS[`結構筆記`])}</span>
+            </label>
+            <textarea id="note-content-input" class="textarea-input" placeholder="寫下全書一句話大意、關鍵字詞義、論述前因後果，或你的贊同與反對理由…"></textarea>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--space-md);flex-wrap:wrap;">
+            <span id="note-form-status" class="status-toast" role="status" aria-live="polite"></span>
+            <button type="button" class="btn btn-primary" onclick="saveNewNote()">儲存閱讀筆記</button>
+          </div>
+        </section>
+
+        <section aria-label="已儲存的閱讀筆記">
+          <h3 style="margin:0 0 var(--space-sm) 0;font-family:var(--font-headline);font-size:var(--subhead-size);">已保存筆記（${appState.notes.length} 則）</h3>
+          <div class="note-saved-list">${notesHtml}</div>
+        </section>
+      `;
+    }
+
+    function renderDetailPanel() {
+      const container = document.getElementById(`detail-inner`);
+      const matchStatusEl = document.getElementById(`search-match-status`);
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      if (!container) return;
+
+      const q = appState.searchQuery.trim();
+      if (clearBtn) {
+        if (q) clearBtn.classList.add(`visible`);
+        else clearBtn.classList.remove(`visible`);
+      }
+
+      if (q) {
+        const matches = [];
+        BOOK_SECTIONS.forEach(sec => {
+          sec.items.forEach(item => {
+            if (itemMatchesQuery(item, q)) {
+              matches.push({ section: sec, item: item });
+            }
+          });
+        });
+
+        if (matchStatusEl) matchStatusEl.textContent = `找到 ${matches.length} 筆條文`;
+
+        if (matches.length === 0) {
+          container.innerHTML = `
+            <div class="section-header">
+              <div class="section-kicker">關鍵字搜尋結果</div>
+              <h2 class="section-title">找不到「${escapeHtml(q)}」相關條文</h2>
+            </div>
+            <div class="empty-state">
+              <p>資料節錄中沒有包含「${escapeHtml(q)}」的條文。請嘗試搜尋「檢視閱讀」、「詞義」、「主旨」、「金字塔」、「牛頓」或「達爾文」。</p>
+              <button type="button" class="btn btn-primary" onclick="clearSearch()">清除搜尋條件</button>
+            </div>
+          `;
+          return;
+        }
+
+        const cardsHtml = matches.map(m => renderAccordionItem(m.item, q)).join(``);
+        container.innerHTML = `
+          <div class="section-header">
+            <div class="section-header-top">
+              <div>
+                <div class="section-kicker">全書即時搜尋</div>
+                <h2 class="section-title">「${escapeHtml(q)}」符合條文（共 ${matches.length} 筆）</h2>
+              </div>
+              <div class="section-toolbar">
+                <button type="button" class="btn btn-subtle" onclick="clearSearch()">返回章節檢視</button>
+              </div>
+            </div>
+          </div>
+          <div class="accordion-list">${cardsHtml}</div>
+        `;
+        return;
+      }
+
+      if (matchStatusEl) matchStatusEl.textContent = ``;
+
+      const section = BOOK_SECTIONS.find(s => s.id === appState.activeCategoryId) || BOOK_SECTIONS[0];
+
+      if (section.isNotebookTool) {
+        container.innerHTML = renderNotebookSection(section);
+        return;
+      }
+
+      const metricsHtml = section.metrics && section.metrics.length
+        ? `<div class="washi-grid">
+            ${section.metrics.map(m => `
+              <div class="washi-card">
+                <span class="washi-label">${escapeHtml(m.label)}</span>
+                <span class="washi-value">${escapeHtml(m.value)}</span>
+                <span class="washi-note">${escapeHtml(m.note)}</span>
+              </div>
+            `).join(``)}
+          </div>`
+        : ``;
+
+      const diagramHtml = section.diagramType ? renderDiagramSVG(section.diagramType) : ``;
+      const itemsHtml = section.items.map(it => renderAccordionItem(it, ``)).join(``);
+
+      const allOpenInSection = section.items.length > 0 && section.items.every(it => appState.expandedIds.indexOf(it.id) !== -1);
+
+      container.innerHTML = `
+        <div class="section-header">
+          <div class="section-header-top">
+            <div>
+              <div class="section-kicker">${escapeHtml(section.group)} · ${escapeHtml(section.kicker)}</div>
+              <h2 class="section-title">${escapeHtml(section.title)}</h2>
+            </div>
+            <div class="section-toolbar">
+              <button type="button" class="btn btn-subtle" onclick="toggleAllInSection('${section.id}', ${allOpenInSection ? `false` : `true`})">
+                ${allOpenInSection ? `全部收合` : `全部展開`}
+              </button>
+            </div>
+          </div>
+          <p class="section-lead">${escapeHtml(section.lead)}</p>
+        </div>
+        ${metricsHtml}
+        ${diagramHtml}
+        <div class="accordion-list">${itemsHtml}</div>
+      `;
+    }
+
+    function selectCategory(categoryId) {
+      appState.activeCategoryId = categoryId;
+      appState.searchQuery = ``;
+      const searchInput = document.getElementById(`global-search`);
+      if (searchInput) searchInput.value = ``;
+
+      closeMobileDrawer();
+      renderSidebar();
+      renderDetailPanel();
+      scrollDetailTop();
+      savePersistedState();
+    }
+
+    function handleSearchInput(val) {
+      appState.searchQuery = val;
+      appState.searchCollapsedIds = [];
+      renderSidebar();
+      renderDetailPanel();
+    }
+
+    function clearSearch() {
+      appState.searchQuery = ``;
+      appState.searchCollapsedIds = [];
+      const searchInput = document.getElementById(`global-search`);
+      if (searchInput) {
+        searchInput.value = ``;
+        searchInput.focus();
+      }
+      renderSidebar();
+      renderDetailPanel();
+    }
+
+    function toggleAccordion(itemId) {
+      if (appState.searchQuery.trim()) {
+        const cIdx = appState.searchCollapsedIds.indexOf(itemId);
+        if (cIdx === -1) {
+          appState.searchCollapsedIds.push(itemId);
+        } else {
+          appState.searchCollapsedIds.splice(cIdx, 1);
+        }
+        renderDetailPanel();
+        return;
+      }
+      const idx = appState.expandedIds.indexOf(itemId);
+      if (idx === -1) {
+        appState.expandedIds.push(itemId);
+      } else {
+        appState.expandedIds.splice(idx, 1);
+      }
+      renderDetailPanel();
+      savePersistedState();
+    }
+
+    function toggleAllInSection(sectionId, expand) {
+      const section = BOOK_SECTIONS.find(s => s.id === sectionId);
+      if (!section) return;
+      section.items.forEach(it => {
+        const idx = appState.expandedIds.indexOf(it.id);
+        if (expand && idx === -1) {
+          appState.expandedIds.push(it.id);
+        } else if (!expand && idx !== -1) {
+          appState.expandedIds.splice(idx, 1);
+        }
+      });
+      renderDetailPanel();
+      savePersistedState();
+    }
+
+    function toggleMastered(itemId) {
+      const idx = appState.masteredIds.indexOf(itemId);
+      if (idx === -1) {
+        appState.masteredIds.push(itemId);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      updateProgressUI();
+      renderSidebar();
+      renderDetailPanel();
+      savePersistedState();
+    }
+
+    function updateNoteHint(noteType) {
+      const hintEl = document.getElementById(`note-hint-text`);
+      if (hintEl) {
+        hintEl.textContent = NOTEBOOK_PROMPT_HINTS[noteType] || ``;
+      }
+    }
+
+    function saveNewNote() {
+      const bookInput = document.getElementById(`note-book-input`);
+      const typeSelect = document.getElementById(`note-type-select`);
+      const contentInput = document.getElementById(`note-content-input`);
+      const statusEl = document.getElementById(`note-form-status`);
+
+      if (!bookInput || !typeSelect || !contentInput || !statusEl) return;
+
+      const bookTitle = bookInput.value.trim();
+      const noteType = typeSelect.value;
+      const content = contentInput.value.trim();
+
+      if (!bookTitle || !content) {
+        statusEl.textContent = `請填寫「書名或主題名稱」以及「筆記內容」後再儲存。`;
+        return;
+      }
+
+      const now = new Date();
+      const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, `0`)}-${String(now.getDate()).padStart(2, `0`)}`;
+
+      appState.notes.unshift({
+        bookTitle: bookTitle,
+        noteType: noteType,
+        content: content,
+        createdAt: stamp
+      });
+
+      bookInput.value = ``;
+      contentInput.value = ``;
+      savePersistedState();
+      renderSidebar();
+      renderDetailPanel();
+
+      const updatedStatus = document.getElementById(`note-form-status`);
+      if (updatedStatus) {
+        updatedStatus.textContent = isStandaloneMode
+          ? `已儲存至瀏覽器本地儲存空間。`
+          : `已儲存至閱讀筆記工作區。`;
+      }
+    }
+
+    function deleteNote(index) {
+      if (index < 0 || index >= appState.notes.length) return;
+      appState.notes.splice(index, 1);
+      savePersistedState();
+      renderSidebar();
+      renderDetailPanel();
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認重設`;
+        btn.classList.add(`btn-danger-armed`);
+        setTimeout(() => {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `重設進度`;
+            btn.classList.remove(`btn-danger-armed`);
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.textContent = `重設進度`;
+      btn.classList.remove(`btn-danger-armed`);
+      appState.masteredIds = [];
+      appState.notes = [];
+      savePersistedState();
+      updateProgressUI();
+      renderSidebar();
+      renderDetailPanel();
+    }
+
+    function exportNotesFile() {
+      const lines = [
+        `《如何閱讀一本書》閱讀掌握進度與個人筆記`,
+        `==================================================`,
+        `已掌握條文數：${appState.masteredIds.length} / ${getAllItemIds().length}`,
+        ``
+      ];
+
+      if (appState.masteredIds.length > 0) {
+        lines.push(`【已掌握條文清單】`);
+        BOOK_SECTIONS.forEach(sec => {
+          sec.items.forEach(it => {
+            if (appState.masteredIds.indexOf(it.id) !== -1) {
+              lines.push(`- [${it.chapter}] ${it.title}`);
+            }
+          });
+        });
+        lines.push(``);
+      }
+
+      lines.push(`【三種閱讀筆記】`);
+      if (appState.notes.length === 0) {
+        lines.push(`（尚未新增任何個人筆記）`);
+      } else {
+        appState.notes.forEach((n, idx) => {
+          lines.push(`${idx + 1}. [${n.noteType}] ${n.bookTitle} (${n.createdAt})`);
+          lines.push(`   ${n.content.replace(/\n/g, `\n   `)}`);
+          lines.push(``);
+        });
+      }
+
+      const content = lines.join(`\n`);
+      const filename = `how-to-read-a-book-notes.txt`;
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: filename
+        });
+      } else {
+        const blob = new Blob([content], { type: `text/plain;charset=utf-8` });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement(`a`);
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+      }
+    }
+
+    function toggleMobileDrawer() {
+      isMobileDrawerOpen = !isMobileDrawerOpen;
+      const sidebar = document.getElementById(`sidebar-nav`);
+      const backdrop = document.getElementById(`mobile-drawer-backdrop`);
+      const btn = document.getElementById(`mob-btn-drawer`);
+      if (sidebar) sidebar.classList.toggle(`mobile-open`, isMobileDrawerOpen);
+      if (backdrop) backdrop.classList.toggle(`visible`, isMobileDrawerOpen);
+      if (btn) btn.classList.toggle(`active`, isMobileDrawerOpen);
+    }
+
+    function closeMobileDrawer() {
+      isMobileDrawerOpen = false;
+      const sidebar = document.getElementById(`sidebar-nav`);
+      const backdrop = document.getElementById(`mobile-drawer-backdrop`);
+      const btn = document.getElementById(`mob-btn-drawer`);
+      if (sidebar) sidebar.classList.remove(`mobile-open`);
+      if (backdrop) backdrop.classList.remove(`visible`);
+      if (btn) btn.classList.remove(`active`);
+    }
+
+    function scrollDetailTop() {
+      const panel = document.getElementById(`detail-panel`);
+      if (panel) panel.scrollTop = 0;
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    async function initApp() {
+      await loadPersistedState();
+      updateProgressUI();
+      renderSidebar();
+      renderDetailPanel();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
